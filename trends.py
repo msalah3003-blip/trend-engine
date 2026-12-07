@@ -1191,7 +1191,40 @@ def has_story(g, news):
     return False
 
 
+def load_property_list():
+    """The properties and the subjects each covers, supplied by the sites line. Absent means fit is unknown."""
+    try:
+        with open(os.path.join("data", "properties.json")) as f:
+            data = json.load(f)
+        return data.get("properties") or data
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def fit_for(field):
+    props = load_property_list()
+    if not props:
+        cand = next((k for k, p in PROPERTIES.items() if field in p["fields"]), None)
+        return {"score": None, "property": cand, "properties": [cand] if cand else [],
+                "route_to": cand or "needs a new property", "confidence": "unconfirmed",
+                "needs_new_site": cand is None,
+                "basis": "property coverage list not supplied by the sites line yet, so fit is left "
+                         "unscored; the candidate comes from the estate's own repo names and is unconfirmed"}
+    hits = []
+    for name, meta in props.items():
+        subjects = meta.get("subjects") or meta.get("fields") or []
+        if field in subjects:
+            hits.append(name)
+    if hits:
+        return {"score": 100.0, "property": hits[0], "properties": hits, "route_to": hits[0],
+                "confidence": "confirmed", "needs_new_site": False,
+                "basis": "confirmed property coverage list: " + ", ".join(hits)}
+    return {"score": 30.0, "property": None, "properties": [], "route_to": "needs a new property",
+            "confidence": "confirmed", "needs_new_site": True,
+            "basis": "no property in the confirmed list covers %s" % field}
+
+
+def fit_for_legacy(field):
     owned = [k for k, p in PROPERTIES.items() if field in p["fields"]]
     if owned:
         return {"score": 100.0, "basis": "owned property: " + ", ".join(owned), "property": owned[0],
@@ -1471,6 +1504,7 @@ def build(item, wiki, news, hist):
         "explain": explain,
         "fit": fit, "needs_new_site": fit.get("needs_new_site", False),
         "suggested_property": fit.get("property"),
+        "route_to": fit.get("route_to"), "route_confidence": fit.get("confidence"),
         "sentiment": sent, "frames": comps["angle"]["raw"].get("frames_present", {}),
         "unused_angle": comps["angle"].get("unused_angle"),
         "outlets": outlets[:15], "platforms": platforms,
@@ -1912,9 +1946,15 @@ def main():
                     "new_source_failures": len(new_failures), "previous_run": prev.get("generated_at")},
         "handoff": {
             "publishing_line": [{"title": b["title"], "field": b["field"], "score": b["score"],
-                                 "property": b["suggested_property"], "angle": b["unused_angle"],
+                                 "property": b["suggested_property"], "route_to": b.get("route_to"),
+                                 "route_confidence": b.get("route_confidence"),
+                                 "angle": b["unused_angle"],
                                  "sentiment": b["sentiment"]["label"], "rank": b["rank"]}
                                 for b in built[:10] if b["suggested_property"]],
+            "needs_new_property": [{"title": b["title"], "field": b["field"], "score": b["score"],
+                                    "route_to": b.get("route_to"), "angle": b["unused_angle"],
+                                    "rank": b["rank"]}
+                                   for b in built[:25] if b.get("route_to") == "needs a new property"],
             "new_sites_line": [{"title": b["title"], "field": b["field"], "score": b["score"],
                                 "new_site": b["fit"].get("new_site"), "angle": b["unused_angle"],
                                 "rank": b["rank"]}
