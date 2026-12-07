@@ -1348,7 +1348,6 @@ def component_angle(g, field, news):
         for ni in (s.get("news") or []):
             if ni.get("title"):
                 heads.append(ni["title"])
-    from .measure import frames_in
     counts = frames_in(heads)
     expected = EXPECTED_FRAMES.get(field, ["why", "howto"])
     missing = [f for f in expected if counts.get(f, 0) == 0]
@@ -1458,7 +1457,6 @@ def build(item, wiki, news, hist):
         for lang in ("en", "ar"):
             n = news.get(lang) or {}
             sent_heads.extend(n.get("headlines") or [])
-    from .measure import sentiment
     sent = sentiment(sent_heads)
     outlets = sorted({o for lang in ("en", "ar") for o in ((news or {}).get(lang) or {}).get("outlets", [])})
     platforms = sorted({d["source"] for d in item["discovery"]})
@@ -1740,7 +1738,6 @@ def write_json(path, obj):
 
 def pre_rank(items):
     """Spend the expensive measurement on topics that more than one source already sees."""
-    from .score import families
     def key(it):
         b = best_signal(it)
         v = b["value"] or 0
@@ -1781,7 +1778,6 @@ def main():
             built.append(build(it, wiki_map.get(it["key"]), news_map.get(it["key"]), hist))
         except Exception as e:  # noqa: BLE001
             log.fail("score", "scoring", it["title"][:40], e)
-    from .score import families, has_story
     gated, watch = [], []
     for b, it in zip(built, measure_set):
         pass
@@ -1945,10 +1941,6 @@ def main():
           % (len(built), len(ok_sources), len(failed_sources), time.time() - t_start))
     for b in built[:10]:
         print("  %2d  %5.1f  %-10s %s" % (b["rank"], b["score"], b["field"], b["title"][:60]))
-
-
-if __name__ == "__main__":
-    sys.exit(main())
 
 
 if __name__ == "__main__":
