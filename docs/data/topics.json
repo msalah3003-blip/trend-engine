@@ -1112,6 +1112,14 @@
     "velocity": null,
     "volume": null,
     "rank": 2
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 46.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 3
    }
   ]
  },
@@ -1288,6 +1296,14 @@
     "velocity": null,
     "volume": null,
     "rank": 4
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 43.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 5
    }
   ]
  },
@@ -1394,6 +1410,14 @@
     "velocity": null,
     "volume": null,
     "rank": 8
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 41.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 9
    }
   ]
  },
@@ -1492,6 +1516,14 @@
     "velocity": null,
     "volume": null,
     "rank": 7
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 42.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 7
    }
   ]
  },
@@ -1559,6 +1591,14 @@
     "date": "2026-12-08",
     "ts": "2026-12-08T03:47:38Z",
     "score": 42.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 6
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 42.3,
     "velocity": null,
     "volume": null,
     "rank": 6
@@ -1734,6 +1774,14 @@
     "velocity": null,
     "volume": null,
     "rank": 15
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 40.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 16
    }
   ]
  },
@@ -1786,6 +1834,14 @@
     "velocity": null,
     "volume": null,
     "rank": 12
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 41.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 10
    }
   ]
  },
@@ -1906,6 +1962,14 @@
     "velocity": null,
     "volume": null,
     "rank": 10
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 41.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 12
    }
   ]
  },
@@ -1988,6 +2052,14 @@
     "velocity": 98.3,
     "volume": null,
     "rank": 3
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 43.5,
+    "velocity": 97.9,
+    "volume": null,
+    "rank": 4
    }
   ]
  },
@@ -2245,6 +2317,14 @@
     "date": "2026-12-08",
     "ts": "2026-12-08T03:47:38Z",
     "score": 33.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 31
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 33.3,
     "velocity": null,
     "volume": null,
     "rank": 31
@@ -2550,6 +2630,14 @@
     "velocity": null,
     "volume": null,
     "rank": 20
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 38.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 21
    }
   ]
  },
@@ -2766,6 +2854,14 @@
     "velocity": null,
     "volume": null,
     "rank": 30
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 32.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 32
    }
   ]
  },
@@ -3110,6 +3206,14 @@
     "velocity": null,
     "volume": null,
     "rank": 11
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 40.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 14
    }
   ]
  },
@@ -3352,6 +3456,14 @@
     "velocity": null,
     "volume": null,
     "rank": 12
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 40.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 13
    }
   ]
  },
@@ -3374,6 +3486,14 @@
     "velocity": null,
     "volume": null,
     "rank": 14
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 40.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 15
    }
   ]
  },
@@ -3470,6 +3590,14 @@
     "velocity": null,
     "volume": null,
     "rank": 7
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 41.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
    }
   ]
  },
@@ -3536,6 +3664,14 @@
     "velocity": null,
     "volume": null,
     "rank": 29
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 32.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 33
    }
   ]
  },
@@ -3558,6 +3694,14 @@
     "velocity": null,
     "volume": null,
     "rank": 30
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 32.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 34
    }
   ]
  },
@@ -3656,6 +3800,14 @@
     "velocity": 51.4,
     "volume": 39.7,
     "rank": 29
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 34.7,
+    "velocity": 51.4,
+    "volume": 39.7,
+    "rank": 30
    }
   ]
  },
@@ -3948,6 +4100,14 @@
     "velocity": null,
     "volume": null,
     "rank": 5
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 41.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 8
    }
   ]
  },
@@ -4012,6 +4172,42 @@
     "velocity": 98.8,
     "volume": null,
     "rank": 1
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 51.0,
+    "velocity": 98.3,
+    "volume": null,
+    "rank": 1
+   }
+  ]
+ },
+ "la nasa revela las primeras imágenes del telescopio roman": {
+  "title": "La NASA revela las primeras imágenes del telescopio Roman",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 49.8,
+    "velocity": 99.6,
+    "volume": null,
+    "rank": 2
+   }
+  ]
+ },
+ "mehta hitech industries ipo gmp": {
+  "title": "mehta hitech industries ipo gmp",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:56:18Z",
+    "score": 35.8,
+    "velocity": 94.7,
+    "volume": 0.0,
+    "rank": 29
    }
   ]
  }
