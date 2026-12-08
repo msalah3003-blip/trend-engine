@@ -572,16 +572,16 @@ from functools import lru_cache
 SCIENCE = ["science", "physics", "space", "nasa", "rocket", "asteroid", "comet", "solar system", "black hole", "chemistry", "gravity", "electricity", "volcano", "earthquake",
            "climate", "ocean", "molecule", "atom", "light", "sound", "heat", "magnet", "vaccine",
            "علم", "فيزياء", "كيمياء", "جاذبية", "كهرباء", "بركان", "زلزال", "مناخ", "محيط",
-           "ذرة", "ضوء", "صوت", "حرارة", "مغناطيس", "لقاح", "تجربة علمية"]
+           "ذرة", "ضوء", "صوت", "حرارة", "مغناطيس", "لقاح", "تجربة علمية", "الحوت الأزرق", "الاحتباس الحراري"]
 HISTORY = ["history", "civilization", "empire", "ancient", "artifact", "dynasty", "pharaoh",
            "pyramid", "rome", "ottoman", "medieval", "archaeology", "تاريخ", "حضارة",
            "إمبراطورية", "قديم", "أثر", "سلالة", "فرعون", "أهرامات", "الرومان", "العثماني",
-           "عصور وسطى", "آثار", "ملك", "معركة"]
+           "عصور وسطى", "آثار", "ملك", "معركة", "الأهرامات", "الحضارة المصرية"]
 ANIMALS = ["animal", "animals", "wildlife", "species", "whale", "shark", "bird", "insect", "reptile",
            "migration", "predator", "حيوان", "حيوانات", "طيور", "حوت", "قرش", "حشرات", "زواحف",
-           "أسد", "فيل", "هجرة", "مفترس", "غابة", "بحر"]
+           "أسد", "فيل", "هجرة", "مفترس", "غابة", "بحر", "الحوت الأزرق"]
 MYSTERY = ["mystery", "unsolved", "disappeared", "bermuda", "ghost", "conspiracy", "cipher",
-           "غموض", "لغز", "ألغاز", "اختفاء", "برمودا", "أشباح", "مؤامرة", "شيفرة", "جريمة غامضة"]
+           "غموض", "لغز", "ألغاز", "اختفاء", "مثلث برمودا", "أشباح", "مؤامرة", "شيفرة", "جريمة غامضة"]
 BUILDING = ["architecture", "building", "bridge", "tower", "concrete", "steel", "skyscraper", "dam",
             "structure", "عمارة", "مبنى", "جسر", "برج", "خرسانة", "حديد", "ناطحة", "سد", "إنشاءات"]
 HOWITWORKS = ["kitchen", "pasta", "bread", "coffee", "engine", "battery", "fridge", "microwave",
@@ -612,8 +612,14 @@ LEXICON = {
 
 # Words that turn up in headlines about anything: they carry no subject by themselves, so a single
 # one can never make a fit.
+STRONG = frozenset(norm(w) for w in (
+    "nasa", "nebula", "telescope", "exoplanet", "asteroid", "comet", "spacecraft", "quantum",
+    "vaccine", "pharaoh", "pyramid", "mummy", "dynasty", "archaeology", "volcano", "earthquake",
+    "whale", "octopus", "dinosaur", "ناسا", "تلسكوب", "مجرة", "فرعون", "مومياء", "اهرامات",
+    "ديناصور", "زلزال", "بركان", "لقاح"))
+
 WEAK = frozenset(norm(w) for w in (
-    "قديم", "طلب", "علم", "أطفال", "طفل", "عام", "خبر", "أخبار", "ازاي", "ازاى", "كيف",
+    "قديم", "طلب", "علم", "أطفال", "طفل", "عام", "خبر", "أخبار", "ازاي", "ازاى", "كيف", "شرح", "مكونات",
     "chip", "heat", "light", "new", "news", "report", "study", "year", "first", "world", "time", "day"))
 
 GENERIC = {"why", "how", "does", "لماذا", "كيف", "ماذا", "هل", "news", "2026", "explained",
@@ -704,14 +710,17 @@ def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properti
         weak_hits = weak_hits + [t for t in lex_all if norm(t) in WEAK]
         subj_hits = sorted(w for w in n["words"] if w in words_q and w not in GENERIC)[:3]
         field_hit = bool(field_w) and field_w in n["words"]
-        score = (4.0 * len(seed_hits) + 3.0 * len(lex_hits) + 1.0 * len(subj_hits)
+        # A phrase carries its subject; a single word often carries none. That is the whole reason
+        # for the floor: one ordinary word in a headline must never be enough to fit a blog.
+        lex_score = sum(4.0 if (" " in norm(t) or norm(t) in STRONG) else 3.0 for t in lex_hits)
+        score = (4.0 * len(seed_hits) + lex_score + 1.0 * len(subj_hits)
                  + (2.0 if field_hit else 0.0) + 0.5 * len(weak_hits))
         if not (seed_hits or lex_hits or subj_hits or field_hit):
             continue
         not_for_hit = [t for t in re.split(r"[,;]", n["not_for"]) if hit(t.strip())]
         if not_for_hit:
             continue
-        if score < 3.0:
+        if score < 4.0:
             continue
         cand = {"slug": n["slug"], "name": n["name"], "url": n["url"], "language": n["lang"],
                 "score": round(score, 1), "seed_hits": seed_hits, "lexicon_hits": lex_hits,
