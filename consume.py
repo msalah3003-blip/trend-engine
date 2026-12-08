@@ -260,6 +260,54 @@ def taken(built, log=None, limit=40, now=None):
                     % COVERAGE_FLOOR}
 
 
+def record_slot(slot, state="assigned", data_dir="data", keep=400):
+    """The pipeline says a slot was taken, so the next pass cannot hand out the same story.
+
+    The record carries the story id and the post url, the same identity the taken guard keys on, so
+    the ledger and the pipeline cannot drift apart. A slot that was taken and never published is
+    still recorded, with its state, so a story that was assigned and dropped does not become
+    invisible to the next pass.
+    """
+    path = os.path.join(data_dir, "published.json")
+    try:
+        with open(path) as f:
+            led = json.load(f)
+    except Exception:  # noqa: BLE001
+        led = {}
+    row = {"topic": slot.get("topic"), "story_id": slot.get("story_id") or slot.get("url"),
+           "url": slot.get("url") or slot.get("story_id"),
+           "blog": slot.get("blog") or slot.get("route_to"),
+           "published": slot.get("published"), "state": state,
+           "slot_at": slot.get("at"), "recorded_at": slot.get("recorded_at") or slot.get("at"),
+           "source": "pipeline", "score": slot.get("score"),
+           "instance_id": slot.get("story_id") or slot.get("url")}
+    if not row["story_id"]:
+        raise ValueError("a slot record needs a story_id or a url")
+    led["taken"] = _merge_rows([], (led.get("taken") or []) + [row], keep,
+                               lambda r: (r.get("story_id") or r.get("url"),
+                                          _WS.sub(" ", r.get("topic") or "")))
+    led.setdefault("skipped", [])
+    led.setdefault("picks", [])
+    with open(path, "w") as f:
+        json.dump(led, f, ensure_ascii=False, indent=1)
+    return row
+
+
+def _cli(argv):
+    """python3 consume.py record-slot '<json>' [--state published|assigned|dropped] [--data DIR]"""
+    import argparse
+    ap = argparse.ArgumentParser(description="Write a slot record into the trend ledger.")
+    ap.add_argument("command", choices=["record-slot"])
+    ap.add_argument("payload", help="JSON with topic, story_id or url, and optionally blog, published, score")
+    ap.add_argument("--state", default="assigned", choices=["assigned", "published", "dropped"])
+    ap.add_argument("--data", default="data")
+    a = ap.parse_args(argv)
+    slot = json.loads(a.payload)
+    row = record_slot(slot, state=a.state, data_dir=a.data)
+    print(json.dumps(row, ensure_ascii=False))
+    return 0
+
+
 def _merge_rows(old_rows, new_rows, keep, keyfn):
     """New rows first, then the old ones, one row per key. Nothing is ever overwritten."""
     seen, out = set(), []
@@ -342,3 +390,8 @@ def ledger_block(ledger, topic, story_id=None, now=None):
                 continue
             return dict(row, source=key, age_days=age)
     return None
+
+
+if __name__ == "__main__":
+    import sys as _sys
+    raise SystemExit(_cli(_sys.argv[1:]))
