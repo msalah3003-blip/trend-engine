@@ -680,6 +680,20 @@ def topic_lang(title, title_ar=None):
     return "en"
 
 
+# A phrase in a seminar notice, a ministry statement or a workshop announcement says nothing about
+# demand: the story is an event, not a change in someone's life. Those get half weight.
+NOTICE = frozenset(norm(w) for w in (
+    "ندوة", "ورشة", "ورشة عمل", "حوار", "اجتماع", "بيان", "مؤتمر", "افتتاح", "جلسة", "لقاء",
+    "تحت رعاية", "بحضور", "في اطار", "كلمة", "احتفالية", "تكريم", "بروتوكول", "وزارة", "محافظة",
+    "seminar", "workshop", "statement", "press release", "conference", "panel", "ministry",
+    "government announced", "hearing", "briefing"))
+
+
+def is_notice(topic, title_ar=None):
+    q = " " + _strip_articles(norm(" ".join([topic or "", title_ar or ""]))) + " "
+    return any((" " + w + " ") in q for w in NOTICE)
+
+
 def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properties.json"):
     """Best blog for this topic, or a record saying nothing here fits. Never forces a fit."""
     niches = niches if niches is not None else blog_niches(index_path)
@@ -689,6 +703,7 @@ def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properti
     if re.search(r"\b(vs|v|versus)\b", norm(topic or "")) or norm(field or "") == "sport":
         return {"niche": None, "reason": "sports fixture: no blog on the estate covers sport",
                 "language": lang}
+    notice = is_notice(topic, title_ar)
     q = _strip_articles(norm(" ".join([topic or "", title_ar or ""])))
     q = " " + q + " "
     words_q = set(q.split())
@@ -715,6 +730,8 @@ def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properti
         lex_score = sum(4.0 if (" " in norm(t) or norm(t) in STRONG) else 3.0 for t in lex_hits)
         score = (4.0 * len(seed_hits) + lex_score + 1.0 * len(subj_hits)
                  + (2.0 if field_hit else 0.0) + 0.5 * len(weak_hits))
+        if notice:
+            score = score * 0.5
         if not (seed_hits or lex_hits or subj_hits or field_hit):
             continue
         not_for_hit = [t for t in re.split(r"[,;]", n["not_for"]) if hit(t.strip())]
@@ -953,7 +970,6 @@ NICHE_FEEDS = [
     ("hekayat-alnojoom", "Sky and Telescope", "https://skyandtelescope.org/astronomy-news/feed/", "en"),
     ("tarikh-hadarat", "Smithsonian history", "https://www.smithsonianmag.com/rss/history/", "en"),
     ("tarikh-hadarat", "Archaeology Magazine", "https://www.archaeology.org/feed", "en"),
-    ("ghumood-wa-alghaz", "The History Blog", "https://www.thehistoryblog.com/feed", "en"),
     ("arabic-animal-world-ar", "Mongabay", "https://news.mongabay.com/feed/", "en"),
     ("arabic-animal-world-ar", "Phys.org earth", "https://phys.org/rss-feed/earth-news/", "en"),
     ("lemondeexplique", "Futura Sciences", "https://www.futura-sciences.com/rss/actualites.xml", "fr"),
@@ -2265,7 +2281,27 @@ def pre_rank(items):
     return sorted(items, key=key, reverse=True)
 
 
-def niche_rows(built):
+def cap_by_blog(built, cap=8):
+    """No single blog may take more than `cap` places in the feed. The overflow is kept in the file
+    marked capped rather than dropped: a pile-up on one subject is the signal that the estate needs
+    another property there, and that signal should be visible, not lost."""
+    counts, kept, capped = {}, [], []
+    for b in built:
+        slug = b.get("target_blog")
+        if slug and counts.get(slug, 0) >= cap:
+            c = dict(b)
+            c["capped"] = True
+            c["capped_blog"] = slug
+            c["route_to"] = "capped: " + slug
+            capped.append(c)
+            continue
+        if slug:
+            counts[slug] = counts.get(slug, 0) + 1
+        kept.append(b)
+    return kept, capped
+
+
+def niche_rows(built, capped=None):
     """How much of this run's feed the estate could actually publish, and where each topic belongs."""
     blogs = blog_niches()
     fitted = [b for b in built if b.get("target_blog")]
@@ -2282,6 +2318,11 @@ def niche_rows(built):
             "blogs": len(blogs), "topics": len(built), "fitted": len(fitted),
             "share": round(100.0 * len(fitted) / len(built), 1) if built else 0.0,
             "per_blog": sorted(per.items(), key=lambda kv: -kv[1]),
+            "cap_per_blog": 8, "capped": len(capped or []),
+            "capped_topics": [{"title": b["title"], "field": b["field"], "score": b["score"],
+                               "target_blog": b.get("capped_blog"), "route_to": b.get("route_to"),
+                               "niche_reason": b.get("niche_reason")}
+                              for b in (capped or [])],
             "items": [{"title": b["title"], "field": b["field"], "score": b["score"],
                        "target_blog": b["target_blog"], "niche_reason": b.get("niche_reason"),
                        "niche_basis": b.get("niche_basis"),
@@ -2393,6 +2434,7 @@ def main():
     for rank, b in enumerate(gated, 1):
         b["rank"] = rank
     built = gated
+    built, capped_topics = cap_by_blog(built, 8)
 
     # Global news read on the top few, one call each, so a rate-limited source cannot sink the run.
     gdelt_reads = []
@@ -2493,7 +2535,7 @@ def main():
         "gdelt": gdelt_reads,
         "items": built[:60],
         "properties": property_rows(built),
-        "niches": niche_rows(built),
+        "niches": niche_rows(built, capped_topics),
         "niche_first": [{"title": b["title"], "title_ar": b.get("title_ar"), "field": b["field"],
                          "score": b["score"], "rank": b["rank"], "target_blog": b["target_blog"],
                          "niche_reason": b.get("niche_reason"), "niche_basis": b.get("niche_basis"),
