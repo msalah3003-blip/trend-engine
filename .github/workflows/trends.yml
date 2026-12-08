@@ -28,5 +28,10 @@ jobs:
           git add data docs
           if git diff --cached --quiet; then echo "no change"; else
             git commit -m "trends: $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            for i in 1 2 3; do
+              if git push; then echo "pushed"; break; fi
+              echo "push rejected: rebasing on the remote and retrying"
+              git pull --rebase --autostash origin main
+              sleep 5
+            done
           fi
