@@ -80,7 +80,9 @@
     "أدوات AI مجانية",
     "شات جي بي تي",
     "ai tools arabic"
-   ]
+   ],
+   "floor": 32,
+   "floor_until_posts": 10
   },
   {
    "slug": "awraq",
