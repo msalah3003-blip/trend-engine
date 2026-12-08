@@ -1608,6 +1608,203 @@ def news_enrich(log, items, workers=4):
                 log.fail("gnews_enrich", "Google News enrichment", "-", e)
     return out
 
+# ==================== published.py ====================
+import json
+import os
+import re
+
+
+_STOP_WORDS = (
+    "the and for with from that this what when where which how why who its his her their our your"
+    " new news report reports said says after before over under more most about into than then"
+    " في من على عن الى إلى مع هذا هذه ذلك التي الذي كشف تكشف تطور تطورت اعلن أعلن تعلن قالت قال"
+    " بعد قبل بين حول خلال ضد عند لكن كما وهو وهي يوم عام سنة شهر اليوم الان الآن اول أول"
+    " صور صورة بالفيديو فيديو تفاصيل تعرف اعرف كيف لماذا ماذا هل ما هو هي"
+)
+STOP = frozenset(norm(w) for w in _STOP_WORDS.split())
+
+# Words that say what a story is about, not which story it is. A shared phrase like "الذكاء الاصطناعي"
+# appears in half the AI posts on the estate, so it cannot prove that a topic was already covered.
+GENERIC_WORDS = frozenset(norm(w) for w in (
+    "الذكاء الاصطناعي artificial intelligence ai الذكاء الاصطناعى "
+    "الحكومة الحكومه الأمريكية الامريكيه امريكا أمريكا واشنطن "
+    "شركات شركة ادوات اداة أداة تطبيق تطبيقات "
+    "صور صورة جديدة جديد تقرير تقارير تفاصيل "
+    "government companies report photos new tool tools app").split())
+
+
+def blogmap(path="data/blogmap.json"):
+    """Property slug -> the blog host that actually publishes its articles."""
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _tokens(text):
+    return {w for w in norm(text or "").split() if len(w) > 3 and w not in STOP}
+
+
+def _bigrams(text):
+    words = [w for w in norm(text or "").split() if w not in STOP]
+    return {" ".join(words[i:i + 2]) for i in range(len(words) - 1)}
+
+
+def feed_posts(host, limit=40):
+    """Recent posts on one blog, straight from the blog's own feed."""
+    url = "https://%s/feeds/posts/default?alt=json&max-results=%d" % (host, limit)
+    status, data, err = fetch_json(url)
+    if err or not isinstance(data, dict):
+        return [], url, err or "no feed"
+    out = []
+    for e in ((data.get("feed") or {}).get("entry") or []):
+        title = ((e.get("title") or {}).get("$t") or "").strip()
+        link = ""
+        for l in (e.get("link") or []):
+            if l.get("rel") == "alternate":
+                link = l.get("href") or ""
+                break
+        published = ((e.get("published") or {}).get("$t") or "").strip()
+        body = ""
+        for k in ("summary", "content"):
+            v = (e.get(k) or {}).get("$t") or ""
+            if v:
+                body = re.sub(r"<[^>]+>", " ", v)
+                break
+        if title:
+            out.append({"title": title, "url": link, "published": published,
+                        "body": re.sub(r"\s+", " ", body)[:3000]})
+    return out, url, None
+
+
+def match(topic_title, topic_ar, posts, rare=None, need=2):
+    """The published post that covers this topic, if there is one.
+
+    The publishing line rewrites headlines, so the test is not a repeated title. A post covers a
+    topic when they share words that are rare in this run's own list: an entity or a specific
+    subject, never the words every story in the field uses. One rare word plus one more shared word
+    is enough; two rare words always are.
+    """
+    tt = _tokens(topic_title) | _tokens(topic_ar)
+    core = tt - GENERIC_WORDS
+    if not core:
+        return None
+    rare = rare or set()
+    tb = _bigrams(topic_title) | _bigrams(topic_ar)
+    best = None
+    for p in posts:
+        pt = _tokens(p["title"]) | _tokens(p.get("body"))
+        shared = (tt & pt) - GENERIC_WORDS
+        if not shared:
+            continue
+        distinctive = shared & rare
+        phrase = {x for x in (tb & _bigrams(p["title"])) if x not in GENERIC_WORDS}
+        coverage = len(shared) / float(len(core))
+        ok = (len(distinctive) >= 2) or (len(distinctive) >= 1 and len(shared) >= need) or phrase
+        if not ok or coverage < 0.2:
+            continue
+        score = 3 * len(distinctive) + len(shared) + 2 * len(phrase)
+        if best is None or score > best[0]:
+            best = (score, p, sorted(shared)[:5], sorted(distinctive)[:3], sorted(phrase)[:2],
+                    round(coverage, 2))
+    if not best:
+        return None
+    return {"post": best[1], "shared_words": best[2], "distinctive": best[3],
+            "shared_phrases": best[4], "coverage": best[5], "score": best[0]}
+
+
+def taken(built, log=None, limit=40):
+    """Mark every ranked topic a blog has already published, and say how many were checked."""
+    bmap = blogmap()
+    wanted = sorted({b.get("target_blog") for b in built if b.get("target_blog")})
+    posts = {}
+    checked = seen = failed = 0
+    for slug in wanted:
+        host = (bmap.get(slug) or {}).get("blog")
+        if not host:
+            continue
+        items, url, err = feed_posts(host, limit)
+        if err:
+            failed += 1
+            if log is not None:
+                log.fail("blog_feed_%s" % slug, "Blog feed %s" % slug, url, err)
+            continue
+        checked += 1
+        seen += len(items)
+        posts[slug] = items
+    # Words that appear in only a couple of this run's topics are the distinctive ones. A word that
+    # runs through many topics says what the field is, not which story it is.
+    freq = {}
+    for b in built:
+        for w in _tokens(b["title"]) | _tokens(b.get("title_ar")):
+            freq[w] = freq.get(w, 0) + 1
+    rare = {w for w, n in freq.items() if n <= 2}
+    matches = []
+    # One post covers one topic and one topic is covered by one post: without this, a single AI
+    # article marks every AI topic on the blog as taken.
+    claimed = set()
+    pairs = []
+    for idx, b in enumerate(built):
+        slug = b.get("target_blog")
+        if slug not in posts:
+            continue
+        m = match(b["title"], b.get("title_ar"), posts[slug], rare)
+        if m:
+            pairs.append((m["score"], idx, m))
+    pairs.sort(key=lambda x: -x[0])
+    chosen = {}
+    for score, idx, m in pairs:
+        url = m["post"]["url"]
+        if idx in chosen or url in claimed:
+            continue
+        chosen[idx] = m
+        claimed.add(url)
+    for b in built:
+        slug = b.get("target_blog")
+        if slug not in posts:
+            continue
+        m = chosen.get(built.index(b))
+        if not m:
+            continue
+        b["taken"] = {"blog": slug, "url": m["post"]["url"],
+                      "published": m["post"]["published"], "post_title": m["post"]["title"],
+                      "matched_on": m["distinctive"] + [w for w in m["shared_words"]
+                                                       if w not in m["distinctive"]][:2],
+                      "matched_at": now_iso()}
+        matches.append({"topic": b["title"], "score": b["score"], "blog": slug,
+                        "post": m["post"]["title"], "url": m["post"]["url"],
+                        "published": m["post"]["published"],
+                        "matched_on": m["distinctive"] + [w for w in m["shared_words"]
+                                                          if w not in m["distinctive"]][:2],
+                        "coverage": m["coverage"]})
+    return {"checked_at": now_iso(), "blogs_checked": checked, "blogs_failed": failed,
+            "posts_seen": seen, "matched": len(matches), "matches": matches}
+
+
+def ledger_path(data_dir="data"):
+    return os.path.join(data_dir, "published.json")
+
+
+def update_ledger(result, data_dir="data", keep=400):
+    """Keep what has been taken across runs, so a topic stays taken after it leaves the feed."""
+    path = ledger_path(data_dir)
+    try:
+        with open(path) as f:
+            old = json.load(f)
+    except Exception:  # noqa: BLE001
+        old = {"taken": []}
+    known = {re.sub(r"\s+", " ", (t.get("topic") or "")).strip() for t in old.get("taken", [])}
+    fresh = [m for m in result["matches"] if re.sub(r"\s+", " ", m["topic"]).strip() not in known]
+    merged = (fresh + old.get("taken", []))[:keep]
+    out = {"updated_at": result["checked_at"], "count": len(merged), "taken": merged}
+    try:
+        with open(path, "w") as f:
+            json.dump(out, f, ensure_ascii=False, indent=1)
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
 # ==================== reach.py ====================
 
 
@@ -2218,6 +2415,7 @@ function render(){
     const tags=[];
     if(it.target_blog) tags.push('<span class="tag own">blog: '+esc(it.target_blog)+'</span>');
     else tags.push('<span class="tag new">no niche</span>');
+    if(it.taken) tags.push('<span class="tag own" title="'+esc(it.taken.url||'')+'">taken \u00b7 '+esc(it.taken.blog||'')+'</span>');
     if(it.route_to==='needs a new property') tags.push('<span class="tag new">needs a new property</span>');
     else if(it.route_to) tags.push('<span class="tag own">route: '+esc(it.route_to)+(it.route_confidence==='seed_terms'?' (seed terms)':'')+'</span>');
     (it.geographies||[]).slice(0,6).forEach(g=>tags.push('<span class="tag">'+g+'</span>'));
@@ -2609,6 +2807,25 @@ def main():
     built = gated
     built, capped_topics = cap_by_blog(built, 8)
 
+    # What the blogs have already published. A topic that is already covered is marked taken and
+    # kept out of the publishing handoff, so the line cannot publish the same story twice.
+    try:
+        consumption = published_taken(built, log)
+        # When did this topic first enter our own list? A post published after that date is the
+        # evidence that the line published from the feed rather than from somewhere else.
+        for m in consumption.get("matches", []):
+            h = topics.get(_norm(m["topic"])) or {}
+            m["topic_first_seen"] = h.get("first_seen")
+            m["after_first_seen"] = bool(h.get("first_seen") and m.get("published")
+                                         and m["published"] >= h["first_seen"][:10])
+        published_ledger = update_published_ledger(consumption)
+    except Exception as e:  # noqa: BLE001
+        log.fail("published", "blog feeds", "engine:published", e)
+        consumption = {"checked_at": now_iso(), "blogs_checked": 0, "blogs_failed": 0,
+                       "posts_seen": 0, "matched": 0, "matches": [],
+                       "error": str(e)[:200]}
+        published_ledger = {"count": 0, "taken": []}
+
     # Global news read on the top few, one call each, so a rate-limited source cannot sink the run.
     gdelt_reads = []
     for b in built[:5]:
@@ -2737,7 +2954,9 @@ def main():
                                  "route_confidence": b.get("route_confidence"),
                                  "angle": b["unused_angle"],
                                  "sentiment": b["sentiment"]["label"], "rank": b["rank"]}
-                                for b in built[:20] if b.get("target_blog") or b["suggested_property"]],
+                                for b in built[:20]
+                                if (b.get("target_blog") or b["suggested_property"])
+                                and not b.get("taken")],
             "needs_new_property": [{"title": b["title"], "field": b["field"], "score": b["score"],
                                     "route_to": b.get("route_to"), "angle": b["unused_angle"],
                                     "rank": b["rank"]}
@@ -2747,6 +2966,16 @@ def main():
                                 "rank": b["rank"]}
                                for b in built[:20] if b["needs_new_site"]],
         },
+        "consumption": {"checked_at": consumption["checked_at"],
+                        "blogs_checked": consumption.get("blogs_checked", 0),
+                        "blogs_failed": consumption.get("blogs_failed", 0),
+                        "posts_seen": consumption.get("posts_seen", 0),
+                        "matched_this_run": consumption.get("matched", 0),
+                        "taken_total": published_ledger.get("count", 0),
+                        "recent": consumption.get("matches", [])[:5],
+                        "note": "A topic is taken when a post on its blog shares two distinctive "
+                                "words or a two-word phrase with it. Taken topics stay out of "
+                                "handoff.publishing_line and stay in the ledger across runs."},
         "direction": [{"title": b["title"], "pattern": b["pattern"],
                        "sustained": b["components"]["sustained"]["score"], "score": b["score"],
                        "field": b["field"]} for b in built[:20]],
@@ -2777,29 +3006,13 @@ def niche_fit(topic, title_ar=None, field=None, niches=None):
 def niche_for(topic, title_ar=None, field=None, niches=None):
     return fit(topic, title_ar, field, niches)
 
+# the run module refers to the published-pass entry points by these names
+def published_taken(built, log=None, limit=40):
+    return taken(built, log, limit)
 
-ESTATE_PROPERTIES.extend([
-    ("preipo", "https://msalah3003-blip.github.io/preipo/"),
-    ("ashum", "https://msalah3003-blip.github.io/ashum/"),
-    ("adawatik", "https://msalah3003-blip.github.io/adawatik/"),
-    ("mozakra", "https://msalah3003-blip.github.io/mozakra/"),
-    ("thikaa", "https://msalah3003-blip.github.io/thikaa/"),
-    ("awraq", "https://msalah3003-blip.github.io/awraq/"),
-    ("laab", "https://msalah3003-blip.github.io/laab/"),
-    ("akhbar", "https://msalah3003-blip.github.io/akhbar/"),
-    ("simple-explainers", "https://msalah3003-blip.github.io/simple-explainers/"),
-    ("cairoontheline", "https://cairoontheline.blogspot.com/"),
-    ("9amazon", "https://9amazon.blogspot.com/"),
-])
+def update_published_ledger(result, data_dir="data", keep=400):
+    return update_ledger(result, data_dir, keep)
 
-PROPERTIES.update({
-    "preipo": {"ar": "Pre-IPO Desk", "url": "https://msalah3003-blip.github.io/preipo/",
-               "fields": ["money", "business", "ai"], "lang": "en",
-               "identity": "private markets before and after a listing: pre-IPO access, funds, and what changes on listing day"},
-    "ashum": {"ar": "دليل الأسهم", "url": "https://msalah3003-blip.github.io/ashum/",
-              "fields": ["money"], "lang": "ar",
-              "identity": "buying shares step by step: the basics, analysing a company, costs, and keeping the account safe"},
-})
 
 if __name__ == "__main__":
     raise SystemExit(main())
