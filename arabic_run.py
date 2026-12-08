@@ -16,7 +16,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import arabic
+import consume
 import trends
+
+# The engine's own taken-marking was too loose: two ordinary words about children marked a topic
+# taken and dropped it from the publishing handoff. consume.py is the stricter pass (a shared
+# two-word phrase, a proper name, or two words rare in this run; borderline stays in the handoff).
+trends.taken = consume.taken
+trends.update_ledger = consume.update_ledger
 
 # The engine's consumption pass calls a module-level helper that the single-file build drops; bind
 # it before the run so the pass can check the blogs instead of failing into a zero.
