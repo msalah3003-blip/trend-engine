@@ -20,7 +20,7 @@ jobs:
       - name: Run the engine
         env:
           TREND_ENGINE_CACHE_TTL: "0"
-        run: python3 trends.py
+        run: python3 arabic_run.py
       - name: Commit data and dashboard
         run: |
           git config user.name "trend-engine"
