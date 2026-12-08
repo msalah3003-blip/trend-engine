@@ -138,6 +138,91 @@ PUB_HISTORY = "https://msalah3003-blip.github.io/data/trends/history.json"
 ARCHIVE_FEED = "https://msalah3003-blip.github.io/trend-engine/data/latest.json"
 
 
+SLOT_HOURS = 2
+
+
+def _plus_hours(stamp, hours):
+    from datetime import datetime, timedelta, timezone
+    try:
+        d = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+    except Exception:  # noqa: BLE001
+        return None
+    return (d + timedelta(hours=hours)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def open_slot(payload, ledger_path=os.path.join(DATA, "published.json")):
+    """One slot per pass: the highest-scoring topic nobody has published inside the window.
+
+    A pass that finds nothing worth publishing says so and hands production nothing. The slot carries
+    its two-hour deadline and the score of the topic it beat, so the choice and the thing passed over
+    are both visible. Identity is the story id, not the wording of a title.
+    """
+    try:
+        with open(ledger_path) as f:
+            ledger = json.load(f)
+    except Exception:  # noqa: BLE001
+        ledger = {}
+    line = list((payload.get("handoff") or {}).get("publishing_line") or [])
+    # the handoff row does not carry the item's slug, so take the identity from the item with the
+    # same title rather than inventing one from the wording here
+    slug_by_title = {it.get("title"): it.get("slug") for it in payload.get("items") or []}
+    for r in line:
+        if not r.get("story_id"):
+            r["story_id"] = slug_by_title.get(r.get("title")) or r.get("slug")
+    cands = sorted(line, key=lambda r: -(r.get("score") or 0))
+    considered = len(cands)
+    eligible, skipped_now = [], []
+    for r in cands:
+        sid = r.get("story_id") or r.get("slug")
+        blk = consume.ledger_block(ledger, r.get("title"), sid)
+        if blk:
+            skipped_now.append({"at": payload.get("generated_at"), "topic": r.get("title"),
+                                "score": r.get("score"), "story_id": sid,
+                                "blocked_by": {k: blk.get(k) for k in
+                                               ("story_id", "url", "blog", "published", "age_days", "source")},
+                                "reason": "already in the ledger inside the %d-day window" % consume.WINDOW_DAYS})
+            continue
+        eligible.append(r)
+    prod = payload.setdefault("production", {})
+    prod["slot_rule"] = ("one slot per pass: the highest-scoring topic that is neither taken nor skipped "
+                         "inside the %d-day window; nothing is handed over when none qualifies" % consume.WINDOW_DAYS)
+    prod["slot_window_hours"] = SLOT_HOURS
+    prod["slot_skipped"] = skipped_now
+    if not eligible:
+        prod["slot"] = None
+        prod["slot_note"] = "no topic qualified this pass; nothing handed to production"
+        prod["briefs_considered"] = considered
+        prod["briefs"] = []
+        payload.setdefault("run", {})["slot"] = {"picked": None, "considered": considered,
+                                                 "skipped": len(skipped_now)}
+        try:
+            if skipped_now:
+                consume.record_pick(None, os.path.dirname(ledger_path) or "data", skipped=skipped_now)
+        except Exception as exc:  # noqa: BLE001
+            payload.setdefault("failures", []).append({"source": "slot_skip_record", "error": str(exc)[:120]})
+        return payload
+    pick, beat = eligible[0], (eligible[1] if len(eligible) > 1 else None)
+    at = payload.get("generated_at")
+    slot = {"at": at, "deadline": _plus_hours(at, SLOT_HOURS), "topic": pick.get("title"),
+            "score": pick.get("score"), "route_to": pick.get("route_to"),
+            "blog": pick.get("target_blog"), "story_id": pick.get("story_id") or pick.get("slug"),
+            "beat": ({"topic": beat.get("title"), "score": beat.get("score")} if beat else None),
+            "considered": considered}
+    prod["slot"] = slot
+    bs = [b for b in (prod.get("briefs") or []) if b.get("topic") == pick.get("title")]
+    prod["briefs_considered"] = considered
+    prod["briefs_all_count"] = len(prod.get("briefs") or [])
+    prod["briefs"] = bs
+    payload.setdefault("run", {})["slot"] = {"picked": pick.get("title"), "score": pick.get("score"),
+                                             "beat": slot["beat"], "considered": considered,
+                                             "skipped": len(skipped_now), "deadline": slot["deadline"]}
+    try:
+        consume.record_pick(slot, os.path.dirname(ledger_path) or "data", skipped=skipped_now)
+    except Exception as exc:  # noqa: BLE001
+        payload.setdefault("failures", []).append({"source": "slot_record", "error": str(exc)[:120]})
+    return payload
+
+
 def published_address(payload):
     e = payload.setdefault("engine", {})
     e["feed"] = PUB_FEED
@@ -219,6 +304,21 @@ def merge_stories(payload):
                                         "outlets": (o.get("outlets") or [])[:6]} for o in others]
             lead["story_rule"] = ("one event, one row: the titles, or their Arabic renderings, shared two "
                                   "distinctive words; the Arabic instance leads when there is one")
+            # The taken flag is keyed on story identity, not on the wording of one row, so the
+            # surviving row inherits it from every instance folded into it. A merge renames rows by
+            # design; a guard that only knows titles loses that race and hands out a story the blog
+            # has already published.
+            taken_rows = [x for x in g if x.get("taken")]
+            if taken_rows:
+                base = dict(lead.get("taken") or taken_rows[0]["taken"])
+                folded = []
+                for x in taken_rows:
+                    iid = (x.get("taken") or {}).get("instance_id") or x.get("title")
+                    if iid not in folded:
+                        folded.append(iid)
+                base["instance_id"] = lead.get("slug") or lead.get("title")
+                base["folded_instances"] = folded
+                lead["taken"] = base
             outs = list(lead.get("outlets") or [])
             for o in others:
                 for x in (o.get("outlets") or []):
@@ -394,6 +494,10 @@ def main():
         payload = briefs.build(payload, os.path.join(DATA, "channels.json"))
     except Exception as exc:  # noqa: BLE001
         payload.setdefault("failures", []).append({"source": "production_briefs", "error": str(exc)})
+    try:
+        payload = open_slot(payload)
+    except Exception as exc:  # noqa: BLE001
+        payload.setdefault("failures", []).append({"source": "production_slot", "error": str(exc)[:160]})
     body = json.dumps(payload, ensure_ascii=False, indent=1)
     for p in (path,
               os.path.join(DATA, "history", str(payload.get("generated_at", ""))[:10] + ".json"),
