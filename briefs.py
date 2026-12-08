@@ -44,7 +44,7 @@ def brief(it, chans):
                                                   fmt["type"], ",".join(langs) or "none")}
     if ch:
         b["channel"] = {"status": "existing", "id": ch["id"], "platform": ch["platform"], "name": ch.get("name"),
-                        "channel_status": ch.get("status"), "source": ch.get("source")}
+                        "channel_status": ch.get("status"), "handle": ch.get("handle"), "channel_language": ch.get("language"), "subs": ch.get("subs"), "source": ch.get("source")}
     else:
         b["channel"] = {"status": "proposed_new", "platform": platform, "language": "ar",
                         "name_hint": "%s (Arabic)" % NAMES.get(field, field + " channel"),
@@ -126,6 +126,36 @@ def build(payload, path):
     payload["production"] = {"generated_at": payload.get("generated_at"), "channel_registry": "data/channels.json",
                              "briefs": briefs, "channel_proposals": proposals,
                              "note": "Rules are fixed thresholds written in briefs.py, not learned. Registry entries without a handle are unverified."}
+    try:
+        import plans as _plans
+        pl = _plans.build(payload, briefs, proposals)
+        payload["production"].update(pl)
+        payload["production"]["summary"] = _plans.summary(payload, briefs, pl)
+    except Exception as exc:  # noqa: BLE001
+        payload.setdefault("failures", []).append({"source": "production_plans", "error": str(exc)})
+    try:
+        import benchmarks as _bm
+        flds = []
+        for b in briefs:
+            if b["field"] not in flds and b["field"] in _bm.CANDIDATES:
+                flds.append(b["field"])
+        if any(b["source_languages"] and "ar" in b["source_languages"] for b in briefs):
+            flds.append("news_ar")
+        bm = _bm.build(flds)
+        payload["production"]["benchmarks"] = bm
+        for b in briefs:
+            e = bm.get(b["field"]) or {}
+            b["benchmark_sites"] = (e.get("sites") or [])[:3]
+        for pl in (payload["production"].get("plans") or [])[:1]:
+            for a in pl.get("next_24h") or []:
+                e = bm.get(a.get("field") or "") or {}
+            for a, b in zip(pl.get("next_24h") or [], briefs):
+                a["benchmark_sites"] = b.get("benchmark_sites")
+        for f, e in bm.items():
+            if e["failed"]:
+                payload.setdefault("failures", []).append({"source": "benchmark:" + f, "error": "%d of %d domains not ranked: %s" % (len(e["failed"]), len(e["failed"]) + len(e["sites"]), ", ".join(x["domain"] for x in e["failed"]))})
+    except Exception as exc:  # noqa: BLE001
+        payload.setdefault("failures", []).append({"source": "production_benchmarks", "error": str(exc)})
     ho["production_line"] = briefs
     payload["handoff"] = ho
     return payload
