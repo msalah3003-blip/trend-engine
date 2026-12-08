@@ -55,7 +55,7 @@ def brief(it, chans):
 import re
 import unicodedata
 
-_STOP = set("الذكاء الاصطناعي الاصطناعى الذكاء_الاصطناعي مصر المصرية المصري رئيس الوزراء الحكومة اليوم بعد خلال تحت أمام التعليم الجامعة الجامعات with from this that have will after about their they been were into over than more your what when who how why the and for are but not has had new says said first now news video watch live".split())
+_STOP = set("ذكاء اصطناعي أداة تطور تقارير مخاوف عالمية الذكاء الاصطناعي الاصطناعى الذكاء_الاصطناعي مصر المصرية المصري رئيس الوزراء الحكومة اليوم بعد خلال تحت أمام التعليم الجامعة الجامعات with from this that have will after about their they been were into over than more your what when who how why the and for are but not has had new says said first now news video watch live".split())
 
 
 def _toks(t):
