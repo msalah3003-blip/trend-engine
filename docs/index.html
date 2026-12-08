@@ -60,10 +60,10 @@ code{background:#0b0f14;padding:1px 5px;border-radius:4px;font-size:12px;color:#
 footer{color:var(--dim);font-size:12px;padding:20px;border-top:1px solid var(--line);margin-top:20px}
 </style></head><body>
 <header><h1>Trend Engine <span dir="rtl">محرك التريندات</span></h1>
-<div class="sub">Generated <b id="gen">2026-12-08T03:56:22Z</b> UTC &middot; every number below carries the endpoint it came from &middot;
+<div class="sub">Generated <b id="gen">2026-12-08T07:28:25Z</b> UTC &middot; every number below carries the endpoint it came from &middot;
 JSON feed: <a href="./data/latest.json">data/latest.json</a> &middot; <span id="count"></span></div>
-<div class="lead" id="lead"><b>leading</b>1. NASA veröffentlicht erste Bilder von neuem Weltraumteleskop (51.0) | 2. La NASA revela las primeras imágenes del telescopio Roman (49.8) | 3. سام ألتمان يقول إن الحكومة الأمريكية ترغب في الإشراف على عمل شركات الذكاء الاصطناعي في مجا (46.5)</div>
-<div class="chips" id="stats"><span class="chip">topics <b>23</b></span><span class="chip">sources ok <b>146</b></span><span class="chip bad">failed <b>1</b></span></div></header>
+<div class="lead" id="lead"><b>leading</b>1. NASA presenta las primeras imágenes del telescopio Roman, que muestran la inmensidad del u (50.1) | 2. Nasa veröffentlicht erste Bilder von neuem Weltraumteleskop (49.3) | 3. مالية دبي تعرض خلال «جيتكس» تطبيقات الذكاء الاصطناعي في إدارة المعاملات المالية الحكومية (43.8)</div>
+<div class="chips" id="stats"><span class="chip">topics <b>24</b></span><span class="chip">sources ok <b>146</b></span><span class="chip bad">failed <b>2</b></span></div></header>
 <main>
 <div class="fields" id="fields"></div>
 <div class="bar"><input type="search" id="q" placeholder="search a topic"><select id="geo"></select>
@@ -104,6 +104,7 @@ function render(){
     const tags=[];
     if(it.target_blog) tags.push('<span class="tag own">blog: '+esc(it.target_blog)+'</span>');
     else tags.push('<span class="tag new">no niche</span>');
+    if(it.taken) tags.push('<span class="tag own" title="'+esc(it.taken.url||'')+'">taken · '+esc(it.taken.blog||'')+'</span>');
     if(it.route_to==='needs a new property') tags.push('<span class="tag new">needs a new property</span>');
     else if(it.route_to) tags.push('<span class="tag own">route: '+esc(it.route_to)+(it.route_confidence==='seed_terms'?' (seed terms)':'')+'</span>');
     (it.geographies||[]).slice(0,6).forEach(g=>tags.push('<span class="tag">'+g+'</span>'));
