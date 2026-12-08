@@ -16,6 +16,7 @@ import urllib.parse
 import urllib.request
 
 COVERAGE_FLOOR = 0.30
+WINDOW_DAYS = 30   # a story published inside this window blocks the topic
 
 _STOP = (
     "the and for with from that this what when where which how why who its his her their our your"
@@ -64,6 +65,40 @@ def bigrams(text):
 def proper_names(text):
     """Capitalised Latin words are names; Arabic has no case, so a phrase carries it instead."""
     return {norm(w) for w in _CAPS.findall(text or "") if norm(w) not in STOP}
+
+
+
+
+def published_age_days(text, now=None):
+    """Days between a post's published date and now, or None when the date cannot be read."""
+    from datetime import datetime, timezone
+    try:
+        d = datetime.fromisoformat(str(text).replace("Z", "+00:00"))
+    except Exception:  # noqa: BLE001
+        return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=timezone.utc)
+    ref = now or datetime.now(timezone.utc)
+    return round((ref - d).total_seconds() / 86400.0, 2)
+
+
+def same_story(a, b, rare=None):
+    """Two rows of the same event, by their own words rather than by a post.
+
+    The one-post-one-topic rule exists so a single AI article cannot mark every AI topic on a blog.
+    It also marked only one of two rows describing the same event, and the unmarked row went out in
+    the handoff. Two rows are one story when their titles share at least two non-generic words and at
+    least one of those words is rare in this run or is a proper name; two unrelated AI stories share
+    only words that run through the whole list, so they stay separate.
+    """
+    ra = (tokens(a.get("title")) | tokens(a.get("title_ar"))) - GENERIC
+    rb = (tokens(b.get("title")) | tokens(b.get("title_ar"))) - GENERIC
+    shared = ra & rb
+    if len(shared) < 2:
+        return False
+    rare = rare or set()
+    names = proper_names(a.get("title")) | proper_names(b.get("title"))
+    return bool(shared & rare) or bool(shared & names)
 
 
 def blogmap(path="data/blogmap.json"):
@@ -173,46 +208,137 @@ def taken(built, log=None, limit=40, now=None):
         if m:
             pairs.append((m["score"], idx, m))
     pairs.sort(key=lambda x: -x[0])
-    chosen, claimed = {}, set()
+    chosen, claimed = {}, {}
     for score, idx, m in pairs:
         url = m["post"]["url"]
-        if idx in chosen or url in claimed:
+        if idx in chosen:
+            continue
+        owner = claimed.get(url)
+        if owner is not None and not same_story(built[idx], built[owner], rare):
             continue
         chosen[idx] = m
-        claimed.add(url)
-    matches = []
+        claimed[url] = idx
+    from datetime import datetime, timezone
+    ref = datetime.now(timezone.utc)
+    matches, blocked, fresh_angles = [], [], []
     for idx, b in enumerate(built):
         m = chosen.get(idx)
         if not m:
             continue
         slug = b.get("target_blog")
         on = m["distinctive"] + [w for w in m["shared_words"] if w not in m["distinctive"]][:2]
-        b["taken"] = {"blog": slug, "url": m["post"]["url"], "published": m["post"]["published"],
-                      "post_title": m["post"]["title"], "matched_on": on, "matched_at": stamp}
-        matches.append({"topic": b["title"], "score": b["score"], "blog": slug,
-                        "post": m["post"]["title"], "url": m["post"]["url"],
-                        "published": m["post"]["published"], "matched_on": on,
-                        "coverage": m["coverage"],
-                        "evidence": {"shared_phrases": m["shared_phrases"],
-                                     "distinctive_words": m["distinctive"]}})
+        story_id = m["post"]["url"]
+        age = published_age_days(m["post"]["published"], ref)
+        row = {"topic": b["title"], "score": b["score"], "blog": slug, "story_id": story_id,
+               "post": m["post"]["title"], "url": story_id,
+               "published": m["post"]["published"], "age_days": age, "matched_on": on,
+               "coverage": m["coverage"],
+               "evidence": {"shared_phrases": m["shared_phrases"],
+                            "distinctive_words": m["distinctive"]}}
+        matches.append(row)
+        if age is not None and age > WINDOW_DAYS:
+            # The blog covered this story more than a month ago. That is a fresh angle, not a repeat:
+            # the row stays in the handoff and says what it was published as before.
+            b["previously_published"] = {"story_id": story_id, "url": story_id, "blog": slug,
+                                         "published": m["post"]["published"], "age_days": age,
+                                         "post_title": m["post"]["title"]}
+            fresh_angles.append(row)
+            continue
+        b["taken"] = {"blog": slug, "url": story_id, "published": m["post"]["published"],
+                      "post_title": m["post"]["title"], "matched_on": on, "matched_at": stamp,
+                      "story_id": story_id, "instance_id": b.get("slug") or b.get("title")}
+        blocked.append(dict(row, reason=("published on %s %s days ago, inside the %d-day no-repeat "
+                                         "window" % (slug, age if age is not None else "an unknown "
+                                                     "number of", WINDOW_DAYS)),
+                            at=stamp))
     return {"checked_at": stamp, "blogs_checked": checked, "blogs_failed": failed,
-            "posts_seen": seen, "matched": len(matches), "matches": matches,
+            "posts_seen": seen, "matched": len(blocked), "matches": matches,
+            "blocked": blocked, "skipped": blocked, "fresh_angles": fresh_angles,
+            "window_days": WINDOW_DAYS,
             "rule": "a post is taken only on a shared two-word phrase, a proper name, or two words "
                     "rare in this run; coverage floor %.2f; borderline stays in the handoff"
                     % COVERAGE_FLOOR}
 
 
+def _merge_rows(old_rows, new_rows, keep, keyfn):
+    """New rows first, then the old ones, one row per key. Nothing is ever overwritten."""
+    seen, out = set(), []
+    for r in list(new_rows or []) + list(old_rows or []):
+        if not isinstance(r, dict):
+            continue
+        k = keyfn(r)
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(r)
+    return out[:keep]
+
+
 def update_ledger(result, data_dir="data", keep=400):
+    """Keep what was taken, skipped and picked across runs.
+
+    taken is what blocks a topic; skipped is the audit trail of every block, naming the story id
+    that caused it and how old it was; picks are the passes' choices, kept so the next pass cannot
+    hand out the same topic again before it is published.
+    """
     path = os.path.join(data_dir, "published.json")
     try:
         with open(path) as f:
             old = json.load(f)
     except Exception:  # noqa: BLE001
-        old = {"taken": []}
+        old = {}
     known = {_WS.sub(" ", (t.get("topic") or "")).strip() for t in old.get("taken", [])}
-    fresh = [m for m in result["matches"] if _WS.sub(" ", m["topic"]).strip() not in known]
+    fresh = [m for m in result.get("blocked") or []
+             if _WS.sub(" ", m["topic"]).strip() not in known]
     merged = (fresh + old.get("taken", []))[:keep]
-    out = {"updated_at": result["checked_at"], "count": len(merged), "taken": merged}
+    skipped = _merge_rows(old.get("skipped"), result.get("skipped") or [], keep,
+                          lambda r: (r.get("story_id"), _WS.sub(" ", r.get("topic") or "")))
+    picks = _merge_rows(old.get("picks"), result.get("picks") or [], keep,
+                        lambda r: (r.get("at"), r.get("story_id"), _WS.sub(" ", r.get("topic") or "")))
+    out = {"updated_at": result["checked_at"], "count": len(merged), "taken": merged,
+           "skipped": skipped, "picks": picks}
     with open(path, "w") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     return out
+
+
+def record_pick(pick, data_dir="data", keep=400, skipped=None):
+    """Append one pass's pick, and any topics that pass skipped, to the ledger."""
+    path = os.path.join(data_dir, "published.json")
+    try:
+        with open(path) as f:
+            led = json.load(f)
+    except Exception:  # noqa: BLE001
+        led = {}
+    led["picks"] = _merge_rows(led.get("picks"), [pick], keep,
+                               lambda r: (r.get("at"), r.get("story_id"),
+                                          _WS.sub(" ", r.get("topic") or "")))
+    if skipped:
+        led["skipped"] = _merge_rows(led.get("skipped"), skipped, keep,
+                                     lambda r: (r.get("story_id"), _WS.sub(" ", r.get("topic") or "")))
+    led.setdefault("taken", [])
+    led.setdefault("skipped", [])
+    with open(path, "w") as f:
+        json.dump(led, f, ensure_ascii=False, indent=1)
+    return led
+
+
+def ledger_block(ledger, topic, story_id=None, now=None):
+    """The ledger row that blocks this topic inside the no-repeat window, or None.
+
+    Identity is the story id, never the wording of a title: a merge can rename a row, an id it
+    cannot rewrite. A story published more than WINDOW_DAYS ago does not block.
+    """
+    norm_topic = _WS.sub(" ", (topic or "")).strip()
+    for key in ("taken", "picks"):
+        for row in (ledger or {}).get(key) or []:
+            same = bool(story_id) and story_id in (row.get("story_id"), row.get("url"))
+            if not same and _WS.sub(" ", (row.get("topic") or "")).strip() != norm_topic:
+                continue
+            age = row.get("age_days")
+            if age is None:
+                age = published_age_days(row.get("published") or row.get("at"), now)
+            if age is not None and age > WINDOW_DAYS:
+                continue
+            return dict(row, source=key, age_days=age)
+    return None
