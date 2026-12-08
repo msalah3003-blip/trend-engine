@@ -1040,6 +1040,14 @@
     "velocity": null,
     "volume": null,
     "rank": 3
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 48.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 1
    }
   ]
  },
@@ -1068,6 +1076,14 @@
     "velocity": null,
     "volume": null,
     "rank": 5
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 46.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 2
    }
   ]
  },
@@ -1080,6 +1096,14 @@
     "ts": "2026-12-08T02:11:43Z",
     "score": 44.8,
     "velocity": 86.7,
+    "volume": null,
+    "rank": 6
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 44.7,
+    "velocity": 86.2,
     "volume": null,
     "rank": 6
    }
@@ -1096,6 +1120,14 @@
     "velocity": null,
     "volume": null,
     "rank": 7
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 45.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 5
    }
   ]
  },
@@ -1180,6 +1212,14 @@
     "velocity": null,
     "volume": null,
     "rank": 13
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 44.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 8
    }
   ]
  },
@@ -1236,6 +1276,14 @@
     "velocity": null,
     "volume": null,
     "rank": 17
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 43.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 10
    }
   ]
  },
@@ -1250,6 +1298,14 @@
     "velocity": null,
     "volume": null,
     "rank": 18
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 43.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 9
    }
   ]
  },
@@ -1278,6 +1334,14 @@
     "velocity": null,
     "volume": null,
     "rank": 20
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 43.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
    }
   ]
  },
@@ -1306,6 +1370,14 @@
     "velocity": null,
     "volume": null,
     "rank": 22
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 43.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 12
    }
   ]
  },
@@ -1348,6 +1420,14 @@
     "velocity": null,
     "volume": null,
     "rank": 25
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 43.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 13
    }
   ]
  },
@@ -1362,6 +1442,14 @@
     "velocity": null,
     "volume": null,
     "rank": 26
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 42.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 14
    }
   ]
  },
@@ -1390,6 +1478,14 @@
     "velocity": 81.7,
     "volume": null,
     "rank": 28
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 40.7,
+    "velocity": 81.2,
+    "volume": null,
+    "rank": 19
    }
   ]
  },
@@ -1404,6 +1500,14 @@
     "velocity": 86.7,
     "volume": null,
     "rank": 29
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 40.2,
+    "velocity": 86.2,
+    "volume": null,
+    "rank": 20
    }
   ]
  },
@@ -1432,6 +1536,14 @@
     "velocity": null,
     "volume": null,
     "rank": 31
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 40.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 21
    }
   ]
  },
@@ -1460,6 +1572,14 @@
     "velocity": 62.5,
     "volume": null,
     "rank": 33
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 39.1,
+    "velocity": 62.1,
+    "volume": null,
+    "rank": 23
    }
   ]
  },
@@ -1488,6 +1608,14 @@
     "velocity": null,
     "volume": null,
     "rank": 35
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 38.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 24
    }
   ]
  },
@@ -1502,6 +1630,14 @@
     "velocity": null,
     "volume": null,
     "rank": 36
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 37.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 25
    }
   ]
  },
@@ -1530,6 +1666,14 @@
     "velocity": 78.9,
     "volume": 0.0,
     "rank": 38
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 35.6,
+    "velocity": 73.7,
+    "volume": 0.0,
+    "rank": 30
    }
   ]
  },
@@ -1544,6 +1688,14 @@
     "velocity": null,
     "volume": null,
     "rank": 39
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 35.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 29
    }
   ]
  },
@@ -1558,6 +1710,14 @@
     "velocity": null,
     "volume": null,
     "rank": 40
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 34.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 31
    }
   ]
  },
@@ -1572,6 +1732,14 @@
     "velocity": null,
     "volume": null,
     "rank": 41
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 34.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 32
    }
   ]
  },
@@ -1600,6 +1768,14 @@
     "velocity": null,
     "volume": null,
     "rank": 43
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 34.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 34
    }
   ]
  },
@@ -1628,6 +1804,300 @@
     "velocity": null,
     "volume": null,
     "rank": 46
+   }
+  ]
+ },
+ "الرئيس السيسي يستمع إلى شرح لأهم مكونات ميناء السخنة وشبكة السكة الحديد الجديدة": {
+  "title": "الرئيس السيسي يستمع إلى شرح لأهم مكونات ميناء السخنة وشبكة السكة الحديد الجديدة",
+  "field": "politics",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 45.6,
+    "velocity": 85.8,
+    "volume": null,
+    "rank": 3
+   }
+  ]
+ },
+ "why anthropic stock was falling today": {
+  "title": "Why Anthropic Stock Was Falling Today",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 45.5,
+    "velocity": 83.3,
+    "volume": null,
+    "rank": 4
+   }
+  ]
+ },
+ "where will anthropic stock be in 1 year wall street s answer might surprise you": {
+  "title": "Where Will Anthropic Stock Be in 1 Year? Wall Street's Answer Might Surprise You.",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 44.2,
+    "velocity": 49.2,
+    "volume": null,
+    "rank": 7
+   }
+  ]
+ },
+ "الطالبة مريم العرادي توظف شغفها الفني لتعزيز دروس العلوم": {
+  "title": "الطالبة مريم العرادي توظف شغفها الفني لتعزيز دروس العلوم",
+  "field": "education",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 42.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 15
+   }
+  ]
+ },
+ "المعلم حسين جعفر يصمم منصة رقمية داعمة لدروس العلوم": {
+  "title": "المعلم حسين جعفر يصمم منصة رقمية داعمة لدروس العلوم",
+  "field": "education",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 42.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 16
+   }
+  ]
+ },
+ "لغز إنزاجي لماذا تأخر فوز الهلال على العين؟": {
+  "title": "لغز إنزاجي.. لماذا تأخر فوز الهلال على العين؟",
+  "field": "mystery",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 41.5,
+    "velocity": 86.2,
+    "volume": null,
+    "rank": 17
+   }
+  ]
+ },
+ "المتفوقة نور الغائب سأدرس علوم الفيزياء": {
+  "title": "المتفوقة نور الغائب: سأدرس علوم الفيزياء",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 41.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 18
+   }
+  ]
+ },
+ "من هيمنة التخصصات الاجتماعية إلى الغموض المالي دراسة تشرح اختلالات منظومة النشر الأكاديمي بالمغرب": {
+  "title": "من هيمنة التخصصات الاجتماعية إلى الغموض المالي.. دراسة تشرح اختلالات منظومة النشر الأكاديمي بالمغرب",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 39.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 22
+   }
+  ]
+ },
+ "how to buy anthropic stock nasdaq ant and how to avoid it": {
+  "title": "How to Buy Anthropic Stock (NASDAQ: ANT), And How to Avoid It",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 37.6,
+    "velocity": 53.8,
+    "volume": null,
+    "rank": 26
+   }
+  ]
+ },
+ "بورصة long term stock exchange تقترح فئة إدراج للذكاء الاصطناعي مع مراجعات سنوية": {
+  "title": "بورصة Long-Term Stock Exchange تقترح فئة إدراج للذكاء الاصطناعي مع مراجعات سنوية",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 37.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 27
+   }
+  ]
+ },
+ "بورصة nyse arca تستعد لتداول الأسهم الأمريكية وصناديق المؤشرات المتداولة على مدى 23 ساعة": {
+  "title": "بورصة NYSE Arca تستعد لتداول الأسهم الأمريكية وصناديق المؤشرات المتداولة على مدى 23 ساعة",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 37.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 28
+   }
+  ]
+ },
+ "تعليق تداول أسهم knorex مع بدء nyse american إجراءات الشطب من الإدراج": {
+  "title": "تعليق تداول أسهم KNOREX مع بدء NYSE American إجراءات الشطب من الإدراج",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 34.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 33
+   }
+  ]
+ },
+ "إحدى الخريجات المتفوقات في جامعة حمد بن خليفة د أنجود المهندي درست علوم الدم والمناعة لخدمة المجتمع": {
+  "title": "إحدى الخريجات المتفوقات في جامعة حمد بن خليفة.. د. أنجود المهندي: درست علوم الدم والمناعة لخدمة المجتمع",
+  "field": "education",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 34.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 35
+   }
+  ]
+ },
+ "المعلمة عاتقة جعفر تقدم دروس العلوم عبر قصص قصيرة ممتعة": {
+  "title": "المعلمة عاتقة جعفر تقدم دروس العلوم عبر قصص قصيرة ممتعة",
+  "field": "education",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 34.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 36
+   }
+  ]
+ },
+ "بالفيديو زهوة عرفات أدرس العلوم السياسية لإكمال مشوار والدي": {
+  "title": "بالفيديو ..زهوة عرفات: أدرس العلوم السياسية لإكمال مشوار والدي",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 34.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 37
+   }
+  ]
+ },
+ "ناسداك و نيويورك أركا تبدآن تداول الأسهم 23 ساعة يوميا": {
+  "title": "\"ناسداك\" و\"نيويورك أركا\" تبدآن تداول الأسهم 23 ساعة يوميا",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 34.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 38
+   }
+  ]
+ },
+ "توسع solstice advanced materials برنامج إعادة شراء الأسهم إلى 1 5 مليار دولار": {
+  "title": "توسّع Solstice Advanced Materials برنامج إعادة شراء الأسهم إلى 1.5 مليار دولار",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 31.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 39
+   }
+  ]
+ },
+ "تطبيق ذكاء اصطناعي يشرح البرمجة للمبتدئين دليل بنائه ب genkit ونشره على cloudflare workers أراجيك": {
+  "title": "تطبيق ذكاء اصطناعي يشرح البرمجة للمبتدئين: دليل بنائه بـ Genkit ونشره على Cloudflare Workers - أراجيك",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 30.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 40
+   }
+  ]
+ },
+ "المدير المالي ل aws يشرح كيف تنفق amazon نحو 220 مليار دولار على الذكاء الاصطناعي": {
+  "title": "المدير المالي لـ AWS يشرح كيف تنفق Amazon نحو 220 مليار دولار على الذكاء الاصطناعي",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 30.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 41
+   }
+  ]
+ },
+ "astronomie nasa veröffentlicht erste bilder von neuem weltraumteleskop": {
+  "title": "Astronomie: Nasa veröffentlicht erste Bilder von neuem Weltraumteleskop",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 29.5,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 42
+   }
+  ]
+ },
+ "dangote refinery lists on ngx ipo oversubscribed by 272 as 3 7m investors apply": {
+  "title": "Dangote Refinery lists on NGX, IPO oversubscribed by 272% as 3.7m Investors Apply",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:17:20Z",
+    "score": 27.9,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 43
    }
   ]
  }
