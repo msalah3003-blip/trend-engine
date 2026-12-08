@@ -556,6 +556,189 @@ def route(topic, title_ar=None, field=None, market=None, threshold=1.5, index_pa
                      "from each property's subject, not a demonstrated keyword set",
             "rule_source": (meta or {}).get("generated")}
 
+# ==================== niches.py ====================
+import re
+from functools import lru_cache
+
+
+
+
+# The engine's own bilingual vocabulary for each blog's subject, built from the subject line the
+# sites index gives for that blog. The index's match_terms are few and one-language, and the subject
+# lines are written in English even for the Arabic blogs, so seed matching alone cannot tell whether
+# an Arabic science story belongs on the science blog. Terms here are the engine's reading of each
+# subject, not the sites line's words: a fit from this lexicon is recorded as "engine_lexicon", and a
+# fit from the index's own match_terms is recorded as "index_seed_terms".
+SCIENCE = ["science", "physics", "space", "nasa", "rocket", "asteroid", "comet", "solar system", "black hole", "chemistry", "gravity", "electricity", "volcano", "earthquake",
+           "climate", "ocean", "molecule", "atom", "light", "sound", "heat", "magnet", "vaccine",
+           "علم", "فيزياء", "كيمياء", "جاذبية", "كهرباء", "بركان", "زلزال", "مناخ", "محيط",
+           "ذرة", "ضوء", "صوت", "حرارة", "مغناطيس", "لقاح", "تجربة علمية"]
+HISTORY = ["history", "civilization", "empire", "ancient", "artifact", "dynasty", "pharaoh",
+           "pyramid", "rome", "ottoman", "medieval", "archaeology", "تاريخ", "حضارة",
+           "إمبراطورية", "قديم", "أثر", "سلالة", "فرعون", "أهرامات", "الرومان", "العثماني",
+           "عصور وسطى", "آثار", "ملك", "معركة"]
+ANIMALS = ["animal", "animals", "wildlife", "species", "whale", "shark", "bird", "insect", "reptile",
+           "migration", "predator", "حيوان", "حيوانات", "طيور", "حوت", "قرش", "حشرات", "زواحف",
+           "أسد", "فيل", "هجرة", "مفترس", "غابة", "بحر"]
+MYSTERY = ["mystery", "unsolved", "disappeared", "bermuda", "ghost", "conspiracy", "cipher",
+           "غموض", "لغز", "ألغاز", "اختفاء", "برمودا", "أشباح", "مؤامرة", "شيفرة", "جريمة غامضة"]
+BUILDING = ["architecture", "building", "bridge", "tower", "concrete", "steel", "skyscraper", "dam",
+            "structure", "عمارة", "مبنى", "جسر", "برج", "خرسانة", "حديد", "ناطحة", "سد", "إنشاءات"]
+HOWITWORKS = ["kitchen", "pasta", "bread", "coffee", "engine", "battery", "fridge", "microwave",
+              "how does", "how do", "مطبخ", "مكرونة", "خبز", "قهوة", "محرك", "بطارية", "ثلاجة",
+              "ميكروويف", "كيف يعمل", "كيف تعمل"]
+STARS = ["star", "stars", "constellation", "moon", "planet", "galaxy", "pleiades", "sky",
+         "نجوم", "نجم", "كوكبة", "قمر", "كوكب", "مجرة", "الثريا", "سماء", "فلك"]
+KIDS = ["child", "children", "baby", "kids", "toddler", "pregnancy", "parenting", "screen time",
+        "طفل", "أطفال", "رضيع", "حمل", "تربية", "نوم الأطفال", "شاشات"]
+ENGLISH = ["english", "grammar", "vocabulary", "tense", "verb", "preposition",
+           "إنجليزي", "قواعد", "مفردات", "زمن الفعل", "حروف الجر"]
+CAIRO = ["cairo", "metro", "traffic", "transport", "bus", "tram", "القاهرة", "مترو", "مواصلات",
+         "زحام", "أتوبيس", "ترام"]
+AMAZON = ["amazon", "delivery", "return", "refund", "order", "أمازون", "توصيل", "إرجاع", "طلب"]
+TECH = ["artificial intelligence", "ai", "robot", "solar", "battery tech", "chip", "algorithm",
+        "ذكاء اصطناعي", "روبوت", "طاقة شمسية", "شريحة", "خوارزمية", "تقنية"]
+
+LEXICON = {
+    "ulum-basita-science": SCIENCE, "simple-science-explained": SCIENCE,
+    "ummundoexplicado": SCIENCE, "unmundoexplicado": SCIENCE, "lemondeexplique": SCIENCE,
+    "oneworld-explained": SCIENCE + TECH, "simple-explainers": SCIENCE + TECH,
+    "tarikh-hadarat": HISTORY, "arabic-animal-world-ar": ANIMALS, "ghumood-wa-alghaz": MYSTERY,
+    "architecture-engineer": BUILDING, "sharh-bebasata": HOWITWORKS + BUILDING,
+    "hekayat-alnojoom": STARS + SCIENCE, "little-hearts-world-tv": KIDS,
+    "english-bel-arabiyy": ENGLISH, "cairoontheline": CAIRO, "9amazon": AMAZON,
+    "mostaqbal-alalam": TECH,
+}
+
+GENERIC = {"why", "how", "does", "لماذا", "كيف", "ماذا", "هل", "news", "2026", "explained",
+           "why does", "how does", "how do", "what is", "لماذا السماء", "ai"}
+
+UTILITY = {"adawatik", "mozakra", "thikaa", "awraq", "laab", "akhbar", "preipo", "ashum"}
+
+STOP = set("""a an the of and or for to in on with from by as at is are was were be been this that
+these those it its into over under about after before more most less than then when where what which
+who how why one two three each every other some any all not no you your we our they their his her
+""".split())
+
+
+def _strip_articles(text):
+    """Arabic 'ال' is part of the word a headline prints but not part of the subject, so drop it."""
+    out = []
+    for w in (text or "").split():
+        if w.startswith("ال") and len(w) > 3:
+            w = w[2:]
+        out.append(w)
+    return " ".join(out)
+
+
+@lru_cache(maxsize=4)
+def _niches_cached(index_path):
+    return tuple(_build_niches(index_path))
+
+
+def blog_niches(index_path="data/properties.json"):
+    return list(_niches_cached(index_path))
+
+
+def _build_niches(index_path):
+    """The blogs in the index, each with the words its own subject line uses."""
+    rows, _ = load_index(index_path)
+    out = []
+    for order, row in enumerate(rows or []):
+        if (row.get("kind") or "").lower() not in ("blog", "site"):
+            continue
+        if row.get("slug") in UTILITY:
+            continue
+        subject = row.get("subject") or ""
+        words = {w for w in norm(subject).split() if len(w) >= 4 and w not in STOP}
+        seeds = row.get("match_terms") or []
+        if isinstance(seeds, str):
+            seeds = [t.strip() for t in seeds.split(";") if t.strip()]
+        out.append({"slug": row.get("slug"), "name": row.get("name"), "url": row.get("url"),
+                    "lang": (row.get("lang_code") or "ar").lower()[:2], "subject": subject,
+                    "words": words, "seeds": seeds,
+                    "not_for": (row.get("not_for") or ""), "order": order})
+    return out
+
+
+def topic_lang(title, title_ar=None):
+    text = title or ""
+    if is_arabic(text) or (title_ar and is_arabic(title_ar)):
+        return "ar"
+    return "en"
+
+
+def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properties.json"):
+    """Best blog for this topic, or a record saying nothing here fits. Never forces a fit."""
+    niches = niches if niches is not None else blog_niches(index_path)
+    lang = topic_lang(topic, title_ar)
+    # No blog on the estate covers sport, and a fixture's team names collide with ordinary words
+    # ("heat", "lightning", "rangers"), so a fixture is never given a niche.
+    if re.search(r"\b(vs|v|versus)\b", norm(topic or "")) or norm(field or "") == "sport":
+        return {"niche": None, "reason": "sports fixture: no blog on the estate covers sport",
+                "language": lang}
+    q = _strip_articles(norm(" ".join([topic or "", title_ar or ""])))
+    q = " " + q + " "
+    words_q = set(q.split())
+
+    def hit(term):
+        """A whole-word or whole-phrase hit; never a substring, so 'ai' cannot match 'explained'."""
+        t = _strip_articles(norm(term))
+        return bool(t) and (" " + t + " ") in q
+    field_w = norm(field or "")
+    best = None
+    for n in niches:
+        if n["lang"] != lang:
+            continue
+        seed_hits = [t for t in n["seeds"] if hit(t) and norm(t) not in GENERIC][:3]
+        lex_hits = [t for t in LEXICON.get(n["slug"], []) if hit(t) and norm(t) not in GENERIC][:4]
+        subj_hits = sorted(w for w in n["words"] if w in words_q and w not in GENERIC)[:3]
+        field_hit = bool(field_w) and field_w in n["words"]
+        score = 3.0 * len(seed_hits) + 3.0 * len(lex_hits) + 1.0 * len(subj_hits) + (2.0 if field_hit else 0.0)
+        if not (seed_hits or lex_hits or subj_hits or field_hit):
+            continue
+        not_for_hit = [t for t in re.split(r"[,;]", n["not_for"]) if hit(t.strip())]
+        if not_for_hit:
+            continue
+        if score < 3.0:
+            continue
+        cand = {"slug": n["slug"], "name": n["name"], "url": n["url"], "language": n["lang"],
+                "score": round(score, 1), "seed_hits": seed_hits, "lexicon_hits": lex_hits,
+                "subject_hits": subj_hits, "field_hit": field_hit, "order": n["order"],
+                "basis": ("index_seed_terms" if seed_hits else "engine_lexicon")}
+        if best is None or (cand["score"], -cand["order"]) > (best["score"], -best["order"]):
+            best = cand
+    if not best:
+        return {"niche": None, "reason": "no blog in the index covers this topic's words or field",
+                "language": lang}
+    parts = []
+    if best["lexicon_hits"]:
+        parts.append("subject words: " + ", ".join(best["lexicon_hits"]))
+    if best["seed_hits"]:
+        parts.append("seed terms: " + ", ".join(best["seed_hits"]))
+    if best["subject_hits"]:
+        parts.append("subject words: " + ", ".join(best["subject_hits"]))
+    if best["field_hit"]:
+        parts.append("field %s is in the blog's subject" % field)
+    best["reason"] = "; ".join(parts)
+    return {"niche": best, "reason": best["reason"], "language": lang}
+
+
+def summarise(items, index_path="data/properties.json"):
+    """Share of the feed that fits at least one blog, and the count per blog."""
+    niches = blog_niches(index_path)
+    per = {}
+    fitted = 0
+    for it in items:
+        r = fit(it.get("title"), it.get("title_ar"), it.get("field"), niches)
+        if r["niche"]:
+            fitted += 1
+            per[r["niche"]["slug"]] = per.get(r["niche"]["slug"], 0) + 1
+    total = len(items)
+    return {"topics": total, "fitted": fitted, "niches": len(niches),
+            "share": round(100.0 * fitted / total, 1) if total else 0.0,
+            "per_blog": sorted(per.items(), key=lambda kv: -kv[1])}
+
 # ==================== sources.py ====================
 import re
 import urllib.parse
@@ -686,8 +869,13 @@ def google_news(log, hl, gl, ceid, label):
 
 def property_news(log, prop):
     """Search Google News for one property's own subject, so each site gets a topic list of its own."""
-    terms = [t for t in (prop.get("match_terms") or []) if t][:3]
     slug = prop.get("slug")
+    seeds = [t for t in (prop.get("match_terms") or []) if t]
+    # The index's seeds are few and one-language. Add the engine's own subject words for that blog so
+    # a science story in Arabic is found for the science blog, not only stories carrying a seed phrase.
+    extra = [t for t in LEXICON.get(slug, []) if t]
+    terms = seeds[:2] + [t for t in extra if t not in seeds][:2]
+    terms = terms[:3]
     if not terms or not slug:
         return []
     lang = (prop.get("lang_code") or prop.get("language") or "en").lower()[:2]
@@ -1335,19 +1523,27 @@ def load_property_list():
 
 
 def fit_for(title, title_ar=None, field=None, market=None):
-    r = route(title, title_ar, field, market)
-    matched = r.get("confidence") == "seed_terms"
-    score = None
-    if matched and r.get("score") is not None:
-        score = min(100.0, 40.0 + 15.0 * r["score"])
-    return {"score": score,
-            "property": r["route_to"] if matched else None,
-            "properties": [c.get("slug") for c in (r.get("candidates") or [])],
-            "route_to": r["route_to"], "confidence": r.get("confidence"),
-            "needs_new_site": not matched,
-            "matched_terms": r.get("matched_terms"), "vetoed": r.get("vetoed"),
-            "widened_subject": r.get("widened_subject"), "market": r.get("market"),
-            "basis": r.get("basis")}
+    """Fit is the niche verdict: which blog the estate already publishes could carry this topic.
+
+    The niche pass is the only scorer that knows what the estate covers, so its answer is the fit.
+    A topic with no niche is not fitted to anything the estate owns: it is marked as needing a new
+    property, which in practice means nobody publishes it.
+    """
+    r = niche_fit(title, title_ar, field)
+    n = r.get("niche")
+    if not n:
+        return {"score": None, "property": None, "properties": [],
+                "route_to": "needs a new property", "confidence": "no_niche",
+                "basis": r.get("reason"), "needs_new_site": True,
+                "matched_terms": [], "vetoed": [], "widened_subject": None, "market": None,
+                "niche": None, "niche_reason": r.get("reason")}
+    return {"score": min(100.0, 40.0 + 5.0 * n["score"]), "property": n["slug"],
+            "properties": [n["slug"]],
+            "route_to": n["slug"], "confidence": n.get("basis"),
+            "basis": n.get("reason"), "needs_new_site": False,
+            "matched_terms": (n.get("seed_hits") or []) + (n.get("lexicon_hits") or []),
+            "vetoed": [], "widened_subject": None, "market": None,
+            "niche": n, "niche_reason": r.get("reason")}
 
 
 def fit_for_legacy(field):
@@ -1632,6 +1828,8 @@ def build(item, wiki, news, hist):
         "fit": fit, "needs_new_site": fit.get("needs_new_site", False),
         "suggested_property": fit.get("property"),
         "route_to": fit.get("route_to"), "route_confidence": fit.get("confidence"),
+        "niche": fit.get("niche"), "niche_reason": fit.get("niche_reason"),
+        "target_blog": fit.get("property"), "niche_basis": fit.get("confidence"),
         "sentiment": sent, "frames": comps["angle"]["raw"].get("frames_present", {}),
         "unused_angle": comps["angle"].get("unused_angle"),
         "outlets": outlets[:15], "platforms": platforms,
@@ -1785,6 +1983,8 @@ function render(){
     const mini=order.map(k=>{const v=c[k]&&c[k].score;return '<i title="'+k+' '+(v==null?'n/a':v)+'"><b style="width:'+bar(v)+'%"></b></i>';}).join('');
     const sent=it.sentiment||{};
     const tags=[];
+    if(it.target_blog) tags.push('<span class="tag own">blog: '+esc(it.target_blog)+'</span>');
+    else tags.push('<span class="tag new">no niche</span>');
     if(it.route_to==='needs a new property') tags.push('<span class="tag new">needs a new property</span>');
     else if(it.route_to) tags.push('<span class="tag own">route: '+esc(it.route_to)+(it.route_confidence==='seed_terms'?' (seed terms)':'')+'</span>');
     (it.geographies||[]).slice(0,6).forEach(g=>tags.push('<span class="tag">'+g+'</span>'));
@@ -1914,13 +2114,39 @@ def write_json(path, obj):
 
 
 def pre_rank(items):
-    """Spend the expensive measurement on topics that more than one source already sees."""
+    """Spend the expensive measurement on topics the estate could publish, then on volume."""
+
     def key(it):
         b = best_signal(it)
         v = b["value"] or 0
         fams = len(families(it))
-        return (fams, v * (1 + 0.15 * len(it["geos"])))
+        fits = 1 if niche_fit(it["title"], it.get("title_ar"), None)["niche"] else 0
+        return (fits, fams, v * (1 + 0.15 * len(it["geos"])))
     return sorted(items, key=key, reverse=True)
+
+
+def niche_rows(built):
+    """How much of this run's feed the estate could actually publish, and where each topic belongs."""
+    blogs = blog_niches()
+    fitted = [b for b in built if b.get("target_blog")]
+    per = {}
+    for b in fitted:
+        per[b["target_blog"]] = per.get(b["target_blog"], 0) + 1
+    return {"note": "A topic's niche is scored against the blogs in the sites index on three signals: "
+                    "the index's own seed terms, the engine's bilingual subject words for that blog, "
+                    "and the topic's field appearing in the blog's subject. basis says which one "
+                    "decided it: index_seed_terms or engine_lexicon. engine_lexicon is the engine's "
+                    "reading of the blog's subject line, not the sites line's words. A topic with no "
+                    "niche fits nothing the estate publishes and is noise for this estate, whatever "
+                    "its global score.",
+            "blogs": len(blogs), "topics": len(built), "fitted": len(fitted),
+            "share": round(100.0 * len(fitted) / len(built), 1) if built else 0.0,
+            "per_blog": sorted(per.items(), key=lambda kv: -kv[1]),
+            "items": [{"title": b["title"], "field": b["field"], "score": b["score"],
+                       "target_blog": b["target_blog"], "niche_reason": b.get("niche_reason"),
+                       "niche_basis": b.get("niche_basis"),
+                       "niche_score": (b.get("niche") or {}).get("score")}
+                      for b in fitted[:25]]}
 
 
 def property_rows(built):
@@ -2127,6 +2353,13 @@ def main():
         "gdelt": gdelt_reads,
         "items": built[:60],
         "properties": property_rows(built),
+        "niches": niche_rows(built),
+        "niche_first": [{"title": b["title"], "title_ar": b.get("title_ar"), "field": b["field"],
+                         "score": b["score"], "rank": b["rank"], "target_blog": b["target_blog"],
+                         "niche_reason": b.get("niche_reason"), "niche_basis": b.get("niche_basis"),
+                         "unused_angle": b.get("unused_angle")}
+                        for b in sorted([b for b in built if b.get("target_blog")],
+                                        key=lambda b: -b["score"])[:12]],
         "watchlist": watch[:25],
         "alerts": alerts,
         "estate": estate,
@@ -2134,11 +2367,13 @@ def main():
                     "new_source_failures": len(new_failures), "previous_run": prev.get("generated_at")},
         "handoff": {
             "publishing_line": [{"title": b["title"], "field": b["field"], "score": b["score"],
+                                 "target_blog": b.get("target_blog"),
+                                 "niche_reason": b.get("niche_reason"),
                                  "property": b["suggested_property"], "route_to": b.get("route_to"),
                                  "route_confidence": b.get("route_confidence"),
                                  "angle": b["unused_angle"],
                                  "sentiment": b["sentiment"]["label"], "rank": b["rank"]}
-                                for b in built[:10] if b["suggested_property"]],
+                                for b in built[:20] if b.get("target_blog") or b["suggested_property"]],
             "needs_new_property": [{"title": b["title"], "field": b["field"], "score": b["score"],
                                     "route_to": b.get("route_to"), "angle": b["unused_angle"],
                                     "rank": b["rank"]}
@@ -2169,6 +2404,11 @@ def main():
           % (len(built), len(ok_sources), len(failed_sources), time.time() - t_start))
     for b in built[:10]:
         print("  %2d  %5.1f  %-10s %s" % (b["rank"], b["score"], b["field"], b["title"][:60]))
+
+
+# the score module refers to the niche pass by this name
+def niche_for(topic, title_ar=None, field=None, niches=None):
+    return fit(topic, title_ar, field, niches)
 
 
 if __name__ == "__main__":
