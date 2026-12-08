@@ -54,19 +54,87 @@ Two limits worth knowing, both found the hard way:
 - GitHub Pages serves the published feed with `cache-control: max-age=600`, so a reader can get a copy up
   to ten minutes old. A consumer that must see the newest run should read the API contents endpoint.
 
+## Making an engine change when the publishing token cannot write this repo
+
+The publishing token can write the hub repo and nothing here: a push to this repo comes back 403. Changes
+here go through the user's signed-in browser session in the GitHub web editor. These are the exact steps,
+used on 2026-12-08 for commit 56c4f59 (`trends.py`, 159,410 bytes) and f87e178 (`data/properties.json`).
+
+Before the browser:
+
+1. Two clones. `/tmp/te2` is the tree you edit; a second clone `/tmp/te3` stays at HEAD and is the "before"
+   for every comparison.
+2. `git apply --check <patch>` then `git apply <patch>` in the edit clone. If it does not apply cleanly,
+   stop and report the conflict. Do not hand-edit around it; the tested version is the one that lands.
+3. Run the replay below and write down the before-and-after count before you open a browser.
+
+In the browser (`tools cloud_browser guidance --url https://github.com/` first, then acquire a lease; no
+`--save-cookies` is needed, because the config already carries the login and no new sign-in happens):
+
+4. Open `https://github.com/msalah3003-blip/trend-engine/edit/main/<path>`, read the page, and fill the
+   textbox whose accessible name starts `Editing <file> file contents` with the whole patched file. A
+   159KB fill works. The editor then shows the end of the file, which is normal: CodeMirror only renders
+   the visible lines, so the editor's text is not a way to check the fill.
+5. Click Preview. It renders a unified diff against the blob on main, and that diff is the check: the `@@`
+   hunk positions and the added and removed lines must be exactly the patch and nothing else. A truncated
+   fill shows up here as a hunk that deletes the tail of the file.
+6. Click "Commit changes...". The commit dialog is not in the accessibility tree, so find it:
+   `tools cloud_browser find --query "commit message textbox"` and `--query "commit confirm button"`. The
+   message field arrives pre-filled with a Copilot suggestion; replace it. Keep "Commit directly to the
+   main branch" and click the dialog's "Commit changes" (two buttons carry that name; the dialog's is the
+   one inside `dialog[open]`). Read the page afterwards for the commit link.
+
+After the commit:
+
+7. `git fetch` in the untouched clone and compare: `sha256sum` of each committed file against the tested
+   copy must match, and for JSON compare the parsed objects too. A byte mismatch is a failed commit even
+   when the site looks right.
+
+Two things that waste time:
+
+- The repo's "Upload files" page renames the file to `1-<name>` and offers no way to set the path, so a
+  file dropped there lands at the root under the wrong name. Use the edit page.
+- `form-input` on the editor answers `tag: div`. That is the CodeMirror content area and it is expected.
+
+## The rule for routing changes
+
+Any commit that touches routing - `LEXICON`, `UTILITY`, `TOOLS`, `veto` or `fit` in `trends.py`, or
+`match_terms` and `not_for` in `data/properties.json` - carries a before-and-after replay over a real
+published payload, and the report names every slug whose route changed and why that one was expected. A
+routing change with no count is a change nobody can check.
+
+```python
+import sys, json, os
+repo, payload = sys.argv[1], sys.argv[2]
+os.chdir(repo); sys.path.insert(0, repo)
+import trends
+items = json.load(open(payload))["items"]
+out = {}
+for it in items:
+    r = trends.fit(it.get("title"), it.get("title_ar"), it.get("field"))
+    n = r.get("niche") or {}
+    out[it["slug"]] = {"route": n.get("slug") or ("excluded" if r.get("excluded") else None),
+                       "score": n.get("score")}
+print(json.dumps(out, ensure_ascii=False))
+```
+
+Run it against both trees on the same payload (`https://raw.githubusercontent.com/msalah3003-blip/msalah3003-blip.github.io/main/data/trends/latest.json`)
+and diff the two outputs on `route`. On 2026-12-08 the thikaa change moved exactly one slug out of 22, the
+Oxford AI heart-attack tool, from `mostaqbal-alalam` to `thikaa`. After the commit a real run confirmed
+the same shape on the live feed: thikaa took one row, and no other slug present in both payloads changed
+route.
+
 ## Why the wrapper carries two things the module should own
 
-`trends.py` is about 158KB. The GitHub web editor refuses a paste that size (the fill times out), so a
-change that has to land now goes into `arabic_run.py`, which runs after the engine has built the
-payload. Two such changes live there:
+`published_address()` and `merge_stories()` live in `arabic_run.py`, which runs after the engine has built
+the payload, because they were written when the only write route could not take a 159KB paste. That is no
+longer true: since 2026-12-08 the web editor takes the whole of `trends.py` (see the section above). They
+stay in the wrapper until someone moves them on purpose.
 
-- `published_address()`: sets `engine.feed`, `feed_history` and `archive_feed`, and points the
-  dashboard's own fetch at the published copy with the archive as fallback. Without it the payload
-  advertises the address that stops moving.
+- `published_address()`: sets `engine.feed`, `feed_history` and `archive_feed`, and points the dashboard's
+  own fetch at the published copy with the archive as fallback. Without it the payload advertises the
+  address that stops moving.
 - `merge_stories()`: one event, one row. See below.
-
-If `trends.py` is ever edited by a route that can take the whole file, these two belong in the engine
-itself.
 
 ## The story merge
 
