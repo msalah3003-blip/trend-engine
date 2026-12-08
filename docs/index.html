@@ -33,6 +33,7 @@ label.tg{color:var(--dim);font-size:13px;display:flex;gap:6px;align-items:center
 .score{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--acc)}
 .score.mid{color:var(--warn)}.score.low{color:var(--dim)}
 .t{font-weight:600;font-size:16px}
+.tar{font-size:15px;line-height:1.8;margin-top:3px;color:#dbe6f2}
 .meta{color:var(--dim);font-size:12.5px;margin-top:5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tag{background:#0f151c;border:1px solid var(--line);border-radius:5px;padding:1px 7px;font-size:11.5px}
 .tag.new{border-color:var(--warn);color:var(--warn)}
@@ -60,10 +61,10 @@ code{background:#0b0f14;padding:1px 5px;border-radius:4px;font-size:12px;color:#
 footer{color:var(--dim);font-size:12px;padding:20px;border-top:1px solid var(--line);margin-top:20px}
 </style></head><body>
 <header><h1>Trend Engine <span dir="rtl">محرك التريندات</span></h1>
-<div class="sub">Generated <b id="gen">2026-12-08T07:28:25Z</b> UTC &middot; every number below carries the endpoint it came from &middot;
+<div class="sub">Generated <b id="gen">2026-12-08T07:37:43Z</b> UTC &middot; every number below carries the endpoint it came from &middot;
 JSON feed: <a href="./data/latest.json">data/latest.json</a> &middot; <span id="count"></span></div>
-<div class="lead" id="lead"><b>leading</b>1. NASA presenta las primeras imágenes del telescopio Roman, que muestran la inmensidad del u (50.1) | 2. Nasa veröffentlicht erste Bilder von neuem Weltraumteleskop (49.3) | 3. مالية دبي تعرض خلال «جيتكس» تطبيقات الذكاء الاصطناعي في إدارة المعاملات المالية الحكومية (43.8)</div>
-<div class="chips" id="stats"><span class="chip">topics <b>24</b></span><span class="chip">sources ok <b>146</b></span><span class="chip bad">failed <b>2</b></span></div></header>
+<div class="lead" id="lead"><b>leading</b>1. NASA presenta las primeras imágenes del telescopio Roman, que muestran la inmensidad del u (50.0) | 2. NASA’s Roman Captures Oddball Stars Blinking in Large Magellanic Cloud (48.5) | 3. "Tout simplement captivant": la Nasa dévoile les premières images captées par son nouveau  (47.4)</div>
+<div class="chips" id="stats"><span class="chip">topics <b>28</b></span><span class="chip">sources ok <b>143</b></span><span class="chip bad">failed <b>5</b></span></div></header>
 <main>
 <div class="fields" id="fields"></div>
 <div class="bar"><input type="search" id="q" placeholder="search a topic"><select id="geo"></select>
@@ -126,7 +127,7 @@ function render(){
       +'<div><h3>Sentiment and virality</h3><p class="note">'+esc(sent.basis||'')+' &middot; positive hits '+esc(String(sent.positive_hits))+' &middot; negative hits '+esc(String(sent.negative_hits))+'</p>'
       +'<p class="note"><b>Outlets carrying it:</b> '+(outs||'none fetched')+'</p>'
       +'<p class="note"><b>Platforms where it appeared:</b> '+(plats||'none')+'</p>'
-      +'<p class="note"><b>Angle not taken:</b> '+esc(it.unused_angle||'n/a')+'</p>'
+      +'<p class="note"><b>Angle not taken:</b> '+esc(it.unused_angle||'n/a')+'</p>'+'<p class="note" dir="rtl"><b>الزاوية غير المطروحة:</b> '+esc(it.angle_ar||'')+'</p>'+'<p class="note" dir="rtl"><b>لماذا يناسب:</b> '+esc(it.fit_ar||'')+'</p>'
       +'<h3>Evidence endpoints</h3><table><tr><th>metric</th><th>value</th><th>source</th><th>read at</th></tr>'+evrows+'</table></div></div></div></div>';
   }).join('') || '<p class="note">Nothing matches this filter.</p>';
 }
