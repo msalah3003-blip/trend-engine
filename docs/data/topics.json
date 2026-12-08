@@ -1152,6 +1152,14 @@
     "velocity": null,
     "volume": null,
     "rank": 9
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 42.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 9
    }
   ]
  },
@@ -1252,6 +1260,14 @@
     "velocity": null,
     "volume": null,
     "rank": 15
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 41.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 14
    }
   ]
  },
@@ -1392,6 +1408,14 @@
     "velocity": null,
     "volume": null,
     "rank": 4
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 43.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 5
    }
   ]
  },
@@ -1660,6 +1684,14 @@
     "velocity": null,
     "volume": null,
     "rank": 7
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 42.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 8
    }
   ]
  },
@@ -1820,6 +1852,14 @@
     "velocity": null,
     "volume": null,
     "rank": 8
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 41.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 12
    }
   ]
  },
@@ -2040,6 +2080,14 @@
     "velocity": null,
     "volume": null,
     "rank": 9
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 45.4,
+    "velocity": 86.7,
+    "volume": null,
+    "rank": 4
    }
   ]
  },
@@ -2274,6 +2322,14 @@
     "ts": "2026-12-08T08:04:01Z",
     "score": 48.2,
     "velocity": 80.4,
+    "volume": null,
+    "rank": 2
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 48.3,
+    "velocity": 79.6,
     "volume": null,
     "rank": 2
    }
@@ -2584,6 +2640,14 @@
     "velocity": null,
     "volume": null,
     "rank": 33
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 33.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 33
    }
   ]
  },
@@ -2606,6 +2670,14 @@
     "velocity": null,
     "volume": null,
     "rank": 31
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 32.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 36
    }
   ]
  },
@@ -2628,6 +2700,14 @@
     "velocity": null,
     "volume": null,
     "rank": 32
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 32.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 37
    }
   ]
  },
@@ -2658,6 +2738,14 @@
     "velocity": null,
     "volume": null,
     "rank": 32
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 33.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 34
    }
   ]
  },
@@ -2688,6 +2776,14 @@
     "velocity": null,
     "volume": null,
     "rank": 33
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 32.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 35
    }
   ]
  },
@@ -2942,6 +3038,14 @@
     "velocity": null,
     "volume": null,
     "rank": 18
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 39.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 18
    }
   ]
  },
@@ -2996,6 +3100,14 @@
     "velocity": null,
     "volume": null,
     "rank": 30
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 36.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 25
    }
   ]
  },
@@ -3384,6 +3496,14 @@
     "velocity": null,
     "volume": null,
     "rank": 11
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 42.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 10
    }
   ]
  },
@@ -3430,6 +3550,14 @@
     "velocity": null,
     "volume": null,
     "rank": 11
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 41.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 15
    }
   ]
  },
@@ -3468,6 +3596,14 @@
     "velocity": null,
     "volume": null,
     "rank": 9
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 41.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 13
    }
   ]
  },
@@ -3528,6 +3664,14 @@
     "velocity": null,
     "volume": null,
     "rank": 11
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 40.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 16
    }
   ]
  },
@@ -3623,7 +3767,7 @@
  },
  "رئيس الوزراء يكتب ل أخبار اليوم تاريخ عريق من الوطنية في تدوين مسيرة الوطن وتشكيل الوعي الجمعي للمصريين": {
   "title": "رئيس الوزراء يكتب لـ\"أخبار اليوم\" : تاريخ عريق من الوطنية في تدوين مسيرة الوطن وتشكيل الوعي الجمعي للمصريين",
-  "field": "history",
+  "field": "politics",
   "points": [
    {
     "date": "2026-12-08",
@@ -3693,6 +3837,14 @@
     "date": "2026-12-08",
     "ts": "2026-12-08T08:04:01Z",
     "score": 35.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 31
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 36.2,
     "velocity": null,
     "volume": null,
     "rank": 31
@@ -4572,6 +4724,14 @@
     "velocity": null,
     "volume": null,
     "rank": 12
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 42.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
    }
   ]
  },
@@ -4880,6 +5040,14 @@
     "velocity": null,
     "volume": null,
     "rank": 3
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 42.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 6
    }
   ]
  },
@@ -5074,6 +5242,14 @@
     "velocity": null,
     "volume": null,
     "rank": 38
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 23.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 40
    }
   ]
  },
@@ -5088,6 +5264,14 @@
     "velocity": null,
     "volume": null,
     "rank": 33
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 34.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 32
    }
   ]
  },
@@ -5110,6 +5294,14 @@
     "velocity": 98.3,
     "volume": null,
     "rank": 1
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 49.2,
+    "velocity": 97.1,
+    "volume": null,
+    "rank": 1
    }
   ]
  },
@@ -5124,6 +5316,14 @@
     "velocity": 77.5,
     "volume": null,
     "rank": 2
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 48.3,
+    "velocity": 75.8,
+    "volume": null,
+    "rank": 3
    }
   ]
  },
@@ -5236,6 +5436,20 @@
     "velocity": null,
     "volume": null,
     "rank": 5
+   }
+  ]
+ },
+ "البورصة تراهن على اختراق مستوى 51500 نقطة لاستكمال المسار الصاعد": {
+  "title": "البورصة تراهن على اختراق مستوى 51500 نقطة لاستكمال المسار الصاعد",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T08:19:40Z",
+    "score": 42.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 7
    }
   ]
  }
