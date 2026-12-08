@@ -67,6 +67,54 @@ def enrich(payload):
     return payload
 
 
+def stamp_first_seen(payload, topics_path=os.path.join(DATA, "topics.json")):
+    """When did this topic first enter our own list? The feed states the timing itself.
+
+    A match says whether the post was published after the topic first appeared here. That needs a
+    recorded first_seen, so every topic the feed hands out gets one the first time it is handed out.
+    A topic that is already in the ledger but missing from the history keeps its silence rather than
+    being stamped with today's date, which would be a wrong answer to a timing question.
+    """
+    try:
+        with open(topics_path) as f:
+            topics = json.load(f)
+    except Exception:  # noqa: BLE001
+        topics = {}
+    norm = getattr(trends, "norm", None)
+    if norm is None:
+        return payload
+    # data/topics.json is keyed with the engine's own normalisation, which folds ة/أ differently
+    # from norm(); index both sides the same way or every lookup misses and first_seen is null.
+    index = {norm(k): v for k, v in topics.items()}
+    stamp = payload.get("generated_at")
+    taken = {norm(m.get("topic") or "") for m in ((payload.get("consumption") or {}).get("recent") or [])}
+    added = 0
+    for row in (payload.get("handoff") or {}).get("publishing_line") or []:
+        k = norm(row.get("title") or "")
+        if not k or k in index or k in taken:
+            continue
+        entry = {"title": row.get("title"), "field": row.get("field"),
+                 "first_seen": stamp, "points": []}
+        topics[k] = entry
+        index[k] = entry
+        added += 1
+    for m in ((payload.get("consumption") or {}).get("recent") or []):
+        h = index.get(norm(m.get("topic") or "")) or {}
+        first = h.get("first_seen")
+        m["topic_first_seen"] = first
+        m["after_first_seen"] = bool(first and m.get("published") and m["published"] >= first[:10])
+        if not first:
+            m["first_seen_note"] = "topic predates the recorded history; the feed will not guess a date"
+    if added:
+        try:
+            with open(topics_path, "w") as f:
+                json.dump(topics, f, ensure_ascii=False, indent=1)
+        except Exception as exc:  # noqa: BLE001
+            print("topics.json not updated:", exc)
+    payload.setdefault("run", {})["first_seen_recorded"] = added
+    return payload
+
+
 def dashboard(payload):
     """The engine's own page, with the Arabic line added to each card."""
     html = trends.render_dashboard(payload)
@@ -95,6 +143,7 @@ def main():
     if not os.path.exists(path):
         return rc
     payload = enrich(json.load(open(path)))
+    payload = stamp_first_seen(payload)
     body = json.dumps(payload, ensure_ascii=False, indent=1)
     for p in (path,
               os.path.join(DATA, "history", str(payload.get("generated_at", ""))[:10] + ".json"),
