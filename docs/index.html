@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trend Engine</title>
+<title>Trend Engine &middot; ONE WORLD</title>
+<meta name="description" content="A live ranking of what is rising right now across fields and languages, every number carrying the endpoint it came from and the time it was read. &middot; عالم واحد">
 <style>
 :root{--bg:#0d1117;--card:#161b22;--line:#243040;--txt:#e6edf3;--dim:#8b949e;--acc:#3fb950;--warn:#d29922;--bad:#f85149;--blue:#58a6ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic",Arial,sans-serif}
@@ -53,19 +54,26 @@ code{background:#0b0f14;padding:1px 5px;border-radius:4px;font-size:12px;color:#
 footer{color:var(--dim);font-size:12px;padding:20px;border-top:1px solid var(--line);margin-top:20px}
 </style></head><body>
 <header><h1>Trend Engine <span dir="rtl">محرك التريندات</span></h1>
-<div class="sub">Generated <b id="gen">2026-12-07T23:58:51Z</b> UTC &middot; every number below carries the endpoint it came from &middot;
+<div class="sub">Generated <b id="gen">2026-12-08T02:11:48Z</b> UTC &middot; every number below carries the endpoint it came from &middot;
 JSON feed: <a href="./data/latest.json">data/latest.json</a> &middot; <span id="count"></span></div>
-<div class="chips" id="stats"><span class="chip">topics <b>71</b></span><span class="chip">sources ok <b>82</b></span><span class="chip bad">failed <b>1</b></span></div></header>
+<div class="chips" id="stats"><span class="chip">topics <b>46</b></span><span class="chip">sources ok <b>132</b></span><span class="chip bad">failed <b>18</b></span></div></header>
 <main>
 <div class="fields" id="fields"></div>
 <div class="bar"><input type="search" id="q" placeholder="search a topic"><select id="geo"></select>
 <label class="tg"><input type="checkbox" id="onlyNew"> needs a new site</label></div>
 <div id="stage"></div>
 <h3>Direction, sustained vs spike</h3><table id="dir"><tr><th>topic</th><th>field</th><th>sustained</th><th>pattern</th><th>score</th></tr></table>
+<h3>Sites and the topics routed to them</h3><table id="sites"></table>
 <h3>Source health</h3><div class="health" id="health"></div>
 <p class="note">Weights: reach 0.32, sustained 0.18, velocity 0.12, volume 0.08, competition 0.1, angle 0.08, fit 0.07, language 0.05. score = 100 * sum(w[c] * component[c]) / sum(w[c] for available c); components are 0-100; competition is inverted (100 = wide open, 0 = saturated); sustained needs at least two runs of history and is reported as neutral on a first run</p>
 </main>
 <footer>Trend Engine v1.0 &middot; runs free on GitHub Actions, data committed to the repo. Sources that do not answer are listed as failed rather than filled in.</footer>
+<div id="ow-network" style="max-width:1000px;margin:36px auto 18px;padding:20px 18px 0;border-top:1px solid rgba(128,128,128,.32);text-align:center;font-size:15px;line-height:1.9;direction:rtl">
+<div style="font-weight:700;font-size:17px">عالم واحد</div>
+<div style="font-size:12px;letter-spacing:.14em;opacity:.65;margin-top:2px">ONE WORLD</div>
+<div style="margin-top:10px;opacity:.85"><a href="https://msalah3003-blip.github.io/">كل المواقع</a> · <a href="https://msalah3003-blip.github.io/about/">من نحن</a> · <a href="https://msalah3003-blip.github.io/#channels">القنوات</a> · <a href="https://msalah3003-blip.github.io/#blogs">المدونات</a></div>
+<div style="margin-top:8px;font-size:13px;opacity:.6">مواقع وقنوات تشرح العلوم والتاريخ والقصص واللغة والتقنية ببساطة، وكل رقم فيه مصدره.</div>
+</div>
 <script>
 const S = document.getElementById('stage');
 let DATA = null, field = null, geo = null, q = '', onlyNew = false;
@@ -87,8 +95,10 @@ function render(){
     const mini=order.map(k=>{const v=c[k]&&c[k].score;return '<i title="'+k+' '+(v==null?'n/a':v)+'"><b style="width:'+bar(v)+'%"></b></i>';}).join('');
     const sent=it.sentiment||{};
     const tags=[];
-    if(it.needs_new_site) tags.push('<span class="tag new">new site: '+esc(it.fit.new_site||it.field)+'</span>');
-    else if(it.suggested_property) tags.push('<span class="tag own">fits '+esc(it.suggested_property)+'</span>');
+    if(it.target_blog) tags.push('<span class="tag own">blog: '+esc(it.target_blog)+'</span>');
+    else tags.push('<span class="tag new">no niche</span>');
+    if(it.route_to==='needs a new property') tags.push('<span class="tag new">needs a new property</span>');
+    else if(it.route_to) tags.push('<span class="tag own">route: '+esc(it.route_to)+(it.route_confidence==='seed_terms'?' (seed terms)':'')+'</span>');
     (it.geographies||[]).slice(0,6).forEach(g=>tags.push('<span class="tag">'+g+'</span>'));
     (it.languages||[]).slice(0,4).forEach(l=>tags.push('<span class="tag">'+l+'</span>'));
     tags.push('<span class="tag">'+esc(it.pattern||'')+'</span>');
@@ -135,6 +145,12 @@ fetch('./data/latest.json').then(r=>r.json()).then(d=>{
   document.getElementById('health').innerHTML=src;
   const dir=(d.direction||[]).map(x=>'<tr><td>'+esc(x.title)+'</td><td>'+esc(x.field)+'</td><td class="num">'+x.sustained+'</td><td>'+esc(x.pattern)+'</td><td class="num">'+x.score+'</td></tr>').join('');
   document.getElementById('dir').innerHTML=dir;
+  var prow=(d.properties&&d.properties.rows)||[];
+  document.getElementById('sites').innerHTML='<tr><th>property</th><th>subject</th><th>routed</th><th>top topics this run</th></tr>'+
+    prow.filter(r=>r.topic_count>0).concat(prow.filter(r=>!r.topic_count)).map(r=>
+      '<tr><td>'+esc(r.slug)+'</td><td>'+esc(r.subject||'')+'</td><td>'+r.topic_count+'</td><td>'+
+      (r.topics.length?r.topics.slice(0,3).map(t=>esc(t.title)+' ('+Math.round(t.score)+')').join(' &middot; '):'nothing in this run')+
+      '</td></tr>').join('');
   render();
 }).catch(e=>{S.innerHTML='<p class="note">Could not load data/latest.json: '+esc(String(e))+'</p>';});
 </script></body></html>
