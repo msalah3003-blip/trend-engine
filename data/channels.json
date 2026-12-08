@@ -1,0 +1,112 @@
+{
+ "_note": "Registry of production channels. Only channels reported by the operator/pipeline are listed; handles not recorded are null, never guessed. Edit this file to add a channel; the engine reads it every run.",
+ "channels": [
+  {
+   "id": "yt-alaamaq-ar",
+   "platform": "youtube",
+   "name": "@AlAamaqAR",
+   "language": "ar",
+   "fields": [
+    "science",
+    "nature",
+    "history"
+   ],
+   "theme": "deep sea",
+   "status": "exists, empty as of 2026-12-08 10:09",
+   "source": "YouTube publisher agent report 2026-12-08"
+  },
+  {
+   "id": "tiktok-ar",
+   "platform": "tiktok",
+   "name": null,
+   "language": "ar",
+   "fields": [
+    "*"
+   ],
+   "theme": "short vertical",
+   "status": "session needed, handle not recorded",
+   "source": "YouTube publisher agent report 2026-12-08"
+  },
+  {
+   "id": "ig-ar",
+   "platform": "instagram",
+   "name": null,
+   "language": "ar",
+   "fields": [
+    "*"
+   ],
+   "theme": "reels",
+   "status": "session needed, handle not recorded",
+   "source": "YouTube publisher agent report 2026-12-08"
+  },
+  {
+   "id": "yt-little-hearts",
+   "platform": "youtube",
+   "name": "عالم القلوب الصغيرة",
+   "language": "ar",
+   "fields": [
+    "education",
+    "kids"
+   ],
+   "theme": "kids",
+   "status": "exists, public handle per publisher; 23 videos",
+   "source": "agent transcript read 2026-12-08 (publisher 03:41, social 02:09); name from transcript text, handle not verified"
+  },
+  {
+   "id": "yt-cairo-online",
+   "platform": "youtube",
+   "name": "القاهرة على الخط",
+   "language": "ar",
+   "fields": [
+    "news",
+    "local"
+   ],
+   "theme": "Cairo",
+   "status": "exists, has videos",
+   "source": "agent transcript read 2026-12-08 (publisher 03:41, social 02:09); name from transcript text, handle not verified"
+  },
+  {
+   "id": "yt-riyadh",
+   "platform": "youtube",
+   "name": "الرياض تمشي",
+   "language": "ar",
+   "fields": [
+    "news",
+    "local"
+   ],
+   "theme": "Riyadh",
+   "status": "exists, has videos",
+   "source": "agent transcript read 2026-12-08 (publisher 03:41, social 02:09); name from transcript text, handle not verified"
+  },
+  {
+   "id": "yt-more-ar",
+   "platform": "youtube",
+   "name": null,
+   "language": "ar",
+   "fields": [],
+   "theme": "additional channels",
+   "status": "pending verification, retry 2026-12-11 10:15 Cairo",
+   "source": "operator message 2026-12-08"
+  },
+  {
+   "id": "rumble",
+   "platform": "rumble",
+   "name": null,
+   "language": "ar",
+   "fields": [],
+   "theme": "video only, idle",
+   "status": "account exists, no posting line",
+   "source": "agent transcript read 2026-12-08 (publisher 03:41, social 02:09); name from transcript text, handle not verified"
+  },
+  {
+   "id": "dailymotion",
+   "platform": "dailymotion",
+   "name": "msalah3003",
+   "language": "ar",
+   "fields": [],
+   "theme": "video only, idle",
+   "status": "account exists, no videos",
+   "source": "agent transcript read 2026-12-08 (publisher 03:41, social 02:09); name from transcript text, handle not verified"
+  }
+ ]
+}
