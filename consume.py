@@ -283,7 +283,9 @@ def record_slot(slot, state="assigned", data_dir="data", keep=400):
            "instance_id": slot.get("story_id") or slot.get("url")}
     if not row["story_id"]:
         raise ValueError("a slot record needs a story_id or a url")
-    led["taken"] = _merge_rows([], (led.get("taken") or []) + [row], keep,
+    # the pipeline's record wins a clash: it is the actor that knows the slot was used, so its state
+    # and its url replace an older entry for the same story rather than being dropped behind it
+    led["taken"] = _merge_rows(led.get("taken") or [], [row], keep,
                                lambda r: (r.get("story_id") or r.get("url"),
                                           _WS.sub(" ", r.get("topic") or "")))
     led.setdefault("skipped", [])
