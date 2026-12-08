@@ -90,13 +90,55 @@ def reclass(it):
     return it
 
 
+# Properties in the sites index that can carry education news. The index has one school-lessons
+# property (short maths and science lessons), which is not a news or campus property, so campus
+# stories have no home today: the engine's seed-term match sent one to the AI blog because the
+# title said "AI". A campus story is re-routed to needs_new_site unless it already sits on one of these.
+EDU_PROPS = set()
+
+
+def campus_guard(it):
+    if not isinstance(it, dict) or not it.get("title"):
+        return it
+    t = str(it.get("title")).lower()
+    if not any(w in t for w in CAMPUS):
+        return it
+    cur = it.get("target_blog") or it.get("property") or it.get("suggested_property")
+    if cur in EDU_PROPS:
+        return it
+    it["route_engine"] = {"target_blog": it.get("target_blog"), "property": it.get("property"),
+                          "suggested_property": it.get("suggested_property"), "niche": it.get("niche"),
+                          "needs_new_site": it.get("needs_new_site")}
+    it["field"] = "education"
+    it["niche"] = None
+    it["target_blog"] = None
+    it["property"] = None
+    it["suggested_property"] = None
+    it["route_to"] = "needs a new property"
+    it["route_confidence"] = "campus_guard"
+    it["needs_new_site"] = True
+    it["niche_reason"] = "campus or university story: the title matched %s on topic words only; no education-news property exists in the sites index" % (cur or "no blog")
+    it["new_site_reason"] = "no education news property in the index"
+    return it
+
+
 def enrich(payload):
     for k in ("items", "niche_first", "watchlist"):
         for it in payload.get(k) or []:
             reclass(it)
+            campus_guard(it)
+    ho = payload.get("handoff") or {}
     for key in ("publishing_line", "needs_new_property", "new_sites_line"):
-        for it in (payload.get("handoff") or {}).get(key) or []:
+        for it in ho.get(key) or []:
             reclass(it)
+            campus_guard(it)
+    moved = [it for it in ho.get("publishing_line") or [] if it.get("needs_new_site")]
+    if moved:
+        ho["publishing_line"] = [it for it in ho["publishing_line"] if not it.get("needs_new_site")]
+        have = {x.get("title") for x in ho.get("needs_new_property") or []}
+        ho.setdefault("needs_new_property", []).extend(it for it in moved if it.get("title") not in have)
+        ho.setdefault("new_sites_line", []).extend(
+            dict(it, new_site="education and campus news (Arabic)") for it in moved if it.get("title") not in {x.get("title") for x in ho.get("new_sites_line") or []})
     for it in payload.get("items") or []:
         row(it)
     for it in payload.get("niche_first") or []:
