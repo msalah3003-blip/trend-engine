@@ -1168,6 +1168,14 @@
     "velocity": null,
     "volume": null,
     "rank": 12
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 42.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 8
    }
   ]
  },
@@ -1284,6 +1292,14 @@
     "velocity": null,
     "volume": null,
     "rank": 14
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 41.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 13
    }
   ]
  },
@@ -1440,6 +1456,14 @@
     "velocity": null,
     "volume": null,
     "rank": 4
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 43.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 4
    }
   ]
  },
@@ -1578,6 +1602,14 @@
     "velocity": null,
     "volume": null,
     "rank": 11
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 42.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 10
    }
   ]
  },
@@ -1732,6 +1764,14 @@
     "velocity": null,
     "volume": null,
     "rank": 9
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 42.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 6
    }
   ]
  },
@@ -1834,6 +1874,14 @@
     "velocity": null,
     "volume": null,
     "rank": 10
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 42.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 5
    }
   ]
  },
@@ -1908,6 +1956,14 @@
     "velocity": null,
     "volume": null,
     "rank": 12
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 40.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 15
    }
   ]
  },
@@ -2396,6 +2452,14 @@
     "velocity": 76.2,
     "volume": null,
     "rank": 1
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 47.7,
+    "velocity": 75.4,
+    "volume": null,
+    "rank": 2
    }
   ]
  },
@@ -2728,6 +2792,14 @@
     "velocity": null,
     "volume": null,
     "rank": 30
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 33.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 34
    }
   ]
  },
@@ -2880,6 +2952,14 @@
     "velocity": null,
     "volume": null,
     "rank": 34
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 31.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 35
    }
   ]
  },
@@ -3150,6 +3230,14 @@
     "velocity": null,
     "volume": null,
     "rank": 17
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 39.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 20
    }
   ]
  },
@@ -3217,6 +3305,14 @@
     "date": "2026-12-08",
     "ts": "2026-12-08T09:08:15Z",
     "score": 36.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 26
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 37.0,
     "velocity": null,
     "volume": null,
     "rank": 26
@@ -3616,6 +3712,14 @@
     "velocity": null,
     "volume": null,
     "rank": 10
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 42.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 7
    }
   ]
  },
@@ -3670,6 +3774,14 @@
     "velocity": null,
     "volume": null,
     "rank": 15
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 41.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
    }
   ]
  },
@@ -3716,6 +3828,14 @@
     "velocity": null,
     "volume": null,
     "rank": 13
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 41.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 12
    }
   ]
  },
@@ -3968,6 +4088,14 @@
     "velocity": null,
     "volume": null,
     "rank": 28
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 35.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 33
    }
   ]
  },
@@ -4860,6 +4988,14 @@
     "velocity": null,
     "volume": null,
     "rank": 11
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 42.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 9
    }
   ]
  },
@@ -5476,6 +5612,14 @@
     "velocity": 75.8,
     "volume": null,
     "rank": 3
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 45.8,
+    "velocity": 72.1,
+    "volume": null,
+    "rank": 3
    }
   ]
  },
@@ -5744,6 +5888,28 @@
     "velocity": 50.7,
     "volume": 28.8,
     "rank": 33
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 29.7,
+    "velocity": 50.7,
+    "volume": 28.8,
+    "rank": 38
+   }
+  ]
+ },
+ "nasa les premières images du cosmos capturées par le nouveau télescope roman": {
+  "title": "NASA : les premières images du cosmos capturées par le nouveau télescope Roman",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T09:19:26Z",
+    "score": 50.6,
+    "velocity": 93.8,
+    "volume": null,
+    "rank": 1
    }
   ]
  }

@@ -1,7 +1,55 @@
 {
- "updated_at": "2026-12-08T09:05:55Z",
- "count": 3,
+ "updated_at": "2026-12-08T09:17:30Z",
+ "count": 5,
  "taken": [
+  {
+   "topic": "بعد اختراق الـ«CIA».. تقارير تُشير بأصابع الاتهام لـ«أداة ذكاء اصطناعي صينية»",
+   "score": 41.6,
+   "blog": "mostaqbal-alalam",
+   "post": "البنوك الكبرى تمنع وكلاء الذكاء الاصطناعي من حسابات العملاء… والسبب «الوكيل المارق»",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_08.html",
+   "published": "2026-12-08T01:02:30.806-08:00",
+   "matched_on": [
+    "اختراق",
+    "تشير",
+    "اصطناعي",
+    "ذكاء"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "اختراق",
+     "تشير"
+    ]
+   },
+   "topic_first_seen": null,
+   "after_first_seen": false
+  },
+  {
+   "topic": "دقة تفوق الأطباء.. أداة ذكاء اصطناعي من \"مايكروسوفت\" تشخص الأمراض خطوة بخطوة",
+   "score": 41.4,
+   "blog": "mostaqbal-alalam",
+   "post": "مايكروسوفت تقول إن أداة تشخيص بالذكاء الاصطناعي تتفوق على الأطباء… فما حدود هذا الرقم؟",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_368.html",
+   "published": "2026-12-08T01:04:05.443-08:00",
+   "matched_on": [
+    "الاطباء",
+    "تفوق",
+    "مايكروسوفت"
+   ],
+   "coverage": 0.33,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "الاطباء",
+     "تفوق",
+     "مايكروسوفت"
+    ]
+   },
+   "topic_first_seen": null,
+   "after_first_seen": false
+  },
   {
    "topic": "أداة ذكاء اصطناعي من أكسفورد تتوقع النوبة القلبية قبل عشر سنوات من وقوعها",
    "score": 43.6,
