@@ -1048,6 +1048,14 @@
     "velocity": null,
     "volume": null,
     "rank": 1
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 47.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 1
    }
   ]
  },
@@ -1084,6 +1092,14 @@
     "velocity": null,
     "volume": null,
     "rank": 2
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 45.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 3
    }
   ]
  },
@@ -1128,6 +1144,14 @@
     "velocity": null,
     "volume": null,
     "rank": 5
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 44.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 4
    }
   ]
  },
@@ -1170,6 +1194,14 @@
     "velocity": null,
     "volume": null,
     "rank": 10
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 44.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
    }
   ]
  },
@@ -1198,6 +1230,14 @@
     "velocity": null,
     "volume": null,
     "rank": 12
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 44.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 9
    }
   ]
  },
@@ -1220,6 +1260,14 @@
     "velocity": null,
     "volume": null,
     "rank": 8
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 43.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 13
    }
   ]
  },
@@ -1234,6 +1282,14 @@
     "velocity": null,
     "volume": null,
     "rank": 14
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 44.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 8
    }
   ]
  },
@@ -1306,6 +1362,14 @@
     "velocity": null,
     "volume": null,
     "rank": 9
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 42.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 17
    }
   ]
  },
@@ -1342,6 +1406,14 @@
     "velocity": null,
     "volume": null,
     "rank": 11
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 42.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 19
    }
   ]
  },
@@ -1378,6 +1450,14 @@
     "velocity": null,
     "volume": null,
     "rank": 12
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 43.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 15
    }
   ]
  },
@@ -1447,6 +1527,14 @@
     "date": "2026-12-08",
     "ts": "2026-12-08T02:17:20Z",
     "score": 42.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 14
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 43.0,
     "velocity": null,
     "volume": null,
     "rank": 14
@@ -1544,6 +1632,14 @@
     "velocity": null,
     "volume": null,
     "rank": 21
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 39.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 24
    }
   ]
  },
@@ -1616,6 +1712,14 @@
     "velocity": null,
     "volume": null,
     "rank": 24
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 37.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 29
    }
   ]
  },
@@ -1638,6 +1742,14 @@
     "velocity": null,
     "volume": null,
     "rank": 25
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 37.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 28
    }
   ]
  },
@@ -1696,6 +1808,14 @@
     "velocity": null,
     "volume": null,
     "rank": 29
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 34.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 33
    }
   ]
  },
@@ -1860,6 +1980,14 @@
     "velocity": null,
     "volume": null,
     "rank": 15
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 42.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 16
    }
   ]
  },
@@ -1874,6 +2002,14 @@
     "velocity": null,
     "volume": null,
     "rank": 16
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 42.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 18
    }
   ]
  },
@@ -1902,6 +2038,14 @@
     "velocity": null,
     "volume": null,
     "rank": 18
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 41.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 20
    }
   ]
  },
@@ -1916,6 +2060,14 @@
     "velocity": null,
     "volume": null,
     "rank": 22
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 39.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 23
    }
   ]
  },
@@ -1944,6 +2096,14 @@
     "velocity": null,
     "volume": null,
     "rank": 27
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 37.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 26
    }
   ]
  },
@@ -1958,6 +2118,14 @@
     "velocity": null,
     "volume": null,
     "rank": 28
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 37.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 27
    }
   ]
  },
@@ -1972,6 +2140,14 @@
     "velocity": null,
     "volume": null,
     "rank": 33
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 34.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 34
    }
   ]
  },
@@ -1982,6 +2158,14 @@
    {
     "date": "2026-12-08",
     "ts": "2026-12-08T02:17:20Z",
+    "score": 34.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 35
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
     "score": 34.5,
     "velocity": null,
     "volume": null,
@@ -2028,6 +2212,14 @@
     "velocity": null,
     "volume": null,
     "rank": 38
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 34.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 36
    }
   ]
  },
@@ -2042,6 +2234,14 @@
     "velocity": null,
     "volume": null,
     "rank": 39
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 31.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 38
    }
   ]
  },
@@ -2056,6 +2256,14 @@
     "velocity": null,
     "volume": null,
     "rank": 40
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 31.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 37
    }
   ]
  },
@@ -2070,6 +2278,14 @@
     "velocity": null,
     "volume": null,
     "rank": 41
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 30.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 40
    }
   ]
  },
@@ -2084,6 +2300,14 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 42
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 29.9,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 41
    }
   ]
  },
@@ -2098,6 +2322,224 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 43
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 27.9,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 43
+   }
+  ]
+ },
+ "gatgpt أداة ذكاء اصطناعي لتصميم أسلحة بالطباعة ثلاثية الأبعاد تثير مخاوف عالمية": {
+  "title": "\"GatGPT\".. أداة ذكاء اصطناعي لتصميم أسلحة بالطباعة ثلاثية الأبعاد تثير مخاوف عالمية",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 45.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 2
+   }
+  ]
+ },
+ "بعد اختراق ال cia تقارير تشير بأصابع الاتهام ل أداة ذكاء اصطناعي صينية": {
+  "title": "بعد اختراق الـ«CIA».. تقارير تُشير بأصابع الاتهام لـ«أداة ذكاء اصطناعي صينية»",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 44.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 5
+   }
+  ]
+ },
+ "دقة تفوق الأطباء أداة ذكاء اصطناعي من مايكروسوفت تشخص الأمراض خطوة بخطوة": {
+  "title": "دقة تفوق الأطباء.. أداة ذكاء اصطناعي من \"مايكروسوفت\" تشخص الأمراض خطوة بخطوة",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 44.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 6
+   }
+  ]
+ },
+ "nasa s roman telescope reveals debut images including record 10 billion pixel photo of the milky way s center": {
+  "title": "NASA's Roman telescope reveals debut images — including record 10 billion-pixel photo of the Milky Way's center",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 44.6,
+    "velocity": 97.1,
+    "volume": null,
+    "rank": 7
+   }
+  ]
+ },
+ "مايو كلينك تطور أداة ذكاء اصطناعي للمساعدة في اكتشاف سرطان البنكرياس قبل تشخيصه بما يصل إلى 3 سنوات": {
+  "title": "مايو كلينك تطوّر أداة ذكاء اصطناعي للمساعدة في اكتشاف سرطان البنكرياس قبل تشخيصه بما يصل إلى 3 سنوات",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 44.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 10
+   }
+  ]
+ },
+ "مايكروسوفت تطور أداة ذكاء اصطناعي للتشخيص خطوة بخطوة كالطبيب": {
+  "title": "مايكروسوفت تطور أداة ذكاء اصطناعي للتشخيص خطوة بخطوة كالطبيب",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 44.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 12
+   }
+  ]
+ },
+ "إطلاق أداة ذكاء اصطناعي للتنبؤ بتفشي حمى الضنك قبل حدوثها": {
+  "title": "إطلاق أداة ذكاء اصطناعي للتنبؤ بتفشي حمى الضنك قبل حدوثها",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 41.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 21
+   }
+  ]
+ },
+ "من بينها العربية أداة ذكاء اصطناعي تدعم 31 لغة لتفريغ الاجتماعات": {
+  "title": "من بينها العربية.. أداة ذكاء اصطناعي تدعم 31 لغة لتفريغ الاجتماعات",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 40.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 22
+   }
+  ]
+ },
+ "رئيس الوزراء يكتب ل أخبار اليوم تاريخ عريق من الوطنية في تدوين مسيرة الوطن وتشكيل الوعي الجمعي للمصريين": {
+  "title": "رئيس الوزراء يكتب لـ\"أخبار اليوم\" : تاريخ عريق من الوطنية في تدوين مسيرة الوطن وتشكيل الوعي الجمعي للمصريين",
+  "field": "politics",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 38.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 25
+   }
+  ]
+ },
+ "تطلق mcg health أداة ذكاء اصطناعي لصياغة طعون الرفض لعدم الضرورة الطبية": {
+  "title": "تطلق MCG Health أداة ذكاء اصطناعي لصياغة طعون الرفض لعدم الضرورة الطبية",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 36.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 30
+   }
+  ]
+ },
+ "بعد هجمات استهدفت بنوكا مطور صيني يغلق أداة ذكاء اصطناعي لاختبار الاختراق": {
+  "title": "بعد هجمات استهدفت بنوكًا.. مطور صيني يغلق أداة ذكاء اصطناعي لاختبار الاختراق",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 36.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 31
+   }
+  ]
+ },
+ "تحالف أيه إم دي و هيومين يطلق أداة ذكاء اصطناعي للشركات السعودية": {
+  "title": "تحالف 'أيه إم دي' و'هيومين' يطلق أداة ذكاء اصطناعي للشركات السعودية",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 36.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 32
+   }
+  ]
+ },
+ "صفقة شراء أسهم الموظفين تحدد قيمة strava ب3 2 مليارات دولار": {
+  "title": "صفقة شراء أسهم الموظفين تحدد قيمة Strava بـ3.2 مليارات دولار",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 31.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 39
+   }
+  ]
+ },
+ "شرح صندوق pchx كيف تعمل الدفعات الشهرية وما المخاطر التي يتحملها المستثمرون": {
+  "title": "شرح صندوق PCHX: كيف تعمل الدفعات الشهرية وما المخاطر التي يتحملها المستثمرون",
+  "field": "health",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 29.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 42
+   }
+  ]
+ },
+ "شرح قرارات تقنية ال var في الجولة التاسعة": {
+  "title": "شرح قرارات تقنية الـ VAR في الجولة التاسعة",
+  "field": "sport",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T02:23:40Z",
+    "score": 25.8,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 44
    }
   ]
  }
