@@ -2684,6 +2684,14 @@ def niche_rows(built, capped=None, pool=None):
                       for b in fitted[:25]]}
 
 
+def _fit_hits(fit):
+    """The match detail the Arabic fit line names. It lives inside the fit verdict's niche object, not
+    on the verdict itself; a topic with no niche still gets the empty shape, so the caller is safe."""
+    n = (fit or {}).get("niche") or {}
+    return {"seed_hits": n.get("seed_hits") or [], "lexicon_hits": n.get("lexicon_hits") or [],
+            "subject_hits": n.get("subject_hits") or [], "field_hit": bool(n.get("field_hit"))}
+
+
 def property_rows(built):
     """One row per property in the sites index, with the topics the engine routes to it."""
     rows = []
@@ -2703,10 +2711,7 @@ def property_rows(built):
                                  "matched_terms": (b.get("fit") or {}).get("matched_terms"),
                                  # The Arabic fit line is written from these, so a routed topic can
                                  # never be printed as "no match in the index".
-                                 "fit_hits": {"seed_hits": (b.get("fit") or {}).get("seed_hits") or [],
-                                              "lexicon_hits": (b.get("fit") or {}).get("lexicon_hits") or [],
-                                              "subject_hits": (b.get("fit") or {}).get("subject_hits") or [],
-                                              "field_hit": bool((b.get("fit") or {}).get("field_hit"))},
+                                 "fit_hits": _fit_hits(b.get("fit")),
                                  "angle": b.get("unused_angle")}
                                 for b in routed[:6]],
                      "topic_count": len(routed)})
