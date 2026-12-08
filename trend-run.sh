@@ -1,6 +1,7 @@
 #!/bin/bash
-# Invocation: bash trend-run.sh   (needs git, python3 with outbound network, and the publishing
-#   token at $TOKEN_FILE or the newest /home/sandbox/.vault/github-publishing-token-*/password)
+# Invocation: bash trend-run.sh   (needs git and python3 with outbound network)
+# Set before running anywhere else: TREND_DIR (default /home/sandbox/trend-run), TREND_LOG
+#   (default /tmp/trend-run.log), TOKEN_FILE (default: newest /home/sandbox/.vault/github-publishing-token-*/password)
 # Writes: the hub repo data/trends/ - latest.json, history.json, history/<stamp>.json, published.json
 # One run of the trend engine outside GitHub Actions. Fresh box safe, run-twice safe.
 # Code lives in trend-engine (archive). The copy anyone reads is published to the hub repo:
