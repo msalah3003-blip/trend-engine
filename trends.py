@@ -610,10 +610,16 @@ LEXICON = {
     "mostaqbal-alalam": TECH,
 }
 
+# Words that turn up in headlines about anything: they carry no subject by themselves, so a single
+# one can never make a fit.
+WEAK = frozenset(norm(w) for w in (
+    "قديم", "طلب", "علم", "أطفال", "طفل", "عام", "خبر", "أخبار", "ازاي", "ازاى", "كيف",
+    "chip", "heat", "light", "new", "news", "report", "study", "year", "first", "world", "time", "day"))
+
 GENERIC = {"why", "how", "does", "لماذا", "كيف", "ماذا", "هل", "news", "2026", "explained",
            "why does", "how does", "how do", "what is", "لماذا السماء", "ai"}
 
-UTILITY = {"adawatik", "mozakra", "thikaa", "awraq", "laab", "akhbar", "preipo", "ashum"}
+UTILITY = {"adawatik", "mozakra", "thikaa", "awraq", "laab", "akhbar"}
 
 STOP = set("""a an the of and or for to in on with from by as at is are was were be been this that
 these those it its into over under about after before more most less than then when where what which
@@ -690,11 +696,16 @@ def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properti
     for n in niches:
         if n["lang"] != lang:
             continue
-        seed_hits = [t for t in n["seeds"] if hit(t) and norm(t) not in GENERIC][:3]
-        lex_hits = [t for t in LEXICON.get(n["slug"], []) if hit(t) and norm(t) not in GENERIC][:4]
+        seed_all = [t for t in n["seeds"] if hit(t) and norm(t) not in GENERIC]
+        seed_hits = [t for t in seed_all if norm(t) not in WEAK][:3]
+        weak_hits = [t for t in seed_all if norm(t) in WEAK]
+        lex_all = [t for t in LEXICON.get(n["slug"], []) if hit(t) and norm(t) not in GENERIC]
+        lex_hits = [t for t in lex_all if norm(t) not in WEAK][:4]
+        weak_hits = weak_hits + [t for t in lex_all if norm(t) in WEAK]
         subj_hits = sorted(w for w in n["words"] if w in words_q and w not in GENERIC)[:3]
         field_hit = bool(field_w) and field_w in n["words"]
-        score = 3.0 * len(seed_hits) + 3.0 * len(lex_hits) + 1.0 * len(subj_hits) + (2.0 if field_hit else 0.0)
+        score = (4.0 * len(seed_hits) + 3.0 * len(lex_hits) + 1.0 * len(subj_hits)
+                 + (2.0 if field_hit else 0.0) + 0.5 * len(weak_hits))
         if not (seed_hits or lex_hits or subj_hits or field_hit):
             continue
         not_for_hit = [t for t in re.split(r"[,;]", n["not_for"]) if hit(t.strip())]
