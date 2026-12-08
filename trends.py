@@ -2144,6 +2144,9 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 header{padding:22px 20px 10px;border-bottom:1px solid var(--line)}
 h1{margin:0;font-size:22px;letter-spacing:-.3px}h1 span{color:var(--dim);font-weight:400;font-size:15px;margin-left:8px}
 .sub{color:var(--dim);font-size:13px;margin-top:6px}
+.lead{color:var(--txt);font-size:13.5px;margin-top:12px;line-height:1.5}
+.lead b{color:var(--dim);font-weight:500;letter-spacing:.04em;font-size:11.5px;text-transform:uppercase;margin-right:8px}
+.lead span{color:var(--dim)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12.5px;color:var(--dim)}
 .chip b{color:var(--txt);font-weight:600}
@@ -2240,6 +2243,16 @@ function render(){
 fetch('./data/latest.json').then(r=>r.json()).then(d=>{
   DATA=d;
   document.getElementById('gen').textContent = d.generated_at;
+  var leadEl = document.getElementById('lead');
+  if (leadEl) {
+    var lead = (d.run && d.run.lead) || '';
+    leadEl.innerHTML = lead ? '<b>leading</b>' + lead.split(' | ').map(function(x){
+      var i = x.lastIndexOf(' (');
+      var head = i > 0 ? x.slice(0, i) : x;
+      var sc = i > 0 ? x.slice(i + 1) : '';
+      return '<span>' + esc(head) + (sc ? ' <em style="font-style:normal;color:var(--acc)">' + esc(sc) + '</em>' : '') + '</span>';
+    }).join('<span> &middot; </span>') : '';
+  }
   document.getElementById('stats').innerHTML =
     '<span class="chip">topics <b>'+d.run.topics_measured+'</b></span>'+
     '<span class="chip">candidates <b>'+d.run.candidates_seen+'</b></span>'+
@@ -2282,6 +2295,7 @@ HTML = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <header><h1>Trend Engine <span dir="rtl">محرك التريندات</span></h1>
 <div class="sub">Generated <b id="gen">__GEN__</b> UTC &middot; every number below carries the endpoint it came from &middot;
 JSON feed: <a href="./data/latest.json">data/latest.json</a> &middot; <span id="count"></span></div>
+<div class="lead" id="lead">__LEAD__</div>
 <div class="chips" id="stats">__STATS__</div></header>
 <main>
 <div class="fields" id="fields"></div>
@@ -2311,6 +2325,7 @@ def render_dashboard(payload):
     weights = ", ".join("%s %s" % (k, v) for k, v in payload["config"]["weights"].items())
     return (HTML.replace("__CSS__", CSS).replace("__JS__", JS)
             .replace("__GEN__", payload["generated_at"])
+            .replace("__LEAD__", "<b>leading</b>%s" % (payload["run"].get("lead") or ""))
             .replace("__STATS__", stats)
             .replace("__WEIGHTS__", weights)
             .replace("__FORMULA__", payload["config"]["formula"]))
