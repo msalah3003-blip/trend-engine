@@ -68,12 +68,16 @@ def find(payload, cluster):
             "items": items,
             "status": "PROPOSAL for the operator; the engine creates no site"})
     nohome = [i for i in (payload.get("items") or []) if not i.get("niche") and (i.get("score") or 0) >= MIN_SCORE]
-    for i in nohome[:5]:
-        proposals.append({"condition": "no_home", "field": i.get("field"), "language": "ar",
-                          "name_hint": "%s (Arabic)" % i.get("field"),
-                          "niche_reason": "no blog in the index matched this story at all",
-                          "items": [{"title": i.get("title"), "score": i.get("score"), "cluster_size": 1}],
-                          "best_score": i.get("score"),
+    nh = {}
+    for i in nohome:
+        nh.setdefault(i.get("field") or "general", []).append(i)
+    for f, rows in nh.items():
+        reason = rows[0].get("niche_reason") or "no blog in the index matched this story"
+        proposals.append({"condition": "no_home", "field": f, "language": "ar",
+                          "name_hint": ("education and campus news (Arabic)" if f == "education" else "%s (Arabic)" % f),
+                          "niche_reason": "%d stories scoring %.1f or more have no home: %s" % (len(rows), MIN_SCORE, reason),
+                          "items": [{"title": i.get("title"), "score": i.get("score"), "cluster_size": 1} for i in rows[:8]],
+                          "best_score": max(i.get("score") or 0 for i in rows),
                           "status": "PROPOSAL for the operator; the engine creates no site"})
     checked = {"capped_topics_at_or_above_%s" % MIN_SCORE: len(capped), "fields_with_capped_topics": {f: len(r) for f, r in by_field.items()},
                "stories_with_no_niche": len(nohome), "min_clusters": MIN_CLUSTERS, "cap_per_blog": cap}
@@ -90,8 +94,16 @@ def apply(payload, res):
         for it in p["items"]:
             lines.append({"title": it["title"], "score": it["score"], "field": p["field"], "new_site": p["name_hint"],
                           "condition": p["condition"], "niche_reason": p["niche_reason"], "shared_terms": p.get("shared_terms")})
-    ho["new_sites_line"] = lines
-    ho["needs_new_property"] = [dict(l) for l in lines]
+    have = {x.get("title") for x in ho.get("new_sites_line") or []}
+    ho["new_sites_line"] = list(ho.get("new_sites_line") or []) + [l for l in lines if l["title"] not in have]
+    have2 = {x.get("title") for x in ho.get("needs_new_property") or []}
+    ho["needs_new_property"] = list(ho.get("needs_new_property") or []) + [dict(l) for l in lines if l["title"] not in have2]
+    ho["needs_new_site_note"] = ("items[].needs_new_site is true only for stories inside the ranked items list. Stories that overflowed a "
+                                 "capped blog are not in that list: read production.capped_stories and handoff.new_sites_line, not the flag alone.")
+    payload["production"]["capped_stories"] = [
+        {"title": t.get("title"), "title_ar": t.get("title_ar"), "field": t.get("field"), "score": t.get("score"),
+         "home_blog": t.get("target_blog"), "route_to": t.get("route_to"), "niche_reason": t.get("niche_reason")}
+        for t in (payload.get("niches") or {}).get("capped_topics") or []]
     titles = {it["title"] for p in res["proposals"] for it in p["items"]}
     for key in ("items", "niche_first"):
         for it in payload.get(key) or []:
