@@ -2204,6 +2204,14 @@
     "velocity": 81.7,
     "volume": null,
     "rank": 17
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 48.1,
+    "velocity": 81.2,
+    "volume": null,
+    "rank": 3
    }
   ]
  },
@@ -3576,6 +3584,14 @@
     "velocity": null,
     "volume": null,
     "rank": 31
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 35.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 39
    }
   ]
  },
@@ -4494,6 +4510,14 @@
     "velocity": null,
     "volume": null,
     "rank": 5
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 44.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
    }
   ]
  },
@@ -4920,6 +4944,132 @@
     "velocity": null,
     "volume": null,
     "rank": 33
+   }
+  ]
+ },
+ "fantastische weltraumbilder nasa veröffentlicht erste aufnahmen von neuem weltraumteleskop": {
+  "title": "Fantastische Weltraumbilder: Nasa veröffentlicht erste Aufnahmen von neuem Weltraumteleskop",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 51.3,
+    "velocity": 99.2,
+    "volume": null,
+    "rank": 1
+   }
+  ]
+ },
+ "la nasa publica las primeras imágenes del telescopio roman del universo invisible": {
+  "title": "La NASA publica las primeras imágenes del telescopio Roman del “universo invisible”",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 48.5,
+    "velocity": 77.5,
+    "volume": null,
+    "rank": 2
+   }
+  ]
+ },
+ "نيويورك تايمز العطل يأتي بعد أيام من بدء تعميم أداة ذكاء اصطناعي للمساعدة بتجنب تأخير الرحلات": {
+  "title": "\"نيويورك تايمز\": العطل يأتي بعد أيام من بدء تعميم أداة ذكاء اصطناعي للمساعدة بتجنب تأخير الرحلات",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 46.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 4
+   }
+  ]
+ },
+ "أداة الذكاء الاصطناعي جيميناي تخترق مواقع شركات من خلال التكهن بكلمات المرور": {
+  "title": "أداة الذكاء الاصطناعي \"جيميناي\" تخترق مواقع شركات من خلال التكهن بكلمات المرور",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 45.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 5
+   }
+  ]
+ },
+ "روبلوكس تطلق أداة ذكاء اصطناعي لتطوير الألعاب بمجرد كتابة أمر نصي": {
+  "title": "\"روبلوكس\" تطلق أداة ذكاء اصطناعي لتطوير الألعاب بمجرد كتابة أمر نصي",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 45.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 6
+   }
+  ]
+ },
+ "أنثروبيك تقتحم الواقع أداة ذكاء اصطناعي تتحكم في التجارب العلمية": {
+  "title": "أنثروبيك تقتحم «الواقع».. أداة ذكاء اصطناعي تتحكم في التجارب العلمية",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 45.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 7
+   }
+  ]
+ },
+ "أداة ذكاء اصطناعي تكشف عن مرض قلب يندر تشخيصه": {
+  "title": "أداة ذكاء اصطناعي تكشف عن مرض قلب يندر تشخيصه",
+  "field": "health",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 45.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 8
+   }
+  ]
+ },
+ "قبل 5 سنوات من حدوثه أداة ذكاء اصطناعي تتنبأ بخطر فشل القلب": {
+  "title": "قبل 5 سنوات من حدوثه... أداة ذكاء اصطناعي تتنبأ بخطر فشل القلب",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 45.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 9
+   }
+  ]
+ },
+ "روبلوكس تطلق أداة ذكاء اصطناعي لإنشاء ألعاب عبر آيفون دون الحاجة إلى كمبيوتر": {
+  "title": "«روبلوكس» تطلق أداة ذكاء اصطناعي لإنشاء ألعاب عبر آيفون دون الحاجة إلى كمبيوتر",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 45.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 10
    }
   ]
  }

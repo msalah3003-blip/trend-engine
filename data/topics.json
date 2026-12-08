@@ -2403,9 +2403,17 @@
     "velocity": 81.7,
     "volume": null,
     "rank": 17
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 48.1,
+    "velocity": 81.2,
+    "volume": null,
+    "rank": 3
    }
   ],
-  "last_seen": "2026-12-08T07:46:33Z"
+  "last_seen": "2026-12-08T07:55:06Z"
  },
  "مستقبل نتنياهو بعد خسارة الحكم معارك سياسية وقضائية تنتظره": {
   "title": "مستقبل نتنياهو بعد خسارة الحكم.. معارك سياسية وقضائية تنتظره",
@@ -3867,9 +3875,17 @@
     "velocity": null,
     "volume": null,
     "rank": 31
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 35.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 39
    }
   ],
-  "last_seen": "2026-12-08T07:46:33Z"
+  "last_seen": "2026-12-08T07:55:06Z"
  },
  "تطلق mcg health أداة ذكاء اصطناعي لصياغة طعون الرفض لعدم الضرورة الطبية": {
   "title": "تطلق MCG Health أداة ذكاء اصطناعي لصياغة طعون الرفض لعدم الضرورة الطبية",
@@ -4859,9 +4875,17 @@
     "velocity": null,
     "volume": null,
     "rank": 5
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 44.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
    }
   ],
-  "last_seen": "2026-12-08T03:38:08Z"
+  "last_seen": "2026-12-08T07:55:06Z"
  },
  "nasa veröffentlicht erste bilder von neuem weltraumteleskop": {
   "title": "Nasa veröffentlicht erste Bilder von neuem Weltraumteleskop",
@@ -5334,5 +5358,149 @@
    }
   ],
   "last_seen": "2026-12-08T07:46:33Z"
+ },
+ "fantastische weltraumbilder nasa veröffentlicht erste aufnahmen von neuem weltraumteleskop": {
+  "title": "Fantastische Weltraumbilder: Nasa veröffentlicht erste Aufnahmen von neuem Weltraumteleskop",
+  "field": "science",
+  "first_seen": "2026-12-08T07:55:06Z",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 51.3,
+    "velocity": 99.2,
+    "volume": null,
+    "rank": 1
+   }
+  ],
+  "last_seen": "2026-12-08T07:55:06Z"
+ },
+ "la nasa publica las primeras imágenes del telescopio roman del universo invisible": {
+  "title": "La NASA publica las primeras imágenes del telescopio Roman del “universo invisible”",
+  "field": "science",
+  "first_seen": "2026-12-08T07:55:06Z",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 48.5,
+    "velocity": 77.5,
+    "volume": null,
+    "rank": 2
+   }
+  ],
+  "last_seen": "2026-12-08T07:55:06Z"
+ },
+ "نيويورك تايمز العطل يأتي بعد أيام من بدء تعميم أداة ذكاء اصطناعي للمساعدة بتجنب تأخير الرحلات": {
+  "title": "\"نيويورك تايمز\": العطل يأتي بعد أيام من بدء تعميم أداة ذكاء اصطناعي للمساعدة بتجنب تأخير الرحلات",
+  "field": "ai",
+  "first_seen": "2026-12-08T07:55:06Z",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 46.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 4
+   }
+  ],
+  "last_seen": "2026-12-08T07:55:06Z"
+ },
+ "أداة الذكاء الاصطناعي جيميناي تخترق مواقع شركات من خلال التكهن بكلمات المرور": {
+  "title": "أداة الذكاء الاصطناعي \"جيميناي\" تخترق مواقع شركات من خلال التكهن بكلمات المرور",
+  "field": "ai",
+  "first_seen": "2026-12-08T07:55:06Z",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 45.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 5
+   }
+  ],
+  "last_seen": "2026-12-08T07:55:06Z"
+ },
+ "روبلوكس تطلق أداة ذكاء اصطناعي لتطوير الألعاب بمجرد كتابة أمر نصي": {
+  "title": "\"روبلوكس\" تطلق أداة ذكاء اصطناعي لتطوير الألعاب بمجرد كتابة أمر نصي",
+  "field": "ai",
+  "first_seen": "2026-12-08T07:55:06Z",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 45.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 6
+   }
+  ],
+  "last_seen": "2026-12-08T07:55:06Z"
+ },
+ "أنثروبيك تقتحم الواقع أداة ذكاء اصطناعي تتحكم في التجارب العلمية": {
+  "title": "أنثروبيك تقتحم «الواقع».. أداة ذكاء اصطناعي تتحكم في التجارب العلمية",
+  "field": "ai",
+  "first_seen": "2026-12-08T07:55:06Z",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 45.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 7
+   }
+  ],
+  "last_seen": "2026-12-08T07:55:06Z"
+ },
+ "أداة ذكاء اصطناعي تكشف عن مرض قلب يندر تشخيصه": {
+  "title": "أداة ذكاء اصطناعي تكشف عن مرض قلب يندر تشخيصه",
+  "field": "health",
+  "first_seen": "2026-12-08T07:55:06Z",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 45.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 8
+   }
+  ],
+  "last_seen": "2026-12-08T07:55:06Z"
+ },
+ "قبل 5 سنوات من حدوثه أداة ذكاء اصطناعي تتنبأ بخطر فشل القلب": {
+  "title": "قبل 5 سنوات من حدوثه... أداة ذكاء اصطناعي تتنبأ بخطر فشل القلب",
+  "field": "ai",
+  "first_seen": "2026-12-08T07:55:06Z",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 45.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 9
+   }
+  ],
+  "last_seen": "2026-12-08T07:55:06Z"
+ },
+ "روبلوكس تطلق أداة ذكاء اصطناعي لإنشاء ألعاب عبر آيفون دون الحاجة إلى كمبيوتر": {
+  "title": "«روبلوكس» تطلق أداة ذكاء اصطناعي لإنشاء ألعاب عبر آيفون دون الحاجة إلى كمبيوتر",
+  "field": "ai",
+  "first_seen": "2026-12-08T07:55:06Z",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:55:06Z",
+    "score": 45.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 10
+   }
+  ],
+  "last_seen": "2026-12-08T07:55:06Z"
  }
 }
