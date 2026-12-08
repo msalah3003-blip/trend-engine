@@ -52,7 +52,33 @@ def row(it):
     return it
 
 
+CAMPUS = ("جامعة", "الجامعة", "جامعات", "كلية", "طلاب", "طلبة", "طالبات", "الطلاب", "الطالبات", "مدرسة", "المدارس",
+          "الثانوية", "امتحان", "الامتحانات", "university", "students", "campus", "school")
+
+
+def reclass(it):
+    """Campus and school news is education, not whatever topic word it mentions (AI, physics).
+    The engine's own tag is kept in field_engine so the change is visible."""
+    if not isinstance(it, dict) or not it.get("title"):
+        return it
+    f = it.get("field")
+    if f in (None, "education", "kids"):
+        return it
+    t = str(it.get("title")).lower()
+    if any(w in t for w in CAMPUS):
+        it["field_engine"] = f
+        it["field"] = "education"
+        it["field_reclass"] = "title names a university, students or school; engine tag was %s" % f
+    return it
+
+
 def enrich(payload):
+    for k in ("items", "niche_first", "watchlist"):
+        for it in payload.get(k) or []:
+            reclass(it)
+    for key in ("publishing_line", "needs_new_property", "new_sites_line"):
+        for it in (payload.get("handoff") or {}).get(key) or []:
+            reclass(it)
     for it in payload.get("items") or []:
         row(it)
     for it in payload.get("niche_first") or []:
