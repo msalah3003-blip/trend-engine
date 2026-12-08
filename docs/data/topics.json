@@ -1136,6 +1136,14 @@
     "velocity": null,
     "volume": null,
     "rank": 13
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 42.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 7
    }
   ]
  },
@@ -1352,6 +1360,14 @@
     "velocity": null,
     "volume": null,
     "rank": 10
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 43.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 5
    }
   ]
  },
@@ -1596,6 +1612,14 @@
     "velocity": null,
     "volume": null,
     "rank": 14
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 42.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 6
    }
   ]
  },
@@ -1930,6 +1954,14 @@
     "velocity": null,
     "volume": null,
     "rank": 12
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 41.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 10
    }
   ]
  },
@@ -2164,6 +2196,14 @@
     "velocity": 82.5,
     "volume": null,
     "rank": 2
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 39.6,
+    "velocity": 81.7,
+    "volume": null,
+    "rank": 17
    }
   ]
  },
@@ -2456,6 +2496,14 @@
     "velocity": null,
     "volume": null,
     "rank": 29
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 33.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 34
    }
   ]
  },
@@ -2522,6 +2570,14 @@
     "velocity": null,
     "volume": null,
     "rank": 26
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 34.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 32
    }
   ]
  },
@@ -2790,6 +2846,14 @@
     "velocity": null,
     "volume": null,
     "rank": 18
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 39.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 19
    }
   ]
  },
@@ -2828,6 +2892,14 @@
     "velocity": null,
     "volume": null,
     "rank": 24
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 36.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 30
    }
   ]
  },
@@ -3200,6 +3272,14 @@
     "velocity": null,
     "volume": null,
     "rank": 8
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 41.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 8
    }
   ]
  },
@@ -3238,6 +3318,14 @@
     "velocity": null,
     "volume": null,
     "rank": 9
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 41.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
    }
   ]
  },
@@ -3480,6 +3568,14 @@
     "velocity": null,
     "volume": null,
     "rank": 28
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 35.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 31
    }
   ]
  },
@@ -4340,6 +4436,14 @@
     "velocity": null,
     "volume": null,
     "rank": 8
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 41.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 9
    }
   ]
  },
@@ -4470,6 +4574,14 @@
     "velocity": 89.2,
     "volume": null,
     "rank": 1
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 48.2,
+    "velocity": 88.8,
+    "volume": null,
+    "rank": 1
    }
   ]
  },
@@ -4492,6 +4604,14 @@
     "velocity": 78.3,
     "volume": null,
     "rank": 15
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 39.9,
+    "velocity": 77.9,
+    "volume": null,
+    "rank": 15
    }
   ]
  },
@@ -4512,6 +4632,14 @@
     "ts": "2026-12-08T07:37:37Z",
     "score": 41.6,
     "velocity": 57.9,
+    "volume": null,
+    "rank": 16
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 39.7,
+    "velocity": 57.5,
     "volume": null,
     "rank": 16
    }
@@ -4556,6 +4684,14 @@
     "velocity": 70.4,
     "volume": null,
     "rank": 3
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 47.4,
+    "velocity": 70.0,
+    "volume": null,
+    "rank": 2
    }
   ]
  },
@@ -4584,6 +4720,14 @@
     "velocity": null,
     "volume": null,
     "rank": 5
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 44.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 3
    }
   ]
  },
@@ -4626,6 +4770,14 @@
     "velocity": null,
     "volume": null,
     "rank": 8
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 44.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 4
    }
   ]
  },
@@ -4724,6 +4876,14 @@
     "velocity": null,
     "volume": null,
     "rank": 30
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 33.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 35
    }
   ]
  },
@@ -4735,6 +4895,28 @@
     "date": "2026-12-08",
     "ts": "2026-12-08T07:37:37Z",
     "score": 24.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 33
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 24.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 38
+   }
+  ]
+ },
+ "أحمد مور ندعو الحكومة إلى إحداث كلية تدرس علوم الرياضة بالمملكة فيديو": {
+  "title": "أحمد مور: ندعو الحكومة إلى إحداث كلية تدرس علوم الرياضة بالمملكة (فيديو)",
+  "field": "politics",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:46:33Z",
+    "score": 34.5,
     "velocity": null,
     "volume": null,
     "rank": 33
