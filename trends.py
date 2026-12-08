@@ -468,8 +468,97 @@ def new_site_candidates():
             out[f] = d.get("new_site", f + "-ar")
     return out
 
+# ==================== matcher.py ====================
+import json
+import os
+import re
+import unicodedata
+
+_AR_MAP = {"\u0623": "\u0627", "\u0625": "\u0627", "\u0622": "\u0627", "\u0671": "\u0627",
+           "\u0649": "\u064a", "\u0629": "\u0647"}
+_DIACRITICS = re.compile(r"[\u064b-\u0652\u0670\u0640]")
+
+
+def norm(text):
+    """Arabic alef/ya/ta-marbuta unified, diacritics and tatweel stripped, Latin lowercased."""
+    s = unicodedata.normalize("NFKC", text or "").lower()
+    s = _DIACRITICS.sub("", s)
+    s = "".join(_AR_MAP.get(ch, ch) for ch in s)
+    s = re.sub(r"[^\w\u0600-\u06ff ]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def load_index(path="data/properties.json"):
+    try:
+        with open(path) as f:
+            data = json.load(f)
+    except Exception:  # noqa: BLE001
+        return None, None
+    rows = data.get("properties") if isinstance(data, dict) else data
+    rule = data.get("matching_rule") if isinstance(data, dict) else None
+    no_fit = data.get("no_fit") if isinstance(data, dict) else None
+    return rows or [], {"matching_rule": rule, "no_fit": no_fit,
+                        "generated": (data or {}).get("generated") if isinstance(data, dict) else None}
+
+
+def _term_score(term):
+    words = [w for w in norm(term).split() if w]
+    if not words:
+        return 0.0
+    return len(words) + min(len(words) / 2.0, 2.0)
+
+
+def route(topic, title_ar=None, field=None, market=None, threshold=1.5, index_path="data/properties.json"):
+    rows, meta = load_index(index_path)
+    if not rows:
+        return {"route_to": "needs a new property", "confidence": "no_index",
+                "basis": "property index not present in the repo, so no routing was attempted",
+                "matched_terms": [], "score": None}
+    q = norm(" ".join([topic or "", title_ar or ""]))
+    scored, vetoed = [], []
+    for order, row in enumerate(rows):
+        terms = row.get("match_terms") or []
+        if isinstance(terms, str):
+            terms = [t.strip() for t in terms.split(";") if t.strip()]
+        hits = [t for t in terms if norm(t) and norm(t) in q]
+        if not hits:
+            continue
+        veto = [w for w in re.split(r"[;,]", row.get("not_for") or "") if w.strip()
+                and norm(w) in q and len(norm(w)) > 3]
+        score = sum(_term_score(t) for t in hits)
+        entry = {"slug": row.get("slug"), "score": round(score, 2), "hits": hits[:5],
+                 "lang": row.get("lang_code"), "order": order,
+                 "kind": row.get("kind"), "url": row.get("url")}
+        if veto:
+            entry["vetoed_by"] = veto[:3]
+            vetoed.append(entry)
+        else:
+            scored.append(entry)
+    if not scored:
+        widened = (field or "general")
+        return {"route_to": "needs a new property", "confidence": "no_match",
+                "score": 0.0, "matched_terms": [], "vetoed": vetoed[:5],
+                "widened_subject": widened, "market": market,
+                "basis": "no property cleared %.1f against its match terms%s"
+                         % (threshold, "; every candidate was vetoed by not_for" if vetoed else "")}
+    scored.sort(key=lambda e: (-e["score"], e["order"]))
+    best = scored[0]
+    if best["score"] < threshold:
+        return {"route_to": "needs a new property", "confidence": "below_threshold",
+                "score": best["score"], "matched_terms": best["hits"], "candidates": scored[:3],
+                "vetoed": vetoed[:3], "widened_subject": field or "general", "market": market,
+                "basis": "best match %s scored %.2f, under the %.1f threshold"
+                         % (best["slug"], best["score"], threshold)}
+    return {"route_to": best["slug"], "confidence": "seed_terms", "score": best["score"],
+            "matched_terms": best["hits"], "url": best["url"], "kind": best["kind"],
+            "candidates": scored[:3], "vetoed": vetoed[:3],
+            "basis": "matched match_terms from the sites line index; those terms are seeds written "
+                     "from each property's subject, not a demonstrated keyword set",
+            "rule_source": (meta or {}).get("generated")}
+
 # ==================== sources.py ====================
 import re
+import urllib.parse
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -592,6 +681,48 @@ def google_news(log, hl, gl, ceid, label):
         if c:
             out.append(c)
     log.ok(sid, "Google News edition %s" % label, url, len(out), 0, status)
+    return out
+
+
+def property_news(log, prop):
+    """Search Google News for one property's own subject, so each site gets a topic list of its own."""
+    terms = [t for t in (prop.get("match_terms") or []) if t][:3]
+    slug = prop.get("slug")
+    if not terms or not slug:
+        return []
+    lang = (prop.get("lang_code") or prop.get("language") or "en").lower()[:2]
+    if lang == "ar":
+        hl, gl, ceid = "ar", "EG", "EG:ar"
+    else:
+        hl, gl, ceid = "en-US", "US", "US:en"
+    query = " OR ".join('"%s"' % t for t in terms)
+    sid = "pnews_%s" % slug
+    url = "https://news.google.com/rss/search?q=%s&hl=%s&gl=%s&ceid=%s" % (
+        urllib.parse.quote(query), hl, gl, ceid)
+    status, text, err = fetch_text(url)
+    if err:
+        log.fail(sid, "Property news: %s" % slug, url, err, status)
+        return []
+    try:
+        root = ET.fromstring(text.encode("utf-8"))
+    except Exception as e:  # noqa: BLE001
+        log.fail(sid, "Property news: %s" % slug, url, "xml parse: %s" % e, status)
+        return []
+    out = []
+    for rank, item in enumerate(root.iter("item"), 1):
+        raw = strip_tags(item.findtext("title") or "")
+        outlet = ""
+        if " - " in raw:
+            raw, outlet = raw.rsplit(" - ", 1)
+        c = _cand(raw, lang=hl, geo=gl, source=sid, endpoint=url,
+                  signal={"kind": "property_news", "property": slug,
+                          "subject": prop.get("subject"), "rank": rank, "outlet": outlet,
+                          "pub_date": item.findtext("pubDate"),
+                          "link": (item.findtext("link") or "").strip()})
+        if c:
+            out.append(c)
+    log.ok(sid, "Property news: %s (%s)" % (slug, prop.get("subject") or ""), url,
+           len(out), 0, status)
     return out
 
 
@@ -796,6 +927,8 @@ def discover(log, workers=10):
             jobs.append(ex.submit(google_trends, log, g))
         for hl, gl, ceid, label in GNEWS_EDITIONS:
             jobs.append(ex.submit(google_news, log, hl, gl, ceid, label))
+        for prop in (load_property_list() or []):
+            jobs.append(ex.submit(property_news, log, prop))
         for c, k in APPLE:
             jobs.append(ex.submit(apple_charts, log, c, k))
         for lang, proj in WIKI_TOPS:
@@ -1201,27 +1334,20 @@ def load_property_list():
         return None
 
 
-def fit_for(field):
-    props = load_property_list()
-    if not props:
-        cand = next((k for k, p in PROPERTIES.items() if field in p["fields"]), None)
-        return {"score": None, "property": cand, "properties": [cand] if cand else [],
-                "route_to": cand or "needs a new property", "confidence": "unconfirmed",
-                "needs_new_site": cand is None,
-                "basis": "property coverage list not supplied by the sites line yet, so fit is left "
-                         "unscored; the candidate comes from the estate's own repo names and is unconfirmed"}
-    hits = []
-    for name, meta in props.items():
-        subjects = meta.get("subjects") or meta.get("fields") or []
-        if field in subjects:
-            hits.append(name)
-    if hits:
-        return {"score": 100.0, "property": hits[0], "properties": hits, "route_to": hits[0],
-                "confidence": "confirmed", "needs_new_site": False,
-                "basis": "confirmed property coverage list: " + ", ".join(hits)}
-    return {"score": 30.0, "property": None, "properties": [], "route_to": "needs a new property",
-            "confidence": "confirmed", "needs_new_site": True,
-            "basis": "no property in the confirmed list covers %s" % field}
+def fit_for(title, title_ar=None, field=None, market=None):
+    r = route(title, title_ar, field, market)
+    matched = r.get("confidence") == "seed_terms"
+    score = None
+    if matched and r.get("score") is not None:
+        score = min(100.0, 40.0 + 15.0 * r["score"])
+    return {"score": score,
+            "property": r["route_to"] if matched else None,
+            "properties": [c.get("slug") for c in (r.get("candidates") or [])],
+            "route_to": r["route_to"], "confidence": r.get("confidence"),
+            "needs_new_site": not matched,
+            "matched_terms": r.get("matched_terms"), "vetoed": r.get("vetoed"),
+            "widened_subject": r.get("widened_subject"), "market": r.get("market"),
+            "basis": r.get("basis")}
 
 
 def fit_for_legacy(field):
@@ -1458,7 +1584,8 @@ def build(item, wiki, news, hist):
             ctx.extend(((news.get(lang) or {}).get("headlines") or [])[:3])
     cls = classify(item["title"], " ".join(ctx[:6]))
     field = cls["field"]
-    fit = fit_for(field)
+    fit = fit_for(item["title"], item.get("title_ar"), field,
+                  (sorted(item["geos"])[0] if item.get("geos") else None))
     comps = {
         "reach": component_reach(item, wiki, news),
         "velocity": component_velocity(item, wiki, news),
@@ -1658,8 +1785,8 @@ function render(){
     const mini=order.map(k=>{const v=c[k]&&c[k].score;return '<i title="'+k+' '+(v==null?'n/a':v)+'"><b style="width:'+bar(v)+'%"></b></i>';}).join('');
     const sent=it.sentiment||{};
     const tags=[];
-    if(it.needs_new_site) tags.push('<span class="tag new">new site: '+esc(it.fit.new_site||it.field)+'</span>');
-    else if(it.suggested_property) tags.push('<span class="tag own">fits '+esc(it.suggested_property)+'</span>');
+    if(it.route_to==='needs a new property') tags.push('<span class="tag new">needs a new property</span>');
+    else if(it.route_to) tags.push('<span class="tag own">route: '+esc(it.route_to)+(it.route_confidence==='seed_terms'?' (seed terms)':'')+'</span>');
     (it.geographies||[]).slice(0,6).forEach(g=>tags.push('<span class="tag">'+g+'</span>'));
     (it.languages||[]).slice(0,4).forEach(l=>tags.push('<span class="tag">'+l+'</span>'));
     tags.push('<span class="tag">'+esc(it.pattern||'')+'</span>');
@@ -1706,6 +1833,12 @@ fetch('./data/latest.json').then(r=>r.json()).then(d=>{
   document.getElementById('health').innerHTML=src;
   const dir=(d.direction||[]).map(x=>'<tr><td>'+esc(x.title)+'</td><td>'+esc(x.field)+'</td><td class="num">'+x.sustained+'</td><td>'+esc(x.pattern)+'</td><td class="num">'+x.score+'</td></tr>').join('');
   document.getElementById('dir').innerHTML=dir;
+  var prow=(d.properties&&d.properties.rows)||[];
+  document.getElementById('sites').innerHTML='<tr><th>property</th><th>subject</th><th>routed</th><th>top topics this run</th></tr>'+
+    prow.filter(r=>r.topic_count>0).concat(prow.filter(r=>!r.topic_count)).map(r=>
+      '<tr><td>'+esc(r.slug)+'</td><td>'+esc(r.subject||'')+'</td><td>'+r.topic_count+'</td><td>'+
+      (r.topics.length?r.topics.slice(0,3).map(t=>esc(t.title)+' ('+Math.round(t.score)+')').join(' &middot; '):'nothing in this run')+
+      '</td></tr>').join('');
   render();
 }).catch(e=>{S.innerHTML='<p class="note">Could not load data/latest.json: '+esc(String(e))+'</p>';});
 """
@@ -1724,6 +1857,7 @@ JSON feed: <a href="./data/latest.json">data/latest.json</a> &middot; <span id="
 <label class="tg"><input type="checkbox" id="onlyNew"> needs a new site</label></div>
 <div id="stage"></div>
 <h3>Direction, sustained vs spike</h3><table id="dir"><tr><th>topic</th><th>field</th><th>sustained</th><th>pattern</th><th>score</th></tr></table>
+<h3>Sites and the topics routed to them</h3><table id="sites"></table>
 <h3>Source health</h3><div class="health" id="health"></div>
 <p class="note">Weights: __WEIGHTS__. __FORMULA__</p>
 </main>
@@ -1782,6 +1916,31 @@ def pre_rank(items):
     return sorted(items, key=key, reverse=True)
 
 
+def property_rows(built):
+    """One row per property in the sites index, with the topics the engine routes to it."""
+    rows = []
+    for prop in (load_property_list() or []):
+        slug = prop.get("slug")
+        routed = [b for b in built if b.get("route_to") == slug]
+        routed.sort(key=lambda b: -b["score"])
+        rows.append({"slug": slug, "name": prop.get("name"), "url": prop.get("url"),
+                     "subject": prop.get("subject"), "language": prop.get("language"),
+                     "market": prop.get("market"),
+                     "topics": [{"title": b["title"], "title_ar": b.get("title_ar"),
+                                 "field": b["field"], "score": b["score"], "rank": b["rank"],
+                                 "sustained": b["components"]["sustained"]["score"],
+                                 "route_confidence": b.get("route_confidence"),
+                                 "matched_terms": (b.get("fit") or {}).get("matched_terms"),
+                                 "angle": b.get("unused_angle")}
+                                for b in routed[:6]],
+                     "topic_count": len(routed)})
+    return {"note": "Topics the engine routes to each property in the sites index. Fit here comes "
+                    "from the property's own seed terms (route_confidence seed_terms), not from a "
+                    "demonstrated match on a published page. Empty topics means nothing in this run "
+                    "matched that property's subject.",
+            "rows": rows}
+
+
 def main():
     t_start = time.time()
     log = Log()
@@ -1793,6 +1952,25 @@ def main():
     items = merge(cands)
     ranked = pre_rank(items)
     measure_set = ranked[:90]
+    # A property's own candidates get measured even when general trending is quiet on its subject,
+    # so every site's dynamic strip can show a topic list instead of only run numbers.
+    seen_titles = {it["title"] for it in measure_set}
+    per_prop = {}
+    extra_budget = 45
+    for it in ranked:
+        if extra_budget <= 0:
+            break
+        if it["title"] in seen_titles:
+            continue
+        props = {d.get("signal", {}).get("property") for d in it.get("discovery", [])}
+        props.discard(None)
+        for pslug in sorted(props):
+            if per_prop.get(pslug, 0) < 3:
+                per_prop[pslug] = per_prop.get(pslug, 0) + 1
+                extra_budget -= 1
+                measure_set.append(it)
+                seen_titles.add(it["title"])
+                break
     wiki_map = enrich(log, measure_set)
 
     # First-pass score without news, to decide who deserves the expensive news pass.
@@ -1941,6 +2119,7 @@ def main():
         "field_signals": field_signals,
         "gdelt": gdelt_reads,
         "items": built[:60],
+        "properties": property_rows(built),
         "watchlist": watch[:25],
         "alerts": alerts,
         "estate": estate,
