@@ -19,6 +19,14 @@ STOP = set("ذكاء اصطناعي الاصطناعي الذكاء أداة ج�
            "with from this that have will after about their they been into over than more your what when".split())
 
 
+# Sub-niche decisions made by the operator. The engine proposes the field and the evidence; the
+# name of the site and what it covers are his. Source: his message relayed 2026-12-08 12:09 Cairo.
+DECIDED = {"ai": {"name_hint": "الذكاء الاصطناعي والصحة (AI and health explainers)",
+                  "decided_by": "operator, relayed by main 2026-12-08 12:09 Cairo",
+                  "scope_words": ["طب", "الطب", "قلب", "القلبية", "تشخيص", "تشخص", "أمراض", "الأمراض", "سرطان", "صحة", "الصحة",
+                                  "طبيب", "الأطباء", "مرض", "diagnos", "health", "heart", "cancer", "medical", "disease"]}}
+
+
 def _tokens(t):
     t = unicodedata.normalize("NFKD", str(t or "").lower())
     t = "".join(c for c in t if not unicodedata.combining(c))
@@ -43,14 +51,21 @@ def find(payload, cluster):
                 freq[w] = freq.get(w, 0) + 1
         terms = [w for w, n in sorted(freq.items(), key=lambda x: -x[1]) if n >= 2][:4]
         blogs = sorted({r.get("target_blog") for r in rows if r.get("target_blog")})
+        dec = DECIDED.get(f)
+        items = [{"title": g[0].get("title"), "score": g[0].get("score"), "cluster_size": len(g)} for g in groups[:8]]
+        if dec:
+            for it in items:
+                t = str(it["title"]).lower()
+                it["in_decided_subniche"] = any(w in t for w in dec["scope_words"])
         proposals.append({
             "condition": "overflow", "field": f, "language": "ar",
-            "name_hint": "%s (Arabic), second site" % f,
+            "name_hint": dec["name_hint"] if dec else "%s (Arabic), second site" % f,
+            "name_decided_by": dec["decided_by"] if dec else None,
             "niche_reason": "%d distinct stories in %s scored %.1f or more and %s is at its cap of %s per run, so they have no room"
                             % (len(groups), f, MIN_SCORE, ", ".join(blogs) or "their blog", cap),
             "shared_terms": terms,
             "best_score": max(g[0].get("score") or 0 for g in groups),
-            "items": [{"title": g[0].get("title"), "score": g[0].get("score"), "cluster_size": len(g)} for g in groups[:8]],
+            "items": items,
             "status": "PROPOSAL for the operator; the engine creates no site"})
     nohome = [i for i in (payload.get("items") or []) if not i.get("niche") and (i.get("score") or 0) >= MIN_SCORE]
     for i in nohome[:5]:
