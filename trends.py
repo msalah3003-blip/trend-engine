@@ -2697,8 +2697,16 @@ def property_rows(built):
                      "topics": [{"title": b["title"], "title_ar": b.get("title_ar"),
                                  "field": b["field"], "score": b["score"], "rank": b["rank"],
                                  "sustained": b["components"]["sustained"]["score"],
+                                 "route_to": b.get("route_to"),
                                  "route_confidence": b.get("route_confidence"),
+                                 "niche_reason": b.get("niche_reason"),
                                  "matched_terms": (b.get("fit") or {}).get("matched_terms"),
+                                 # The Arabic fit line is written from these, so a routed topic can
+                                 # never be printed as "no match in the index".
+                                 "fit_hits": {"seed_hits": (b.get("fit") or {}).get("seed_hits") or [],
+                                              "lexicon_hits": (b.get("fit") or {}).get("lexicon_hits") or [],
+                                              "subject_hits": (b.get("fit") or {}).get("subject_hits") or [],
+                                              "field_hit": bool((b.get("fit") or {}).get("field_hit"))},
                                  "angle": b.get("unused_angle")}
                                 for b in routed[:6]],
                      "topic_count": len(routed)})
@@ -2707,6 +2715,62 @@ def property_rows(built):
                     "demonstrated match on a published page. Empty topics means nothing in this run "
                     "matched that property's subject.",
             "rows": rows}
+
+
+def _handoff_row(b):
+    """One row of the publishing handoff, shaped the same wherever it came from."""
+    return {"title": b["title"], "field": b["field"], "score": b["score"],
+            "target_blog": b.get("target_blog"), "niche_reason": b.get("niche_reason"),
+            "property": b["suggested_property"], "route_to": b.get("route_to"),
+            "route_confidence": b.get("route_confidence"), "angle": b["unused_angle"],
+            "sentiment": b["sentiment"]["label"], "rank": b["rank"]}
+
+
+def _published_counts(ledger):
+    counts = {}
+    for t in (ledger or {}).get("taken") or []:
+        blog = t.get("blog")
+        if blog:
+            counts[blog] = counts.get(blog, 0) + 1
+    return counts
+
+
+def _publishing_line(built, ledger, index_path="data/properties.json"):
+    """The publishing handoff: the shared top of the list, plus a property still building its first
+    posts.
+
+    A property with no published posts has never been allowed to reach the shared floor, so the
+    shared floor cannot be evidence about it. A row in the index may set "floor" (the score its own
+    topics must reach to go to the line) and "floor_until_posts" (how many published posts end the
+    exception). The count comes from the published ledger, so the exception ends by itself and the
+    shared rule takes over without anyone remembering to switch it back. Every row that comes in this
+    way carries floor and floor_basis, so a reader can see why it is on the line.
+    """
+    line = [_handoff_row(b) for b in built[:20]
+            if (b.get("target_blog") or b["suggested_property"]) and not b.get("taken")]
+    have = {r["title"] for r in line}
+    counts = _published_counts(ledger)
+    rows, _ = load_index(index_path)
+    for row in rows or []:
+        floor = row.get("floor")
+        slug = row.get("slug")
+        until = row.get("floor_until_posts") or 0
+        if floor is None or not slug or counts.get(slug, 0) >= until:
+            continue
+        for b in built:
+            if b["title"] in have or b.get("taken"):
+                continue
+            if (b.get("route_to") or b.get("target_blog")) != slug:
+                continue
+            if (b.get("score") or 0) < floor:
+                continue
+            r = _handoff_row(b)
+            r["floor"] = floor
+            r["floor_basis"] = ("%s has %d of %d published posts, so its own floor is %s instead of "
+                                "the shared top-20 line" % (slug, counts.get(slug, 0), until, floor))
+            line.append(r)
+            have.add(b["title"])
+    return line
 
 
 def main():
@@ -2958,16 +3022,7 @@ def main():
         "changes": {"new_entries": new_entries[:25], "movers": movers[:15],
                     "new_source_failures": len(new_failures), "previous_run": prev.get("generated_at")},
         "handoff": {
-            "publishing_line": [{"title": b["title"], "field": b["field"], "score": b["score"],
-                                 "target_blog": b.get("target_blog"),
-                                 "niche_reason": b.get("niche_reason"),
-                                 "property": b["suggested_property"], "route_to": b.get("route_to"),
-                                 "route_confidence": b.get("route_confidence"),
-                                 "angle": b["unused_angle"],
-                                 "sentiment": b["sentiment"]["label"], "rank": b["rank"]}
-                                for b in built[:20]
-                                if (b.get("target_blog") or b["suggested_property"])
-                                and not b.get("taken")],
+            "publishing_line": _publishing_line(built, published_ledger),
             "needs_new_property": [{"title": b["title"], "field": b["field"], "score": b["score"],
                                     "route_to": b.get("route_to"), "angle": b["unused_angle"],
                                     "rank": b["rank"]}
