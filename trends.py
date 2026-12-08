@@ -2147,6 +2147,9 @@ h1{margin:0;font-size:22px;letter-spacing:-.3px}h1 span{color:var(--dim);font-we
 .lead{color:var(--txt);font-size:13.5px;margin-top:12px;line-height:1.5}
 .lead b{color:var(--dim);font-weight:500;letter-spacing:.04em;font-size:11.5px;text-transform:uppercase;margin-right:8px}
 .lead span{color:var(--dim)}
+.lead .li{display:inline-flex;gap:7px;align-items:baseline;margin-right:14px;unicode-bidi:isolate}
+.lead .rk{color:var(--dim);font-variant-numeric:tabular-nums}
+.lead em{font-style:normal;color:var(--acc);font-variant-numeric:tabular-nums}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12.5px;color:var(--dim)}
 .chip b{color:var(--txt);font-weight:600}
@@ -2249,9 +2252,14 @@ fetch('./data/latest.json').then(r=>r.json()).then(d=>{
     leadEl.innerHTML = lead ? '<b>leading</b>' + lead.split(' | ').map(function(x){
       var i = x.lastIndexOf(' (');
       var head = i > 0 ? x.slice(0, i) : x;
-      var sc = i > 0 ? x.slice(i + 1) : '';
-      return '<span>' + esc(head) + (sc ? ' <em style="font-style:normal;color:var(--acc)">' + esc(sc) + '</em>' : '') + '</span>';
-    }).join('<span> &middot; </span>') : '';
+      var sc = i > 0 ? x.slice(i + 2, x.length - 1) : '';
+      var m = head.match(/^(\\d+)\\.\\s*(.*)$/);
+      var rk = m ? m[1] : '';
+      var ttl = m ? m[2] : head;
+      return '<span class="li">' + (rk ? '<span class="rk">' + rk + '</span>' : '') +
+             '<span dir="auto">' + esc(ttl) + '</span>' +
+             (sc ? '<em>' + esc(sc) + '</em>' : '') + '</span>';
+    }).join('') : '';
   }
   document.getElementById('stats').innerHTML =
     '<span class="chip">topics <b>'+d.run.topics_measured+'</b></span>'+
