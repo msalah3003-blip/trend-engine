@@ -54,9 +54,9 @@ code{background:#0b0f14;padding:1px 5px;border-radius:4px;font-size:12px;color:#
 footer{color:var(--dim);font-size:12px;padding:20px;border-top:1px solid var(--line);margin-top:20px}
 </style></head><body>
 <header><h1>Trend Engine <span dir="rtl">محرك التريندات</span></h1>
-<div class="sub">Generated <b id="gen">2026-12-08T02:45:49Z</b> UTC &middot; every number below carries the endpoint it came from &middot;
+<div class="sub">Generated <b id="gen">2026-12-08T02:54:48Z</b> UTC &middot; every number below carries the endpoint it came from &middot;
 JSON feed: <a href="./data/latest.json">data/latest.json</a> &middot; <span id="count"></span></div>
-<div class="chips" id="stats"><span class="chip">topics <b>22</b></span><span class="chip">sources ok <b>145</b></span><span class="chip bad">failed <b>4</b></span></div></header>
+<div class="chips" id="stats"><span class="chip">topics <b>22</b></span><span class="chip">sources ok <b>144</b></span><span class="chip bad">failed <b>3</b></span></div></header>
 <main>
 <div class="fields" id="fields"></div>
 <div class="bar"><input type="search" id="q" placeholder="search a topic"><select id="geo"></select>
@@ -133,7 +133,11 @@ fetch('./data/latest.json').then(r=>r.json()).then(d=>{
     '<span class="chip">geographies <b>'+d.coverage.geographies.length+'</b></span>'+
     '<span class="chip">languages <b>'+d.coverage.languages.length+'</b></span>'+
     '<span class="chip">fields <b>'+Object.keys(d.coverage.fields).length+'</b></span>'+
-    '<span class="chip">run <b>'+d.run.duration_seconds+'s</b></span>';
+    '<span class="chip">run <b>'+d.run.duration_seconds+'s</b></span>'+
+    (function(){var n=d.niches||{};if(n.share_pool==null)return '';
+      return '<span class="chip">estate fit <b>'+n.share_pool+'%</b> of '+((n.pool||{}).candidates||0)+' candidates</span>'+
+             '<span class="chip">measured fit <b>'+n.share+'%</b> of '+n.topics+'</span>'+
+             (n.pool&&n.pool.excluded?'<span class="chip bad">excluded <b>'+n.pool.excluded+'</b></span>':'');})();
   const geos=d.coverage.geographies;
   document.getElementById('geo').innerHTML='<option value="">all geographies</option>'+geos.map(g=>'<option>'+g+'</option>').join('');
   document.getElementById('fields').innerHTML=Object.entries(d.coverage.fields).sort((a,b)=>b[1]-a[1]).map(([f,n])=>'<span class="f" data-f="'+f+'">'+f+' '+n+'</span>').join('');
