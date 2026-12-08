@@ -1088,6 +1088,14 @@
     "velocity": null,
     "volume": null,
     "rank": 2
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 46.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 2
    }
   ]
  },
@@ -1240,6 +1248,14 @@
     "velocity": null,
     "volume": null,
     "rank": 3
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 43.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 5
    }
   ]
  },
@@ -1322,6 +1338,14 @@
     "velocity": null,
     "volume": null,
     "rank": 12
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 41.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
    }
   ]
  },
@@ -1396,6 +1420,14 @@
     "velocity": null,
     "volume": null,
     "rank": 13
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 42.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 6
    }
   ]
  },
@@ -1442,6 +1474,14 @@
     "velocity": null,
     "volume": null,
     "rank": 9
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 42.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 7
    }
   ]
  },
@@ -1812,6 +1852,14 @@
     "velocity": 86.2,
     "volume": null,
     "rank": 20
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 40.7,
+    "velocity": 99.6,
+    "volume": null,
+    "rank": 14
    }
   ]
  },
@@ -2048,6 +2096,14 @@
     "velocity": null,
     "volume": null,
     "rank": 32
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 33.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 35
    }
   ]
  },
@@ -2302,6 +2358,14 @@
     "velocity": null,
     "volume": null,
     "rank": 20
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 37.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 22
    }
   ]
  },
@@ -2640,6 +2704,14 @@
     "velocity": null,
     "volume": null,
     "rank": 6
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 42.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 8
    }
   ]
  },
@@ -2670,6 +2742,14 @@
     "velocity": null,
     "volume": null,
     "rank": 10
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 41.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 9
    }
   ]
  },
@@ -2839,7 +2919,7 @@
  },
  "رئيس الوزراء يكتب ل أخبار اليوم تاريخ عريق من الوطنية في تدوين مسيرة الوطن وتشكيل الوعي الجمعي للمصريين": {
   "title": "رئيس الوزراء يكتب لـ\"أخبار اليوم\" : تاريخ عريق من الوطنية في تدوين مسيرة الوطن وتشكيل الوعي الجمعي للمصريين",
-  "field": "history",
+  "field": "politics",
   "points": [
    {
     "date": "2026-12-08",
@@ -2856,6 +2936,14 @@
     "velocity": null,
     "volume": null,
     "rank": 23
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 35.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 32
    }
   ]
  },
@@ -3033,6 +3121,14 @@
     "date": "2026-12-08",
     "ts": "2026-12-08T02:54:45Z",
     "score": 38.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 23
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 37.0,
     "velocity": null,
     "volume": null,
     "rank": 23
@@ -3264,6 +3360,14 @@
     "velocity": 51.4,
     "volume": 39.7,
     "rank": 30
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 35.1,
+    "velocity": 51.4,
+    "volume": 39.7,
+    "rank": 33
    }
   ]
  },
@@ -3298,6 +3402,14 @@
     "ts": "2026-12-08T03:16:51Z",
     "score": 51.1,
     "velocity": 97.1,
+    "volume": null,
+    "rank": 1
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 49.8,
+    "velocity": 96.2,
     "volume": null,
     "rank": 1
    }
@@ -3422,6 +3534,14 @@
     "velocity": null,
     "volume": null,
     "rank": 36
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 31.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 36
    }
   ]
  },
@@ -3464,6 +3584,56 @@
     "velocity": null,
     "volume": null,
     "rank": 34
+   },
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 33.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 34
+   }
+  ]
+ },
+ "fbi يحذر من artex أداة ذكاء اصطناعي تقود هجمات إلكترونية حول العالم أراجيك": {
+  "title": "FBI يحذّر من ARTEX: أداة ذكاء اصطناعي تقود هجمات إلكترونية حول العالم - أراجيك",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 45.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 3
+   }
+  ]
+ },
+ "مايكروسوفت تطور أداة ذكاء اصطناعي قادرة على تشخيص الأمراض وتكشف مدى دقتها": {
+  "title": "«مايكروسوفت» تطور أداة ذكاء اصطناعي قادرة على تشخيص الأمراض وتكشف مدى دقتها",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 45.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 4
+   }
+  ]
+ },
+ "أستاذ علوم سياسية قيود من الكونجرس تدفع واشنطن إلى تقليص التصعيد ضد إيران": {
+  "title": "أستاذ علوم سياسية: قيود من الكونجرس تدفع واشنطن إلى تقليص التصعيد ضد إيران",
+  "field": "religion",
+  "points": [
+   {
+    "date": "2026-12-08",
+    "ts": "2026-12-08T03:28:14Z",
+    "score": 39.0,
+    "velocity": 44.2,
+    "volume": null,
+    "rank": 19
    }
   ]
  }
