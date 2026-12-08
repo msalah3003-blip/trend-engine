@@ -150,6 +150,22 @@ def _plus_hours(stamp, hours):
     return (d + timedelta(hours=hours)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _property_languages():
+    """slug -> the property's language, the axis the no-repeat rule works on."""
+    try:
+        with open(os.path.join(DATA, "properties.json")) as f:
+            props = json.load(f)
+    except Exception:  # noqa: BLE001
+        return {}
+    rows = props if isinstance(props, list) else (props.get("properties") or props.get("rows") or [])
+    out = {}
+    for r in (rows if isinstance(rows, list) else []):
+        slug, lang = r.get("slug"), (r.get("language") or "")
+        if slug and lang:
+            out[slug] = consume.lang_code(lang.split("·")[-1])
+    return out
+
+
 def open_slot(payload, ledger_path=os.path.join(DATA, "published.json")):
     """One slot per pass: the highest-scoring topic nobody has published inside the window.
 
@@ -171,7 +187,8 @@ def open_slot(payload, ledger_path=os.path.join(DATA, "published.json")):
             r["story_id"] = slug_by_title.get(r.get("title")) or r.get("slug")
     cands = sorted(line, key=lambda r: -(r.get("score") or 0))
     considered = len(cands)
-    eligible, skipped_now = [], []
+    prop_lang = _property_languages()
+    eligible, skipped_now, second_angle = [], [], []
     for r in cands:
         sid = r.get("story_id") or r.get("slug")
         blk = consume.ledger_block(ledger, r.get("title"), sid)
@@ -182,12 +199,34 @@ def open_slot(payload, ledger_path=os.path.join(DATA, "published.json")):
                                                ("story_id", "url", "blog", "published", "age_days", "source")},
                                 "reason": "already in the ledger inside the %d-day window" % consume.WINDOW_DAYS})
             continue
+        lang = prop_lang.get(r.get("route_to") or r.get("target_blog")) or consume.lang_of(r)
+        r["lang"] = lang
+        cross = consume.ledger_story_block(ledger, r.get("title"), r.get("title_ar"), lang)
+        if cross:
+            angle, was = r.get("angle"), cross.get("angle")
+            earns = bool(angle and was and angle != was and (cross.get("age_days") or 0) >= 1)
+            if earns:
+                second_angle.append({"at": payload.get("generated_at"), "topic": r.get("title"),
+                                     "story_id": sid, "lang": lang, "angle": angle,
+                                     "after": {"blog": cross.get("blog"), "angle": was,
+                                               "age_days": cross.get("age_days")},
+                                     "reason": "second angle on the same story, a day or more later"})
+            else:
+                skipped_now.append({"at": payload.get("generated_at"), "topic": r.get("title"),
+                                    "score": r.get("score"), "story_id": sid, "lang": lang,
+                                    "blocked_by": {k: cross.get(k) for k in
+                                                   ("story_id", "url", "blog", "published", "age_days",
+                                                    "source", "matched_words")},
+                                    "reason": "same story already published in %s on %s"
+                                              % (lang, cross.get("blog"))})
+                continue
         eligible.append(r)
     prod = payload.setdefault("production", {})
     prod["slot_rule"] = ("one slot per pass: the highest-scoring topic that is neither taken nor skipped "
                          "inside the %d-day window; nothing is handed over when none qualifies" % consume.WINDOW_DAYS)
     prod["slot_window_hours"] = SLOT_HOURS
     prod["slot_skipped"] = skipped_now
+    prod["second_angle"] = second_angle
     if not eligible:
         prod["slot"] = None
         prod["slot_note"] = "no topic qualified this pass; nothing handed to production"
@@ -207,7 +246,8 @@ def open_slot(payload, ledger_path=os.path.join(DATA, "published.json")):
             "score": pick.get("score"), "route_to": pick.get("route_to"),
             "blog": pick.get("target_blog"), "story_id": pick.get("story_id") or pick.get("slug"),
             "beat": ({"topic": beat.get("title"), "score": beat.get("score")} if beat else None),
-            "considered": considered}
+            "considered": considered, "lang": pick.get("lang"), "angle": pick.get("angle"),
+            "story_words": consume.story_words(pick.get("title"), pick.get("title_ar"))}
     prod["slot"] = slot
     bs = [b for b in (prod.get("briefs") or []) if b.get("topic") == pick.get("title")]
     prod["briefs_considered"] = considered
