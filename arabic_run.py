@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import arabic
+import briefs
 import consume
 import trends
 
@@ -67,6 +68,25 @@ def enrich(payload):
     return payload
 
 
+def _utc(text):
+    """Parse an ISO time with or without an offset into UTC, or None."""
+    from datetime import datetime, timezone
+    try:
+        t = datetime.fromisoformat(str(text).replace("Z", "+00:00"))
+    except Exception:  # noqa: BLE001
+        return None
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=timezone.utc)
+    return t.astimezone(timezone.utc)
+
+
+def _after(published, first_seen):
+    """True when the post's UTC time is later than the topic's first_seen. A string compare on the
+    date part was wrong: a post at 23:54 -08:00 is 07:54Z the next day."""
+    a, b = _utc(published), _utc(first_seen)
+    return bool(a and b and a > b)
+
+
 def stamp_first_seen(payload, topics_path=os.path.join(DATA, "topics.json")):
     """When did this topic first enter our own list? The feed states the timing itself.
 
@@ -102,7 +122,7 @@ def stamp_first_seen(payload, topics_path=os.path.join(DATA, "topics.json")):
         h = index.get(norm(m.get("topic") or "")) or {}
         first = h.get("first_seen")
         m["topic_first_seen"] = first
-        m["after_first_seen"] = bool(first and m.get("published") and m["published"] >= first[:10])
+        m["after_first_seen"] = _after(m.get("published"), first)
         if not first:
             m["first_seen_note"] = "topic predates the recorded history; the feed will not guess a date"
     if added:
@@ -144,6 +164,10 @@ def main():
         return rc
     payload = enrich(json.load(open(path)))
     payload = stamp_first_seen(payload)
+    try:
+        payload = briefs.build(payload, os.path.join(DATA, "channels.json"))
+    except Exception as exc:  # noqa: BLE001
+        payload.setdefault("failures", []).append({"source": "production_briefs", "error": str(exc)})
     body = json.dumps(payload, ensure_ascii=False, indent=1)
     for p in (path,
               os.path.join(DATA, "history", str(payload.get("generated_at", ""))[:10] + ".json"),
