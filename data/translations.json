@@ -1,0 +1,37 @@
+{
+ "NASA : les premières images du cosmos capturées par le nouveau télescope Roman": {
+  "ar": "ناسا: الصور الأولى للكون التي التقطها التلسكوب الروماني الجديد",
+  "src_lang": "fr",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-08T10:43:46Z"
+ },
+ "La NASA revela las primeras imágenes inéditas del universo captadas por el telescopio Nancy Grace Roman": {
+  "ar": "تكشف وكالة ناسا عن أول صور غير مسبوقة للكون التقطها تلسكوب نانسي غريس رومان",
+  "src_lang": "es",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-08T10:43:46Z"
+ },
+ "Bharat Biotech, Biofabri to start late-stage TB vaccine trial in India, eye 2031 launch": {
+  "ar": "شركة بهارات بيوتك وشركة بيوفابري تبدآن تجربة لقاح السل في مرحلة متأخرة في الهند، وتستهدفان إطلاقه في عام 2031",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-08T10:43:46Z"
+ },
+ "NASA’s Roman Captures Oddball Stars Blinking in Large Magellanic Cloud": {
+  "ar": "التقط تلسكوب رومان التابع لناسا صورًا لنجوم غريبة تومض في سحابة ماجلان الكبيرة",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-08T10:43:46Z"
+ },
+ "artificial intelligence": {
+  "ar": "الذكاء الاصطناعي",
+  "src_lang": "autodetect",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-08T10:43:46Z"
+ }
+}

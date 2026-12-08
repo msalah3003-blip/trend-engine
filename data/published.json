@@ -1,7 +1,29 @@
 {
- "updated_at": "2026-12-08T09:17:30Z",
- "count": 5,
+ "updated_at": "2026-12-08T10:41:57Z",
+ "count": 6,
  "taken": [
+  {
+   "topic": "\"آبل\" تدرس إطلاق متجر لوكلاء الذكاء الاصطناعي الجديد",
+   "score": 43.1,
+   "blog": "mostaqbal-alalam",
+   "post": "بعد عمر السيارة الكهربائية: ماذا يحدث لبطاريتها؟",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_685.html",
+   "published": "2026-12-03T02:32:38.156-08:00",
+   "matched_on": [
+    "تدرس",
+    "متجر"
+   ],
+   "coverage": 0.4,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "تدرس",
+     "متجر"
+    ]
+   },
+   "topic_first_seen": null,
+   "after_first_seen": false
+  },
   {
    "topic": "بعد اختراق الـ«CIA».. تقارير تُشير بأصابع الاتهام لـ«أداة ذكاء اصطناعي صينية»",
    "score": 41.6,
