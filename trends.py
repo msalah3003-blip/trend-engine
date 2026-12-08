@@ -32,7 +32,7 @@ UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
 
 _throttle_lock = threading.Lock()
 _host_next = {}
-MIN_GAP = {"wikimedia.org": 0.35, "wikipedia.org": 0.35, "news.google.com": 0.25,
+MIN_GAP = {"wikimedia.org": 0.35, "wikipedia.org": 0.9, "news.google.com": 0.25,
            "trends.google.com": 0.15, "api.gdeltproject.org": 2.0}
 
 
@@ -160,7 +160,16 @@ def _get(url, timeout=25, retries=2, extra_headers=None):
                 pass
             last = (e.code, body)
             if e.code in (429, 500, 502, 503, 504) and attempt < retries:
-                time.sleep(1.5 * (attempt + 1))
+                # A 429 from Wikipedia states how long to wait; obeying it beats a fixed backoff,
+                # which either retries too early or waits longer than the server asked.
+                wait = 1.5 * (attempt + 1)
+                try:
+                    ra = e.headers.get("Retry-After") if e.headers else None
+                    if ra:
+                        wait = min(max(float(str(ra).strip()), 0.5), 15.0)
+                except Exception:  # noqa: BLE001
+                    pass
+                time.sleep(wait)
                 continue
             return e.code, body, "HTTP %s" % e.code
         except Exception as e:  # noqa: BLE001 - network errors are all reported the same way
@@ -2013,7 +2022,9 @@ def build(item, wiki, news, hist):
         total_w += w
         acc += w * c
         used.append(k)
-    score = round(acc / total_w, 1) if total_w else 0.0
+    # No component could be computed is not a score of zero: it is a topic the engine could not
+    # measure. A zero here would rank it last and look like a verdict.
+    score = round(acc / total_w, 1) if total_w else None
     explain = []
     for k in ("reach", "sustained", "velocity", "volume", "angle", "competition", "fit", "language"):
         c = comps[k]
@@ -2330,6 +2341,12 @@ def write_json(path, obj):
         json.dump(obj, f, ensure_ascii=False, indent=1)
 
 
+def _score_key(b):
+    """Rank by score, with an unmeasurable topic last instead of crashing the sort."""
+    v = b.get("score")
+    return -(v if v is not None else -1e9)
+
+
 def pre_rank(items):
     """Spend the expensive measurement on topics the estate could publish, then on volume."""
 
@@ -2395,7 +2412,7 @@ def niche_rows(built, capped=None, pool=None):
             # sample was pre-filtered, not that the estate suddenly fits everything.
             "share_pool": _pool_share(pool),
             "pool": pool or {},
-            "share": round(100.0 * len(fitted) / len(built), 1) if built else 0.0,
+            "share": round(100.0 * len(fitted) / len(built), 1) if built else None,
             "per_blog": sorted(per.items(), key=lambda kv: -kv[1]),
             "cap_per_blog": 8, "capped": len(capped or []),
             "capped_topics": [{"title": b["title"], "field": b["field"], "score": b["score"],
@@ -2415,7 +2432,7 @@ def property_rows(built):
     for prop in (load_property_list() or []):
         slug = prop.get("slug")
         routed = [b for b in built if b.get("route_to") == slug]
-        routed.sort(key=lambda b: -b["score"])
+        routed.sort(key=_score_key)
         rows.append({"slug": slug, "name": prop.get("name"), "url": prop.get("url"),
                      "subject": prop.get("subject"), "language": prop.get("language"),
                      "market": prop.get("market"),
@@ -2495,7 +2512,7 @@ def main():
             first.append(build(it, wiki_map.get(it["key"]), None, hist))
         except Exception as e:  # noqa: BLE001
             log.fail("score_first", "first-pass scoring", it["title"][:40], e)
-    first.sort(key=lambda x: -x["score"])
+    first.sort(key=_score_key)
     news_set = [it for it in measure_set if it["title"] in {f["title"] for f in first[:55]}]
     news_map = news_enrich(log, news_set)
 
@@ -2535,8 +2552,8 @@ def main():
             watch.append(b)
         else:
             gated.append(b)
-    gated.sort(key=lambda x: -x["score"])
-    watch.sort(key=lambda x: -x["score"])
+    gated.sort(key=_score_key)
+    watch.sort(key=_score_key)
     for rank, b in enumerate(gated, 1):
         b["rank"] = rank
     built = gated
