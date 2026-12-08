@@ -156,6 +156,13 @@ def build(payload, path):
                 payload.setdefault("failures", []).append({"source": "benchmark:" + f, "error": "%d of %d domains not ranked: %s" % (len(e["failed"]), len(e["failed"]) + len(e["sites"]), ", ".join(x["domain"] for x in e["failed"]))})
     except Exception as exc:  # noqa: BLE001
         payload.setdefault("failures", []).append({"source": "production_benchmarks", "error": str(exc)})
+    try:
+        import newsites as _ns
+        ns = _ns.find(payload, cluster)
+        payload["production"]["new_sites"] = ns
+        _ns.apply(payload, ns)
+    except Exception as exc:  # noqa: BLE001
+        payload.setdefault("failures", []).append({"source": "production_new_sites", "error": str(exc)})
     ho["production_line"] = briefs
     payload["handoff"] = ho
     return payload
