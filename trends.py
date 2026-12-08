@@ -661,6 +661,12 @@ CAIRO = ["cairo", "metro", "traffic", "transport", "bus", "tram", "القاهر�
 AMAZON = ["amazon", "delivery", "return", "refund", "order", "أمازون", "توصيل", "إرجاع", "طلب"]
 TECH = ["artificial intelligence", "ai", "robot", "solar", "battery tech", "chip", "algorithm",
         "ذكاء اصطناعي", "روبوت", "طاقة شمسية", "شريحة", "خوارزمية", "تقنية"]
+# ذكاء publishes a directory of named tools: what the free tier gives you, one worked example, the
+# date it was last checked. A launch of a named tool is its subject; a tool-shaped phrase is the
+# only thing that carries a topic there, so this list stays a list of phrases and never a bare word.
+TOOLS = ["أداة ذكاء اصطناعي", "أدوات ذكاء اصطناعي", "تطبيق ذكاء اصطناعي", "مساعد ذكاء اصطناعي",
+         "منصة ذكاء اصطناعي", "شات جي بي تي", "chatgpt", "copilot", "midjourney", "gemini",
+         "ai tool", "ai tools"]
 
 LEXICON = {
     "ulum-basita-science": SCIENCE, "simple-science-explained": SCIENCE,
@@ -670,7 +676,7 @@ LEXICON = {
     "architecture-engineer": BUILDING, "sharh-bebasata": HOWITWORKS + BUILDING,
     "hekayat-alnojoom": STARS + SCIENCE, "little-hearts-world-tv": KIDS,
     "english-bel-arabiyy": ENGLISH, "cairoontheline": CAIRO, "9amazon": AMAZON,
-    "mostaqbal-alalam": TECH,
+    "mostaqbal-alalam": TECH, "thikaa": TOOLS,
 }
 
 # Words that turn up in headlines about anything: they carry no subject by themselves, so a single
@@ -688,7 +694,12 @@ WEAK = frozenset(norm(w) for w in (
 GENERIC = {"why", "how", "does", "لماذا", "كيف", "ماذا", "هل", "news", "2026", "explained",
            "why does", "how does", "how do", "what is", "لماذا السماء", "ai"}
 
-UTILITY = {"adawatik", "mozakra", "thikaa", "awraq", "laab", "akhbar"}
+# Properties whose demand arrives as a search query rather than as a news topic, so a trend topic is
+# not evidence about them: a calculator, a lesson, a paperwork guide, a news digest, a games board.
+# ذكاء (thikaa) is no longer in this set: its subject is a named tool a reader can go and open, and
+# a tool launch is exactly the topic it publishes. It stays narrow through TOOLS and its not_for
+# line, which keeps out hacking stories, weapons, and anything still "in development".
+UTILITY = {"adawatik", "mozakra", "awraq", "laab", "akhbar"}
 
 STOP = set("""a an the of and or for to in on with from by as at is are was were be been this that
 these those it its into over under about after before more most less than then when where what which
