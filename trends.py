@@ -2778,5 +2778,14 @@ def niche_for(topic, title_ar=None, field=None, niches=None):
     return fit(topic, title_ar, field, niches)
 
 
+PROPERTIES.update({
+    "preipo": {"ar": "Pre-IPO Desk", "url": "https://msalah3003-blip.github.io/preipo/",
+               "fields": ["money", "business", "ai"], "lang": "en",
+               "identity": "private markets before and after a listing: pre-IPO access, funds, and what changes on listing day"},
+    "ashum": {"ar": "دليل الأسهم", "url": "https://msalah3003-blip.github.io/ashum/",
+              "fields": ["money"], "lang": "ar",
+              "identity": "buying shares step by step: the basics, analysing a company, costs, and keeping the account safe"},
+})
+
 if __name__ == "__main__":
     raise SystemExit(main())
