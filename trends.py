@@ -1560,21 +1560,87 @@ def gnews_search(log, query, hl, gl, ceid, label):
             "headlines": heads[:15], "endpoint": url, "fetched_at": now_iso()}
 
 
+GDELT_PAUSES = (2, 6, 15)   # seconds between attempts: a rate limit wants a pause, not a retry
+
+
+def gdelt_cache_path():
+    return os.path.join(DATA, "gdelt_cache.json")
+
+
+def gdelt_cache_read():
+    try:
+        with open(gdelt_cache_path()) as f:
+            return json.load(f)
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def gdelt_cache_write(cache):
+    try:
+        os.makedirs(DATA, exist_ok=True)
+        tmp = gdelt_cache_path() + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(cache, f, ensure_ascii=False)
+        os.replace(tmp, gdelt_cache_path())
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def gdelt(log, query, sourcelang=None):
+    """The global read on one topic, waiting out a rate limit and keeping the last good answer.
+
+    GDELT answers a burst with 429 rather than a payload, so immediate retries are just repeated
+    rejections. The attempts pause 2, 6 then 15 seconds. When all of them fail, the last good payload
+    for this query comes back marked stale with its age in hours, so a rate limit degrades the run to
+    older cross-language signal instead of silently dropping a source.
+    """
     q = query if not sourcelang else "%s sourcelang:%s" % (query, sourcelang)
     url = ("https://api.gdeltproject.org/api/v2/doc/doc?query=%s&mode=artlist&format=json"
            "&maxrecords=25&timespan=2d&sort=hybridrel" % urllib.parse.quote(q))
-    status, data, err = fetch_json(url, retries=1)
+    data, err, status, attempts = None, None, None, 0
+    for pause in (0,) + GDELT_PAUSES:
+        if pause:
+            time.sleep(pause)
+        status, data, err = fetch_json(url, retries=1)
+        attempts += 1
+        if not err:
+            break
     if err:
-        log.fail("gdelt", "GDELT article list", url, err, status)
+        hit = (gdelt_cache_read() or {}).get(q) or {}
+        kept = hit.get("payload") or {}
+        if kept:
+            age = None
+            try:
+                then = datetime.fromisoformat(hit["fetched_at"].replace("Z", "+00:00"))
+                age = round((datetime.now(timezone.utc) - then).total_seconds() / 3600.0, 1)
+            except Exception:  # noqa: BLE001
+                age = None
+            log.fail("gdelt", "GDELT article list", url,
+                     "%s after %d attempts; serving the last good payload from %s (%s h old)"
+                     % (err, attempts, hit.get("fetched_at"), age), status)
+            return dict(kept, query=q, endpoint=url, fetched_at=hit.get("fetched_at"),
+                        stale=True, age_hours=age, last_good_at=hit.get("fetched_at"),
+                        attempts=attempts, error=str(err)[:160])
+        log.fail("gdelt", "GDELT article list", url, "%s after %d attempts, nothing cached" % (err, attempts), status)
         return None
     arts = (data or {}).get("articles") or []
-    return {"query": q, "articles": len(arts),
+    out = {"query": q, "articles": len(arts),
             "domains": sorted({a.get("domain") for a in arts if a.get("domain")})[:20],
             "countries": sorted({a.get("sourcecountry") for a in arts if a.get("sourcecountry")})[:20],
             "languages": sorted({a.get("language") for a in arts if a.get("language")})[:10],
             "sample": [{"title": a.get("title"), "domain": a.get("domain"), "url": a.get("url")} for a in arts[:8]],
-            "endpoint": url, "fetched_at": now_iso()}
+            "endpoint": url, "fetched_at": now_iso(), "stale": False, "age_hours": 0.0,
+            "attempts": attempts}
+    # keep the good read so a later rate limit can serve it with its age instead of losing the source
+    cache = gdelt_cache_read()
+    cache[q] = {"fetched_at": out["fetched_at"],
+                "payload": {k: v for k, v in out.items()
+                            if k not in ("endpoint", "attempts", "stale", "age_hours")}}
+    if len(cache) > 40:
+        for k in sorted(cache, key=lambda k: cache[k].get("fetched_at") or "")[:-40]:
+            cache.pop(k, None)
+    gdelt_cache_write(cache)
+    return out
 
 
 def enrich(log, items, workers=8):
