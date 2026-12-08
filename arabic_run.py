@@ -18,6 +18,12 @@ sys.path.insert(0, HERE)
 import arabic
 import trends
 
+# The engine's consumption pass calls a module-level helper that the single-file build drops; bind
+# it before the run so the pass can check the blogs instead of failing into a zero.
+for _name in ("_norm",):
+    if not hasattr(trends, _name):
+        setattr(trends, _name, getattr(trends, "norm", None))
+
 DATA = os.path.join(HERE, "data")
 DOCS = os.path.join(HERE, "docs")
 
