@@ -122,6 +122,24 @@ def campus_guard(it):
     return it
 
 
+# The feed is published from the hub repo (msalah3003-blip.github.io/data/trends/). trend-engine keeps
+# the archive copy, which no longer moves on every run, so the payload states the published address and
+# names the archive separately: a reader must not be sent to the copy that stops updating.
+PUB_FEED = "https://msalah3003-blip.github.io/data/trends/latest.json"
+PUB_HISTORY = "https://msalah3003-blip.github.io/data/trends/history.json"
+ARCHIVE_FEED = "https://msalah3003-blip.github.io/trend-engine/data/latest.json"
+
+
+def published_address(payload):
+    e = payload.setdefault("engine", {})
+    e["feed"] = PUB_FEED
+    e["feed_history"] = PUB_HISTORY
+    e["archive_feed"] = ARCHIVE_FEED
+    e["dashboard_note"] = ("the dashboard at /trend-engine/ renders the archive copy inside trend-engine; "
+                           "the published feed is the one that moves")
+    return payload
+
+
 def enrich(payload):
     for k in ("items", "niche_first", "watchlist"):
         for it in payload.get(k) or []:
@@ -235,6 +253,9 @@ def dashboard(payload):
     new2 = (old2 + "+'<p class=\"note\" dir=\"rtl\"><b>الزاوية غير المطروحة:</b> '+esc(it.angle_ar||'')+'</p>'"
                    "+'<p class=\"note\" dir=\"rtl\"><b>لماذا يناسب:</b> '+esc(it.fit_ar||'')+'</p>'")
     html = html.replace(old2, new2)
+    html = html.replace("fetch('./data/latest.json')",
+                        "fetch('" + PUB_FEED + "',{cache:'no-store'})"
+                        ".catch(function(){return fetch('./data/latest.json')})", 1)
     return html
 
 
@@ -259,6 +280,7 @@ def main():
     except Exception as exc:  # noqa: BLE001
         payload.setdefault("failures", []).append({"source": "translation", "error": str(exc)[:120]})
     payload = enrich(payload)
+    payload = published_address(payload)
     payload = stamp_first_seen(payload)
     try:
         payload = briefs.build(payload, os.path.join(DATA, "channels.json"))
