@@ -515,6 +515,10 @@ def route(topic, title_ar=None, field=None, market=None, threshold=1.5, index_pa
                 "basis": "property index not present in the repo, so no routing was attempted",
                 "matched_terms": [], "score": None}
     q = norm(" ".join([topic or "", title_ar or ""]))
+    v = veto(topic, title_ar, field)
+    if v:
+        return {"route_to": "excluded", "confidence": "excluded", "score": None,
+                "matched_terms": [], "basis": v}
     scored, vetoed = [], []
     for order, row in enumerate(rows):
         terms = row.get("match_terms") or []
@@ -555,6 +559,53 @@ def route(topic, title_ar=None, field=None, market=None, threshold=1.5, index_pa
             "basis": "matched match_terms from the sites line index; those terms are seeds written "
                      "from each property's subject, not a demonstrated keyword set",
             "rule_source": (meta or {}).get("generated")}
+
+# ==================== exclude.py ====================
+import re
+
+
+# Clubs and competitions. Names are matched whole-word after normalisation.
+SPORT_CLUB = ("الأهلي", "الزمالك", "بيراميدز", "الإسماعيلي", "المصري البورسعيدي", "إنبي",
+              "سموحة", "طلائع الجيش", "فيوتشر", "الجونة", "حرس الحدود", "الاتحاد السكندري",
+              "ريال مدريد", "برشلونة", "ليفربول", "مانشستر", "تشيلسي", "يوفنتوس", "بايرن")
+SPORT_WORD = ("مباراة", "المباراة", "مباريات", "الدوري", "كأس", "المنتخب", "الفيفا", "فيفا",
+              "كرة القدم", "لاعب", "لاعبين", "اللاعبين", "تشكيل", "المدير الفني", "المدير الرياضي",
+              "هداف", "تعادل", "الانتقالات", "ملعب", "التحكيم", "الاهداف", "هدف في الدقيقة",
+              "ديربي", "الاهلي والزمالك")
+SPORT_EN = ("match", "matches", "fixture", "fixtures", "league", "cup", "squad", "coach",
+            "striker", "kick off", "premier league", "world cup", "transfer window", "vs",
+            "versus", "derby", "goalkeeper")
+
+# Religious institutions. An institution word plus a study or enrolment word means the story is
+# about who is enrolled where, not about anything this estate publishes.
+RELIGION = ("الازهر", "شيخ الازهر", "العلوم الشرعيه", "العلوم الشرعية", "كليه الشريعه",
+            "كلية الشريعة", "دار الافتاء", "دار الإفتاء", "الشريعه الاسلاميه", "معهد الازهر",
+            "الاوقاف", "الاوقاف المصريه", "الجامع الازهر")
+STUDY = ("يدرس", "يدرسون", "تدرس", "يدرسن", "طالب", "طلاب", "طالبه", "التحق", "التحقوا",
+         "درس", "دراسه", "دراسة", "تخرج", "جامعه", "جامعة", "كليه", "كلية", "مفتي", "مفتى")
+
+
+def _has(q, words):
+    """Whole-word or whole-phrase hit on already-normalised text."""
+    return any(w and (" " + norm(w) + " ") in q for w in words)
+
+
+def veto(topic, title_ar=None, field=None):
+    """Reason this topic belongs to no property on the estate, or None."""
+    q = " " + norm(" ".join([topic or "", title_ar or ""])) + " "
+    if not q.strip():
+        return None
+    if norm(field or "") == "sport":
+        return "excluded: sport, no property on the estate covers it"
+    if re.search(r"\b(vs|v|versus)\b", q) or _has(q, SPORT_EN):
+        return "excluded: sport fixture or club news, no property covers it"
+    if _has(q, SPORT_CLUB) and (_has(q, SPORT_WORD) or _has(q, ("المدرب", "مدرب"))):
+        return "excluded: sport club news, no property covers it"
+    if _has(q, SPORT_WORD) and _has(q, ("الدوري", "كاس", "كأس")):
+        return "excluded: sport competition news, no property covers it"
+    if _has(q, RELIGION) and _has(q, STUDY):
+        return "excluded: religious-institution enrolment or staffing notice, no property covers it"
+    return None
 
 # ==================== niches.py ====================
 import re
@@ -698,6 +749,12 @@ def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properti
     """Best blog for this topic, or a record saying nothing here fits. Never forces a fit."""
     niches = niches if niches is not None else blog_niches(index_path)
     lang = topic_lang(topic, title_ar)
+    # Two families of story route nowhere on this estate whatever words they share: sport fixtures
+    # and club news, and religious-institution enrolment notices. Excluded before scoring, so a
+    # single common word cannot carry them onto a blog that has nothing to do with them.
+    v = veto(topic, title_ar, field)
+    if v:
+        return {"niche": None, "reason": v, "language": lang, "excluded": True}
     # No blog on the estate covers sport, and a fixture's team names collide with ordinary words
     # ("heat", "lightning", "rangers"), so a fixture is never given a niche.
     if re.search(r"\b(vs|v|versus)\b", norm(topic or "")) or norm(field or "") == "sport":
@@ -2177,7 +2234,11 @@ fetch('./data/latest.json').then(r=>r.json()).then(d=>{
     '<span class="chip">geographies <b>'+d.coverage.geographies.length+'</b></span>'+
     '<span class="chip">languages <b>'+d.coverage.languages.length+'</b></span>'+
     '<span class="chip">fields <b>'+Object.keys(d.coverage.fields).length+'</b></span>'+
-    '<span class="chip">run <b>'+d.run.duration_seconds+'s</b></span>';
+    '<span class="chip">run <b>'+d.run.duration_seconds+'s</b></span>'+
+    (function(){var n=d.niches||{};if(n.share_pool==null)return '';
+      return '<span class="chip">estate fit <b>'+n.share_pool+'%</b> of '+((n.pool||{}).candidates||0)+' candidates</span>'+
+             '<span class="chip">measured fit <b>'+n.share+'%</b> of '+n.topics+'</span>'+
+             (n.pool&&n.pool.excluded?'<span class="chip bad">excluded <b>'+n.pool.excluded+'</b></span>':'');})();
   const geos=d.coverage.geographies;
   document.getElementById('geo').innerHTML='<option value="">all geographies</option>'+geos.map(g=>'<option>'+g+'</option>').join('');
   document.getElementById('fields').innerHTML=Object.entries(d.coverage.fields).sort((a,b)=>b[1]-a[1]).map(([f,n])=>'<span class="f" data-f="'+f+'">'+f+' '+n+'</span>').join('');
@@ -2301,7 +2362,7 @@ def cap_by_blog(built, cap=8):
     return kept, capped
 
 
-def niche_rows(built, capped=None):
+def niche_rows(built, capped=None, pool=None):
     """How much of this run's feed the estate could actually publish, and where each topic belongs."""
     blogs = blog_niches()
     fitted = [b for b in built if b.get("target_blog")]
@@ -2316,6 +2377,14 @@ def niche_rows(built, capped=None):
                     "niche fits nothing the estate publishes and is noise for this estate, whatever "
                     "its global score.",
             "blogs": len(blogs), "topics": len(built), "fitted": len(fitted),
+            # Two denominators, because one of them alone can lie. share_pool is the share of every
+            # candidate this run discovered that fits a blog, measured before pre_rank can push the
+            # non-fitting ones out of the sample. share is the same share over the measured set, and
+            # reads high whenever the gate or the rate limits thin that set. A share of 100 means the
+            # sample was pre-filtered, not that the estate suddenly fits everything.
+            "share_pool": (round(100.0 * (pool or {}).get("fitted", 0) / pool["candidates"], 1)
+                           if (pool or {}).get("candidates") else None),
+            "pool": pool or {},
             "share": round(100.0 * len(fitted) / len(built), 1) if built else 0.0,
             "per_blog": sorted(per.items(), key=lambda kv: -kv[1]),
             "cap_per_blog": 8, "capped": len(capped or []),
@@ -2364,6 +2433,21 @@ def main():
 
     cands, field_signals = discover(log)
     items = merge(cands)
+    # Estate fit over the whole candidate pool. pre_rank sorts fitting topics first, so a share
+    # computed after it measures the sort rather than the supply; this is the denominator that
+    # cannot be gamed by the ranking.
+    pool_niches = blog_niches()
+    pool_fitted = pool_excluded = 0
+    for it in items:
+        try:
+            r = niche_fit_pool(it["title"], it.get("title_ar"), None, pool_niches)
+        except Exception:  # noqa: BLE001
+            continue
+        if r.get("excluded"):
+            pool_excluded += 1
+        elif r["niche"]:
+            pool_fitted += 1
+    pool_stats = {"candidates": len(items), "fitted": pool_fitted, "excluded": pool_excluded}
     ranked = pre_rank(items)
     measure_set = ranked[:90]
     # A property's own candidates get measured even when general trending is quiet on its subject,
@@ -2418,6 +2502,12 @@ def main():
         story = has_story(it, news_map.get(it.get("key")))
         b["has_story"] = story
         reason = None
+        v = veto(b["title"], b.get("title_ar"), b["field"])
+        if v:
+            b["excluded_reason"] = v
+            b["not_ranked_because"] = v
+            watch.append(b)
+            continue
         if not story:
             reason = "no news coverage fetched: a search spike with no story yet"
         elif len(fams) < 2:
@@ -2535,7 +2625,9 @@ def main():
         "gdelt": gdelt_reads,
         "items": built[:60],
         "properties": property_rows(built),
-        "niches": niche_rows(built, capped_topics),
+        "niches": niche_rows(built, capped_topics,
+                             dict(pool_stats, excluded_ranked=sum(
+                                 1 for b in watch if b.get("excluded_reason")))),
         "niche_first": [{"title": b["title"], "title_ar": b.get("title_ar"), "field": b["field"],
                          "score": b["score"], "rank": b["rank"], "target_blog": b["target_blog"],
                          "niche_reason": b.get("niche_reason"), "niche_basis": b.get("niche_basis"),
