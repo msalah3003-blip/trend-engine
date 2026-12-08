@@ -18,6 +18,7 @@ sys.path.insert(0, HERE)
 import arabic
 import briefs
 import consume
+import translate
 import trends
 
 # The engine's own taken-marking was too loose: two ordinary words about children marked a topic
@@ -36,6 +37,9 @@ DATA = os.path.join(HERE, "data")
 DOCS = os.path.join(HERE, "docs")
 
 
+TRANSLATIONS = {}
+
+
 def row(it):
     """Arabic for one feed row. English fields are left exactly as the engine wrote them."""
     if not isinstance(it, dict) or not it.get("title"):
@@ -44,11 +48,23 @@ def row(it):
     it["title_ar"] = ta["text"]
     it["title_ar_source"] = ta["source"]
     it["title_ar_coverage"] = ta["coverage"]
+    tr = TRANSLATIONS.get(it.get("title"))
+    if tr and tr.get("ar") and ta["source"] != "source":
+        it["title_ar_glossary"] = ta["text"]
+        it["title_ar_glossary_coverage"] = ta["coverage"]
+        it["title_ar"] = tr["ar"]
+        it["title_ar_source"] = "machine_translation:mymemory"
+        it["title_ar_coverage"] = 1.0
+        it["title_ar_note"] = "machine translation (MyMemory, match %s), not human-checked; coverage 1.0 means every word was rendered, not that it is correct" % tr.get("match")
     niche = it.get("niche")
     if not niche and it.get("target_blog"):
         niche = {"slug": it.get("target_blog")}
     it["fit_ar"] = arabic.fit_ar(niche, it.get("field"), it.get("niche_reason"))
     it["angle_ar"] = arabic.angle_ar_from_en(it.get("unused_angle") or it.get("angle"))
+    if it.get("title_ar_source") in ("machine_translation:mymemory", "source") and it.get("title_ar"):
+        it["angle_ar_generic"] = it["angle_ar"]
+        it["angle_ar"] = "عن «%s»: %s" % (it["title_ar"], it["angle_ar"])
+        it["angle_ar_kind"] = "engine template with the story's own Arabic title"
     return it
 
 
@@ -188,7 +204,17 @@ def main():
     path = os.path.join(DATA, "latest.json")
     if not os.path.exists(path):
         return rc
-    payload = enrich(json.load(open(path)))
+    payload = json.load(open(path))
+    pool = list(payload.get("items") or []) + list((payload.get("handoff") or {}).get("publishing_line") or [])
+    try:
+        cache, rep = translate.run(pool, os.path.join(DATA, "translations.json"), is_arabic=arabic.is_arabic)
+        TRANSLATIONS.update(cache)
+        payload.setdefault("run", {})["translation"] = rep
+        if rep.get("stopped"):
+            payload.setdefault("failures", []).append({"source": "translation", "error": rep["stopped"]})
+    except Exception as exc:  # noqa: BLE001
+        payload.setdefault("failures", []).append({"source": "translation", "error": str(exc)[:120]})
+    payload = enrich(payload)
     payload = stamp_first_seen(payload)
     try:
         payload = briefs.build(payload, os.path.join(DATA, "channels.json"))
