@@ -105,9 +105,37 @@ taken = sorted(merged.values(), key=stamp, reverse=True)
 dropped = max(0, len(taken) - keep)
 taken = taken[:keep]
 hub_keys = {key(t) for t in hub_taken}
+
+
+def merge_list(name, keyfn):
+    """The skipped and picks lists are history, not a set of live entries: same key, never rewritten."""
+    h = [x for x in hub.get(name) or [] if isinstance(x, dict)]
+    l = [x for x in local.get(name) or [] if isinstance(x, dict)]
+    seen, out = set(), []
+    for x in h + l:
+        k = keyfn(x)
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(x)
+    out.sort(key=lambda x: stamp({"published": x.get("at") or x.get("published") or ""}), reverse=True)
+    return h, l, out[:keep]
+
+
+def skey(x):
+    return ("story", (x.get("story_id") or x.get("url") or "").strip(), (x.get("topic") or "").strip())
+
+
+def pkey(x):
+    return ("pick", (x.get("at") or "").strip(), (x.get("story_id") or "").strip(),
+            (x.get("topic") or "").strip())
+
+
+hub_sk, local_sk, skipped = merge_list("skipped", skey)
+hub_pk, local_pk, picks = merge_list("picks", pkey)
 stamps = [x for x in (hub.get("updated_at"), local.get("updated_at")) if x]
 out = {"updated_at": max(stamps, key=lambda x: stamp({"published": x})) if stamps else None,
-       "count": len(taken), "taken": taken}
+       "count": len(taken), "taken": taken, "skipped": skipped, "picks": picks}
 d = os.path.dirname(out_path)
 if d:
     os.makedirs(d, exist_ok=True)
@@ -119,6 +147,8 @@ print("ledger: hub %d + local %d -> %d entries (hub-only %d, local-only %d%s)"
       % (len(hub_taken), len(local_taken), len(taken), len(hub_keys - local_keys),
          len(local_keys - hub_keys),
          ", dropped %d past the %d cap" % (dropped, keep) if dropped else ""))
+print("ledger: skipped hub %d + local %d -> %d; picks hub %d + local %d -> %d"
+      % (len(hub_sk), len(local_sk), len(skipped), len(hub_pk), len(local_pk), len(picks)))
 PY
 }
 
