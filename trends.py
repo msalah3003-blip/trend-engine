@@ -2778,6 +2778,20 @@ def niche_for(topic, title_ar=None, field=None, niches=None):
     return fit(topic, title_ar, field, niches)
 
 
+ESTATE_PROPERTIES.extend([
+    ("preipo", "https://msalah3003-blip.github.io/preipo/"),
+    ("ashum", "https://msalah3003-blip.github.io/ashum/"),
+    ("adawatik", "https://msalah3003-blip.github.io/adawatik/"),
+    ("mozakra", "https://msalah3003-blip.github.io/mozakra/"),
+    ("thikaa", "https://msalah3003-blip.github.io/thikaa/"),
+    ("awraq", "https://msalah3003-blip.github.io/awraq/"),
+    ("laab", "https://msalah3003-blip.github.io/laab/"),
+    ("akhbar", "https://msalah3003-blip.github.io/akhbar/"),
+    ("simple-explainers", "https://msalah3003-blip.github.io/simple-explainers/"),
+    ("cairoontheline", "https://cairoontheline.blogspot.com/"),
+    ("9amazon", "https://9amazon.blogspot.com/"),
+])
+
 PROPERTIES.update({
     "preipo": {"ar": "Pre-IPO Desk", "url": "https://msalah3003-blip.github.io/preipo/",
                "fields": ["money", "business", "ai"], "lang": "en",
