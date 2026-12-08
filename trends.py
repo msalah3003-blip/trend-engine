@@ -2393,6 +2393,29 @@ def _pool_share(pool):
     return round(100.0 * p.get("fitted", 0) / n, 1)
 
 
+def apply_notice_ceiling(ranked, top=5):
+    """A notice may not lead the feed.
+
+    A halved score is still a high score when the base was high, so a story that only reports that
+    something was announced can outrank a topic that changes a reader's day. The score stays honest
+    and stays in the file; only the position moves, below the top slots, and the item records where
+    it came from so the move is visible rather than silent.
+    """
+    head = [b for b in ranked[:top] if is_notice(b["title"], b.get("title_ar"))]
+    if not head:
+        return ranked, []
+    moved_ids = {id(b) for b in head}
+    kept = [b for b in ranked if id(b) not in moved_ids]
+    at = min(top, len(kept))
+    out = kept[:at] + head + kept[at:]
+    for b in head:
+        b["notice_ceiling"] = {"moved_from": b.get("rank"),
+                               "moved_to": out.index(b) + 1}
+    for i, b in enumerate(out, 1):
+        b["rank"] = i
+    return out, head
+
+
 def niche_rows(built, capped=None, pool=None):
     """How much of this run's feed the estate could actually publish, and where each topic belongs."""
     blogs = blog_niches()
@@ -2559,6 +2582,7 @@ def main():
     watch.sort(key=_score_key)
     for rank, b in enumerate(gated, 1):
         b["rank"] = rank
+    gated, ceiling_moved = apply_notice_ceiling(gated, 5)
     built = gated
     built, capped_topics = cap_by_blog(built, 8)
 
@@ -2645,7 +2669,14 @@ def main():
         "window_hours": 24,
         "run": {"duration_seconds": round(time.time() - t_start, 1), "topics_measured": len(built),
                 "candidates_seen": len(items), "raw_items": len(cands),
-                "previous_run": prev.get("generated_at")},
+                "previous_run": prev.get("generated_at"),
+                "notice_ceiling_moved": len(ceiling_moved),
+                "notice_ceiling": [{"title": b["title"], "score": b["score"],
+                                    "moved_from": b["notice_ceiling"]["moved_from"],
+                                    "moved_to": b["notice_ceiling"]["moved_to"]}
+                                   for b in ceiling_moved],
+                "lead": " | ".join("%d. %s (%s)" % (b["rank"], b["title"][:90], b["score"])
+                                   for b in built[:3])},
         "config": {"weights": WEIGHTS, "formula": FORMULA,
                    "fields": list(FIELDS.keys()), "properties": PROPERTIES,
                    "new_site_candidates": new_site_candidates(),
