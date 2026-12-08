@@ -55,6 +55,8 @@ def row(it):
         it["title_ar"] = tr["ar"]
         it["title_ar_source"] = "machine_translation:mymemory"
         it["title_ar_coverage"] = 1.0
+        it["title_ar_checked"] = False
+        it["title_ar_coverage_kind"] = "share of words rendered by the machine translator; says nothing about correctness"
         it["title_ar_note"] = "machine translation (MyMemory, match %s), not human-checked; coverage 1.0 means every word was rendered, not that it is correct" % tr.get("match")
     niche = it.get("niche")
     if not niche and it.get("target_blog"):
