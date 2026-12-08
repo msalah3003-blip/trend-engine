@@ -82,6 +82,71 @@ def published_age_days(text, now=None):
     return round((ref - d).total_seconds() / 86400.0, 2)
 
 
+
+
+_LANGS = {"العربية": "ar", "arabic": "ar", "english": "en", "français": "fr", "francais": "fr",
+          "español": "es", "espanol": "es", "português": "pt", "portugues": "pt"}
+
+
+def lang_code(name):
+    """One token per language, so a property's label and a row's guess compare."""
+    n = (name or "").strip().lower()
+    return _LANGS.get(n, n or "")
+
+
+def lang_of(row):
+    """The property's language when the row knows it, otherwise the language of its headline."""
+    if row.get("lang"):
+        return lang_code(row["lang"])
+    import re as _re
+    return "ar" if _re.search(r"[\u0600-\u06FF]", row.get("title") or "") else "other"
+
+
+def story_words(title, title_ar=None, rare=None, limit=8):
+    """The story's own distinctive words, which is what identity means here.
+
+    A slug and a post url both name a file; the words name the event. Two rows are the same story
+    when their words overlap, whatever language each property wrote it in.
+    """
+    words = (tokens(title) | tokens(title_ar)) - GENERIC
+    if rare:
+        sel = words & rare
+        if len(sel) >= 2:
+            words = sel
+    return sorted(words)[:limit]
+
+
+def same_story_words(a, b, need=2):
+    return len(set(a or []) & set(b or [])) >= need
+
+
+def ledger_story_block(ledger, title, title_ar, lang, now=None, need=2):
+    """A row already published in the same language on any property, or None.
+
+    One story, one property, per language: the same story in a second language is the same news
+    reaching an audience that could not read the first, and is allowed. The same story in the same
+    language on a second property is a repeat.
+    """
+    words = story_words(title, title_ar)
+    if not words or not lang:
+        return None
+    for key in ("taken", "picks"):
+        for row in (ledger or {}).get(key) or []:
+            if lang_code(row.get("lang")) != lang_code(lang):
+                continue
+            theirs = row.get("story_words") or story_words(row.get("topic") or row.get("post_title"))
+            shared = sorted(set(words) & set(theirs))
+            if len(shared) < need:
+                continue
+            age = row.get("age_days")
+            if age is None:
+                age = published_age_days(row.get("published") or row.get("at"), now)
+            if age is not None and age > WINDOW_DAYS:
+                continue
+            return dict(row, source=key, age_days=age, matched_words=shared)
+    return None
+
+
 def same_story(a, b, rare=None):
     """Two rows of the same event, by their own words rather than by a post.
 
@@ -230,6 +295,8 @@ def taken(built, log=None, limit=40, now=None):
         story_id = m["post"]["url"]
         age = published_age_days(m["post"]["published"], ref)
         row = {"topic": b["title"], "score": b["score"], "blog": slug, "story_id": story_id,
+               "story_words": story_words(b["title"], b.get("title_ar"), rare),
+               "lang": b.get("lang") or lang_of(b),
                "post": m["post"]["title"], "url": story_id,
                "published": m["post"]["published"], "age_days": age, "matched_on": on,
                "coverage": m["coverage"],
@@ -246,7 +313,9 @@ def taken(built, log=None, limit=40, now=None):
             continue
         b["taken"] = {"blog": slug, "url": story_id, "published": m["post"]["published"],
                       "post_title": m["post"]["title"], "matched_on": on, "matched_at": stamp,
-                      "story_id": story_id, "instance_id": b.get("slug") or b.get("title")}
+                      "story_id": story_id, "instance_id": b.get("slug") or b.get("title"),
+                      "story_words": story_words(b["title"], b.get("title_ar"), rare),
+                      "lang": b.get("lang") or lang_of(b)}
         blocked.append(dict(row, reason=("published on %s %s days ago, inside the %d-day no-repeat "
                                          "window" % (slug, age if age is not None else "an unknown "
                                                      "number of", WINDOW_DAYS)),
