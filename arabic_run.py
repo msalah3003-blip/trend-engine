@@ -172,6 +172,105 @@ def enrich(payload):
     return payload
 
 
+def merge_stories(payload):
+    """One event, one row.
+
+    The feed is Arabic, but the free sources are not: the same event arrives as a French, Spanish and
+    English headline, each scored on its own, and an Arabic reader ends up with three rows and a top
+    two in languages he did not ask for. Rows whose title, or its machine Arabic rendering, shares two
+    distinctive words are one story. The Arabic instance leads when one exists. When none exists the
+    row stays - never dropped - and says that no Arabic outlet carried it, with the original headline
+    kept beside the Arabic one.
+    """
+    items = payload.get("items") or []
+    if len(items) < 2:
+        return payload
+    df = {}
+    for r in items:
+        for w in briefs._toks(r.get("title")) | briefs._toks(r.get("title_ar")):
+            df[w] = df.get(w, 0) + 1
+    groups = []
+    for r in items:
+        for g in groups:
+            if briefs.same_story(r, g[0], df):
+                g.append(r)
+                break
+        else:
+            groups.append([r])
+    merged = []
+    for g in groups:
+        g.sort(key=lambda r: -(r.get("score") or 0))
+        ar = [r for r in g if arabic.is_arabic(r.get("title") or "")]
+        lead = dict(ar[0]) if ar else dict(g[0])
+        others = [r for r in g if r is not (ar[0] if ar else g[0])]
+        if others:
+            lead["story_sources"] = 1 + len(others)
+            lead["story_instances"] = [{"title": o.get("title"), "title_ar": o.get("title_ar"),
+                                        "language": (o.get("languages") or [None])[0],
+                                        "score": o.get("score"),
+                                        "outlets": (o.get("outlets") or [])[:6]} for o in others]
+            lead["story_rule"] = ("one event, one row: the titles, or their Arabic renderings, shared two "
+                                  "distinctive words; the Arabic instance leads when there is one")
+            outs = list(lead.get("outlets") or [])
+            for o in others:
+                for x in (o.get("outlets") or []):
+                    if x not in outs:
+                        outs.append(x)
+            lead["outlets"] = outs
+        merged.append(lead)
+    foreign = 0
+    for r in merged:
+        if not arabic.is_arabic(r.get("title") or ""):
+            # the languages list can lead with "ar" on a mixed row, so name the non-Arabic one, and if
+            # the row names no other language say the headline is not Arabic rather than guess
+            other = [x for x in (r.get("languages") or []) if x and x != "ar"]
+            lang = other[0] if other else None
+            r["foreign_language_source"] = True
+            r["title_language"] = lang or "not Arabic"
+            if r.get("title_ar") and r["title_ar"] != r.get("title"):
+                r["title_original"] = r.get("title")
+                r["title"] = r["title_ar"]
+            r["foreign_note"] = ("no Arabic outlet carried this story in this run; the headline shown is a "
+                                 "machine translation of the %s original, kept in title_original"
+                                 % (lang or "non-Arabic"))
+            foreign += 1
+        else:
+            r.pop("foreign_language_source", None)
+    merged.sort(key=lambda r: -(r.get("score") or 0))
+    for n, r in enumerate(merged, 1):
+        r["rank"] = n
+    payload["items"] = merged
+    folded = {o.get("title") for g in groups for o in g if o is not (next((x for x in g if arabic.is_arabic(x.get("title") or "")), g[0]))}
+    dropped = 0
+    ho = payload.get("handoff") or {}
+    for key in ("publishing_line", "needs_new_property", "new_sites_line", "production_line"):
+        rows = ho.get(key)
+        if isinstance(rows, list):
+            keep = [x for x in rows if x.get("title") not in folded]
+            dropped += len(rows) - len(keep)
+            ho[key] = keep
+    # the handoff rows are separate copies of the same topics: give them the same Arabic headline and
+    # the same foreign-language marker, or the production line is handed the French title instead
+    byorig = {r.get("title_original"): r for r in merged if r.get("title_original")}
+    for key in ("publishing_line", "needs_new_property", "new_sites_line", "production_line"):
+        for x in ho.get(key) or []:
+            m = byorig.get(x.get("title"))
+            if m:
+                for f in ("title", "title_ar", "title_original", "title_language",
+                          "foreign_language_source", "foreign_note", "story_sources",
+                          "story_instances", "story_rule"):
+                    if f in m:
+                        x[f] = m[f]
+    payload.setdefault("run", {})["story_merge"] = {
+        "rule": "same event in different languages is one row; Arabic instance leads; no Arabic instance means a marked foreign-language row",
+        "rows_before": len(items), "rows_after": len(merged),
+        "groups_merged": sum(1 for g in groups if len(g) > 1),
+        "foreign_language_rows": foreign,
+        "handoff_rows_dropped": dropped,
+    }
+    return payload
+
+
 def _utc(text):
     """Parse an ISO time with or without an offset into UTC, or None."""
     from datetime import datetime, timezone
@@ -280,6 +379,7 @@ def main():
     except Exception as exc:  # noqa: BLE001
         payload.setdefault("failures", []).append({"source": "translation", "error": str(exc)[:120]})
     payload = enrich(payload)
+    payload = merge_stories(payload)
     payload = published_address(payload)
     payload = stamp_first_seen(payload)
     try:
