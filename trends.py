@@ -2362,6 +2362,17 @@ def cap_by_blog(built, cap=8):
     return kept, capped
 
 
+def _pool_share(pool):
+    """Estate fit over every candidate, or None when the pool pass itself failed."""
+    p = pool or {}
+    n = p.get("candidates") or 0
+    if not n:
+        return None
+    if p.get("errors") and p["errors"] >= n:
+        return None
+    return round(100.0 * p.get("fitted", 0) / n, 1)
+
+
 def niche_rows(built, capped=None, pool=None):
     """How much of this run's feed the estate could actually publish, and where each topic belongs."""
     blogs = blog_niches()
@@ -2382,8 +2393,7 @@ def niche_rows(built, capped=None, pool=None):
             # non-fitting ones out of the sample. share is the same share over the measured set, and
             # reads high whenever the gate or the rate limits thin that set. A share of 100 means the
             # sample was pre-filtered, not that the estate suddenly fits everything.
-            "share_pool": (round(100.0 * (pool or {}).get("fitted", 0) / pool["candidates"], 1)
-                           if (pool or {}).get("candidates") else None),
+            "share_pool": _pool_share(pool),
             "pool": pool or {},
             "share": round(100.0 * len(fitted) / len(built), 1) if built else 0.0,
             "per_blog": sorted(per.items(), key=lambda kv: -kv[1]),
@@ -2437,17 +2447,23 @@ def main():
     # computed after it measures the sort rather than the supply; this is the denominator that
     # cannot be gamed by the ranking.
     pool_niches = blog_niches()
-    pool_fitted = pool_excluded = 0
+    pool_fitted = pool_excluded = pool_errors = 0
     for it in items:
         try:
-            r = niche_fit_pool(it["title"], it.get("title_ar"), None, pool_niches)
-        except Exception:  # noqa: BLE001
+            r = niche_fit(it["title"], it.get("title_ar"), None, pool_niches)
+        except Exception as e:  # noqa: BLE001
+            # Never swallow this into a zero: a broken pool pass and a pool that genuinely fits
+            # nothing look identical in the feed unless the failure is counted and reported.
+            pool_errors += 1
+            if pool_errors == 1:
+                log.fail("niche_pool", "estate fit over candidates", "engine:niche_fit", e)
             continue
         if r.get("excluded"):
             pool_excluded += 1
         elif r["niche"]:
             pool_fitted += 1
-    pool_stats = {"candidates": len(items), "fitted": pool_fitted, "excluded": pool_excluded}
+    pool_stats = {"candidates": len(items), "fitted": pool_fitted, "excluded": pool_excluded,
+                  "errors": pool_errors}
     ranked = pre_rank(items)
     measure_set = ranked[:90]
     # A property's own candidates get measured even when general trending is quiet on its subject,
