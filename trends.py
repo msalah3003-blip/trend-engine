@@ -740,7 +740,10 @@ def summarise(items, index_path="data/properties.json"):
             "per_blog": sorted(per.items(), key=lambda kv: -kv[1])}
 
 # ==================== sources.py ====================
+import json
+import os
 import re
+import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -911,6 +914,105 @@ def property_news(log, prop):
             out.append(c)
     log.ok(sid, "Property news: %s (%s)" % (slug, prop.get("subject") or ""), url,
            len(out), 0, status)
+    return out
+
+
+# Keyless editorial feeds, one per niche and language, each fetched at most once per run and cached
+# across runs. Every one of these answered a plain HTTP read with real items when it was chosen; a
+# feed that 404s or serves HTML is not in this list.
+NICHE_FEEDS = [
+    ("ulum-basita-science", "Nature news", "https://www.nature.com/nature.rss", "en"),
+    ("ulum-basita-science", "ScienceDaily", "https://www.sciencedaily.com/rss/top/science.xml", "en"),
+    ("ulum-basita-science", "Phys.org", "https://phys.org/rss-feed/", "en"),
+    ("simple-science-explained", "Live Science", "https://www.livescience.com/feeds/all", "en"),
+    ("simple-science-explained", "Ars Technica science", "https://feeds.arstechnica.com/arstechnica/science", "en"),
+    ("oneworld-explained", "Quanta", "https://www.quantamagazine.org/feed/", "en"),
+    ("hekayat-alnojoom", "NASA breaking news", "https://www.nasa.gov/rss/dyn/breaking_news.rss", "en"),
+    ("hekayat-alnojoom", "Space.com", "https://www.space.com/feeds/all", "en"),
+    ("hekayat-alnojoom", "Universe Today", "https://www.universetoday.com/feed/", "en"),
+    ("hekayat-alnojoom", "Sky and Telescope", "https://skyandtelescope.org/astronomy-news/feed/", "en"),
+    ("tarikh-hadarat", "Smithsonian history", "https://www.smithsonianmag.com/rss/history/", "en"),
+    ("tarikh-hadarat", "Archaeology Magazine", "https://www.archaeology.org/feed", "en"),
+    ("ghumood-wa-alghaz", "The History Blog", "https://www.thehistoryblog.com/feed", "en"),
+    ("arabic-animal-world-ar", "Mongabay", "https://news.mongabay.com/feed/", "en"),
+    ("arabic-animal-world-ar", "Phys.org earth", "https://phys.org/rss-feed/earth-news/", "en"),
+    ("lemondeexplique", "Futura Sciences", "https://www.futura-sciences.com/rss/actualites.xml", "fr"),
+    ("lemondeexplique", "Sciences et Avenir", "https://www.sciencesetavenir.fr/rss.xml", "fr"),
+    ("ummundoexplicado", "Focus.it", "https://www.focus.it/rss", "it"),
+    ("ummundoexplicado", "Le Scienze", "https://www.lescienze.it/rss", "it"),
+    ("unmundoexplicado", "Wissenschaft.de", "https://www.wissenschaft.de/feed/", "de"),
+    ("unmundoexplicado", "Ciencia Hoje", "https://www.cienciahoje.org.br/feed/", "pt"),
+    ("oneworld-explained", "Bilim.org", "https://www.bilim.org/feed", "tr"),
+]
+
+# Arabic has no science or history desk with a readable feed. These general Arabic desks carry those
+# stories among everything else, so they enter through the niche filter rather than as a firehose.
+ARABIC_DESKS = [
+    ("DW Arabic", "https://rss.dw.com/rdf/rss-ar-all", "ar"),
+    ("BBC Arabic", "https://feeds.bbci.co.uk/arabic/rss.xml", "ar"),
+    ("RT Arabic", "https://arabic.rt.com/rss/", "ar"),
+    ("Arab News Arabic", "https://www.arabnews.com/rss.xml", "ar"),
+    ("CNN Arabic", "https://arabic.cnn.com/rss", "ar"),
+    ("Alhurra", "https://www.alhurra.com/rss", "ar"),
+    ("Al Jazeera", "https://www.aljazeera.net/rss", "ar"),
+]
+
+FEED_CACHE = os.path.join("data", "cache", "feeds.json")
+FEED_TTL_MIN = 240
+
+
+def _feed_cache():
+    try:
+        with open(FEED_CACHE) as f:
+            return json.load(f)
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _feed_cache_save(cache):
+    try:
+        os.makedirs(os.path.dirname(FEED_CACHE), exist_ok=True)
+        with open(FEED_CACHE, "w") as f:
+            json.dump(cache, f)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def niche_feed(log, slug, label, url, lang, cache):
+    """One editorial feed, fetched at most once per run and reused from cache inside the TTL."""
+    sid = "feed_%s_%s" % (slug, re.sub(r"[^a-z0-9]+", "_", label.lower())[:24])
+    now = time.time()
+    ent = cache.get(url)
+    if ent and now - float(ent.get("t") or 0) < FEED_TTL_MIN * 60:
+        items, status = ent.get("items") or [], 200
+        cached = True
+    else:
+        status, text, err = fetch_text(url)
+        cached = False
+        if err:
+            log.fail(sid, "Feed %s (%s)" % (label, slug), url, err, status)
+            return []
+        items = []
+        try:
+            root = ET.fromstring(text.encode("utf-8"))
+            for it in root.iter("item"):
+                items.append({"title": strip_tags(it.findtext("title") or ""),
+                              "link": (it.findtext("link") or "").strip(),
+                              "pub": it.findtext("pubDate")})
+        except Exception as e:  # noqa: BLE001
+            log.fail(sid, "Feed %s (%s)" % (label, slug), url, "xml parse: %s" % e, status)
+            return []
+        cache[url] = {"t": now, "items": items[:40]}
+    out = []
+    for rank, it in enumerate(items, 1):
+        c = _cand(it["title"], lang=lang, source=sid, endpoint=url,
+                  signal={"kind": "niche_feed", "niche": slug, "feed": label, "rank": rank,
+                          "link": it.get("link"), "pub_date": it.get("pub"),
+                          "cached": cached})
+        if c:
+            out.append(c)
+    log.ok(sid, "Feed %s for %s%s" % (label, slug, " (cached)" if cached else ""),
+           url, len(out), 0, status)
     return out
 
 
@@ -1117,6 +1219,11 @@ def discover(log, workers=10):
             jobs.append(ex.submit(google_news, log, hl, gl, ceid, label))
         for prop in (load_property_list() or []):
             jobs.append(ex.submit(property_news, log, prop))
+        cache = _feed_cache()
+        for slug, label, url, lang in NICHE_FEEDS:
+            jobs.append(ex.submit(niche_feed, log, slug, label, url, lang, cache))
+        for label, url, lang in ARABIC_DESKS:
+            jobs.append(ex.submit(niche_feed, log, "ar_desk", label, url, lang, cache))
         for c, k in APPLE:
             jobs.append(ex.submit(apple_charts, log, c, k))
         for lang, proj in WIKI_TOPS:
@@ -1130,6 +1237,7 @@ def discover(log, workers=10):
                 cands.extend(f.result() or [])
             except Exception as e:  # noqa: BLE001
                 log.fail("discover", "discovery job", "-", e)
+    _feed_cache_save(cache)
     signals = pubmed_counts(log)
     return cands, signals
 
@@ -2407,6 +2515,9 @@ def main():
 
 
 # the score module refers to the niche pass by this name
+def niche_fit(topic, title_ar=None, field=None, niches=None):
+    return fit(topic, title_ar, field, niches)
+
 def niche_for(topic, title_ar=None, field=None, niches=None):
     return fit(topic, title_ar, field, niches)
 
