@@ -799,7 +799,7 @@ PUBMED_TERMS = [("GLP-1 obesity", "health"), ("sleep deprivation", "health"),
                 ("large language model medicine", "ai"), ("climate extreme weather", "weather")]
 
 WIKI_SKIP = re.compile(r"^(Main_Page|Special:|Wikipedia:|Portal:|File:|Help:|Category:|Talk:|"
-                       r"الصفحة_الرئيسية|خاص:|ويكيبيديا:|ملف:|تصنيف:|نقاش:)", re.I)
+                       r"الصفحة_الرئيسية|الصفحة_الرئيس|خاص:|ويكيبيديا:|ملف:|تصنيف:|نقاش:)", re.I)
 NS = re.compile(r"^(wikip[ée]dia|wikipedia|special|sp[ée]cial|spezial|especial|speciale|portal|portail|"
                 r"portal|cat[ée]gorie|category|kategorie|categor[íi]a|categoria|file|fichier|datei|arquivo|"
                 r"talk|discussion|aide|help|user|utilisateur|usu[áa]rio|template|mod[èe]le|draft|wp|"
@@ -1168,18 +1168,29 @@ def arxiv(log):
 
 
 def wiki_top(log, lang, project):
+    """Wikimedia publishes the top-pageviews table with a lag, so yesterday is often still 404.
+    Walk back up to four days and take the newest day that answers; record which day was used."""
     sid = "wiki_top_%s" % lang
     from datetime import timedelta
-    day = (now_iso_dt() - timedelta(days=1))
-    url = "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/%s/all-access/%s/%02d/%02d" % (
-        project, day.year, day.month, day.day)
-    status, data, err = fetch_json(url)
+    base = now_iso_dt()
+    status, data, err, used = None, None, None, None
+    for back in (1, 2, 3, 4):
+        day = base - timedelta(days=back)
+        url = "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/%s/all-access/%s/%02d/%02d" % (
+            project, day.year, day.month, day.day)
+        status, data, err = fetch_json(url)
+        if not err:
+            used = day.strftime("%Y-%m-%d")
+            break
+        if status != 404:
+            break
     if err:
         log.fail(sid, "Wikipedia top articles %s" % lang, url, err, status)
         return []
     out = []
     arts = (((data or {}).get("items") or [{}])[0]).get("articles") or []
     rank = 0
+
     for a in arts:
         art = a.get("article") or ""
         if WIKI_SKIP.match(art) or NS.match(art):
@@ -1193,7 +1204,8 @@ def wiki_top(log, lang, project):
                           "views": a.get("views"), "article": art})
         if c:
             out.append(c)
-    log.ok(sid, "Wikipedia top articles %s" % lang, url, len(out), 0, status)
+    log.ok(sid, "Wikipedia top articles %s (%s)" % (lang, used or "no day answered"),
+           url, len(out), 0, status)
     return out
 
 
