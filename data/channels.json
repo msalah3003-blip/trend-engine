@@ -1,19 +1,282 @@
 {
- "_note": "Registry of production channels. Only channels reported by the operator/pipeline are listed; handles not recorded are null, never guessed. Edit this file to add a channel; the engine reads it every run.",
+ "_note": "Registry of production channels. YouTube: 17 brand channels read from the account chooser 2026-12-08 11:07. Other platforms: from pipeline agent notes, handles unrecorded. Edit to add a channel; the engine reads it every run.",
+ "schema": "empire.channels/2",
  "channels": [
   {
    "id": "yt-alaamaq-ar",
    "platform": "youtube",
-   "name": "@AlAamaqAR",
+   "name": "الأعماق",
+   "handle": "@AlAamaqAR",
    "language": "ar",
    "fields": [
-    "science",
-    "nature",
-    "history"
+    "nature"
    ],
    "theme": "deep sea",
-   "status": "exists, empty as of 2026-12-08 10:09",
-   "source": "YouTube publisher agent report 2026-12-08"
+   "videos": 1,
+   "subs": 0,
+   "status": "exists",
+   "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+  },
+  {
+   "id": "yt-little-hearts",
+   "platform": "youtube",
+   "name": "عالم القلوب الصغيرة",
+   "handle": "@AlamAlQuloob",
+   "language": "ar",
+   "fields": [
+    "kids",
+    "education"
+   ],
+   "theme": "kids",
+   "videos": null,
+   "subs": 28,
+   "status": "exists",
+   "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+  },
+  {
+   "id": "yt-ulum-basita-science",
+   "platform": "youtube",
+   "name": "علوم بسيطة",
+   "handle": "@UlumBasitaScience",
+   "language": "ar",
+   "fields": [
+    "science"
+   ],
+   "theme": "science",
+   "videos": null,
+   "subs": 2,
+   "status": "exists",
+   "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+  },
+  {
+   "id": "yt-sharh-bebasata",
+   "platform": "youtube",
+   "name": "شروحات ببساطة",
+   "handle": "@SharhBebasata",
+   "language": "ar",
+   "fields": [
+    "education",
+    "technology"
+   ],
+   "theme": "explainers",
+   "videos": null,
+   "subs": 1,
+   "status": "exists",
+   "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+  },
+  {
+   "id": "yt-hekayat-alnojoom",
+   "platform": "youtube",
+   "name": "حكايات النجوم",
+   "handle": "@HekayatAlNojoom",
+   "language": "ar",
+   "fields": [
+    "science"
+   ],
+   "theme": "space",
+   "videos": null,
+   "subs": 2,
+   "status": "exists",
+   "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+  },
+  {
+   "id": "yt-english-bel-arabiyy",
+   "platform": "youtube",
+   "name": "إنجليزي بالعربي",
+   "handle": "@EnglishBelArabiyy",
+   "language": "ar/en",
+   "fields": [
+    "education"
+   ],
+   "theme": "english learning",
+   "videos": null,
+   "subs": 1,
+   "status": "exists",
+   "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+  },
+  {
+   "id": "yt-load-logic",
+   "platform": "youtube",
+   "name": "Load Logic",
+   "handle": "@LoadLogicStudio",
+   "language": "en (assumed)",
+   "fields": [],
+   "theme": "structures and loads",
+   "videos": 0,
+   "subs": 0,
+   "status": "exists",
+   "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+  },
+  {
+   "id": "yt-atlas-water",
+   "platform": "youtube",
+   "name": "أطلس الماء العربي",
+   "handle": "@AtlasWaterAR",
+   "language": "ar",
+   "fields": [
+    "nature"
+   ],
+   "theme": "water",
+   "videos": 0,
+   "subs": 0,
+   "status": "exists",
+   "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+  },
+  {
+   "id": "yt-lemaza-nansa",
+   "platform": "youtube",
+   "name": "لماذا ننسى",
+   "handle": "@LemazaNansa",
+   "language": "ar",
+   "fields": [
+    "health"
+   ],
+   "theme": "memory",
+   "videos": 0,
+   "subs": 0,
+   "status": "exists",
+   "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+  },
+  {
+   "id": "yt-animal-ar",
+   "platform": "youtube",
+   "name": "عالم الحيوان بالعربي",
+   "handle": "@UlumBasita",
+   "language": "ar",
+   "fields": [
+    "nature"
+   ],
+   "theme": "animals",
+   "videos": null,
+   "subs": 7,
+   "status": "exists",
+   "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+  },
+  {
+   "id": "yt-cairo-online",
+   "platform": "youtube",
+   "name": "القاهرة على الخط",
+   "handle": "@CairoOnTheLine",
+   "language": "ar",
+   "fields": [
+    "news",
+    "politics"
+   ],
+   "theme": "Cairo",
+   "videos": 0,
+   "subs": 0,
+   "status": "exists",
+   "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+  },
+  {
+   "id": "yt-map-evidence",
+   "platform": "youtube",
+   "name": "Map Evidence Files",
+   "handle": "@MapEvidenceFiles",
+   "language": "en (assumed)",
+   "fields": [],
+   "theme": "maps and evidence",
+   "videos": 0,
+   "subs": 0,
+   "status": "exists",
+   "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+  },
+  {
+   "id": "yt-tarikh",
+   "platform": "youtube",
+   "name": "تاريخ وحضارات",
+   "handle": "@TarikhHikaya",
+   "language": "ar",
+   "fields": [
+    "history"
+   ],
+   "theme": "history",
+   "videos": null,
+   "subs": 2,
+   "status": "exists",
+   "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+  },
+  {
+   "id": "yt-architecture",
+   "platform": "youtube",
+   "name": "هندسة وعمارة",
+   "handle": "@ArchitectureEngineer",
+   "language": "ar",
+   "fields": [
+    "technology",
+    "cars"
+   ],
+   "theme": "engineering",
+   "videos": null,
+   "subs": 5,
+   "status": "exists",
+   "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+  },
+  {
+   "id": "yt-riyadh",
+   "platform": "youtube",
+   "name": "الرياض تمشي",
+   "handle": "@RiyadhMovesAR",
+   "language": "ar",
+   "fields": [
+    "travel",
+    "news"
+   ],
+   "theme": "Riyadh mobility",
+   "videos": 0,
+   "subs": 0,
+   "status": "exists",
+   "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+  },
+  {
+   "id": "yt-mostaqbal",
+   "platform": "youtube",
+   "name": "مستقبل العالم",
+   "handle": "@Mostaqbal3alam",
+   "language": "ar",
+   "fields": [
+    "ai",
+    "technology",
+    "business",
+    "money"
+   ],
+   "theme": "future tech",
+   "videos": 0,
+   "subs": 0,
+   "status": "exists",
+   "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+  },
+  {
+   "id": "yt-ghumood",
+   "platform": "youtube",
+   "name": "غموض وألغاز",
+   "handle": "@GhumoodWaLoghz",
+   "language": "ar",
+   "fields": [
+    "history"
+   ],
+   "theme": "mystery",
+   "videos": null,
+   "subs": 1,
+   "status": "exists",
+   "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
   },
   {
    "id": "tiktok-ar",
@@ -38,55 +301,6 @@
    "theme": "reels",
    "status": "session needed, handle not recorded",
    "source": "YouTube publisher agent report 2026-12-08"
-  },
-  {
-   "id": "yt-little-hearts",
-   "platform": "youtube",
-   "name": "عالم القلوب الصغيرة",
-   "language": "ar",
-   "fields": [
-    "education",
-    "kids"
-   ],
-   "theme": "kids",
-   "status": "exists, public handle per publisher; 23 videos",
-   "source": "agent transcript read 2026-12-08 (publisher 03:41, social 02:09); name from transcript text, handle not verified"
-  },
-  {
-   "id": "yt-cairo-online",
-   "platform": "youtube",
-   "name": "القاهرة على الخط",
-   "language": "ar",
-   "fields": [
-    "news",
-    "local"
-   ],
-   "theme": "Cairo",
-   "status": "exists, has videos",
-   "source": "agent transcript read 2026-12-08 (publisher 03:41, social 02:09); name from transcript text, handle not verified"
-  },
-  {
-   "id": "yt-riyadh",
-   "platform": "youtube",
-   "name": "الرياض تمشي",
-   "language": "ar",
-   "fields": [
-    "news",
-    "local"
-   ],
-   "theme": "Riyadh",
-   "status": "exists, has videos",
-   "source": "agent transcript read 2026-12-08 (publisher 03:41, social 02:09); name from transcript text, handle not verified"
-  },
-  {
-   "id": "yt-more-ar",
-   "platform": "youtube",
-   "name": null,
-   "language": "ar",
-   "fields": [],
-   "theme": "additional channels",
-   "status": "pending verification, retry 2026-12-11 10:15 Cairo",
-   "source": "operator message 2026-12-08"
   },
   {
    "id": "rumble",
