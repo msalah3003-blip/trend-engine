@@ -61,6 +61,14 @@ def row(it):
     niche = it.get("niche")
     if not niche and it.get("target_blog"):
         niche = {"slug": it.get("target_blog")}
+    if not niche and it.get("route_to") and it.get("route_to") != "needs a new property":
+        # A properties row carries the routing without the niche object; without this the Arabic fit
+        # line said "no match in the index" about a topic the same row routed to that property.
+        hits = it.get("fit_hits") or {}
+        niche = {"slug": it.get("route_to"), "seed_hits": hits.get("seed_hits") or [],
+                 "lexicon_hits": hits.get("lexicon_hits") or [],
+                 "subject_hits": hits.get("subject_hits") or [],
+                 "field_hit": bool(hits.get("field_hit"))}
     it["fit_ar"] = arabic.fit_ar(niche, it.get("field"), it.get("niche_reason"))
     it["angle_ar"] = arabic.angle_ar_from_en(it.get("unused_angle") or it.get("angle"))
     if it.get("title_ar_source") in ("machine_translation:mymemory", "source") and it.get("title_ar"):
