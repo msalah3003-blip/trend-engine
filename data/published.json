@@ -1,0 +1,268 @@
+{
+ "updated_at": "2026-12-08T20:36:04Z",
+ "count": 4,
+ "taken": [
+  {
+   "topic": "DoorDash تكشف تسريب بيانات مستخدمين بعد هجوم استخدم أدوات ذكاء اصطناعي آلية - أراجيك",
+   "score": 45.7,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "post": "اختراق DoorDash: أدوات ذكاء اصطناعي آلية هي التي فتحت الباب",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "published": "2026-12-08T06:35:44.014-08:00",
+   "age_days": 0.25,
+   "matched_on": [
+    "doordash",
+    "الية",
+    "بيانات",
+    "اصطناعي",
+    "ذكاء"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [
+     "ادوات ذكاء",
+     "اصطناعي الية"
+    ],
+    "distinctive_words": [
+     "doordash",
+     "الية",
+     "بيانات"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.25 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-08T20:36:04Z"
+  },
+  {
+   "topic": "تعافي قطاع الذكاء الاصطناعي يدعم العقود الآجلة في «وول ستريت» قبيل اجتماع «الفيدرالي»",
+   "score": 45.9,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_42.html",
+   "post": "تعافي أسهم الذكاء الاصطناعي يرفع العقود الآجلة قبل قرار الفيدرالي الأربعاء",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_42.html",
+   "published": "2026-12-08T09:16:57.525-08:00",
+   "age_days": 0.14,
+   "matched_on": [
+    "الاجلة",
+    "العقود",
+    "الفيدرالي",
+    "تعافي",
+    "ستريت"
+   ],
+   "coverage": 0.56,
+   "evidence": {
+    "shared_phrases": [
+     "العقود الاجلة"
+    ],
+    "distinctive_words": [
+     "الاجلة",
+     "العقود",
+     "الفيدرالي"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.14 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-08T20:36:04Z"
+  },
+  {
+   "topic": "إفصاح DoorDash عن اختراق لبيانات المستخدمين باستخدام أدوات ذكاء اصطناعي مؤتمتة",
+   "score": 45.6,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "post": "اختراق DoorDash: أدوات ذكاء اصطناعي آلية هي التي فتحت الباب",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "published": "2026-12-08T06:35:44.014-08:00",
+   "age_days": 0.25,
+   "matched_on": [
+    "doordash",
+    "اختراق",
+    "المستخدمين",
+    "اصطناعي",
+    "ذكاء"
+   ],
+   "coverage": 0.67,
+   "evidence": {
+    "shared_phrases": [
+     "ادوات ذكاء",
+     "ذكاء اصطناعي"
+    ],
+    "distinctive_words": [
+     "doordash",
+     "اختراق",
+     "المستخدمين"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.25 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-08T20:36:04Z"
+  },
+  {
+   "topic": "قراصنة مرتبطون بالصين يُشتبه في استهدافهم وكالات أميركية بأدوات الذكاء الاصطناعي",
+   "score": 44.5,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_39.html",
+   "post": "قراصنة مرتبطون بالصين استخدموا أداة ذكاء اصطناعي لاختراق وكالات أمريكية",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_39.html",
+   "published": "2026-12-08T06:04:31.673-08:00",
+   "age_days": 0.27,
+   "matched_on": [
+    "بالصين",
+    "قراصنة",
+    "مرتبطون",
+    "وكالات"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [
+     "قراصنة مرتبطون",
+     "مرتبطون بالصين"
+    ],
+    "distinctive_words": [
+     "بالصين",
+     "قراصنة",
+     "مرتبطون"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.27 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-08T20:36:04Z"
+  }
+ ],
+ "skipped": [
+  {
+   "topic": "DoorDash تكشف تسريب بيانات مستخدمين بعد هجوم استخدم أدوات ذكاء اصطناعي آلية - أراجيك",
+   "score": 45.7,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "post": "اختراق DoorDash: أدوات ذكاء اصطناعي آلية هي التي فتحت الباب",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "published": "2026-12-08T06:35:44.014-08:00",
+   "age_days": 0.25,
+   "matched_on": [
+    "doordash",
+    "الية",
+    "بيانات",
+    "اصطناعي",
+    "ذكاء"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [
+     "ادوات ذكاء",
+     "اصطناعي الية"
+    ],
+    "distinctive_words": [
+     "doordash",
+     "الية",
+     "بيانات"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.25 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-08T20:36:04Z"
+  },
+  {
+   "topic": "تعافي قطاع الذكاء الاصطناعي يدعم العقود الآجلة في «وول ستريت» قبيل اجتماع «الفيدرالي»",
+   "score": 45.9,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_42.html",
+   "post": "تعافي أسهم الذكاء الاصطناعي يرفع العقود الآجلة قبل قرار الفيدرالي الأربعاء",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_42.html",
+   "published": "2026-12-08T09:16:57.525-08:00",
+   "age_days": 0.14,
+   "matched_on": [
+    "الاجلة",
+    "العقود",
+    "الفيدرالي",
+    "تعافي",
+    "ستريت"
+   ],
+   "coverage": 0.56,
+   "evidence": {
+    "shared_phrases": [
+     "العقود الاجلة"
+    ],
+    "distinctive_words": [
+     "الاجلة",
+     "العقود",
+     "الفيدرالي"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.14 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-08T20:36:04Z"
+  },
+  {
+   "topic": "إفصاح DoorDash عن اختراق لبيانات المستخدمين باستخدام أدوات ذكاء اصطناعي مؤتمتة",
+   "score": 45.6,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "post": "اختراق DoorDash: أدوات ذكاء اصطناعي آلية هي التي فتحت الباب",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "published": "2026-12-08T06:35:44.014-08:00",
+   "age_days": 0.25,
+   "matched_on": [
+    "doordash",
+    "اختراق",
+    "المستخدمين",
+    "اصطناعي",
+    "ذكاء"
+   ],
+   "coverage": 0.67,
+   "evidence": {
+    "shared_phrases": [
+     "ادوات ذكاء",
+     "ذكاء اصطناعي"
+    ],
+    "distinctive_words": [
+     "doordash",
+     "اختراق",
+     "المستخدمين"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.25 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-08T20:36:04Z"
+  },
+  {
+   "topic": "قراصنة مرتبطون بالصين يُشتبه في استهدافهم وكالات أميركية بأدوات الذكاء الاصطناعي",
+   "score": 44.5,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_39.html",
+   "post": "قراصنة مرتبطون بالصين استخدموا أداة ذكاء اصطناعي لاختراق وكالات أمريكية",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_39.html",
+   "published": "2026-12-08T06:04:31.673-08:00",
+   "age_days": 0.27,
+   "matched_on": [
+    "بالصين",
+    "قراصنة",
+    "مرتبطون",
+    "وكالات"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [
+     "قراصنة مرتبطون",
+     "مرتبطون بالصين"
+    ],
+    "distinctive_words": [
+     "بالصين",
+     "قراصنة",
+     "مرتبطون"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.27 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-08T20:36:04Z"
+  }
+ ],
+ "picks": [
+  {
+   "at": "2026-12-08T20:38:15Z",
+   "deadline": "2026-12-08T22:38:15Z",
+   "topic": "رئيس مايكروسوفت يحذر من كارثة بسبب الذكاء الاصطناعي وينتقد تراخي الكونغرس",
+   "score": 51.7,
+   "route_to": "mostaqbal-alalam",
+   "blog": "mostaqbal-alalam",
+   "story_id": "رئيس-مايكروسوفت-يحذر-من-كارثة-بسبب-الذكاء-الاصطناعي-وينتقد-ت",
+   "beat": {
+    "topic": "لماذا قد تقترب أسهم أنثروبيك من \"سقف التقييم\" بعد ارتفاعها بعد الاكتتاب العام: استراتيجي",
+    "score": 49.6
+   },
+   "considered": 16
+  }
+ ]
+}

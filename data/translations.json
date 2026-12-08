@@ -33,5 +33,40 @@
   "match": 0.85,
   "endpoint": "https://api.mymemory.translated.net/get",
   "fetched_at": "2026-12-08T10:43:46Z"
+ },
+ "Why Anthropic stock may be nearing a 'valuation ceiling' after post-IPO rally: Strategist": {
+  "ar": "لماذا قد تقترب أسهم أنثروبيك من \"سقف التقييم\" بعد ارتفاعها بعد الاكتتاب العام: استراتيجي",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-08T20:38:15Z"
+ },
+ "NASA, Nancy Grace Roman Uzay Teleskobu'nun elde ettiği ilk görüntüleri yayınladı": {
+  "ar": "وكالة ناسا تنشر أول صور التقطها تلسكوب نانسي غريس رومان الفضائي",
+  "src_lang": "tr",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-08T20:38:15Z"
+ },
+ "‘Up and Atom!’: Sarah Adelman is ‘seriously funny,’ and science communication should be too": {
+  "ar": "\"أب آند أتوم!\": سارة أدلمان \"مضحكة للغاية\"، وينبغي أن يكون التواصل العلمي كذلك أيضًا",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-08T20:38:15Z"
+ },
+ "Erste Bilder vom NASA-Weltraumteleskop \"Nancy Grace Roman\"": {
+  "ar": "أول صور من تلسكوب ناسا الفضائي \"نانسي جريس رومان\"",
+  "src_lang": "de",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-08T20:38:15Z"
+ },
+ "As primeiras fotos do Universo feitas pelo novo telescópio Nancy Grace Roman, da Nasa": {
+  "ar": "أول صور للكون التقطها تلسكوب نانسي غريس رومان الجديد التابع لناسا",
+  "src_lang": "pt",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-08T20:38:15Z"
  }
 }

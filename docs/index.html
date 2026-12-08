@@ -61,10 +61,10 @@ code{background:#0b0f14;padding:1px 5px;border-radius:4px;font-size:12px;color:#
 footer{color:var(--dim);font-size:12px;padding:20px;border-top:1px solid var(--line);margin-top:20px}
 </style></head><body>
 <header><h1>Trend Engine <span dir="rtl">محرك التريندات</span></h1>
-<div class="sub">Generated <b id="gen">2026-12-08T10:43:46Z</b> UTC &middot; every number below carries the endpoint it came from &middot;
+<div class="sub">Generated <b id="gen">2026-12-08T20:38:15Z</b> UTC &middot; every number below carries the endpoint it came from &middot;
 JSON feed: <a href="./data/latest.json">data/latest.json</a> &middot; <span id="count"></span></div>
-<div class="lead" id="lead"><b>leading</b>1. NASA : les premières images du cosmos capturées par le nouveau télescope Roman (51.6) | 2. La NASA revela las primeras imágenes inéditas del universo captadas por el telescopio Nanc (50.8) | 3. «جي 42» تستكمل مرحلة إنشائية رئيسية في مجمع الذكاء الاصطناعي الإماراتي الأمريكي (47.7)</div>
-<div class="chips" id="stats"><span class="chip">topics <b>22</b></span><span class="chip">sources ok <b>145</b></span><span class="chip bad">failed <b>2</b></span></div></header>
+<div class="lead" id="lead"><b>leading</b>1. رئيس مايكروسوفت يحذر من كارثة بسبب الذكاء الاصطناعي وينتقد تراخي الكونغرس (51.7) | 2. Why Anthropic stock may be nearing a 'valuation ceiling' after post-IPO rally: Strategist (49.6) | 3. أدوات الذكاء الاصطناعي مرتبطة بارتفاع قضايا مواد إساءة استغلال الأطفال (47.3)</div>
+<div class="chips" id="stats"><span class="chip">topics <b>24</b></span><span class="chip">sources ok <b>146</b></span><span class="chip bad">failed <b>1</b></span></div></header>
 <main>
 <div class="fields" id="fields"></div>
 <div class="bar"><input type="search" id="q" placeholder="search a topic"><select id="geo"></select>
@@ -131,7 +131,7 @@ function render(){
       +'<h3>Evidence endpoints</h3><table><tr><th>metric</th><th>value</th><th>source</th><th>read at</th></tr>'+evrows+'</table></div></div></div></div>';
   }).join('') || '<p class="note">Nothing matches this filter.</p>';
 }
-fetch('./data/latest.json').then(r=>r.json()).then(d=>{
+fetch('https://msalah3003-blip.github.io/data/trends/latest.json',{cache:'no-store'}).catch(function(){return fetch('./data/latest.json')}).then(r=>r.json()).then(d=>{
   DATA=d;
   document.getElementById('gen').textContent = d.generated_at;
   var leadEl = document.getElementById('lead');
