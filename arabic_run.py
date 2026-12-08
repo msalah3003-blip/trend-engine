@@ -73,10 +73,10 @@ def dashboard(payload):
     html = html.replace(".t{font-weight:600;font-size:16px}",
                         ".t{font-weight:600;font-size:16px}\n.tar{font-size:15px;line-height:1.8;"
                         "margin-top:3px;color:#dbe6f2}")
-    old = "+'<div class=\"t\" dir=\"auto\">'+esc(it.title)+'</div>'"
+    old = "esc(it.title)+'</div>'"
     new = (old + "+(it.title_ar&&it.title_ar!==it.title?'<div class=\"tar\" dir=\"rtl\">'"
                   "+esc(it.title_ar)+'</div>':'')")
-    html = html.replace(old, new)
+    html = html.replace(old, new, 1)
     old2 = "+'<p class=\"note\"><b>Angle not taken:</b> '+esc(it.unused_angle||'n/a')+'</p>'"
     new2 = (old2 + "+'<p class=\"note\" dir=\"rtl\"><b>الزاوية غير المطروحة:</b> '+esc(it.angle_ar||'')+'</p>'"
                    "+'<p class=\"note\" dir=\"rtl\"><b>لماذا يناسب:</b> '+esc(it.fit_ar||'')+'</p>'")
