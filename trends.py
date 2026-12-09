@@ -1164,14 +1164,41 @@ def niche_feed(log, slug, label, url, lang, cache):
     return out
 
 
+# A source family that has already failed twice in this run is not tried again. Twelve Apple
+# storefronts timing out at 25 seconds each is minutes of a pass spent learning the same thing
+# twelve times. The first two failures are recorded in full; the family is then dropped with one
+# line saying so, so the payload shows a family outage rather than a dozen coincidences.
+FAMILY_FAILS = {}
+FAMILY_LIMIT = 2
+_FAMILY_LOGGED = set()
+
+
+def family_down(family):
+    return FAMILY_FAILS.get(family, 0) >= FAMILY_LIMIT
+
+
+def family_failed(family, log, label, url, reason=None):
+    """Count one failure for the family, and record the drop once when it goes down."""
+    FAMILY_FAILS[family] = FAMILY_FAILS.get(family, 0) + 1
+    if FAMILY_FAILS[family] >= FAMILY_LIMIT and family not in _FAMILY_LOGGED:
+        _FAMILY_LOGGED.add(family)
+        log.fail("%s_family" % family, label, url,
+                 "family dropped for the rest of this run after %d failures%s"
+                 % (FAMILY_FAILS[family], "; last was %s" % reason if reason else ""), None)
+    return FAMILY_FAILS[family]
+
+
 def apple_charts(log, country, kind):
     sid = "apple_%s_%s" % (kind, country)
     chart, entity = {"apps": ("top-free", "apps"), "books": ("top-free", "books"),
                      "music": ("most-played", "songs"), "podcasts": ("top", "podcasts")}[kind]
     url = "https://rss.applemarketingtools.com/api/v2/%s/%s/%s/25/%s.json" % (country, kind, chart, entity)
+    if family_down("apple"):
+        return []
     status, data, err = fetch_json(url)
     if err:
         log.fail(sid, "Apple %s chart %s" % (kind, country), url, err, status)
+        family_failed("apple", log, "Apple charts", url, err)
         return []
     out = []
     results = ((data or {}).get("feed") or {}).get("results") or []
@@ -1369,6 +1396,59 @@ def pubmed_counts(log):
     return out
 
 
+def load_world_feeds(path="data/world_feeds.json"):
+    """The world-language outlets, read from configuration so the list can be edited, not coded."""
+    try:
+        with open(path) as f:
+            d = json.load(f)
+    except Exception:  # noqa: BLE001
+        return []
+    return [x for x in (d.get("feeds") or []) if x.get("url") and x.get("lang")]
+
+
+def world_feed(log, feed, limit=10):
+    """One world-language outlet, read as candidates in its own language.
+
+    The language is the point: a French headline arrives labelled fr, so it routes to the French
+    property without a translation guess. A dead feed is dropped by the family breaker like any other
+    source instead of being retried to the end of the pass.
+    """
+    lang, url = feed["lang"], feed["url"]
+    outlet = feed.get("outlet") or url
+    fam = "wfeed_%s" % lang
+    sid = "wfeed_%s_%s" % (lang, re.sub(r"[^a-z0-9]+", "_", outlet.lower())[:20])
+    if family_down(fam):
+        return []
+    status, text, err = fetch_text(url, timeout=20)
+    if err:
+        log.fail(sid, "World feed %s (%s)" % (outlet, lang), url, err, status)
+        family_failed(fam, log, "World feeds %s" % lang, url, err)
+        return []
+    heads = []
+    try:
+        root = ET.fromstring(text.encode("utf-8"))
+        for it in root.iter("item"):
+            t = strip_tags(it.findtext("title") or "")
+            if t:
+                heads.append((t, it.findtext("link") or ""))
+        for it in root.iter("{http://www.w3.org/2005/Atom}entry"):
+            t = strip_tags(it.findtext("{http://www.w3.org/2005/Atom}title") or "")
+            if t:
+                heads.append((t, it.findtext("{http://www.w3.org/2005/Atom}link") or ""))
+    except Exception as e:  # noqa: BLE001
+        log.fail(sid, "World feed %s (%s)" % (outlet, lang), url, "unparseable: %s" % str(e)[:80], status)
+        family_failed(fam, log, "World feeds %s" % lang, url, "unparseable")
+        return []
+    out = []
+    for t, link in heads[:limit]:
+        c = _cand(t, lang=lang, source=sid, endpoint=url,
+                  signal={"kind": "world_feed", "outlet": outlet, "lang": lang, "link": link})
+        if c:
+            out.append(c)
+    log.ok(sid, "World feed %s (%s)" % (outlet, lang), url, len(out), 0, status)
+    return out
+
+
 def discover(log, workers=10):
     cands = []
     jobs = []
@@ -1388,6 +1468,8 @@ def discover(log, workers=10):
             jobs.append(ex.submit(apple_charts, log, c, k))
         for lang, proj in WIKI_TOPS:
             jobs.append(ex.submit(wiki_top, log, lang, proj))
+        for feed in load_world_feeds():
+            jobs.append(ex.submit(world_feed, log, feed))
         jobs.append(ex.submit(hacker_news, log, 60))
         jobs.append(ex.submit(github_trending, log))
         jobs.append(ex.submit(coingecko, log))
@@ -3004,14 +3086,11 @@ def main():
                        "error": str(e)[:200]}
         published_ledger = {"count": 0, "taken": []}
 
-    # Global news read on the top few, one call each, so a rate-limited source cannot sink the run.
+    # No global news read here any more. The GDELT API answered two passes in a row with 429s and
+    # with bodies that were not JSON, and a discovery layer that fails quietly makes the payload look
+    # complete when it is blind. The cross-language read now comes from the world-language feeds in
+    # data/world_feeds.json, which are ours to edit and which arrive in their own language.
     gdelt_reads = []
-    for b in built[:5]:
-        r = gdelt(log, b["title"])
-        if r:
-            r["topic"] = b["title"]
-            gdelt_reads.append(r)
-        time.sleep(1.5)
 
     # Persist direction history for every topic we measured, so the next run can tell a climb from a spike.
     for b in built:
