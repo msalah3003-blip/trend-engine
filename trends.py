@@ -13,6 +13,7 @@ import json
 import math
 import os
 import re
+import hashlib
 import statistics
 import sys
 import time
@@ -2027,6 +2028,80 @@ def ledger_path(data_dir="data"):
     return os.path.join(data_dir, "published.json")
 
 
+TITLE_HASH_DAYS = 14
+
+
+def title_hash(text):
+    """A story's fingerprint: the title without diacritics, digits or common words.
+
+    Two outlets writing the same event rarely agree on the words, but they agree more than they
+    disagree once the decoration is gone, so the hash is built from the remaining words in a fixed
+    order. It is a repeat detector, not an identity: a collision means "looks like the same story",
+    which is the question being asked.
+    """
+    words = [w for w in norm(text or "").split() if not w.isdigit() and w not in STOP and len(w) > 2]
+    if not words:
+        return None
+    return hashlib.sha1(" ".join(sorted(set(words))).encode("utf-8")).hexdigest()[:16]
+
+
+def _row_time(row):
+    for k in ("recorded_at", "published", "slot_at", "at", "checked_at", "blocked_at"):
+        v = row.get(k)
+        if not v:
+            continue
+        try:
+            dt = datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+        except Exception:  # noqa: BLE001
+            continue
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt
+    return None
+
+
+def ledger_title_hashes(ledger, days=TITLE_HASH_DAYS, now=None):
+    """The hashes of what the ledger says is taken, skipped or picked inside the window."""
+    now = now or datetime.now(timezone.utc)
+    out = {}
+    undated = 0
+    for row in (ledger.get("taken") or []) + (ledger.get("skipped") or []) + (ledger.get("picks") or []):
+        topic = row.get("topic") or row.get("title")
+        h = title_hash(topic)
+        if not h:
+            continue
+        when = _row_time(row)
+        if when is None:
+            undated += 1
+        elif (now - when).days > days:
+            continue
+        out.setdefault(h, {"topic": topic, "when": when.isoformat() if when else None})
+    return out, undated
+
+
+def drop_recent_titles(items, ledger, days=TITLE_HASH_DAYS):
+    """Keep out a story the ledger already carries inside the window.
+
+    A topic the estate already wrote does not enter again because it arrived from a different feed,
+    in a different language, or on a later day. The same event from three feeds in one run is
+    already one candidate after merge; this catches the same event across runs.
+    """
+    known, undated = ledger_title_hashes(ledger, days)
+    kept, blocked = [], []
+    for it in items:
+        hits = [h for h in (title_hash(it.get("title")), title_hash(it.get("title_ar"))) if h]
+        hit = next((known[h] for h in hits if h in known), None)
+        if hit:
+            blocked.append({"title": it.get("title"), "title_ar": it.get("title_ar"),
+                            "matched": hit["topic"], "matched_at": hit["when"],
+                            "lang": it.get("lang"),
+                            "discovery_sources": sorted({d.get("source") for d in it.get("discovery") or []})})
+            continue
+        kept.append(it)
+    return kept, {"window_days": days, "ledger_hashes": len(known), "ledger_rows_without_date": undated,
+                  "blocked": len(blocked), "examples": blocked[:12]}
+
+
 def update_ledger(result, data_dir="data", keep=400):
     """Keep what has been taken across runs, so a topic stays taken after it leaves the feed."""
     path = ledger_path(data_dir)
@@ -3061,6 +3136,9 @@ def main():
 
     cands, field_signals = discover(log)
     items = merge(cands)
+    # A story the ledger already carries inside the window does not enter again: the same event from
+    # three feeds is one candidate after merge, and this is the same event on a later day.
+    items, title_dedupe = drop_recent_titles(items, load_json(ledger_path(DATA), {}))
     # Estate fit over the whole candidate pool. pre_rank sorts fitting topics first, so a share
     # computed after it measures the sort rather than the supply; this is the denominator that
     # cannot be gamed by the ranking.
@@ -3314,6 +3392,7 @@ def main():
                         for b in sorted([b for b in built if b.get("target_blog")],
                                         key=lambda b: -b["score"])[:12]],
         "watchlist": watch[:25],
+        "title_dedupe": title_dedupe,
         "feed_age": {
             "limit_hours": AGE_LIMIT_HOURS,
             "note": "Items older than the limit are dropped before they become candidates, counted per "
