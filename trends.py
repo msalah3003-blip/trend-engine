@@ -2508,12 +2508,44 @@ def subject_words(title, n=3):
     return entity_words(text)[:n]
 
 
+def _pol_forms(word):
+    """The forms an Arabic list word takes: bare, with the definite article, and feminine.
+
+    A filter that only knows the bare form misses «العسكرية» when its list carries «عسكري», which is
+    how an armed-forces story reached the suggestions. The forms are built from the word itself, not
+    from a list of exceptions: the article is ال, and a feminine word carries ة, which the normaliser
+    already folds to ه.
+    """
+    w = (word or "").strip()
+    if not w:
+        return []
+    bases = {w}
+    if w.endswith("ة"):
+        bases.add(w[:-1])
+    forms = set()
+    for b in bases:
+        n = _pol_norm(b).strip()
+        if not n:
+            continue
+        forms.add(n)
+        forms.add("ال" + n)
+        if n.endswith("ه"):
+            forms.add(n[:-1])
+            forms.add("ال" + n[:-1])
+        else:
+            forms.add(n + "ه")
+            forms.add("ال" + n + "ه")
+    return sorted(forms, key=len, reverse=True)
+
+
 def _word_hit(word, t):
-    """A short word only matches whole; a long one may match inside an inflection of itself."""
-    n = _pol_norm(word).strip()
-    if not n:
-        return False
-    return (" %s " % n) in t if len(n) < 6 else (n in t)
+    """A short word matches whole, in every form it takes; a long one may match inside a word."""
+    for n in _pol_forms(word):
+        if (" %s " % n) in t:
+            return True
+        if len(n) >= 6 and n in t:
+            return True
+    return False
 
 
 def _pol_norm(text):
