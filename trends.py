@@ -3704,7 +3704,9 @@ def main():
     write_json(os.path.join(DATA, "latest.json"), payload)
     write_json(os.path.join(DATA, "history", today + ".json"), payload)
     write_json(os.path.join(DATA, "topics.json"), topics)
-    write_json(os.path.join(DOCS, "data", "latest.json"), payload)
+    # The archive copy under docs/ was retired on 2026-12-09: that path holds a static notice and the
+    # dashboard reads the published feed, so writing it here only brings back the address that goes
+    # stale without anyone noticing. docs/data/topics.json stays: the dashboard reads it.
     write_json(os.path.join(DOCS, "data", "topics.json"),
                {k: {"title": v["title"], "field": v["field"], "points": v["points"][-30:]}
                 for k, v in topics.items()})
