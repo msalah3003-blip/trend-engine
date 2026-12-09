@@ -5060,6 +5060,12 @@ def _demand_row(b, traffic_map, cache, counters):
     # never completes comes back empty, which is why the rows carried template questions: the frames
     # are asked of the subject word, which is what people actually type after "كيف" or "لماذا".
     questions, seen_q = [], set()
+    # a question has to be about this story, not about the word: "كيف مواجهة الخوف" carries the seed of
+    # "مواجهة كونية" and answers nothing, so a completion is kept only when it carries at least two
+    # words of the headline itself
+    # four letters or more: the Arabic function words that glue a headline together are shorter,
+    # and a match on one of those says nothing about the story
+    topic_words = set(w for w in re.split(r"[^\w]+", norm_title(title)) if len(w) >= 4)
     for prefix, kind in DEMAND_QUESTION_FRAMES:
         for target in (seed, phrase):
             qp = suggest_probe(cache, "%s %s" % (prefix, target), "ar", "EG")
@@ -5067,7 +5073,9 @@ def _demand_row(b, traffic_map, cache, counters):
             counters["errors"] += 1 if qp.get("error") else 0
             for sug in (qp.get("items") or [])[:4]:
                 s = (sug or "").strip()
-                if not s.startswith(prefix) or s in seen_q or seed not in s:
+                if not s.startswith(prefix) or s in seen_q:
+                    continue
+                if sum(1 for w in topic_words if w in s) < 2:
                     continue
                 seen_q.add(s)
                 questions.append({"query": s, "kind": kind, "endpoint": qp["endpoint"],
