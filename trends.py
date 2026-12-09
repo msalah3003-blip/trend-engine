@@ -109,6 +109,10 @@ CACHE_TTL = int(os.environ.get("TREND_ENGINE_CACHE_TTL", "1800"))
 
 PROCESS_START = time.time()
 CACHE_HITS = []  # the age, in seconds, of every cache file this process served a request from
+# Probe-cache reads this process served and had to go and fetch. Counted separately from CACHE_HITS,
+# which counts HTTP responses: a pass that reuses the twenty-hour probe cache makes far fewer live
+# calls, and the number in the published file is the evidence of that.
+PROBE_CACHE = {"hits": 0, "misses": 0}
 
 
 def _cache_path(url):
@@ -4415,7 +4419,9 @@ def _pick_phrase(cache, counters, cands):
 
 def _cached(entry):
     age = _age_hours((entry or {}).get("fetched_at"))
-    return entry is not None and age is not None and age < DEMAND_CACHE_HOURS
+    ok = entry is not None and age is not None and age < DEMAND_CACHE_HOURS
+    PROBE_CACHE["hits" if ok else "misses"] += 1
+    return ok
 
 
 def suggest_probe(cache, phrase, hl, gl, surface="web"):
@@ -5996,10 +6002,15 @@ def demand_list(built, items, log):
                       "failed": counters["errors"]},
             "cache": {"hits": len(CACHE_HITS),
                       "oldest_age_seconds": int(max(CACHE_HITS)) if CACHE_HITS else 0,
+                      "probe_cache_hits": PROBE_CACHE["hits"],
+                      "probe_cache_misses": PROBE_CACHE["misses"],
                       "run_elapsed_seconds": int(time.time() - PROCESS_START),
                       "path": DEMAND_CACHE_PATH, "hours": DEMAND_CACHE_HOURS,
-                      "note": "probes are reused for %d hours, so a two-hourly pass does not ask "
-                              "Google the same question twelve times a day" % DEMAND_CACHE_HOURS},
+                      "note": ("probes are reused for %d hours, so a two-hourly pass does not ask Google the "
+                               "same question twelve times a day. probe_cache_hits and probe_cache_misses count "
+                               "probe reads served from that cache against probe reads that had to be fetched; "
+                               "hits counts HTTP responses served from the half-hour response cache"
+                               % DEMAND_CACHE_HOURS)},
             "rows": strong}
 
 
@@ -6125,7 +6136,8 @@ def audience_map(built, log):
         "refresh_hours": AUDIENCE_REFRESH_HOURS,
         "count": len(rows),
         "calls": {"google_suggest": counters["suggest"], "google_news_searches": counters["gnews"],
-                  "wikipedia_pageviews": counters["pageviews"], "failed": counters["errors"]},
+                  "wikipedia_pageviews": counters["pageviews"], "failed": counters["errors"],
+                  "probe_cache_hits": PROBE_CACHE["hits"], "probe_cache_misses": PROBE_CACHE["misses"]},
         "product_fields_added_at": PRODUCT_FIELD_ADDED_AT,
         "product_fields_added": PRODUCT_FIELD_ADDED,
         "product_fields_note_ar": PRODUCT_FIELD_NOTE_AR,
