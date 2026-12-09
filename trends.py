@@ -442,6 +442,54 @@ FIELDS = {
     },
 }
 
+# Fields the product line reads an audience for, before any property carries them. Kept out of
+# FIELDS on purpose: a field in FIELDS takes part in topic classification and in the channel pick,
+# so adding one would move topics between properties. These are measured, not routed.
+PRODUCT_FIELDS = {
+    # The product line needs the audience for fields the estate has no property in yet: the map says who
+    # searches and what they type before a site exists, which is what a product decision needs. Their
+    # interest is measured on a named article, because the field's own word may still be a stub.
+    "gifts": {
+        "ar": ["هدايا", "هدية", "أفكار هدايا", "هدايا رجالية", "هدايا نسائية", "تغليف هدايا"],
+        "owned": None, "interest_seed": "هدية",
+        "angle_gap": "a gift list with a budget and where to buy it in Egypt",
+    },
+    "prayer": {
+        "ar": ["صلاة", "مواقيت الصلاة", "أذكار", "صلاة الفجر", "الصلوات الخمس"],
+        "owned": None, "interest_seed": "صلاة",
+        "angle_gap": "a printable prayer-time and adhkar sheet for one city",
+    },
+    "kitchen": {
+        "ar": ["مطبخ", "أدوات مطبخ", "وصفات", "طبخ", "تنظيم المطبخ"],
+        "owned": None, "interest_seed": "مطبخ",
+        "angle_gap": "one kitchen job done with a cheap tool, in steps",
+    },
+    "clothing": {
+        "ar": ["ملابس", "ملابس رجالية", "ملابس نسائية", "مقاسات الملابس", "أزياء"],
+        "owned": None, "interest_seed": "ملابس",
+        "angle_gap": "how to pick a size and a fabric that survives the Egyptian summer",
+    },
+    "stationery": {
+        "ar": ["ورقيات", "قرطاسية", "أدوات مدرسية", "دفاتر", "أقلام"],
+        "owned": None, "interest_seed": "قرطاسية",
+        "angle_gap": "a back-to-school list with prices",
+    },
+    "care": {
+        "ar": ["عناية", "العناية بالبشرة", "العناية بالشعر", "روتين عناية", "مرطب"],
+        "owned": None, "interest_seed": "بشرة",
+        "angle_gap": "a short routine for one skin problem, with what to buy",
+    },
+    "accessories": {
+        "ar": ["إكسسوار", "إكسسوارات", "حلي", "أكسسوارات نسائية"],
+        "owned": None, "interest_seed": "حلي",
+        "angle_gap": "how to style one piece for two occasions",
+    },
+}
+
+def _field_def(field):
+    """A field definition, whether it is a routed field or a product field measured for the map."""
+    return FIELDS.get(field) or PRODUCT_FIELDS.get(field) or {}
+
 # The estate as it exists today: what each property is for, so fit is a real lookup, not a guess.
 PROPERTIES = {
     "sharh-bebasata": {"ar": "شرح ببساطة", "url": "https://sharh-bebasata.blogspot.com",
@@ -5932,6 +5980,7 @@ def demand_list(built, items, log):
 AUDIENCE_PATH = os.path.join(DATA, "audience_map.json")
 AUDIENCE_REFRESH_HOURS = 168
 AUDIENCE_MAX_FIELDS = 12
+AUDIENCE_PRODUCT_FIELDS = ("gifts", "prayer", "kitchen", "clothing", "stationery", "care", "accessories")
 AUDIENCE_SEEDS = 3
 AUDIENCE_LOCALES = [("ar", "EG"), ("ar", "SA"), ("en", "US"), ("es", "ES"),
                     ("fr", "FR"), ("de", "DE"), ("tr", "TR"), ("pt", "BR")]
@@ -5940,7 +5989,7 @@ LANGUAGE_NAME = {"ar": "Arabic", "en": "English", "es": "Spanish", "fr": "French
 
 def _field_seeds(field, lang):
     """The words a field is searched with, longest first, because a long term is the specific one."""
-    words = [w.strip() for w in FIELDS.get(field, {}).get(lang, []) if w and w.strip()]
+    words = [w.strip() for w in _field_def(field).get(lang, []) if w and w.strip()]
     words.sort(key=len, reverse=True)
     return words[:AUDIENCE_SEEDS]
 
@@ -5989,6 +6038,21 @@ def audience_map(built, log):
             rows.append(_audience_row(field, props, cache, counters))
         except Exception as e:  # noqa: BLE001
             log.fail("audience_map", "field", field, e)
+    # The product fields are part of the map whether or not the estate carries them: they are what the
+    # product line reads, and dropping them because no property exists would delete the measurement the
+    # product decision is made on. They do not count against the property cap.
+    for field in AUDIENCE_PRODUCT_FIELDS:
+        if field in seen or not _field_def(field):
+            continue
+        seen.add(field)
+        try:
+            row = _audience_row(field, _field_platforms(field), cache, counters)
+            row["field_note"] = ("product field: no property in the estate carries it yet, so there is no "
+                                 "platform row and no format; the audience and the queries are measured")
+            row["product_field"] = True
+            rows.append(row)
+        except Exception as e:  # noqa: BLE001
+            log.fail("audience_map", "product field", field, e)
     try:
         if os.path.dirname(DEMAND_CACHE_PATH) and not os.path.isdir(os.path.dirname(DEMAND_CACHE_PATH)):
             os.makedirs(os.path.dirname(DEMAND_CACHE_PATH))
@@ -6015,7 +6079,9 @@ def audience_map(built, log):
 
 def _audience_row(field, platforms, cache, counters):
     """One field: audiences, keywords, interest, competition, platforms, and the gap to appear."""
-    langs = sorted({p.get("language") or "ar" for p in platforms})
+    # a field the estate does not carry yet still has an audience: Arabic first, because that is the
+    # language every property here publishes in
+    langs = sorted({p.get("language") or "ar" for p in platforms}) or ["ar"]
     audiences, keywords, demand_total = [], {}, 0
     top_query = None
     for lang in langs:
@@ -6053,8 +6119,9 @@ def _audience_row(field, platforms, cache, counters):
             })
     interest = None
     seeds_ar = _field_seeds(field, "ar")
-    if seeds_ar:
-        interest = attention_for_topic(cache, counters, seeds_ar[0], None, "ar")
+    interest_seed = _field_def(field).get("interest_seed") or (seeds_ar[0] if seeds_ar else None)
+    if interest_seed:
+        interest = attention_for_topic(cache, counters, interest_seed, None, "ar")
     competition, probes_comp = None, []
     if top_query:
         queries = [top_query]
@@ -6086,7 +6153,7 @@ def _audience_row(field, platforms, cache, counters):
         "audiences_count": len(audiences),
         "keywords": keywords,
         "languages": sorted(keywords),
-        "interest": ({"measure": "wikipedia_pageviews", "seed": seeds_ar[0],
+        "interest": ({"measure": "wikipedia_pageviews", "seed": interest_seed,
                       "article": interest.get("article"), "views_7d": interest.get("views"),
                       "views_prev_7d": interest.get("views_prev"),
                       "change_pct": interest.get("change_pct"),
