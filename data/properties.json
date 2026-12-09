@@ -448,7 +448,25 @@
     "ciência",
     "por que",
     "como funciona",
-    "céu azul"
+    "céu azul",
+    "céu",
+    "espaço",
+    "planeta",
+    "estrela",
+    "oceano",
+    "clima",
+    "energia",
+    "nuclear"
+   ],
+   "match_terms_subject": [
+    "céu",
+    "espaço",
+    "planeta",
+    "estrela",
+    "oceano",
+    "clima",
+    "energia",
+    "nuclear"
    ]
   },
   {
@@ -464,7 +482,25 @@
     "ciencia",
     "por qué",
     "cómo funciona",
-    "cielo azul"
+    "cielo azul",
+    "cielo",
+    "espacio",
+    "planeta",
+    "estrella",
+    "océano",
+    "clima",
+    "energía",
+    "nuclear"
+   ],
+   "match_terms_subject": [
+    "cielo",
+    "espacio",
+    "planeta",
+    "estrella",
+    "océano",
+    "clima",
+    "energía",
+    "nuclear"
    ]
   },
   {
@@ -480,7 +516,25 @@
     "science",
     "pourquoi",
     "comment",
-    "ciel bleu"
+    "ciel bleu",
+    "ciel",
+    "espace",
+    "planète",
+    "étoile",
+    "océan",
+    "climat",
+    "énergie",
+    "noyau"
+   ],
+   "match_terms_subject": [
+    "ciel",
+    "espace",
+    "planète",
+    "étoile",
+    "océan",
+    "climat",
+    "énergie",
+    "noyau"
    ]
   },
   {
@@ -725,10 +779,26 @@
     "bilim",
     "gökyüzü",
     "uzay",
-    "evren"
+    "evren",
+    "nükleer",
+    "gezegen",
+    "yıldız",
+    "iklim",
+    "enerji",
+    "okyanus",
+    "reaktör"
    ],
    "verified_at": "2026-12-09T02:52:00Z",
-   "verified_note": "live: blogspot feed returns 4 posts, newest 2026-12-08T01:17:59-08:00; page title Dünya Açıklandı | ONE WORLD"
+   "verified_note": "live: blogspot feed returns 4 posts, newest 2026-12-08T01:17:59-08:00; page title Dünya Açıklandı | ONE WORLD",
+   "match_terms_subject": [
+    "nükleer",
+    "gezegen",
+    "yıldız",
+    "iklim",
+    "enerji",
+    "okyanus",
+    "reaktör"
+   ]
   },
   {
    "slug": "die-welt-erklaert",
@@ -744,10 +814,28 @@
     "wie funktioniert",
     "wissenschaft",
     "himmel",
-    "weltall"
+    "weltall",
+    "kernreaktor",
+    "kernenergie",
+    "nuklear",
+    "stern",
+    "planet",
+    "klima",
+    "energie",
+    "ozean"
    ],
    "verified_at": "2026-12-09T02:52:00Z",
-   "verified_note": "live: blogspot feed returns 4 posts, newest 2026-12-08T01:17:21-08:00; page title Die Welt Erklärt | ONE WORLD"
+   "verified_note": "live: blogspot feed returns 4 posts, newest 2026-12-08T01:17:21-08:00; page title Die Welt Erklärt | ONE WORLD",
+   "match_terms_subject": [
+    "kernreaktor",
+    "kernenergie",
+    "nuklear",
+    "stern",
+    "planet",
+    "klima",
+    "energie",
+    "ozean"
+   ]
   },
   {
    "slug": "il-mondo-spiegato",
@@ -763,10 +851,26 @@
     "come funziona",
     "scienza",
     "cielo",
-    "spazio"
+    "spazio",
+    "nucleare",
+    "pianeta",
+    "stella",
+    "clima",
+    "energia",
+    "oceano",
+    "reattore"
    ],
    "verified_at": "2026-12-09T02:52:00Z",
-   "verified_note": "live: blogspot feed returns 4 posts, newest 2026-12-08T01:16:18-08:00"
+   "verified_note": "live: blogspot feed returns 4 posts, newest 2026-12-08T01:16:18-08:00",
+   "match_terms_subject": [
+    "nucleare",
+    "pianeta",
+    "stella",
+    "clima",
+    "energia",
+    "oceano",
+    "reattore"
+   ]
   }
  ]
 }
