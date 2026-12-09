@@ -5730,6 +5730,15 @@ def demand_list(built, items, log):
             return
         ea = _event_age_hours(b)
         r["event_age_hours"] = ea
+        if ea is not None:
+            # What production needs is the age of the story, so an old event is not written up as
+            # today's news. The feed carries publication dates, not the event's own date, so the
+            # field says which one it is instead of pretending to know the other.
+            r["event_date"] = (datetime.now(timezone.utc)
+                               - timedelta(hours=ea)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            r["age_days"] = round(ea / 24.0, 2)
+            r["date_basis"] = ("newest publication date among the signals that carried the story; "
+                               "the event's own date is not in the feed")
         if b is not None and ea is None:
             r["excluded_reason"] = "no publication date on the story: nothing says it is this week's event"
             excluded.append(r)
