@@ -709,6 +709,64 @@
     "صحة رقمية",
     "التصوير الطبي"
    ]
+  },
+  {
+   "slug": "dunya-aciklandi",
+   "name": "Dünya Açıklandı",
+   "url": "https://dunyaaciklandi.blogspot.com/",
+   "kind": "blog",
+   "language": "Türkçe",
+   "lang_code": "tr",
+   "subject": "Everyday science in Turkish, one question at a time.",
+   "not_for": "haber, ya da yalnızca Arapça bir yazının çevirisi olacak bir parça",
+   "match_terms": [
+    "neden",
+    "nasıl",
+    "bilim",
+    "gökyüzü",
+    "uzay",
+    "evren"
+   ],
+   "verified_at": "2026-12-09T02:52:00Z",
+   "verified_note": "live: blogspot feed returns 4 posts, newest 2026-12-08T01:17:59-08:00; page title Dünya Açıklandı | ONE WORLD"
+  },
+  {
+   "slug": "die-welt-erklaert",
+   "name": "Die Welt Erklärt",
+   "url": "https://diewelterklaert.blogspot.com/",
+   "kind": "blog",
+   "language": "Deutsch",
+   "lang_code": "de",
+   "subject": "Everyday science in German, one question at a time.",
+   "not_for": "Nachrichten, oder ein Stück, das nur eine Übersetzung eines arabischen Beitrags wäre",
+   "match_terms": [
+    "warum",
+    "wie funktioniert",
+    "wissenschaft",
+    "himmel",
+    "weltall"
+   ],
+   "verified_at": "2026-12-09T02:52:00Z",
+   "verified_note": "live: blogspot feed returns 4 posts, newest 2026-12-08T01:17:21-08:00; page title Die Welt Erklärt | ONE WORLD"
+  },
+  {
+   "slug": "il-mondo-spiegato",
+   "name": "Il Mondo Spiegato",
+   "url": "https://ilmondospiegato.blogspot.com/",
+   "kind": "blog",
+   "language": "Italiano",
+   "lang_code": "it",
+   "subject": "Everyday science in Italian, one question at a time.",
+   "not_for": "notizie, o un pezzo che sarebbe solo la traduzione di un articolo arabo",
+   "match_terms": [
+    "perché",
+    "come funziona",
+    "scienza",
+    "cielo",
+    "spazio"
+   ],
+   "verified_at": "2026-12-09T02:52:00Z",
+   "verified_note": "live: blogspot feed returns 4 posts, newest 2026-12-08T01:16:18-08:00"
   }
  ]
 }
