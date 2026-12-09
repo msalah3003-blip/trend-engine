@@ -3521,6 +3521,27 @@ def link_state(g):
     return "redirect only" if redirects else "no link"
 
 
+def source_url(g):
+    """The page a topic's headline came from, and the feed as the fallback when there is none.
+
+    A row with no URL cannot be checked by a reader, so every signal carries one. The article page
+    wins when a feed gave a link that resolves to a publisher: lead_links() already drops the
+    news.google.com redirect, which returns the News app shell with no recoverable address. When no
+    article link exists, the endpoint of the feed that produced the headline is the honest answer,
+    and source_url_kind says "feed" so a feed address is never read as an article page.
+    """
+    lead = (g.get("lead_source") or {}).get("link")
+    if _usable_link(lead):
+        return {"source_url": lead, "source_url_kind": "article"}
+    links = lead_links(g)
+    if links:
+        return {"source_url": links[0]["link"], "source_url_kind": "article"}
+    for d in g.get("discovery") or []:
+        if d.get("endpoint"):
+            return {"source_url": d["endpoint"], "source_url_kind": "feed"}
+    return {"source_url": None, "source_url_kind": None}
+
+
 def lead_from_html(page, limit=LEAD_MAX_CHARS):
     """The first real paragraph of an article page, or None.
 
@@ -3874,9 +3895,10 @@ def _bare(tok):
 def _note_homeless(it):
     if len(HOMELESS) >= HOMELESS_CAP:
         return
-    HOMELESS.append({"title": it.get("title"), "title_ar": it.get("title_ar"),
-                     "field": it.get("field"),
-                     "outlets": it.get("outlet_count") or len(it.get("outlets") or [])})
+    HOMELESS.append(dict({"title": it.get("title"), "title_ar": it.get("title_ar"),
+                          "field": it.get("field"),
+                          "outlets": it.get("outlet_count") or len(it.get("outlets") or [])},
+                         **source_url(it)))
 
 
 def _refresh_signals(estate_items, limit=8, min_shared=2):
@@ -3935,7 +3957,10 @@ def _refresh_signals(estate_items, limit=8, min_shared=2):
         seen.add(key)
         rows.append({"topic": cand.get("title"), "property": where, "page_title": ptitle,
                      "page_url": purl, "matched": sorted(ct & ptoks)[:6],
-                     "outlets": cand.get("outlets") or None})
+                     "outlets": cand.get("outlets") or None,
+                     # page_url is the page on our own site; source_url is where the headline came from.
+                     "source_url": cand.get("source_url"),
+                     "source_url_kind": cand.get("source_url_kind")})
     return {"note": note, "count": len(rows), "rows": rows}
 
 
@@ -4072,7 +4097,9 @@ def _handoff_row(b):
            "target_blog": b.get("target_blog"), "niche_reason": b.get("niche_reason"),
            "property": b["suggested_property"], "route_to": b.get("route_to"),
            "route_confidence": b.get("route_confidence"), "angle": b["unused_angle"],
-           "sentiment": b["sentiment"]["label"], "rank": b["rank"]}
+           "sentiment": b["sentiment"]["label"], "rank": b["rank"],
+           # The page the headline came from, so the writer opens the story instead of searching for it.
+           "source_url": b.get("source_url"), "source_url_kind": b.get("source_url_kind")}
     # The estate-wide verdict travels with the row: a CHECK is written only after someone reads the
     # post it resembles, and a row that is TAKEN never reaches this function at all.
     dc = b.get("dupcheck") or {}
@@ -4330,6 +4357,12 @@ def main():
                       "refresh_signals": {"note": "failed this pass", "count": 0, "rows": []}}
 
 
+    # Every row that leaves this engine carries the page its headline came from, and the feed it
+    # arrived on when no article page resolved. Set here rather than in build() because the lead pass
+    # is where a verified article link first exists.
+    for b in built + watch:
+        b.update(source_url(b))
+
     # No global news read here any more. The GDELT API answered two passes in a row with 429s and
     # with bodies that were not JSON, and a discovery layer that fails quietly makes the payload look
     # complete when it is blind. The cross-language read now comes from the world-language feeds in
@@ -4549,3 +4582,4 @@ def update_published_ledger(result, data_dir="data", keep=400):
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

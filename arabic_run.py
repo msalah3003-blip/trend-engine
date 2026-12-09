@@ -606,7 +606,10 @@ def main():
             "count": len(homeless),
             "rows": [{"title": it.get("title"), "field": it.get("field"), "score": it.get("score"),
                       "lang": it.get("lang") or (it.get("languages") or [None])[0],
-                      "reason": it.get("niche_reason") or it.get("route_to")} for it in homeless]}
+                      "reason": it.get("niche_reason") or it.get("route_to"),
+                      # the page the headline came from, or the feed it arrived on
+                      "source_url": it.get("source_url"),
+                      "source_url_kind": it.get("source_url_kind")} for it in homeless]}
     except Exception as exc:  # noqa: BLE001
         payload.setdefault("failures", []).append({"source": "demand_signals", "error": str(exc)[:120]})
     body = json.dumps(payload, ensure_ascii=False, indent=1)
@@ -631,3 +634,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
