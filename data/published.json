@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T08:39:06Z",
+ "updated_at": "2026-12-09T08:47:16Z",
  "count": 21,
  "taken": [
   {
@@ -757,9 +757,9 @@
  ],
  "skipped": [
   {
-   "at": "2026-12-09T08:39:12Z",
+   "at": "2026-12-09T08:47:23Z",
    "topic": "تلسكوب نانسي غريس رومان الفضائي التابع لناسا",
-   "score": 54.1,
+   "score": 54.0,
    "story_id": "nasa-nancy-grace-roman-space-telescope",
    "lang": "en",
    "blocked_by": {
@@ -777,6 +777,51 @@
     ]
    },
    "reason": "same story already published in en on oneworld-explained"
+  },
+  {
+   "at": "2026-12-09T08:47:23Z",
+   "topic": "\"أب آند أتوم!\": سارة أدلمان \"مضحكة للغاية\"، وينبغي أن يكون التواصل العلمي كذلك أيضًا",
+   "score": 43.4,
+   "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
+   "blocked_by": {
+    "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
+    "url": null,
+    "blog": "oneworld-explained",
+    "published": null,
+    "age_days": 0.12,
+    "source": "picks"
+   },
+   "reason": "already in the ledger inside the 30-day window"
+  },
+  {
+   "at": "2026-12-09T08:47:23Z",
+   "topic": "شاهد رائد فضاء من ناسا يدير لعبة دريدل في حالة انعدام الوزن",
+   "score": 42.9,
+   "story_id": "watch-this-nasa-astronaut-spin-a-dreidel-in-zero-gravity",
+   "blocked_by": {
+    "story_id": "watch-this-nasa-astronaut-spin-a-dreidel-in-zero-gravity",
+    "url": null,
+    "blog": "oneworld-explained",
+    "published": null,
+    "age_days": 0.01,
+    "source": "picks"
+   },
+   "reason": "already in the ledger inside the 30-day window"
+  },
+  {
+   "at": "2026-12-09T08:47:23Z",
+   "topic": "الأقمار الصناعية الأمريكية تلتقط صورًا للداخلية الخاصة بالطائرة الفضائية الصينية الغامضة \"شينلونغ\" (صور)",
+   "score": 40.1,
+   "story_id": "american-satellites-capture-interior-of-china-s-mysterious-s",
+   "blocked_by": {
+    "story_id": "american-satellites-capture-interior-of-china-s-mysterious-s",
+    "url": null,
+    "blog": "hekayat-alnojoom",
+    "published": null,
+    "age_days": 0.03,
+    "source": "picks"
+   },
+   "reason": "already in the ledger inside the 30-day window"
   },
   {
    "at": "2026-12-09T08:39:12Z",
@@ -814,36 +859,6 @@
     ]
    },
    "reason": "same story already published in ar on mostaqbal-alalam"
-  },
-  {
-   "at": "2026-12-09T08:39:12Z",
-   "topic": "\"أب آند أتوم!\": سارة أدلمان \"مضحكة للغاية\"، وينبغي أن يكون التواصل العلمي كذلك أيضًا",
-   "score": 43.5,
-   "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
-   "blocked_by": {
-    "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
-    "url": null,
-    "blog": "oneworld-explained",
-    "published": null,
-    "age_days": 0.11,
-    "source": "picks"
-   },
-   "reason": "already in the ledger inside the 30-day window"
-  },
-  {
-   "at": "2026-12-09T08:39:12Z",
-   "topic": "الأقمار الصناعية الأمريكية تلتقط صورًا للداخلية الخاصة بالطائرة الفضائية الصينية الغامضة \"شينلونغ\" (صور)",
-   "score": 41.9,
-   "story_id": "american-satellites-capture-interior-of-china-s-mysterious-s",
-   "blocked_by": {
-    "story_id": "american-satellites-capture-interior-of-china-s-mysterious-s",
-    "url": null,
-    "blog": "hekayat-alnojoom",
-    "published": null,
-    "age_days": 0.02,
-    "source": "picks"
-   },
-   "reason": "already in the ledger inside the 30-day window"
   },
   {
    "topic": "اختراق بيانات عملاء «دور داش» باستخدام أدوات الذكاء الاصطناعي",
@@ -1854,6 +1869,28 @@
   }
  ],
  "picks": [
+  {
+   "at": "2026-12-09T08:47:23Z",
+   "deadline": "2026-12-09T10:47:23Z",
+   "topic": "أدوات الذكاء الاصطناعي للإنتاجية: تحسين تجربة الموظف",
+   "score": 43.2,
+   "route_to": "mostaqbal-alalam",
+   "blog": "mostaqbal-alalam",
+   "story_id": "أدوات-الذكاء-الاصطناعي-للإنتاجية-تحسين-تجربة-الموظف",
+   "beat": {
+    "topic": "إسلام عفيفي: 82 عامًا من «أخبار اليوم».. تاريخ من الريادة الصحفية",
+    "score": 42.8
+   },
+   "considered": 14,
+   "lang": "ar",
+   "angle": "cover it as howto, compare: no fetched headline does",
+   "story_words": [
+    "الموظف",
+    "تجربة",
+    "تحسين",
+    "للانتاجية"
+   ]
+  },
   {
    "at": "2026-12-09T08:39:12Z",
    "deadline": "2026-12-09T10:39:12Z",

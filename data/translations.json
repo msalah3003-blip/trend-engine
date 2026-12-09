@@ -208,5 +208,19 @@
   "match": 0.85,
   "endpoint": "https://api.mymemory.translated.net/get",
   "fetched_at": "2026-12-09T08:39:13Z"
+ },
+ "NASA spacecraft says final farewell to Earth as it makes 2030 date with Jupiter's moon Europa": {
+  "ar": "مركبة ناسا الفضائية تودع الأرض للمرة الأخيرة وهي في طريقها إلى موعدها مع قمر المشتري أوروبا في عام 2030",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T08:47:23Z"
+ },
+ "APOD: 2026 December 9 – Gaia Discovers Thousands of Potential Exoplanets": {
+  "ar": "APOD: 9 ديسمبر 2026 – غايا يكتشف آلاف الكواكب الخارجية المحتملة",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T08:47:23Z"
  }
 }
