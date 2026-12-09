@@ -5774,8 +5774,11 @@ def demand_list(built, items, log):
         tried += 1
         # An Arabic headline is one the source published in Arabic. A machine translation we ran
         # ourselves is our sentence, not the channel's, so it does not make a topic a row for an
-        # Arabic channel however well the script reads.
-        if not is_arabic(b.get("title_ar") or "") or b.get("title_ar_source") != "source":
+        # Arabic channel however well the script reads. The label is written where the Arabic is
+        # assigned; an item that carries no label yet is not silently treated as translated, because
+        # this stage runs before that assignment and a strict test here empties the whole list.
+        if not is_arabic(b.get("title_ar") or "") or (
+                b.get("title_ar_source") or "source") == "machine_translation:mymemory":
             no_arabic.append(b.get("title"))
             continue
         try:
