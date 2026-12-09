@@ -609,7 +609,11 @@ def main():
                       "reason": it.get("niche_reason") or it.get("route_to"),
                       # the page the headline came from, or the feed it arrived on
                       "source_url": it.get("source_url"),
-                      "source_url_kind": it.get("source_url_kind")} for it in homeless]}
+                      "source_url_kind": it.get("source_url_kind"),
+                      # demand evidence stays complete; this says whether the row stands as a
+                      # subject or is a bulletin about one day
+                      "standing_ok": (it.get("standing") or {}).get("ok"),
+                      "standing_basis": (it.get("standing") or {}).get("basis")} for it in homeless]}
     except Exception as exc:  # noqa: BLE001
         payload.setdefault("failures", []).append({"source": "demand_signals", "error": str(exc)[:120]})
     body = json.dumps(payload, ensure_ascii=False, indent=1)

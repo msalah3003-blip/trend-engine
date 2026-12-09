@@ -2530,6 +2530,44 @@ def angle_words(g, news):
     return best, len(heads)
 
 
+DAY_MARKERS = ("غدا", "غدًا", "غداً", "اليوم", "أمس", "امس", "الآن", "الان", "الليلة",
+               "today", "tomorrow", "tonight", "yesterday")
+
+
+def standing_subject(g, wiki, hist, news, frames=None):
+    """Whether a topic is a subject a site can be built on, or a bulletin about one day.
+
+    The needs-a-new-property lists propose a whole site, so a row has to be something a reader would
+    still search for next month. Two things carry that case, and the one that did is recorded:
+      asks why/how - the title or a fetched headline asks why or how: a standing question by itself
+      wiki         - the topic resolves to an encyclopedia article, so it is a thing, not a day
+    Nothing about how long it has been listed counts either way: a feed repeats the same bulletin
+    for hours, so a run count measures the feed, not the subject, and first_seen is stamped per run
+    rather than per topic. The test is the topic's own form.
+    A title that names a day (today, tomorrow, tonight, yesterday, غدًا، اليوم، أمس) is a bulletin
+    unless it also asks why or how. Nothing here touches routing: a filtered topic keeps its
+    route_to and its place in items, it only stops being proposed as a new site.
+    """
+    title = "%s %s" % (g.get("title") or "", g.get("title_ar") or "")
+    if frames is None:  # a caller that already counted the frames (a replay) passes its own
+        frames = frames_in([title] + story_headlines(g, news))
+    asks = frames.get("why", 0) + frames.get("howto", 0)
+    runs = len((hist or {}).get("points") or [])
+    age = _age_hours((hist or {}).get("first_seen"))
+    low = norm_title(title)
+    day = next((m for m in DAY_MARKERS if m in low), None)
+    out = {"runs_before": runs, "first_seen_age_hours": None if age is None else round(age, 1),
+           "wiki": bool(wiki), "day_marker": day,
+           "frames": {k: v for k, v in frames.items() if k in ("why", "howto")}}
+    if asks:
+        return dict(out, ok=True, basis="asks why or how: a standing question")
+    if wiki:
+        return dict(out, ok=True, basis="resolves to an encyclopedia page: a thing, not a day")
+    if day:
+        return dict(out, ok=False, basis="a bulletin that names a day (%s) and asks no why or how" % day)
+    return dict(out, ok=False, basis="one-day item: no why/how question and no encyclopedia page")
+
+
 def angle_from_story(g, news):
     """Whether there is an angle that points at this story.
 
@@ -2948,6 +2986,9 @@ def build(item, wiki, news, hist):
         "publishing_use": publishing_use(item),
         "signal_layer": signal_layer(item, fit, field),
         "history": {"runs": len(hist.get("points") or []), "first_seen": hist.get("first_seen")},
+        "wiki_subject": bool(wiki),
+        "standing": standing_subject(item, wiki, hist, news,
+                                     comps["angle"]["raw"].get("frames_present")),
         "pattern": comps["sustained"]["raw"].get("pattern", "unknown"),
     }
 
@@ -4163,6 +4204,30 @@ def _publishing_line(built, ledger, index_path="data/properties.json"):
     return line
 
 
+def new_property_filter(built):
+    """What the standing-subject test kept out of the new-property lists, with the reason.
+
+    A row that fails the test keeps its route_to and stays in items; it only stops being a proposal
+    for a new site. The rows are listed rather than counted so a filtered topic can be argued about
+    instead of silently disappearing.
+    """
+    rows = []
+    for b in built:
+        if b.get("route_to") != "needs a new property" and not b.get("needs_new_site"):
+            continue
+        st = b.get("standing") or {}
+        if st.get("ok"):
+            continue
+        rows.append({"title": b["title"], "field": b["field"], "score": b["score"],
+                     "rank": b["rank"], "reason": st.get("basis"),
+                     "source_url": b.get("source_url"), "source_url_kind": b.get("source_url_kind")})
+    return {"note": ("a new property is proposed only for a topic that can be explained continuously: "
+                     "it asks why or how, or it has an encyclopedia page, or the engine has seen it in "
+                     "an earlier run. A one-day bulletin keeps its route and its place in items; it "
+                     "stops being a site proposal. Nothing here changes routing."),
+            "count": len(rows), "rows": rows}
+
+
 def main():
     t_start = time.time()
     log = Log()
@@ -4519,12 +4584,14 @@ def main():
                                     "route_to": b.get("route_to"), "angle": b["unused_angle"],
                                     "rank": b["rank"], "source_url": b.get("source_url"),
                                     "source_url_kind": b.get("source_url_kind")}
-                                   for b in built[:25] if b.get("route_to") == "needs a new property"],
+                                   for b in built[:25] if b.get("route_to") == "needs a new property"
+                                   and (b.get("standing") or {}).get("ok")],
             "new_sites_line": [{"title": b["title"], "field": b["field"], "score": b["score"],
                                 "new_site": b["fit"].get("new_site"), "angle": b["unused_angle"],
                                 "rank": b["rank"], "source_url": b.get("source_url"),
                                 "source_url_kind": b.get("source_url_kind")}
-                               for b in built[:20] if b["needs_new_site"]],
+                               for b in built[:20] if b["needs_new_site"]
+                               and (b.get("standing") or {}).get("ok")],
         },
         "consumption": {"checked_at": consumption["checked_at"],
                         "blogs_checked": consumption.get("blogs_checked", 0),
@@ -4536,6 +4603,7 @@ def main():
                         "note": "A topic is taken when a post on its blog shares two distinctive "
                                 "words or a two-word phrase with it. Taken topics stay out of "
                                 "handoff.publishing_line and stay in the ledger across runs."},
+        "new_property_filter": new_property_filter(built),
         "dupcheck": dup_result,
         "refresh_signals": dup_result.get("refresh_signals") or {"count": 0, "rows": []},
         "direction": [{"title": b["title"], "pattern": b["pattern"],

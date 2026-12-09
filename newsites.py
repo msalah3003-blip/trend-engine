@@ -70,6 +70,10 @@ def find(payload, cluster):
             "items": items,
             "status": "PROPOSAL for the operator; the engine creates no site"})
     nohome = [i for i in (payload.get("items") or []) if not i.get("niche") and (i.get("score") or 0) >= MIN_SCORE]
+    # A site is proposed only for a topic that can be explained continuously. The test lives on the
+    # item (trends.standing_subject) so the handoff lists and this one cannot drift apart.
+    bulletins = [i for i in nohome if not (i.get("standing") or {}).get("ok", True)]
+    nohome = [i for i in nohome if (i.get("standing") or {}).get("ok", True)]
     nh = {}
     for i in nohome:
         nh.setdefault(i.get("field") or "general", []).append(i)
@@ -84,7 +88,8 @@ def find(payload, cluster):
                           "best_score": max(i.get("score") or 0 for i in rows),
                           "status": "PROPOSAL for the operator; the engine creates no site"})
     checked = {"capped_topics_at_or_above_%s" % MIN_SCORE: len(capped), "fields_with_capped_topics": {f: len(r) for f, r in by_field.items()},
-               "stories_with_no_niche": len(nohome), "min_clusters": MIN_CLUSTERS, "cap_per_blog": cap}
+               "stories_with_no_niche": len(nohome), "min_clusters": MIN_CLUSTERS, "cap_per_blog": cap,
+               "stories_with_no_niche_filtered_as_bulletins": len(bulletins)}
     return {"fired": bool(proposals), "proposals": proposals, "checked": checked,
             "rule": "no_home: a story >= %s with no niche. overflow: >= %d distinct stories of one field >= %s routed to a blog at its cap."
                     % (MIN_SCORE, MIN_CLUSTERS, MIN_SCORE),
