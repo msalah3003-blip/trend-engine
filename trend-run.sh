@@ -179,16 +179,11 @@ NEW=$(gen data/latest.json)
 [ "$NEW" != "$OLD" ] || fail "generated_at did not change ($OLD), refusing to push" 3
 N=$(python3 -c "import json;print(len(json.load(open('data/latest.json')).get('items') or []))")
 [ "${N:-0}" -gt 0 ] || fail "latest.json has no items, refusing to push" 7
-# --- 2. the archive copy in trend-engine (best effort: the publishing token may have no write here)
-git add data docs
-if ! git diff --cached --quiet; then
-  if git commit -q -m "trends: $(date -u +%Y-%m-%dT%H:%MZ) (dispatcher)" >>"$LOG" 2>&1; then
-    git push -q origin HEAD:main >>"$LOG" 2>&1 && echo "archive: pushed $NEW to trend-engine" \
-      || echo "archive: trend-engine push refused (no write access with this token); the hub copy is the published one"
-  fi
-else
-  echo "archive: nothing to commit in trend-engine"
-fi
+# --- 2. the archive copy in trend-engine is retired (2026-12-09)
+# It was written only by a scheduled GitHub Action that stopped firing, and the publishing line read
+# the stale file as if it were current. One feed is the source of truth: this run publishes to the hub
+# and nothing else. The old address keeps a static notice so a reader gets an answer, not a 404.
+echo "archive: retired, not written; the hub feed is the only published copy"
 # --- 3. the published copy in the hub repo
 sync_repo "$HUB_URL" "$DIR/hub"
 # the ledger goes up with the feed, merged the same way: the hub copy is never replaced by less
