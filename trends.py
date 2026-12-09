@@ -2574,6 +2574,11 @@ def merge(cands):
         if c.get("geo"):
             g["geos"].add(c["geo"])
         g["discovery"].extend(c["discovery"])
+        # A per-property beat source stamps forced_property on the candidate it produced. merge() builds
+        # a new group per story and carries only the fields it names, so without this line the stamp is
+        # gone before pre_rank and nothing downstream can tell a beat candidate from a world one.
+        if c.get("forced_property") and not g.get("forced_property"):
+            g["forced_property"] = c["forced_property"]
         if is_arabic(c["title"]) and not is_arabic(g["title"]):
             g["title_ar"] = c["title"]
     return list(groups.values())
