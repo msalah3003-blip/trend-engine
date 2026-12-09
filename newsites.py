@@ -52,7 +52,9 @@ def find(payload, cluster):
         terms = [w for w, n in sorted(freq.items(), key=lambda x: -x[1]) if n >= 2][:4]
         blogs = sorted({r.get("target_blog") for r in rows if r.get("target_blog")})
         dec = DECIDED.get(f)
-        items = [{"title": g[0].get("title"), "score": g[0].get("score"), "cluster_size": len(g)} for g in groups[:8]]
+        items = [{"title": g[0].get("title"), "score": g[0].get("score"), "cluster_size": len(g),
+                  "source_url": g[0].get("source_url"), "source_url_kind": g[0].get("source_url_kind")}
+                 for g in groups[:8]]
         if dec:
             for it in items:
                 t = str(it["title"]).lower()
@@ -76,7 +78,9 @@ def find(payload, cluster):
         proposals.append({"condition": "no_home", "field": f, "language": "ar",
                           "name_hint": ("education and campus news (Arabic)" if f == "education" else "%s (Arabic)" % f),
                           "niche_reason": "%d stories scoring %.1f or more have no home: %s" % (len(rows), MIN_SCORE, reason),
-                          "items": [{"title": i.get("title"), "score": i.get("score"), "cluster_size": 1} for i in rows[:8]],
+                          "items": [{"title": i.get("title"), "score": i.get("score"), "cluster_size": 1,
+                                     "source_url": i.get("source_url"),
+                                     "source_url_kind": i.get("source_url_kind")} for i in rows[:8]],
                           "best_score": max(i.get("score") or 0 for i in rows),
                           "status": "PROPOSAL for the operator; the engine creates no site"})
     checked = {"capped_topics_at_or_above_%s" % MIN_SCORE: len(capped), "fields_with_capped_topics": {f: len(r) for f, r in by_field.items()},
@@ -93,7 +97,9 @@ def apply(payload, res):
     for p in res["proposals"]:
         for it in p["items"]:
             lines.append({"title": it["title"], "score": it["score"], "field": p["field"], "new_site": p["name_hint"],
-                          "condition": p["condition"], "niche_reason": p["niche_reason"], "shared_terms": p.get("shared_terms")})
+                          "condition": p["condition"], "niche_reason": p["niche_reason"], "shared_terms": p.get("shared_terms"),
+                          # the page the story came from, so a new-site proposal can be checked
+                          "source_url": it.get("source_url"), "source_url_kind": it.get("source_url_kind")})
     have = {x.get("title") for x in ho.get("new_sites_line") or []}
     ho["new_sites_line"] = list(ho.get("new_sites_line") or []) + [l for l in lines if l["title"] not in have]
     have2 = {x.get("title") for x in ho.get("needs_new_property") or []}
