@@ -705,7 +705,11 @@ WEAK = frozenset(norm(w) for w in (
     "wie funktioniert", "nasıl çalışır"))
 
 GENERIC = {"why", "how", "does", "لماذا", "كيف", "ماذا", "هل", "news", "2026", "explained",
-           "why does", "how does", "how do", "what is", "لماذا السماء", "ai"}
+           "why does", "how does", "how do", "what is", "لماذا السماء", "ai",
+           # "one question at a time" and "everyday science" are the explainer properties'
+           # tagline, not their subject. "Time" as a subject word is how a Spanish senator
+           # story reached a science blog through the magazine's name.
+           "time", "question", "everyday"}
 
 # Properties whose demand arrives as a search query rather than as a news topic, so a trend topic is
 # not evidence about them: a calculator, a lesson, a paperwork guide, a news digest, a games board.
@@ -832,12 +836,44 @@ def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properti
     q = " " + q + " "
     words_q = set(q.split())
 
+    def hit_word(t):
+        """One already-normalised word, allowing a tail of at most four letters."""
+        if (" " + t + " ") in q:
+            return True
+        if len(t) < 4:
+            return False
+        return any(w != t and w.startswith(t) and 0 < len(w) - len(t) <= 4 for w in words_q)
+
     def hit(term):
-        """A whole-word or whole-phrase hit; never a substring, so 'ai' cannot match 'explained'."""
+        """A whole-word or whole-phrase hit, tolerant of a short inflection tail.
+
+        A seed written "kernreaktor" has to catch "Kernreaktoren", "klima" has to catch "Klimas",
+        "etoile" has to catch "etoiles", "planeta" has to catch "planetas": every language here
+        inflects its nouns, and a list of every plural is a list nobody keeps current. So a
+        headline word matches when it is the term itself, or the term plus a tail of at most four
+        letters. The term must be at least five letters long, and only a short tail counts, so
+        "ai" can never match "explained" and "stern" cannot match "western".
+        """
         t = _strip_articles(norm(term))
-        return bool(t) and (" " + t + " ") in q
+        if not t:
+            return False
+        if (" " + t + " ") in q:
+            return True
+        if len(t) < 5:
+            return False
+        for w in words_q:
+            if w != t and w.startswith(t) and 0 < len(w) - len(t) <= 4:
+                return True
+        # A phrase seed is a pair of subject words, so it still counts when the headline puts
+        # them in another order: "ciel bleu" has to catch "le ciel est bleu". Every word of the
+        # phrase must be there; the order is the headline's business, not the seed's.
+        parts = t.split()
+        if len(parts) > 1 and all(hit_word(w) for w in parts):
+            return True
+        return False
     field_w = norm(field or "")
     best = None
+    single_seed = False
     for n in niches:
         if n["lang"] != lang:
             continue
@@ -849,6 +885,15 @@ def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properti
         weak_hits = weak_hits + [t for t in lex_all if norm(t) in WEAK]
         subj_hits = sorted(w for w in n["words"] if w in words_q and w not in GENERIC)[:3]
         field_hit = bool(field_w) and field_w in n["words"]
+        # A fit needs the story's own subject, not a coincidence of vocabulary. One seed word is
+        # how "estrella emergente" (a rising political star) reached a science blog and how a UN
+        # quote mentioning "clima" reached another. Two seeds, or one seed beside a lexicon word,
+        # a subject word or the field, is a fit. One bare seed word is not: that is a coincidence.
+        seed_support = bool(lex_hits or subj_hits or field_hit)
+        seed_words = sum(len(t.split()) for t in seed_hits)
+        if seed_hits and seed_words < 2 and not seed_support:
+            single_seed = True
+            continue
         # A phrase carries its subject; a single word often carries none. That is the whole reason
         # for the floor: one ordinary word in a headline must never be enough to fit a blog.
         lex_score = sum(4.0 if (" " in norm(t) or norm(t) in STRONG) else 3.0 for t in lex_hits)
@@ -870,6 +915,10 @@ def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properti
         if best is None or (cand["score"], -cand["order"]) > (best["score"], -best["order"]):
             best = cand
     if not best:
+        if single_seed:
+            return {"niche": None, "reason": "one seed word without a second seed or a subject "
+                    "word: a coincidence of vocabulary, not a topic", "language": lang,
+                    "gate": "single_seed"}
         return {"niche": None, "reason": "no blog in the index covers this topic's words or field",
                 "language": lang}
     parts = []
@@ -890,16 +939,22 @@ def summarise(items, index_path="data/properties.json"):
     niches = blog_niches(index_path)
     per = {}
     fitted = 0
+    reasons = {}
     for it in items:
         r = fit(it.get("title"), it.get("title_ar"), it.get("field"), niches,
                 lang=(it.get("lang") or None))
         if r["niche"]:
             fitted += 1
             per[r["niche"]["slug"]] = per.get(r["niche"]["slug"], 0) + 1
+        else:
+            why = r.get("gate") or ("sports" if str(r.get("reason", "")).startswith("sports")
+                                    else "no_topic")
+            reasons[why] = reasons.get(why, 0) + 1
     total = len(items)
     return {"topics": total, "fitted": fitted, "niches": len(niches),
             "share": round(100.0 * fitted / total, 1) if total else 0.0,
-            "per_blog": sorted(per.items(), key=lambda kv: -kv[1])}
+            "per_blog": sorted(per.items(), key=lambda kv: -kv[1]),
+            "no_fit": sorted(reasons.items(), key=lambda kv: -kv[1])}
 
 # ==================== sources.py ====================
 import json
