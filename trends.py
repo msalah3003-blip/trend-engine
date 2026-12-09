@@ -4310,7 +4310,8 @@ DEMAND_CACHE_HOURS = 20
 SUGGEST_WEB = "https://suggestqueries.google.com/complete/search?client=firefox&hl=%s&gl=%s&q=%s"
 SUGGEST_YT = "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=%s&gl=%s&q=%s"
 GNEWS_SEARCH = "https://news.google.com/rss/search?q=%s&hl=ar&gl=EG&ceid=EG:ar"
-DEMAND_QUESTION_FRAMES = (("ليه", "why"), ("إزاي", "how"))
+DEMAND_QUESTION_FRAMES = (("كيف", "how"), ("لماذا", "why"), ("هل", "is_it"), ("ما هو", "what_is"),
+                          ("متى", "when"), ("ليه", "why"), ("إزاي", "how"))
 
 
 def _phrase_candidates(title):
@@ -5055,14 +5056,27 @@ def _demand_row(b, traffic_map, cache, counters):
         probes["%s-%s" % (hl, gl)] = suggest_match(cache, counters, seed, needle, hl, gl)
     with_suggest = [loc for loc, p in probes.items() if p["rank"] and p["in_locale_script"]]
     yt = suggest_match(cache, counters, seed, needle, "ar", "EG", "yt")
-    questions = []
+    # The question has to be one a person typed. A frame asked of a two-word phrase the suggester
+    # never completes comes back empty, which is why the rows carried template questions: the frames
+    # are asked of the subject word, which is what people actually type after "كيف" or "لماذا".
+    questions, seen_q = [], set()
     for prefix, kind in DEMAND_QUESTION_FRAMES:
-        qp = suggest_probe(cache, "%s %s" % (prefix, phrase), "ar", "EG")
-        counters["suggest"] += 1
-        counters["errors"] += 1 if qp.get("error") else 0
-        for sug in (qp.get("items") or [])[:3]:
-            questions.append({"query": sug, "kind": kind, "endpoint": qp["endpoint"],
-                              "fetched_at": qp["fetched_at"]})
+        for target in (seed, phrase):
+            qp = suggest_probe(cache, "%s %s" % (prefix, target), "ar", "EG")
+            counters["suggest"] += 1
+            counters["errors"] += 1 if qp.get("error") else 0
+            for sug in (qp.get("items") or [])[:4]:
+                s = (sug or "").strip()
+                if not s.startswith(prefix) or s in seen_q or seed not in s:
+                    continue
+                seen_q.add(s)
+                questions.append({"query": s, "kind": kind, "endpoint": qp["endpoint"],
+                                  "fetched_at": qp["fetched_at"], "asked_of": target,
+                                  "surface": "google_suggest", "locale": "ar-EG"})
+            if len(questions) >= 6:
+                break
+        if len(questions) >= 6:
+            break
     # the channel that publishes this is an Arabic property: a row aimed at a language blog or at a
     # property that does not exist yet is not a row production can act on
     channel, channel_basis = arabic_channel_for(b.get("title"), b.get("title_ar"), b.get("field"))
