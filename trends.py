@@ -4718,8 +4718,13 @@ _AGE_UNITS = (("دقيق", 1 / 60.0), ("minute", 1 / 60.0), ("ساع", 1.0), ("h
               ("سنة", 8760.0), ("سنوات", 8760.0), ("year", 8760.0))
 
 
-def _age_hours(text):
-    """How old a video is, from the relative time YouTube prints beside it."""
+def _video_age_hours(text):
+    """How old a video is, from the relative time YouTube prints beside it.
+
+    Named for the video surface on purpose: this used to be called _age_hours and it shadowed the
+    ISO-stamp version defined earlier in the file, so every caller that passed a fetched_at got None
+    back and served no cache at all.
+    """
     if not text:
         return None
     t = text.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")).lower()
@@ -4858,7 +4863,7 @@ def youtube_recent(cache, counters, phrase, hl="ar", gl="EG"):
             if vid and vid in seen:
                 continue
             seen.add(vid)
-            age = _age_hours(((vr.get("publishedTimeText") or {}).get("simpleText")) or "")
+            age = _video_age_hours(((vr.get("publishedTimeText") or {}).get("simpleText")) or "")
             v = _yt_count(((vr.get("viewCountText") or {}).get("simpleText")) or "")
             if age is None or v is None or age > YT_RECENT_DAYS * 24:
                 continue
@@ -5998,6 +6003,24 @@ def demand_list(built, items, log):
             "rows": strong}
 
 
+# The map says of itself that the generator wrote it: a digest over the whole document, so a copy that was
+# edited by hand no longer verifies and is rebuilt instead of being reused for a week.
+AUDIENCE_STAMP_SKIP = ("source_stamp", "reused", "reuse_note", "previous_file_note")
+
+
+def audience_stamp(doc):
+    """The digest of a map document: every key except the stamp and the reuse bookkeeping."""
+    body = {k: v for k, v in (doc or {}).items() if k not in AUDIENCE_STAMP_SKIP}
+    blob = json.dumps(body, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def audience_stamp_ok(doc):
+    """Whether this copy came out of the generator unchanged."""
+    stamp = (doc or {}).get("source_stamp") or {}
+    return bool(stamp.get("digest")) and stamp.get("digest") == audience_stamp(doc)
+
+
 AUDIENCE_PATH = os.path.join(DATA, "audience_map.json")
 AUDIENCE_REFRESH_HOURS = 168
 AUDIENCE_MAX_FIELDS = 12
@@ -6036,6 +6059,9 @@ def audience_map(built, log):
     in the estate that carry it. Rebuilt weekly, because an audience does not change every two hours.
     """
     prev = load_json(AUDIENCE_PATH, {})
+    hand_edited = bool(prev) and not audience_stamp_ok(prev)
+    if hand_edited:
+        prev = {}
     age = _age_hours((prev or {}).get("generated_at"))
     if prev and age is not None and age < AUDIENCE_REFRESH_HOURS:
         return dict(prev, reused=True,
@@ -6086,8 +6112,11 @@ def audience_map(built, log):
     if counters["errors"]:
         log.fail("audience_probe", "Google Suggest, news and pageviews for the audience map",
                  "suggestqueries.google.com", "%d probe(s) failed" % counters["errors"])
-    return {
+    doc = {
         "generated_at": now_iso(),
+        "generated_by": "trend-engine trends.py, audience_map(): the generator is the only writer of this file",
+        "source_note": ("the generator is the only source of this file: a copy that was edited by hand does not "
+                        "verify against source_stamp and is rebuilt on the next pass instead of being reused"),
         "note": ("one row per field: the audiences that search it by language and country, the queries "
                  "they actually type, the interest measured on the encyclopedia page over two weeks, the "
                  "competition already answering the top query, the platforms in the estate that carry the "
@@ -6103,6 +6132,13 @@ def audience_map(built, log):
         "fields_shape": FIELD_SHAPE_DOC,
         "fields": rows,
     }
+    if hand_edited:
+        doc["previous_file_note"] = ("the copy on disk carried no valid source_stamp, so it was not produced by "
+                                     "the generator: it was rebuilt rather than reused")
+    doc["source_stamp"] = {"algo": "sha256", "covers": "every key of this document except source_stamp, reused, "
+                                                      "reuse_note and previous_file_note",
+                           "digest": audience_stamp(doc)}
+    return doc
 
 
 def _audience_row(field, platforms, cache, counters):
