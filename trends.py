@@ -3389,13 +3389,443 @@ def property_rows(built):
             "rows": rows}
 
 
+# ==================== dupcheck: the estate-wide repeat guard ====================
+# taken() asks "has this blog published it". The pick needs the harder question: has anyone on the
+# estate published it. dupcheck.py answers that against every blog feed and site page, using the
+# opening paragraph as well as the headline, so three posts on one NASA release share no words and
+# are still one topic. It runs once per pass; the snapshot it compares against is cached with the
+# time it was fetched.
+LEAD_SIGNAL_KINDS = ("world_feed", "property_news", "gnews_edition")
+LEAD_CAP = 45
+LEAD_MAX_CHARS = 700
+LEAD_UA = {"User-Agent": "trend-engine/1.0 (+https://msalah3003-blip.github.io/)"}
+ESTATE_CACHE_PATH = os.path.join(DATA, "cache", "estate.json")
+ESTATE_TTL_HOURS = 6
+BLOCKED_PATH = os.path.join(DATA, "blocked_topics.json")
+REVIEW_NOTE = "راجعه قبل الكتابة"
+LEAD_SKIP = ("cookie", "cookies", "subscribe", "newsletter", "sign in", "sign up", "log in",
+             "accept all", "all rights reserved", "share this", "follow us",
+             "ملفات تعريف الارتباط", "الكوكيز", "اشترك", "سجل الدخول", "تسجيل الدخول",
+             "اقرا ايضا", "اقرا أيضا", "تابعنا", "جميع الحقوق محفوظه", "جميع الحقوق محفوظة",
+             "شاهد ايضا", "شاهد أيضا", "اقرأ المزيد")
+
+# Hosts whose pages are not the article. A Google News RSS item points at news.google.com, which
+# answers with the News app shell (616 KB, no article text, no recoverable URL), so a lead taken from
+# it would be whatever boilerplate the shell happens to contain.
+LEAD_BLOCKED_HOSTS = ("news.google.com", "googleusercontent.com")
+
+
+def _usable_link(link):
+    try:
+        host = urllib.parse.urlsplit(link or "").netloc.lower()
+    except Exception:  # noqa: BLE001
+        return False
+    return bool(host) and not any(h in host for h in LEAD_BLOCKED_HOSTS)
+
+
+try:
+    import dupcheck as dupcheck_tool
+except Exception:  # noqa: BLE001
+    dupcheck_tool = None
+    try:
+        import importlib.util
+        _spec = importlib.util.spec_from_file_location("dupcheck", os.path.join(ROOT, "dupcheck.py"))
+        if _spec and _spec.loader:
+            dupcheck_tool = importlib.util.module_from_spec(_spec)
+            _spec.loader.exec_module(dupcheck_tool)
+    except Exception:  # noqa: BLE001
+        dupcheck_tool = None
+
+
+def _age_hours(stamp):
+    try:
+        then = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+    except Exception:  # noqa: BLE001
+        return None
+    if then.tzinfo is None:
+        then = then.replace(tzinfo=timezone.utc)
+    return (datetime.now(timezone.utc) - then).total_seconds() / 3600.0
+
+
+def lead_links(g):
+    """Article URLs behind a candidate, best first.
+
+    Google News search results are deliberately not here: their link is a news.google.com redirect
+    that returns the News app shell (616 KB, no article text, no recoverable URL), so a lead taken
+    from it would always be missing and the guard would look blind for the wrong reason. These are
+    links that resolve to a publisher's own page.
+    """
+    out = []
+    for d in g.get("discovery") or []:
+        sig = d.get("signal") or {}
+        if sig.get("kind") in LEAD_SIGNAL_KINDS and _usable_link(sig.get("link")):
+            out.append({"kind": sig.get("kind"), "outlet": sig.get("outlet") or d.get("source"),
+                        "link": sig.get("link"), "endpoint": d.get("endpoint"),
+                        "fetched_at": d.get("fetched_at")})
+        for n in sig.get("news") or []:
+            if isinstance(n, dict) and _usable_link(n.get("url")):
+                out.append({"kind": "trends_news", "outlet": n.get("source"),
+                            "link": n["url"], "endpoint": d.get("endpoint"),
+                            "fetched_at": d.get("fetched_at")})
+    return out
+
+
+def link_state(g):
+    """Why a candidate has or has no usable lead link: a page link, a redirect only, or nothing."""
+    page = redirects = 0
+    for d in g.get("discovery") or []:
+        sig = d.get("signal") or {}
+        cands = [sig.get("link")] + [n.get("url") for n in (sig.get("news") or [])
+                                     if isinstance(n, dict)]
+        for u in cands:
+            if not u:
+                continue
+            if _usable_link(u):
+                page += 1
+            else:
+                redirects += 1
+    if page:
+        return "page link"
+    return "redirect only" if redirects else "no link"
+
+
+def lead_from_html(page, limit=LEAD_MAX_CHARS):
+    """The first real paragraph of an article page, or None.
+
+    Nav text, cookie notices and share prompts are the first <p> on a lot of pages, so a paragraph
+    has to be a sentence of a dozen words with none of the boilerplate markers in it to count.
+    """
+    if not page:
+        return None
+    body = re.sub(r"(?is)<(script|style|noscript|header|footer|nav|aside|form)[^>]*>.*?</\1>", " ", page)
+    for m in re.finditer(r"(?is)<p[^>]*>(.*?)</p>", body):
+        t = re.sub(r"\s+", " ", strip_tags(m.group(1))).strip()
+        if len(t.split()) < 12:
+            continue
+        low = t.lower()
+        if any(k in low for k in LEAD_SKIP):
+            continue
+        if len(t) > limit:
+            t = t[:limit].rsplit(" ", 1)[0] + "…"
+        return t
+    m = re.search(r"""(?is)<meta[^>]+name=["']description["'][^>]+content=["']([^"']{60,})""", page)
+    if m:
+        return strip_tags(m.group(1))[:limit]
+    return None
+
+
+def page_title(page):
+    m = re.search(r"(?is)<title[^>]*>(.*?)</title>", page or "")
+    if m:
+        return strip_tags(m.group(1))
+    m = re.search(r"(?is)<h1[^>]*>(.*?)</h1>", page or "")
+    return strip_tags(m.group(1)) if m else ""
+
+
+def _title_variants(b):
+    """Every wording of this story we hold, so a page in another language can still be recognised."""
+    out = [b.get("title"), b.get("title_ar"), b.get("title_original")]
+    for inst in b.get("story_instances") or []:
+        if isinstance(inst, dict):
+            out += [inst.get("title"), inst.get("title_ar")]
+    return [t for t in out if t]
+
+
+def _shares(a, b, need=2):
+    ta = {t for t in norm(a).split() if len(t) > 3}
+    tb = {t for t in norm(b).split() if len(t) > 3}
+    return len(ta & tb) >= need
+
+
+def fetch_lead(link, variants=()):
+    """The opening paragraph, but only from a page that is this story.
+
+    A link that lands on a homepage, a paywall or a consent wall still has <p> tags. The page title or
+    the paragraph has to share two words with one of the story's wordings, or the lead is reported as
+    unverified rather than passed on: a wrong paragraph would make the guard call the wrong topic a
+    duplicate, which is worse than having no paragraph at all.
+    """
+    status, text, err = fetch_text(link, timeout=20, retries=1, extra_headers=LEAD_UA)
+    if err:
+        return None, err, status
+    lead = lead_from_html(text)
+    if not lead:
+        return None, "no article paragraph on the page", status
+    pt = page_title(text)
+    if variants and not any(_shares(pt, v) or _shares(lead, v) for v in variants):
+        return None, "page does not look like this story (title: %s)" % (pt[:70] or "none"), status
+    return lead, None, status
+
+
+def lead_pass(log, built, cap=LEAD_CAP, workers=6):
+    """The opening paragraph behind the top candidates, fetched once per pass.
+
+    A candidate whose page did not come back is lead_missing, not clear: the guard reports what it
+    could not read instead of calling it a duplicate on a headline alone.
+    """
+    todo = []
+    for b in built[:cap]:
+        links = lead_links(b)
+        if links:
+            todo.append((b, links[0]))
+
+    def job(b, src):
+        lead, err, status = fetch_lead(src["link"], _title_variants(b))
+        return b["title"], lead, err, src, status
+
+    got = {}
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = [ex.submit(job, b, s) for b, s in todo]
+        for f in as_completed(futs):
+            try:
+                title, lead, err, src, status = f.result()
+                got[title] = {"lead": lead, "link": src["link"], "kind": src["kind"],
+                              "outlet": src.get("outlet"), "fetched_at": now_iso(),
+                              "error": err, "http_status": status}
+            except Exception as e:  # noqa: BLE001
+                log.fail("lead_fetch", "lead paragraph", "-", e)
+    rows = []
+    for b in built[:cap]:
+        r = got.get(b["title"]) or {"lead": None, "link": None, "kind": None, "outlet": None,
+                                    "fetched_at": None, "http_status": None,
+                                    "error": "no resolvable article link (%s)" % link_state(b)}
+        b["lead"] = r.get("lead")
+        b["lead_source"] = {"link": r.get("link"), "kind": r.get("kind"), "outlet": r.get("outlet"),
+                            "fetched_at": r.get("fetched_at"), "error": r.get("error")}
+        rows.append({"title": b["title"], "link": r.get("link"), "kind": r.get("kind"),
+                     "link_state": link_state(b), "got": bool(r.get("lead")),
+                     "error": r.get("error")})
+    missing = [r for r in rows if not r["got"]]
+    if missing:
+        log.fail("lead_fetch", "lead paragraph", "discovery.signal.link",
+                 "%d of %d candidates have no lead (%d had no resolvable link, %d redirect only); "
+                 "first: %s"
+                 % (len(missing), len(rows),
+                    sum(1 for r in missing if r["link_state"] == "no link"),
+                    sum(1 for r in missing if r["link_state"] == "redirect only"),
+                    missing[0]["error"]))
+    return {"cap": cap, "candidates": len(built), "attempted": len(todo),
+            "with_lead": len(rows) - len(missing), "lead_missing": len(missing),
+            "no_link": sum(1 for r in rows if r["link_state"] == "no link"),
+            "redirect_only": sum(1 for r in rows if r["link_state"] == "redirect only"),
+            "rows": rows}
+
+
+def estate_snapshot(log, ttl_hours=ESTATE_TTL_HOURS):
+    """The published estate as one list, fetched at most once per pass and kept with its fetch time.
+
+    load_estate() reads the registry, five blog feeds and a sitemap crawl per site, which took 42
+    seconds. The snapshot is stored in data/cache/estate.json with the time it was fetched and reused
+    while it is younger than the TTL, so a pass pays for it once instead of once per comparison.
+    """
+    cached = load_json(ESTATE_CACHE_PATH, None)
+    if isinstance(cached, dict) and cached.get("items"):
+        age = _age_hours(cached.get("fetched_at"))
+        if age is not None and age < ttl_hours:
+            return cached["items"], {"source": "cache", "fetched_at": cached.get("fetched_at"),
+                                     "age_hours": round(age, 2), "items": len(cached["items"]),
+                                     "ttl_hours": ttl_hours}
+    if dupcheck_tool is None:
+        return [], {"source": "unavailable", "error": "dupcheck.py could not be imported"}
+    t0 = time.time()
+    try:
+        items = dupcheck_tool.load_estate()
+    except Exception as e:  # noqa: BLE001
+        log.fail("dupcheck_estate", "estate snapshot", "dupcheck.load_estate", e)
+        if isinstance(cached, dict) and cached.get("items"):
+            return cached["items"], {"source": "stale cache", "fetched_at": cached.get("fetched_at"),
+                                     "age_hours": round(_age_hours(cached.get("fetched_at")) or 0.0, 2),
+                                     "items": len(cached["items"]), "error": str(e)[:200]}
+        return [], {"source": "failed", "error": str(e)[:200]}
+    fetched = now_iso()
+    took = round(time.time() - t0, 1)
+    write_json(ESTATE_CACHE_PATH, {"fetched_at": fetched, "items": items})
+    return items, {"source": "fetched", "fetched_at": fetched, "age_hours": 0.0,
+                   "items": len(items), "seconds": took, "ttl_hours": ttl_hours}
+
+
+def _prep_estate(items, df, cut):
+    """Token sets and rare-term sets for every published item, computed once per pass.
+
+    dupcheck.compare() normalizes both sides of every pair, which is right for one topic and 33,000
+    normalizations for a pass of sixty. The numbers here are the same ones it computes.
+    """
+    out = []
+    for it in items:
+        t = it.get("title") or ""
+        l = it.get("lead") or ""
+        tt = set(dupcheck_tool.norm_tokens(t))
+        lt = set(dupcheck_tool.norm_tokens(l))
+        allt = set(dupcheck_tool.norm_tokens(t + " " + l))
+        out.append((it, tt, lt, {x for x in allt if df.get(x, 0) <= cut}))
+    return out
+
+
+def _best_match(ct, cl, cand_dist, prep, df, cut, n):
+    """The published item that most looks like this candidate, with the numbers behind the verdict.
+
+    Same arithmetic as dupcheck.compare(): title and lead Jaccard, the rare terms in common, and their
+    summed inverse document frequency. dupcheck.verdict() names the verdict, so the tool stays the
+    reference for what counts as a duplicate.
+    """
+    best = None
+    for it, tt, lt, dist in prep:
+        shared = sorted(cand_dist & dist)
+        weight = sum(dupcheck_tool.idf(df, n, t) for t in shared) if shared else 0.0
+        s = {"title": dupcheck_tool.jac(ct, tt), "lead": dupcheck_tool.jac(cl, lt),
+             "shared": shared, "weight": weight}
+        v = dupcheck_tool.verdict(s)
+        if v is None:
+            continue
+        r = dupcheck_tool.rank(s)
+        if best is None or r > best[0]:
+            best = (r, v, it, s)
+    if not best:
+        return None
+    return {"raw_verdict": best[1],
+            "match": {"where": best[2].get("where"), "kind": best[2].get("kind"),
+                      "title": best[2].get("title"), "url": best[2].get("url")},
+            "title_overlap": round(best[3]["title"], 3), "lead_overlap": round(best[3]["lead"], 3),
+            "shared": best[3]["shared"][:8], "weight": round(best[3]["weight"], 2)}
+
+
+def blocked_entries(path=BLOCKED_PATH):
+    """The operator's own block list. A data file, so it is emptied there and not in code."""
+    data = load_json(path, None)
+    if not isinstance(data, dict):
+        return [], "no %s" % path
+    rows = [r for r in (data.get("blocked") or []) if isinstance(r, dict)]
+    return rows, None
+
+
+def blocked_hit(b, entries):
+    """A named topic, not a score: every term group in the entry has to hit the title.
+
+    The list holds the topics the operator named after seeing them published, so the match is exact
+    and the reason is the operator's own. A similarity threshold would have been a guess about
+    headlines nobody has seen yet.
+    """
+    text = norm((b.get("title") or "") + " " + (b.get("title_ar") or ""))
+    for e in entries:
+        groups = [g for g in (e.get("all") or []) if g]
+        if not groups:
+            continue
+        if all(any(norm(t) in text for t in g) for g in groups):
+            return e
+    return None
+
+
+def dupcheck_pass(log, built, cap=LEAD_CAP):
+    """Compare every ranked topic with the whole estate and mark what is already published.
+
+    TAKEN comes off the pick and the payload says why. CHECK stays in the line marked
+    «راجعه قبل الكتابة». A candidate whose article page did not come back is lead_missing: its
+    title-only comparison is reported with the numbers, but it is never TAKEN on that alone.
+    """
+    result = {"checked_at": now_iso(),
+              "rule": ("estate-wide: a topic any blog or site on the estate has published is TAKEN for "
+                       "every blog, judged on the headline and the opening paragraph, plus the "
+                       "operator's named block list. TAKEN leaves the pick; CHECK stays marked "
+                       "«%s»." % REVIEW_NOTE),
+              "estate": {}, "lead_pass": {}, "counts": {}, "comparisons": []}
+    entries, err = blocked_entries()
+    if err:
+        log.fail("blocked_topics", "blocked list", BLOCKED_PATH, err)
+    result["blocked_list"] = [{"id": e.get("id"), "reason": e.get("reason"), "all": e.get("all")}
+                              for e in entries]
+    result["lead_pass"] = lead_pass(log, built, cap=cap)
+    items, estate_info = estate_snapshot(log)
+    prep, df, cut = [], None, None
+    if items and dupcheck_tool is not None:
+        df, cut = dupcheck_tool.build_index(items)
+        prep = _prep_estate(items, df, cut)
+        estate_info["index"] = {"distinctive_cut": cut, "terms": len(df)}
+    result["estate"] = estate_info
+    counts = {"TAKEN": 0, "CHECK": 0, "CLEAR": 0, "BLOCKED": 0}
+    for b in built:
+        row = {"title": b["title"], "title_ar": b.get("title_ar"), "slug": b.get("slug"),
+               "target_blog": b.get("target_blog"), "score": b.get("score"),
+               "lead": ("yes" if b.get("lead") else "missing (%s)" % link_state(b)),
+               "lead_link": (b.get("lead_source") or {}).get("link")}
+        hit = blocked_hit(b, entries)
+        if hit:
+            row.update(verdict="BLOCKED", blocked_id=hit.get("id"),
+                       reason="on the operator's block list: %s" % (hit.get("reason") or hit.get("id")))
+            b["taken"] = {"source": "blocked_topics", "blocked_id": hit.get("id"), "verdict": "BLOCKED",
+                          "reason": row["reason"], "matched_at": result["checked_at"],
+                          "instance_id": b.get("slug") or b.get("title")}
+            counts["BLOCKED"] += 1
+            b["dupcheck"] = dict(row)
+            result["comparisons"].append(row)
+            continue
+        if not prep:
+            row.update(verdict="CLEAR", reason="no estate snapshot this pass, so nothing was compared")
+            b["dupcheck"] = dict(row)
+            counts["CLEAR"] += 1
+            result["comparisons"].append(row)
+            continue
+        ct = set(dupcheck_tool.norm_tokens(b["title"]))
+        cl = set(dupcheck_tool.norm_tokens(b.get("lead") or ""))
+        cand_dist = {t for t in (ct | cl) if df.get(t, 0) <= cut}
+        m = _best_match(ct, cl, cand_dist, prep, df, cut, len(items))
+        row["compared"] = len(items)
+        if m:
+            row.update(m)
+            raw = m["raw_verdict"]
+            if raw in ("DUP title", "DUP lead", "DUP topic"):
+                if b.get("lead"):
+                    row.update(verdict="TAKEN",
+                               reason=("already published: %s on %s shares %s"
+                                       % (raw, m["match"].get("where"),
+                                          ", ".join(m["shared"][:4]) or "the headline")))
+                    b["taken"] = {"source": "dupcheck", "verdict": "TAKEN", "raw_verdict": raw,
+                                  "blog": m["match"].get("where"), "url": m["match"].get("url"),
+                                  "post_title": m["match"].get("title"),
+                                  "matched_on": m["shared"][:8], "matched_at": result["checked_at"],
+                                  "instance_id": b.get("slug") or b.get("title")}
+                    counts["TAKEN"] += 1
+                else:
+                    row.update(verdict="CHECK",
+                               reason=("%s on a headline-only comparison with %s, and the article page "
+                                       "did not come back, so it is not TAKEN"
+                                       % (raw, m["match"].get("where"))))
+                    b["review_before_writing"] = {"verdict": "CHECK", "reason": row["reason"],
+                                                  "note": REVIEW_NOTE}
+                    counts["CHECK"] += 1
+            else:
+                row.update(verdict="CHECK",
+                           reason="one rare term in common with %s; read it before writing"
+                                  % m["match"].get("where"))
+                b["review_before_writing"] = {"verdict": "CHECK", "reason": row["reason"],
+                                              "note": REVIEW_NOTE}
+                counts["CHECK"] += 1
+        else:
+            row.update(verdict="CLEAR", reason="nothing published on the estate comes close")
+            counts["CLEAR"] += 1
+        b["dupcheck"] = dict(row)
+        result["comparisons"].append(row)
+    result["counts"] = counts
+    result["counts"]["candidates"] = len(built)
+    result["counts"]["taken_titles"] = [c["title"] for c in result["comparisons"]
+                                        if c.get("verdict") in ("TAKEN", "BLOCKED")]
+    return result
+
+
 def _handoff_row(b):
     """One row of the publishing handoff, shaped the same wherever it came from."""
-    return {"title": b["title"], "field": b["field"], "score": b["score"],
-            "target_blog": b.get("target_blog"), "niche_reason": b.get("niche_reason"),
-            "property": b["suggested_property"], "route_to": b.get("route_to"),
-            "route_confidence": b.get("route_confidence"), "angle": b["unused_angle"],
-            "sentiment": b["sentiment"]["label"], "rank": b["rank"]}
+    row = {"title": b["title"], "field": b["field"], "score": b["score"],
+           "target_blog": b.get("target_blog"), "niche_reason": b.get("niche_reason"),
+           "property": b["suggested_property"], "route_to": b.get("route_to"),
+           "route_confidence": b.get("route_confidence"), "angle": b["unused_angle"],
+           "sentiment": b["sentiment"]["label"], "rank": b["rank"]}
+    # The estate-wide verdict travels with the row: a CHECK is written only after someone reads the
+    # post it resembles, and a row that is TAKEN never reaches this function at all.
+    dc = b.get("dupcheck") or {}
+    if dc.get("verdict"):
+        row["dupcheck"] = {k: dc.get(k) for k in ("verdict", "reason", "shared", "match", "weight")}
+    if b.get("review_before_writing"):
+        row["review_before_writing"] = REVIEW_NOTE
+    return row
 
 
 def _published_counts(ledger):
@@ -3627,6 +4057,15 @@ def main():
                        "error": str(e)[:200]}
         published_ledger = {"count": 0, "taken": []}
 
+    # The estate-wide repeat guard, once per pass on the ranked list: a topic any blog or site on the
+    # estate has published comes off the pick, and one that merely resembles a post stays marked.
+    try:
+        dup_result = dupcheck_pass(log, built)
+    except Exception as e:  # noqa: BLE001
+        log.fail("dupcheck", "estate-wide repeat guard", "data/cache/estate.json", e)
+        dup_result = {"checked_at": now_iso(), "error": str(e)[:200], "comparisons": [],
+                      "counts": {}, "blocked_list": [], "estate": {}, "lead_pass": {}}
+
     # No global news read here any more. The GDELT API answered two passes in a row with 429s and
     # with bodies that were not JSON, and a discovery layer that fails quietly makes the payload look
     # complete when it is blind. The cross-language read now comes from the world-language feeds in
@@ -3796,6 +4235,7 @@ def main():
                         "note": "A topic is taken when a post on its blog shares two distinctive "
                                 "words or a two-word phrase with it. Taken topics stay out of "
                                 "handoff.publishing_line and stay in the ledger across runs."},
+        "dupcheck": dup_result,
         "direction": [{"title": b["title"], "pattern": b["pattern"],
                        "sustained": b["components"]["sustained"]["score"], "score": b["score"],
                        "field": b["field"]} for b in built[:20]],
