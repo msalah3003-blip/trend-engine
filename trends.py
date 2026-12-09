@@ -2645,6 +2645,13 @@ def fit_for(title, title_ar=None, field=None, market=None):
     A topic with no niche is not fitted to anything the estate owns: it is marked as needing a new
     property, which in practice means nobody publishes it.
     """
+    pol, why_pol = political_subject(title, field)
+    if pol:
+        # the exclusion has to sit at the routing step, not only on the list: a niche pass that reads
+        # subject words can still send a political topic to a science channel
+        return {"score": None, "property": None, "properties": [], "route_to": "excluded_political",
+                "confidence": "political", "needs_new_site": False,
+                "basis": "kept out of the channel suggestions: %s" % why_pol}
     r = niche_fit(title, title_ar, field)
     n = r.get("niche")
     if not n:
@@ -5528,6 +5535,13 @@ def main():
                                 "source_url_kind": b.get("source_url_kind")}
                                for b in built[:20] if b["needs_new_site"]
                                and (b.get("standing") or {}).get("ok")],
+            "excluded_political": {
+                "note": "politics, armed conflict and religion are kept out of the topic suggestions "
+                        "by default on the science and education channels: the content closes the ad "
+                        "category and brings an audience that is not theirs. Nothing is deleted, it is "
+                        "listed here with the evidence so a subject that matters can still be argued "
+                        "for by name.",
+                "count": len(pol_rows), "rows": pol_rows[:25]},
         },
         "consumption": {"checked_at": consumption["checked_at"],
                         "blogs_checked": consumption.get("blogs_checked", 0),
