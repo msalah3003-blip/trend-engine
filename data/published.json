@@ -1,7 +1,38 @@
 {
- "updated_at": "2026-12-09T07:46:52Z",
- "count": 16,
+ "updated_at": "2026-12-09T07:55:38Z",
+ "count": 17,
  "taken": [
+  {
+   "topic": "بياناتك في خطر.. تحذير من استخدام أدوات الذكاء الاصطناعي المجانية",
+   "score": 36.4,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+   "story_words": [
+    "استخدام",
+    "المجانية",
+    "بياناتك",
+    "تحذير"
+   ],
+   "lang": "ar",
+   "post": "كانفا: كيف توقف الذكاء الاصطناعي التوليدي في حسابك، وماذا يتوقف فعلًا",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+   "published": "2026-12-08T16:14:14.966-08:00",
+   "age_days": 0.32,
+   "matched_on": [
+    "استخدام",
+    "المجانية"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "استخدام",
+     "المجانية"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.32 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:55:38Z"
+  },
   {
    "topic": "\"يفلت من سيطرتنا\".. رئيس مايكروسوفت يطالب الكونغرس بكبح جماح الذكاء الاصطناعي",
    "score": 44.1,
@@ -581,19 +612,103 @@
  ],
  "skipped": [
   {
-   "at": "2026-12-09T07:46:56Z",
+   "at": "2026-12-09T07:55:42Z",
    "topic": "يوفر تلسكوب \"رومان\" الفضائي التابع لناسا نظرة مذهلة على \"علكة كونية\" | صورة الفضاء لهذا اليوم 8 ديسمبر 2026",
-   "score": 52.4,
+   "score": 47.9,
    "story_id": "nasa-s-roman-space-telescope-takes-a-stunning-look-at-cosmic",
    "blocked_by": {
     "story_id": "nasa-s-roman-space-telescope-takes-a-stunning-look-at-cosmic",
     "url": null,
     "blog": "oneworld-explained",
     "published": null,
-    "age_days": 0.01,
+    "age_days": 0.02,
     "source": "picks"
    },
    "reason": "already in the ledger inside the 30-day window"
+  },
+  {
+   "at": "2026-12-09T07:55:42Z",
+   "topic": "\"أب آند أتوم!\": سارة أدلمان \"مضحكة للغاية\"، وينبغي أن يكون التواصل العلمي كذلك أيضًا",
+   "score": 44.7,
+   "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
+   "blocked_by": {
+    "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
+    "url": null,
+    "blog": "oneworld-explained",
+    "published": null,
+    "age_days": 0.08,
+    "source": "picks"
+   },
+   "reason": "already in the ledger inside the 30-day window"
+  },
+  {
+   "at": "2026-12-09T07:55:42Z",
+   "topic": "تنضم Deutsche Telekom إلى VANEA لتطوير أنظمة لمكافحة الطائرات المسيّرة بالذكاء الاصطناعي",
+   "score": 40.5,
+   "story_id": "تنضم-deutsche-telekom-إلى-vanea-لتطوير-أنظمة-لمكافحة-الطائرا",
+   "lang": "ar",
+   "entity": "بالذكاء",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T06:35:44.014-08:00",
+    "age_hours": 17.3,
+    "source": "taken"
+   },
+   "reason": "same subject 'بالذكاء' already published in ar on mostaqbal-alalam, 17.3 hours ago"
+  },
+  {
+   "at": "2026-12-09T07:55:42Z",
+   "topic": "وكالة ناسا تنشر أول صور التقطها تلسكوب نانسي غريس رومان الفضائي",
+   "score": 38.0,
+   "story_id": "nasa-nancy-grace-roman-uzay-teleskobu-nun-elde-ettii-ilk-grn",
+   "lang": "en",
+   "blocked_by": {
+    "story_id": "nasa-s-roman-space-telescope-takes-a-stunning-look-at-cosmic",
+    "url": null,
+    "blog": "oneworld-explained",
+    "published": null,
+    "age_days": 0.02,
+    "source": "picks",
+    "matched_words": [
+     "الفضائي",
+     "تلسكوب",
+     "رومان"
+    ]
+   },
+   "reason": "same story already published in en on oneworld-explained"
+  },
+  {
+   "topic": "بياناتك في خطر.. تحذير من استخدام أدوات الذكاء الاصطناعي المجانية",
+   "score": 36.4,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+   "story_words": [
+    "استخدام",
+    "المجانية",
+    "بياناتك",
+    "تحذير"
+   ],
+   "lang": "ar",
+   "post": "كانفا: كيف توقف الذكاء الاصطناعي التوليدي في حسابك، وماذا يتوقف فعلًا",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+   "published": "2026-12-08T16:14:14.966-08:00",
+   "age_days": 0.32,
+   "matched_on": [
+    "استخدام",
+    "المجانية"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "استخدام",
+     "المجانية"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.32 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:55:38Z"
   },
   {
    "at": "2026-12-09T07:46:56Z",
@@ -611,21 +726,6 @@
     "source": "taken"
    },
    "reason": "same subject 'مواد' already published in ar on mostaqbal-alalam, 8.6 hours ago"
-  },
-  {
-   "at": "2026-12-09T07:46:56Z",
-   "topic": "\"أب آند أتوم!\": سارة أدلمان \"مضحكة للغاية\"، وينبغي أن يكون التواصل العلمي كذلك أيضًا",
-   "score": 45.5,
-   "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
-   "blocked_by": {
-    "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
-    "url": null,
-    "blog": "oneworld-explained",
-    "published": null,
-    "age_days": 0.08,
-    "source": "picks"
-   },
-   "reason": "already in the ledger inside the 30-day window"
   },
   {
    "topic": "\"يفلت من سيطرتنا\".. رئيس مايكروسوفت يطالب الكونغرس بكبح جماح الذكاء الاصطناعي",
@@ -1279,6 +1379,32 @@
   }
  ],
  "picks": [
+  {
+   "at": "2026-12-09T07:55:42Z",
+   "deadline": "2026-12-09T09:55:42Z",
+   "topic": "«روبلوكس» تطلق أداة ذكاء اصطناعي تتيح إنشاء الألعاب بالوصف النصي في الولايات المتحدة",
+   "score": 42.5,
+   "route_to": "thikaa",
+   "blog": "thikaa",
+   "story_id": "روبلوكس-تطلق-أداة-ذكاء-اصطناعي-تتيح-إنشاء-الألعاب-بالوصف-الن",
+   "beat": {
+    "topic": "راجورام راجان يكتب: هل حان الوقت لإبطاء سباق الذكاء الاصطناعى؟",
+    "score": 41.3
+   },
+   "considered": 14,
+   "lang": "ar",
+   "angle": "cover it as howto, compare: no fetched headline does",
+   "story_words": [
+    "اصطناعي",
+    "الالعاب",
+    "المتحدة",
+    "النصي",
+    "الولايات",
+    "انشاء",
+    "بالوصف",
+    "تتيح"
+   ]
+  },
   {
    "at": "2026-12-09T07:46:56Z",
    "deadline": "2026-12-09T09:46:56Z",

@@ -2580,6 +2580,14 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 23
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 36.6,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 20
    }
   ]
  },
@@ -2984,6 +2992,14 @@
     "velocity": null,
     "volume": null,
     "rank": 31
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 34.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 29
    }
   ]
  },
@@ -3478,6 +3494,14 @@
     "velocity": null,
     "volume": null,
     "rank": 17
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 40.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 12
    }
   ]
  },
@@ -6439,7 +6463,7 @@
  },
  "nasa nancy grace roman uzay teleskobu nun elde ettiği ilk görüntüleri yayınladı": {
   "title": "NASA, Nancy Grace Roman Uzay Teleskobu'nun elde ettiği ilk görüntüleri yayınladı",
-  "field": "science",
+  "field": "history",
   "points": [
    {
     "date": "2026-12-08",
@@ -6456,6 +6480,14 @@
     "velocity": 68.8,
     "volume": null,
     "rank": 4
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 38.0,
+    "velocity": 22.9,
+    "volume": null,
+    "rank": 16
    }
   ]
  },
@@ -6552,6 +6584,14 @@
     "velocity": null,
     "volume": null,
     "rank": 11
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 42.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 5
    }
   ]
  },
@@ -6606,6 +6646,14 @@
     "velocity": 48.3,
     "volume": null,
     "rank": 3
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 44.7,
+    "velocity": 47.9,
+    "volume": null,
+    "rank": 2
    }
   ]
  },
@@ -6758,6 +6806,14 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 37
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 28.1,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 35
    }
   ]
  },
@@ -6850,6 +6906,14 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 35
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 28.8,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 34
    }
   ]
  },
@@ -6939,6 +7003,14 @@
     "velocity": null,
     "volume": null,
     "rank": 13
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 41.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 6
    }
   ]
  },
@@ -6985,6 +7057,14 @@
     "velocity": null,
     "volume": null,
     "rank": 16
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 40.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 10
    }
   ]
  },
@@ -7015,6 +7095,14 @@
     "velocity": null,
     "volume": null,
     "rank": 12
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 40.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
    }
   ]
  },
@@ -7037,6 +7125,14 @@
     "velocity": null,
     "volume": null,
     "rank": 8
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 41.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 7
    }
   ]
  },
@@ -7067,6 +7163,14 @@
     "velocity": null,
     "volume": null,
     "rank": 8
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 40.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 9
    }
   ]
  },
@@ -7127,6 +7231,14 @@
     "velocity": null,
     "volume": null,
     "rank": 17
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 36.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 19
    }
   ]
  },
@@ -7228,6 +7340,14 @@
     "velocity": null,
     "volume": null,
     "rank": 18
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 37.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 18
    }
   ]
  },
@@ -7324,6 +7444,14 @@
     "velocity": null,
     "volume": null,
     "rank": 32
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 33.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 30
    }
   ]
  },
@@ -7439,6 +7567,14 @@
     "ts": "2026-12-09T07:46:53Z",
     "score": 52.4,
     "velocity": 59.6,
+    "volume": null,
+    "rank": 1
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 47.9,
+    "velocity": 59.2,
     "volume": null,
     "rank": 1
    }
@@ -7559,6 +7695,14 @@
     "velocity": 47.8,
     "volume": 30.3,
     "rank": 33
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 29.0,
+    "velocity": 47.8,
+    "volume": 30.3,
+    "rank": 33
    }
   ]
  },
@@ -7647,6 +7791,14 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 35
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 30.7,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 31
    }
   ]
  },
@@ -7708,6 +7860,14 @@
     "velocity": null,
     "volume": null,
     "rank": 6
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 43.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 4
    }
   ]
  },
@@ -7736,6 +7896,14 @@
     "velocity": null,
     "volume": null,
     "rank": 14
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 40.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 8
    }
   ]
  },
@@ -7750,6 +7918,140 @@
     "velocity": null,
     "volume": null,
     "rank": 20
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 38.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 17
+   }
+  ]
+ },
+ "american satellites capture interior of china s mysterious shenlong space plane photos": {
+  "title": "American satellites capture interior of China's mysterious Shenlong space plane (photos)",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 44.3,
+    "velocity": 85.0,
+    "volume": null,
+    "rank": 3
+   }
+  ]
+ },
+ "nasa nancy grace roman space telescope": {
+  "title": "nasa nancy grace roman space telescope",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 39.4,
+    "velocity": 100.0,
+    "volume": 62.6,
+    "rank": 13
+   }
+  ]
+ },
+ "zoom in scientists urge you to explore amazing 1st images from the roman space telescope": {
+  "title": "'Zoom in!' Scientists urge you to explore amazing 1st images from the Roman Space Telescope",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 39.3,
+    "velocity": 93.3,
+    "volume": null,
+    "rank": 14
+   }
+  ]
+ },
+ "earth s temporary moon qq8 drifts away from our planet into deep space": {
+  "title": "Earth's 'temporary moon' QQ8 drifts away from our planet into deep space",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 38.9,
+    "velocity": 52.5,
+    "volume": null,
+    "rank": 15
+   }
+  ]
+ },
+ "بياناتك في خطر تحذير من استخدام أدوات الذكاء الاصطناعي المجانية": {
+  "title": "بياناتك في خطر.. تحذير من استخدام أدوات الذكاء الاصطناعي المجانية",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 36.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 21
+   }
+  ]
+ },
+ "كاسبرسكي ترصد 522 ألف ملف خبيث يوميا في هجمات تنتحل أدوات الذكاء الاصطناعي": {
+  "title": "كاسبرسكي ترصد 522 ألف ملف خبيث يوميًا في هجمات تنتحل أدوات الذكاء الاصطناعي",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 36.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 22
+   }
+  ]
+ },
+ "perseverance update when hearing hoofbeats think zebras": {
+  "title": "Perseverance Update: When Hearing Hoofbeats, Think… Zebras",
+  "field": "cars",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 36.2,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 25
+   }
+  ]
+ },
+ "thermalright tl m12q 120mm argb daisy chain cpu case fan 3 fans 20": {
+  "title": "Thermalright TL-M12Q 120mm ARGB Daisy-Chain CPU Case Fan (3 Fans) $20",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 23.4,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 36
+   }
+  ]
+ },
+ "60 card magic the gathering secrets of strixhaven eerie theme deck 11 20": {
+  "title": "60-Card Magic: The Gathering Secrets of Strixhaven Eerie Theme Deck $11.20",
+  "field": "cars",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:55:41Z",
+    "score": 22.2,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 37
    }
   ]
  }
