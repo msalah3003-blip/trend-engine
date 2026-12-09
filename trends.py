@@ -4273,6 +4273,8 @@ def _publishing_line(built, ledger, index_path="data/properties.json"):
 DEMAND_LOCALES = [("ar", "EG"), ("ar", "SA"), ("en", "US"), ("es", "ES"),
                   ("de", "DE"), ("tr", "TR"), ("fr", "FR"), ("pt", "BR")]
 DEMAND_TOPICS = 12
+DEMAND_BACKFILL = 16  # extra topics built only when rows are excluded, so the list still fills
+DEMAND_ROWS = 11
 DEMAND_CACHE_PATH = os.path.join(DATA, "cache", "demand.json")
 DEMAND_CACHE_HOURS = 20
 SUGGEST_WEB = "https://suggestqueries.google.com/complete/search?client=firefox&hl=%s&gl=%s&q=%s"
@@ -4487,6 +4489,8 @@ WIKIDATA_SEARCH = ("https://www.wikidata.org/w/api.php?action=wbsearchentities&s
                    "&uselang=%s&format=json&limit=3&origin=*")
 WIKIDATA_ENTITY = ("https://www.wikidata.org/w/api.php?action=wbgetentities&ids=%s"
                    "&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*")
+WIKIDATA_CLAIMS = ("https://www.wikidata.org/w/api.php?action=wbgetclaims&entity=%s&property=P31"
+                   "&format=json&origin=*")
 
 
 def _strip_trends(text):
@@ -4610,17 +4614,58 @@ def _yt_count(text):
     return int(round(float(mm.group(1)) * mult))
 
 
-def youtube_demand(cache, counters, phrase, hl="ar", gl="EG"):
-    """The fallback demand axis when Trends refuses: how many results answer the query and how many
-    views the first ten of them carry. Competition is the result count, demand is the view sum, and
-    both come off one public search page with no key."""
-    url = YT_SEARCH % (urllib.parse.quote(phrase), hl, gl)
+YT_WEEK_SP = "EgIIAw%3D%3D"  # the search filter for uploads from the last seven days
+YT_RECENT_DAYS = 7
+YT_TOP_SHARE_MAX = 0.5
+
+_AGE_UNITS = (("دقيق", 1 / 60.0), ("minute", 1 / 60.0), ("ساع", 1.0), ("hour", 1.0),
+              ("يوم", 24.0), ("أيام", 24.0), ("يومين", 48.0), ("day", 24.0),
+              ("أسبوع", 168.0), ("أسابيع", 168.0), ("اسبوع", 168.0), ("week", 168.0),
+              ("شهر", 720.0), ("أشهر", 720.0), ("month", 720.0),
+              ("سنة", 8760.0), ("سنوات", 8760.0), ("year", 8760.0))
+
+
+def _age_hours(text):
+    """How old a video is, from the relative time YouTube prints beside it."""
+    if not text:
+        return None
+    t = text.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")).lower()
+    mm = re.search(r"(\d+)", t)
+    n = float(mm.group(1)) if mm else 1.0
+    if "نصف" in t or "half" in t:
+        n = 0.5
+    for unit, hours in _AGE_UNITS:
+        if unit in t:
+            return round(n * hours, 1)
+    return None
+
+
+def _median(vals):
+    vals = sorted(vals)
+    n = len(vals)
+    if not n:
+        return None
+    mid = n // 2
+    return int(vals[mid]) if n % 2 else int(round((vals[mid - 1] + vals[mid]) / 2.0))
+
+
+def youtube_recent(cache, counters, phrase, hl="ar", gl="EG"):
+    """The axis: what the last seven days of YouTube say about this seed in Arabic.
+
+    The search is filtered to the last week before anything is counted, and each result's own relative
+    date is read as well, so a video older than seven days cannot enter the set. The number that ranks
+    the row is the median of those videos' views, not their sum: one hit video says the words are
+    famous, a spread of videos says people are making them now. The newest video's age is kept because
+    it is the plainest reading of whether the story is still being made.
+    """
+    url = (YT_SEARCH % (urllib.parse.quote(phrase), hl, gl)) + "&sp=" + YT_WEEK_SP
     counters["youtube_search"] = counters.get("youtube_search", 0) + 1
-    out = {"phrase": phrase, "endpoint": url, "fetched_at": now_iso(), "result_count": None,
-           "top10_views": None, "videos": 0, "top_video_views": None, "top_video_share": None,
-           "error": None,
-           "note": "public YouTube search page: result count is the competition, the summed views of the "
-                   "first ten results is the demand. Views are a proxy for attention, not a search count."}
+    out = {"phrase": phrase, "endpoint": url, "fetched_at": now_iso(), "window_days": YT_RECENT_DAYS,
+           "videos_7d": 0, "views_median_7d": None, "views_sum_7d": None, "top_share_7d": None,
+           "newest_age_hours": None, "result_count_7d": None, "error": None,
+           "note": "search filtered to uploads from the last seven days; each result's own date is read "
+                   "too, so nothing older enters the set. Median views rank the row, the sum is kept for "
+                   "the reading only."}
     try:
         status, raw, err = _get(url, extra_headers={"Accept-Language": "ar,en;q=0.8"})
     except Exception as e:  # noqa: BLE001
@@ -4636,35 +4681,30 @@ def youtube_demand(cache, counters, phrase, hl="ar", gl="EG"):
         return out
     try:
         primary = data["contents"]["twoColumnSearchResultsRenderer"]["primaryContents"]["sectionListRenderer"]
-        # estimatedResults sits at the top of ytInitialData on the search page, not inside the section list
-        out["result_count"] = _yt_count(str(data.get("estimatedResults")
-                                            or primary.get("estimatedResults") or ""))
-        views, n = 0, 0
+        out["result_count_7d"] = _yt_count(str(data.get("estimatedResults")
+                                               or primary.get("estimatedResults") or ""))
+        views, ages = [], []
         for sec in primary.get("contents") or []:
             for it in ((sec.get("itemSectionRenderer") or {}).get("contents") or []):
                 vr = it.get("videoRenderer")
                 if not vr:
                     continue
+                age = _age_hours(((vr.get("publishedTimeText") or {}).get("simpleText")) or "")
                 v = _yt_count(((vr.get("viewCountText") or {}).get("simpleText")) or "")
-                if v is None:
+                if age is None or v is None or age > YT_RECENT_DAYS * 24:
                     continue
-                views += v
-                n += 1
-                if v > (out.get("top_video_views") or 0):
-                    out["top_video_views"] = v
-                if n >= 10:
-                    break
-            if n >= 10:
-                break
-        out["videos"] = n
-        out["top10_views"] = views if n else None
-        tv = out.get("top_video_views") or 0
-        out["top_video_share"] = round(tv / float(views), 3) if (views and tv) else None
+                views.append(v)
+                ages.append(age)
+        out["videos_7d"] = len(views)
+        out["views_median_7d"] = _median(views)
+        out["views_sum_7d"] = sum(views) if views else None
+        out["newest_age_hours"] = min(ages) if ages else None
+        if views and sum(views):
+            out["top_share_7d"] = round(max(views) / float(sum(views)), 3)
     except Exception as e:  # noqa: BLE001
         out["error"] = "parse: %s" % e
         counters["errors"] = counters.get("errors", 0) + 1
     return out
-
 
 def trends_compare(cache, counters, terms, geo="EG", hl="ar"):
     """Relative interest for many terms on one 0-100 scale.
@@ -4699,13 +4739,14 @@ def trends_compare(cache, counters, terms, geo="EG", hl="ar"):
                     "terms with a shared anchor; no ceiling at ten like a completion count"}
 
 
-def wikidata_entity(cache, name, lang="ar"):
+def wikidata_entity(cache, name, lang="ar", want_kind=False):
     """The entity a name points at, and its Arabic encyclopedia article, verified rather than guessed."""
-    key = "wd3|%s|%s" % (lang, name)  # v2: entries carry label_match
+    key = "wd5|%s|%s|%s" % (lang, name, "kind" if want_kind else "plain")  # v5: P31 when asked
     hit = cache.get(key)
     if _cached(hit):
         return dict(hit, cached=True)
     out = {"name": name, "qid": None, "label": None, "description": None, "article": None,
+           "instance_of": [],
            "endpoint": None, "entity_endpoint": None, "fetched_at": now_iso(), "error": None}
     surl = WIKIDATA_SEARCH % (urllib.parse.quote(name), lang, lang)
     out["endpoint"] = surl
@@ -4751,6 +4792,22 @@ def wikidata_entity(cache, name, lang="ar"):
         e = ((ent or {}).get("entities") or {}).get(qid) or {}
         link = ((e.get("sitelinks") or {}).get("arwiki") or {}).get("title")
         out["article"] = link
+        # what kind of thing the entity is: a country or a person cannot stand for a story
+        p31 = []
+        for c in ((e.get("claims") or {}).get("P31") or []):
+            dv = (((c or {}).get("mainsnak") or {}).get("datavalue") or {}).get("value") or {}
+            if isinstance(dv, dict) and dv.get("id"):
+                p31.append(dv["id"])
+        out["instance_of"] = p31
+        if want_kind and not p31:
+            curl = WIKIDATA_CLAIMS % qid
+            out["claims_endpoint"] = curl
+            st3, cl, err3 = fetch_json(curl)
+            if not err3:
+                for c in (((cl or {}).get("claims") or {}).get("P31") or []):
+                    dv = (((c or {}).get("mainsnak") or {}).get("datavalue") or {}).get("value") or {}
+                    if isinstance(dv, dict) and dv.get("id"):
+                        out["instance_of"].append(dv["id"])
         if not link:
             out["error"] = "the entity has no Arabic encyclopedia article"
     cache[key] = dict(out)
@@ -5393,46 +5450,121 @@ def demand_seed(items, traffic_map, cache, counters, log):
     return rows, unmatched
 
 
-def demand_list(built, items, log):
-    """The daily demand list: what people search for, where, and what is still unanswered in Arabic.
+COUNTRY_QIDS = {"Q6256", "Q3624078", "Q7275"}  # country, sovereign state, state
+HUMAN_QIDS = {"Q5"}  # human
 
-    Every row carries a number from a search source that can be opened: the Google Trends traffic
-    figure when the query trends in one of the geographies read, and the Google Suggest completion
-    counts in eight locales either way. Competition is the count of news results that already answer
-    the question, so "opportunity to appear" is high search against low competition, not our score.
-    A row with no measured demand is not given an opportunity number; it is listed last with the
-    reason instead of a zero.
+
+def _entity_kind(ent):
+    """Country or person, when Wikidata says so: a seed that names one measures fame, not a story."""
+    q = set((ent or {}).get("instance_of") or [])
+    if q & COUNTRY_QIDS:
+        return "country"
+    if q & HUMAN_QIDS:
+        return "person"
+    return None
+
+
+def demand_list(built, items, log):
+    """The daily demand list: the topics people are making Arabic videos about this week.
+
+    The axis is the last seven days on YouTube, filtered to the week before anything is counted: how
+    many videos the seed pulls, the median views of those videos, and the age of the newest one. The
+    median rather than the sum, because a sum over all history measures the fame of the words and one
+    hit video carries it. A row where a single video holds most of the week's views, or whose seed names
+    a country or a person, leaves the list with its reason written down instead of being ranked on a
+    name. Google Trends is not the axis: it answers HTTP 429 to this environment, and the attempt is
+    recorded in source_ledger rather than dressed up.
     """
-    note = ("one row per topic with the search demand measured today, the locales it is demanded in, "
-            "the competition that already answers it, and the Arabic question nobody answered. Order is "
-            "measured demand: Google Trends relative interest 0-100 across the row seeds, and the YouTube "
-            "fallback (views of the first ten results, result count as competition) wherever Trends "
-            "refused that seed. Opportunity is the tie-break inside a tier, not the order. Volume is a "
-            "Google Trends traffic "
-            "figure only when the query actually trends; otherwise the suggestion counts are the "
-            "evidence and volume is null, never zero.")
+    note = ("one row per topic with the last seven days measured on YouTube in Arabic: videos made this "
+            "week, the median views of those videos, and the age of the newest one. The order is that "
+            "median, not a sum, because one hit video is a name and a spread of videos is a topic. A row "
+            "whose week leans on one video, or whose seed names a country or a person, is listed as "
+            "excluded with its reason and is not taken. Volume stays the Arabic Suggest count beside it, "
+            "never zero when unmeasured.")
     cache = load_json(DEMAND_CACHE_PATH, {})
     if not isinstance(cache, dict):
         cache = {}
     traffic_map = trends_traffic(items)
     counters = {"suggest": 0, "youtube": 0, "gnews": 0, "errors": 0, "pageviews": 0}
     seed_rows, unmatched = demand_seed(items, traffic_map, cache, counters, log)
-    rows, no_channel = [], []
-    for b in built[:DEMAND_TOPICS]:
+    rows, no_channel, kept, excluded = [], [], [], []
+    tried = 0
+    budget = min(len(built), DEMAND_TOPICS + DEMAND_BACKFILL)
+
+    def _consider(r):
+        """Measure the week on a row, then decide whether it is a topic or just a name."""
+        rows.append(r)
+        if r.get("match") != "strong":
+            return
+        ph = (r.get("search") or {}).get("phrase") or r.get("topic")
+        yr = youtube_recent(cache, counters, ph) if ph else None
+        r["yt_recent"] = yr
+        r["demand_axis"] = "yt_recent"
+        ent = wikidata_entity(cache, ph, "ar", want_kind=True) if ph else {}
+        counters["wikidata"] = counters.get("wikidata", 0) + 1
+        kind = _entity_kind(ent)
+        r["seed_entity"] = {"name": ph, "qid": ent.get("qid"), "label": ent.get("label"),
+                            "kind": kind, "label_match": ent.get("label_match"),
+                            "instance_of": ent.get("instance_of"),
+                            "wikidata_endpoint": ent.get("endpoint")}
+        if kind in ("country", "person"):
+            r["excluded_reason"] = ("the seed names a %s, so the number would be the fame of the name, "
+                                    "not demand for a story" % kind)
+            excluded.append(r)
+            return
+        if yr is not None and not yr.get("error") and not yr.get("videos_7d"):
+            r["excluded_reason"] = "no Arabic video about this seed in the last seven days"
+            excluded.append(r)
+            return
+        share = (yr or {}).get("top_share_7d")
+        if share is not None and share > YT_TOP_SHARE_MAX:
+            r["excluded_reason"] = ("one video carries %.0f%% of the last week's views on this seed: a name, "
+                                    "not a topic" % (share * 100))
+            excluded.append(r)
+            return
+        kept.append(r)
+
+    for r in seed_rows:
+        _consider(r)
+    for b in built[:budget]:
+        if len(kept) >= DEMAND_ROWS:
+            break
+        tried += 1
         try:
             r = _demand_row(b, traffic_map, cache, counters)
         except Exception as e:  # noqa: BLE001
             log.fail("demand", "demand row", b.get("title", "")[:40], e)
             continue
-        if r:
-            pol, why_pol = political_subject(r.get("topic"), r.get("field"))
-            if pol:
-                r["excluded_political"] = why_pol
-                continue
-            r["source"] = "our list"
-            rows.append(r)
-        else:
+        if not r:
             no_channel.append(b.get("title"))
+            continue
+        pol, why_pol = political_subject(r.get("topic"), r.get("field"))
+        if pol:
+            r["excluded_political"] = why_pol
+            continue
+        r["source"] = "our list"
+        _consider(r)
+    weak = [r for r in rows if r.get("match") != "strong"]
+
+    def _axis(r):
+        m = (r.get("yt_recent") or {}).get("views_median_7d")
+        if m is not None:
+            return (0, -float(m), -(r["opportunity"] if r["opportunity"] is not None else -1.0))
+        return (1, 0.0, -(r["opportunity"] if r["opportunity"] is not None else -1.0))
+
+    kept.sort(key=_axis)
+    strong = kept[:DEMAND_ROWS]
+    # Trends is not used. One request is made so the ledger says what it answered today instead of
+    # repeating an old status, and its result never enters the order.
+    probe_seed = (((kept[0].get("search") or {}).get("phrase") if kept else None)
+                  or (built[0].get("title") if built else None))
+    probe = _trends_batch(cache, counters, [probe_seed], "EG", "ar") if probe_seed else {"error": "no seed"}
+    source_ledger = [{"source": "google_trends_explore", "endpoint": TRENDS_EXPLORE.split("?")[0],
+                      "status": 429 if probe.get("error") else 200, "error": probe.get("error"),
+                      "checked_at": now_iso(), "seed": probe_seed,
+                      "action": "not used as the axis; demand_axis is yt_recent",
+                      "note": "the endpoint answers HTTP 429 to this environment; the axis is the recent "
+                              "YouTube one until it answers, and this line is the record of the attempt"}]
     try:
         if os.path.dirname(DEMAND_CACHE_PATH) and not os.path.isdir(os.path.dirname(DEMAND_CACHE_PATH)):
             os.makedirs(os.path.dirname(DEMAND_CACHE_PATH))
@@ -5443,56 +5575,27 @@ def demand_list(built, items, log):
         log.fail("demand_suggest", "Google Suggest and the Arabic answer search",
                  "suggestqueries.google.com", "%d of %d demand probes failed"
                  % (counters["errors"], counters["suggest"] + counters["youtube"] + counters["gnews"]))
-    rows = seed_rows + rows
-    # the axis the list is ordered by: relative interest from Google Trends, one request per five
-    # terms with a shared anchor, so the numbers compare and nothing stops at ten completions
-    seeds = [((r.get("search") or {}).get("phrase") or r.get("topic")) for r in rows]
-    tc = trends_compare(cache, counters, [x for x in seeds if x][:15], geo="EG", hl="ar")
-    for r in rows:
-        ph = (r.get("search") or {}).get("phrase") or r.get("topic")
-        r["trends_interest"] = {"value": (tc.get("values") or {}).get(ph), "geo": "EG", "language": "ar",
-                                "anchor": tc.get("anchor"), "errors": tc.get("errors"),
-                                "endpoint": "https://trends.google.com/trends/explore",
-                                "fetched_at": tc.get("fetched_at"),
-                                "note": tc.get("note")}
-    # when Trends refuses, the fallback axis is measured on the same seeds: how much attention the
-    # query pulls on YouTube and how many results already answer it
-    for r in rows[:15]:
-        if (r.get("trends_interest") or {}).get("value") is not None:
-            r["youtube_demand"] = None
-            r["demand_axis"] = "google_trends"
-            continue
-        ph = (r.get("search") or {}).get("phrase") or r.get("topic")
-        yd = youtube_demand(cache, counters, ph) if ph else None
-        r["youtube_demand"] = yd
-        r["demand_axis"] = "youtube_fallback" if (yd and yd.get("top10_views") is not None) else "unmeasured"
-    for r in rows[15:]:
-        r["youtube_demand"] = None
-        r["demand_axis"] = ("google_trends" if (r.get("trends_interest") or {}).get("value") is not None
-                            else "unmeasured")
-    strong = [r for r in rows if r.get("match") == "strong"]
-    weak = [r for r in rows if r.get("match") != "strong"]
-    # the order is the Arabic pageview count, as asked: the biggest measured Arabic interest first
-    # the Arabic number is the demand, and the order is opportunity: demand against the competition
-    # already answering it. Suggestion counts sit at ten completions each, so the raw Arabic value
-    # alone would rank almost every row level.
-    def _axis(r):
-        """Order by measured demand, one tier per axis so a Trends row never mixes with a proxy row.
-
-        Tier 0 is Google Trends relative interest (0-100, no ceiling); tier 1 is the YouTube fallback
-        when Trends refused that seed (views of the first ten results); tier 2 is unmeasured and falls
-        back to opportunity so the row is still placed, and says so in demand_axis.
-        """
-        ti = (r.get("trends_interest") or {}).get("value")
-        if ti is not None:
-            return (0, -float(ti), -(r["opportunity"] if r["opportunity"] is not None else -1.0))
-        yd = (r.get("youtube_demand") or {}).get("top10_views")
-        if yd is not None:
-            return (1, -float(yd), -(r["opportunity"] if r["opportunity"] is not None else -1.0))
-        return (2, 0.0, -(r["opportunity"] if r["opportunity"] is not None else -1.0))
-    strong.sort(key=_axis)
-    weak.sort(key=lambda r: -(((r.get("arabic_volume") or {}).get("value")) or 0))
-    return {"note": note, "count": len(strong), "topics_probed": min(len(built), DEMAND_TOPICS),
+    return {"note": note, "count": len(strong), "kept_total": len(kept),
+            "topics_probed": tried,
+            "demand_axis": {"axis": "yt_recent",
+                            "primary": "median views of Arabic YouTube videos from the last seven days",
+                            "rules": ["search filtered to the last seven days, and each result's own date "
+                                      "read so nothing older enters",
+                                      "order is the median, not the sum: one hit video is a name",
+                                      "a row where one video holds more than %.0f%% of the week's views is "
+                                      "excluded" % (YT_TOP_SHARE_MAX * 100),
+                                      "a seed whose entity is a country or a person is excluded"],
+                            "measured_rows": len([1 for r in strong if (r.get("yt_recent") or {}).get("views_median_7d") is not None]),
+                            "unmeasured_rows": len([1 for r in strong if (r.get("yt_recent") or {}).get("views_median_7d") is None]),
+                            "excluded_rows": len(excluded),
+                            "note": "each row carries yt_recent with the endpoint and fetched_at: videos "
+                                    "made this week, their median views, the newest video's age in hours, "
+                                    "and the share of the biggest one"},
+            "source_ledger": source_ledger,
+            "excluded": {"count": len(excluded),
+                         "note": "rows that are a name or one hit video rather than a topic: listed with "
+                                 "their reason so the research is not lost, and no video is taken from them",
+                         "rows": excluded},
             "weak": {"count": len(weak),
                      "note": "rows whose number sits on a look-alike article, not on the topic: kept here so "
                              "the research is not lost, and no video is taken from them. Production reads "
@@ -5509,16 +5612,6 @@ def demand_list(built, items, log):
                                    "carries them: a row aimed at a language channel or at a property that "
                                    "does not exist yet is not a row production can act on"},
             "locales": ["%s-%s" % l for l in DEMAND_LOCALES],
-            "demand_axis": {"primary": "google_trends_relative_interest_0_100",
-                            "fallback": "youtube_top10_views_and_result_count",
-                            "trends_rows": len([1 for r in strong if r.get("demand_axis") == "google_trends"]),
-                            "fallback_rows": len([1 for r in strong if r.get("demand_axis") == "youtube_fallback"]),
-                            "unmeasured_rows": len([1 for r in strong if r.get("demand_axis") == "unmeasured"]),
-                            "trends_errors": tc.get("errors"),
-                            "note": "relative interest is read in one Trends request per five seeds with a "
-                                    "shared anchor and rescaled on it, so the numbers compare across batches "
-                                    "and do not stop at ten like a completion count. Where Trends refused, "
-                                    "the row is ordered on the YouTube fallback instead and labelled."},
             "calls": {"google_suggest": counters["suggest"], "youtube_suggest": counters["youtube"],
                       "youtube_searches": counters.get("youtube_search", 0),
                       "google_news_searches": counters["gnews"],
@@ -5530,17 +5623,6 @@ def demand_list(built, items, log):
                       "note": "probes are reused for %d hours, so a two-hourly pass does not ask "
                               "Google the same question twelve times a day" % DEMAND_CACHE_HOURS},
             "rows": strong}
-
-
-AUDIENCE_PATH = os.path.join(DATA, "audience_map.json")
-AUDIENCE_REFRESH_HOURS = 168
-AUDIENCE_MAX_FIELDS = 12
-AUDIENCE_SEEDS = 3
-AUDIENCE_LOCALES = [("ar", "EG"), ("ar", "SA"), ("en", "US"), ("es", "ES"),
-                    ("fr", "FR"), ("de", "DE"), ("tr", "TR"), ("pt", "BR")]
-LANGUAGE_NAME = {"ar": "Arabic", "en": "English", "es": "Spanish", "fr": "French",
-                 "de": "German", "tr": "Turkish", "pt": "Portuguese", "it": "Italian"}
-
 
 def _field_seeds(field, lang):
     """The words a field is searched with, longest first, because a long term is the specific one."""
