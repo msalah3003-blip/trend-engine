@@ -4273,7 +4273,7 @@ def _publishing_line(built, ledger, index_path="data/properties.json"):
 DEMAND_LOCALES = [("ar", "EG"), ("ar", "SA"), ("en", "US"), ("es", "ES"),
                   ("de", "DE"), ("tr", "TR"), ("fr", "FR"), ("pt", "BR")]
 DEMAND_TOPICS = 12
-DEMAND_BACKFILL = 16  # extra topics built only when rows are excluded, so the list still fills
+DEMAND_BACKFILL = 24  # extra topics built only when rows are excluded, so the list still fills
 DEMAND_ROWS = 11
 DEMAND_CACHE_PATH = os.path.join(DATA, "cache", "demand.json")
 DEMAND_CACHE_HOURS = 20
@@ -4617,6 +4617,9 @@ def _yt_count(text):
 YT_WEEK_SP = "EgIIAw%3D%3D"  # the search filter for uploads from the last seven days
 YT_RECENT_DAYS = 7
 YT_TOP_SHARE_MAX = 0.5
+DEMAND_EVENT_DAYS = 7  # a story whose newest publication is older than this is not this week's event
+SERIES_SHARE_MAX = 0.5
+YT_SHARE_MIN_VIDEOS = 20  # below this a share of the week says nothing about the row  # this much of the week sharing one title skeleton is a lesson series
 
 _AGE_UNITS = (("دقيق", 1 / 60.0), ("minute", 1 / 60.0), ("ساع", 1.0), ("hour", 1.0),
               ("يوم", 24.0), ("أيام", 24.0), ("يومين", 48.0), ("day", 24.0),
@@ -4649,23 +4652,83 @@ def _median(vals):
     return int(vals[mid]) if n % 2 else int(round((vals[mid - 1] + vals[mid]) / 2.0))
 
 
+def _yt_videos(obj, out):
+    """Every video on a search page, wherever the page nests it: the layout moves, the key does not."""
+    if isinstance(obj, dict):
+        vr = obj.get("videoRenderer")
+        if isinstance(vr, dict):
+            out.append(vr)
+        for v in obj.values():
+            _yt_videos(v, out)
+    elif isinstance(obj, list):
+        for v in obj:
+            _yt_videos(v, out)
+
+
+def _yt_find(obj, key):
+    """The first value stored under a key anywhere in the page, e.g. the continuation token."""
+    if isinstance(obj, dict):
+        if key in obj:
+            return obj[key]
+        for v in obj.values():
+            r = _yt_find(v, key)
+            if r is not None:
+                return r
+    elif isinstance(obj, list):
+        for v in obj:
+            r = _yt_find(v, key)
+            if r is not None:
+                return r
+    return None
+
+
+def _yt_client(raw):
+    text = raw.decode("utf-8", "replace")
+    key = re.search(r'"INNERTUBE_API_KEY":"([^"]+)"', text)
+    ver = re.search(r'"INNERTUBE_CLIENT_VERSION":"([^"]+)"', text)
+    return (key.group(1) if key else None), (ver.group(1) if ver else None)
+
+
+def _post_json(url, payload, timeout=25):
+    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"),
+                                 headers={"User-Agent": UA, "Content-Type": "application/json",
+                                          "Accept-Language": "ar,en;q=0.8"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read()
+            if r.headers.get("Content-Encoding") == "gzip":
+                raw = gzip.decompress(raw)
+            return r.status, json.loads(raw.decode("utf-8", "replace")), None
+    except urllib.error.HTTPError as e:
+        return e.code, None, "HTTP %s" % e.code
+    except Exception as e:  # noqa: BLE001
+        return 0, None, str(e)
+
+
+def _yt_title(vr):
+    return "".join((r or {}).get("text") or "" for r in (((vr.get("title") or {}).get("runs")) or []))
+
+
 def youtube_recent(cache, counters, phrase, hl="ar", gl="EG"):
     """The axis: what the last seven days of YouTube say about this seed in Arabic.
 
-    The search is filtered to the last week before anything is counted, and each result's own relative
-    date is read as well, so a video older than seven days cannot enter the set. The number that ranks
-    the row is the median of those videos' views, not their sum: one hit video says the words are
-    famous, a spread of videos says people are making them now. The newest video's age is kept because
-    it is the plainest reading of whether the story is still being made.
+    The search is filtered to the last week before anything is counted, each result's own relative date
+    is read as well, and the second page is read too: twenty results are too few for a share to mean
+    anything, and a row was being thrown out because one of twenty videos was big. The number that ranks
+    the row is the median of those videos' views, not their sum. Two readings come beside it: the newest
+    video's age, and how much of the week shares one title skeleton, which is what a lesson series looks
+    like and a news event does not.
     """
     url = (YT_SEARCH % (urllib.parse.quote(phrase), hl, gl)) + "&sp=" + YT_WEEK_SP
     counters["youtube_search"] = counters.get("youtube_search", 0) + 1
     out = {"phrase": phrase, "endpoint": url, "fetched_at": now_iso(), "window_days": YT_RECENT_DAYS,
-           "videos_7d": 0, "views_median_7d": None, "views_sum_7d": None, "top_share_7d": None,
-           "newest_age_hours": None, "result_count_7d": None, "error": None,
-           "note": "search filtered to uploads from the last seven days; each result's own date is read "
-                   "too, so nothing older enters the set. Median views rank the row, the sum is kept for "
-                   "the reading only."}
+           "pages": 0, "videos_7d": 0, "views_median_7d": None, "views_sum_7d": None,
+           "top_share_7d": None, "newest_age_hours": None, "result_count_7d": None,
+           "title_series_share": None, "top_channel_share": None, "error": None,
+           "note": "search filtered to uploads from the last seven days, first page and the page after it; "
+                   "each result's own date is read too, so nothing older enters. Median views rank the row, "
+                   "the sum is kept for the reading only, and the series share says whether the week is one "
+                   "title skeleton repeated."}
     try:
         status, raw, err = _get(url, extra_headers={"Accept-Language": "ar,en;q=0.8"})
     except Exception as e:  # noqa: BLE001
@@ -4679,28 +4742,64 @@ def youtube_recent(cache, counters, phrase, hl="ar", gl="EG"):
         out["error"] = "no ytInitialData on the page"
         counters["errors"] = counters.get("errors", 0) + 1
         return out
+    vids = []
     try:
-        primary = data["contents"]["twoColumnSearchResultsRenderer"]["primaryContents"]["sectionListRenderer"]
-        out["result_count_7d"] = _yt_count(str(data.get("estimatedResults")
-                                               or primary.get("estimatedResults") or ""))
-        views, ages = [], []
-        for sec in primary.get("contents") or []:
-            for it in ((sec.get("itemSectionRenderer") or {}).get("contents") or []):
-                vr = it.get("videoRenderer")
-                if not vr:
-                    continue
-                age = _age_hours(((vr.get("publishedTimeText") or {}).get("simpleText")) or "")
-                v = _yt_count(((vr.get("viewCountText") or {}).get("simpleText")) or "")
-                if age is None or v is None or age > YT_RECENT_DAYS * 24:
-                    continue
-                views.append(v)
-                ages.append(age)
-        out["videos_7d"] = len(views)
-        out["views_median_7d"] = _median(views)
-        out["views_sum_7d"] = sum(views) if views else None
-        out["newest_age_hours"] = min(ages) if ages else None
-        if views and sum(views):
-            out["top_share_7d"] = round(max(views) / float(sum(views)), 3)
+        _yt_videos(data, vids)
+        out["pages"] = 1
+        out["result_count_7d"] = _yt_count(str(_yt_find(data, "estimatedResults") or ""))
+        token = _yt_find(data, "continuationCommand")
+        token = token.get("token") if isinstance(token, dict) else None
+        key, ver = _yt_client(raw)
+        if token and key and ver:
+            st2, d2, err2 = _post_json("https://www.youtube.com/youtubei/v1/search?key=%s" % key,
+                                       {"context": {"client": {"clientName": "WEB", "clientVersion": ver,
+                                                               "hl": hl, "gl": gl}},
+                                        "continuation": token})
+            if d2:
+                more = []
+                _yt_videos(d2, more)
+                vids.extend(more)
+                out["pages"] = 2
+            else:
+                out["second_page_error"] = err2 or "no body"
+        seen, rows = set(), []
+        for vr in vids:
+            vid = vr.get("videoId")
+            if vid and vid in seen:
+                continue
+            seen.add(vid)
+            age = _age_hours(((vr.get("publishedTimeText") or {}).get("simpleText")) or "")
+            v = _yt_count(((vr.get("viewCountText") or {}).get("simpleText")) or "")
+            if age is None or v is None or age > YT_RECENT_DAYS * 24:
+                continue
+            ch = "".join((r or {}).get("text") or "" for r in
+                         (((vr.get("ownerText") or {}).get("runs")) or [])).strip()
+            rows.append((age, v, _yt_title(vr), ch))
+        out["videos_7d"] = len(rows)
+        out["views_median_7d"] = _median([r[1] for r in rows])
+        out["views_sum_7d"] = sum(r[1] for r in rows) if rows else None
+        out["newest_age_hours"] = min(r[0] for r in rows) if rows else None
+        if rows and sum(r[1] for r in rows):
+            out["top_share_7d"] = round(max(r[1] for r in rows) / float(sum(r[1] for r in rows)), 3)
+        # a lesson series repeats one title skeleton; a news event does not
+        heads = {}
+        for row in rows:
+            w = _norm_words(row[2])[:4]
+            if not w:
+                continue
+            k = " ".join(w)
+            heads[k] = heads.get(k, 0) + 1
+        if heads and rows:
+            out["title_series_share"] = round(max(heads.values()) / float(len(rows)), 3)
+        # one channel making all of the week's videos is a series, not an event
+        chans = {}
+        for row in rows:
+            c = row[3] if len(row) > 3 else ""
+            if c:
+                chans[c] = chans.get(c, 0) + 1
+        if chans:
+            out["top_channel_share"] = round(max(chans.values()) / float(len(rows)), 3)
+            out["top_channel"] = max(chans, key=chans.get)
     except Exception as e:  # noqa: BLE001
         out["error"] = "parse: %s" % e
         counters["errors"] = counters.get("errors", 0) + 1
@@ -5454,6 +5553,17 @@ COUNTRY_QIDS = {"Q6256", "Q3624078", "Q7275"}  # country, sovereign state, state
 HUMAN_QIDS = {"Q5"}  # human
 
 
+def _event_age_hours(b):
+    """How old the story's newest publication date is, from the signals that carried it."""
+    best = None
+    for sig in (b or {}).get("discovery") or []:
+        p = (sig.get("signal") or {}).get("pub_date")
+        a = age_hours(p) if p else None
+        if a is not None and (best is None or a < best):
+            best = a
+    return best
+
+
 def _entity_kind(ent):
     """Country or person, when Wikidata says so: a seed that names one measures fame, not a story."""
     q = set((ent or {}).get("instance_of") or [])
@@ -5491,7 +5601,7 @@ def demand_list(built, items, log):
     tried = 0
     budget = min(len(built), DEMAND_TOPICS + DEMAND_BACKFILL)
 
-    def _consider(r):
+    def _consider(r, b=None):
         """Measure the week on a row, then decide whether it is a topic or just a name."""
         rows.append(r)
         if r.get("match") != "strong":
@@ -5512,12 +5622,34 @@ def demand_list(built, items, log):
                                     "not demand for a story" % kind)
             excluded.append(r)
             return
+        ea = _event_age_hours(b)
+        r["event_age_hours"] = ea
+        if ea is not None and ea > DEMAND_EVENT_DAYS * 24:
+            r["excluded_reason"] = ("the newest publication date for this story is %.0f hours old: not this "
+                                    "week's event" % ea)
+            excluded.append(r)
+            return
+        ss = (yr or {}).get("title_series_share")
+        cs = (yr or {}).get("top_channel_share")
+        if cs is not None and cs >= SERIES_SHARE_MAX:
+            r["excluded_reason"] = ("%.0f%% of this week's videos come from one channel (%s): a series, not "
+                                    "an event" % (cs * 100, (yr or {}).get("top_channel")))
+            excluded.append(r)
+            return
+        if ss is not None and ss >= SERIES_SHARE_MAX:
+            r["excluded_reason"] = ("%.0f%% of this week's videos share one title skeleton: a lesson series, "
+                                    "not an event" % (ss * 100))
+            excluded.append(r)
+            return
         if yr is not None and not yr.get("error") and not yr.get("videos_7d"):
             r["excluded_reason"] = "no Arabic video about this seed in the last seven days"
             excluded.append(r)
             return
         share = (yr or {}).get("top_share_7d")
-        if share is not None and share > YT_TOP_SHARE_MAX:
+        n_week = (yr or {}).get("videos_7d") or 0
+        # a share needs a set under it: over eight videos one big one is a sample, not a verdict, and
+        # rows were flipping in and out of the list between passes on exactly that
+        if share is not None and share > YT_TOP_SHARE_MAX and n_week >= YT_SHARE_MIN_VIDEOS:
             r["excluded_reason"] = ("one video carries %.0f%% of the last week's views on this seed: a name, "
                                     "not a topic" % (share * 100))
             excluded.append(r)
@@ -5543,7 +5675,7 @@ def demand_list(built, items, log):
             r["excluded_political"] = why_pol
             continue
         r["source"] = "our list"
-        _consider(r)
+        _consider(r, b)
     weak = [r for r in rows if r.get("match") != "strong"]
 
     def _axis(r):
@@ -5583,8 +5715,13 @@ def demand_list(built, items, log):
                                       "read so nothing older enters",
                                       "order is the median, not the sum: one hit video is a name",
                                       "a row where one video holds more than %.0f%% of the week's views is "
-                                      "excluded" % (YT_TOP_SHARE_MAX * 100),
-                                      "a seed whose entity is a country or a person is excluded"],
+                                      "excluded, once the week has at least %d videos to take a share "
+                                      "over" % (YT_TOP_SHARE_MAX * 100, YT_SHARE_MIN_VIDEOS),
+                                      "a seed whose entity is a country or a person is excluded",
+                                      "a story whose newest publication date is more than seven days old is "
+                                      "excluded: an event has a date",
+                                      "a week where half the videos come from one channel, or share one title "
+                                      "skeleton, is a lesson series rather than an event, and is excluded"],
                             "measured_rows": len([1 for r in strong if (r.get("yt_recent") or {}).get("views_median_7d") is not None]),
                             "unmeasured_rows": len([1 for r in strong if (r.get("yt_recent") or {}).get("views_median_7d") is None]),
                             "excluded_rows": len(excluded),
