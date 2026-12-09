@@ -23,20 +23,34 @@ Three verdicts, and the middle one is the point:
 | fr | 6 | lemondeexplique | explainer | 0 |
 | es | 6 | unmundoexplicado | explainer | 0 |
 | pt | 6 | ummundoexplicado | explainer | 0 |
-| de | 6 | none | none | no home |
-| tr | 6 | none | none | no home |
-| it | 6 | none | none | no home |
-| id | 6 | none | none | no home |
+| de | 6 | diewelterklaert.blogspot.com (Die Welt Erklärt) | explainer | 0 |
+| tr | 6 | dunyaaciklandi.blogspot.com (Dünya Açıklandı) | explainer | 2 |
+| it | 6 | ilmondospiegato.blogspot.com (Il Mondo Spiegato) | explainer | 0 |
+| id | 6 | not confirmed | unknown | 0 |
 
-Two things this table says out loud:
+What this table says, after the correction of 2026-12-09:
 
-1. German, Turkish, Italian and Indonesian have no property at all. That is 24 of 54 headlines with
-   nowhere to go, and it is an estate question, not an engine one.
-2. The non-Arabic properties that do exist are explainer-shaped: `science, pourquoi, comment, ciel
-   bleu` in French, the same four in Spanish and Portuguese, `how does, explained, why does, guide`
-   in English. A real subject arriving in French or English (EDF's reactors, Nvidia chips diverted to
-   China) is a `topic_without_home`, not a route. The estate speaks nine languages in its feeds and
-   does explainers in the four languages where it has a home.
+1. German, Turkish and Italian all have live properties. The first version of this table said they had
+   no home, because it was built from properties.json and the index was missing those three rows. The
+   sites were checked from outside: each blogspot feed returns four posts with the newest on
+   2026-12-08 between 01:16 and 01:18. The rows are back in the index and the table is rebuilt.
+2. Indonesian has no home, and that now comes from the list of 19 confirmed properties rather than
+   from the index: the list has no Indonesian blog. Probes agree (`duniadijelaskan`, `dunia-dijelaskan`
+   and `dunianyadijelaskan` all return 404; `duniamenjelaskan` redirects to a general how-to blog whose
+   posts are in English, which is not a "one world" property). The Indonesian feed headlines therefore
+   have nowhere to go until a property exists.
+3. Every non-Arabic property is explainer-shaped: `warum, wie funktioniert, wissenschaft, himmel,
+   weltall` in German, `neden, nasıl, bilim, gökyüzü, uzay, evren` in Turkish, `perché, come funziona,
+   scienza, cielo, spazio` in Italian, and the same four in French, Spanish and Portuguese. A real
+   subject arriving in those languages (EDF's reactors, Nvidia chips diverted to China) is a
+   `topic_without_home`, not a route, because those properties are built for questions.
+4. The index now holds 42 rows: 19 blogspot properties, which match the list of 19 confirmed
+   properties exactly with nothing extra and nothing missing, and 23 GitHub Pages sites, all of which
+   answer 200. Before the correction it held 39, and the three missing rows were the German, Turkish
+   and Italian blogs.
+5. Restoring the three rows moved two of the 54 headlines to a property: the Turkish earthquake
+   science report (right) and a Turkish currency-crisis story that matched on `nasıl` (wrong). The
+   second one is why `nasıl` and `neden` belong in the weak-seed list rather than the strong one.
 
 ## Two lessons recorded from 2026-12-09
 
