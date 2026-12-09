@@ -49,8 +49,20 @@ What this table says, after the correction of 2026-12-09:
    answer 200. Before the correction it held 39, and the three missing rows were the German, Turkish
    and Italian blogs.
 5. Restoring the three rows moved two of the 54 headlines to a property: the Turkish earthquake
-   science report (right) and a Turkish currency-crisis story that matched on `nasıl` (wrong). The
-   second one is why `nasıl` and `neden` belong in the weak-seed list rather than the strong one.
+   science report (right) and a Turkish currency-crisis story that matched on `nasıl` (wrong).
+6. After `nasıl` and the other question words became weak, 2 of 54 headlines route and both are real:
+   the Arabic robot story, which routed before any of this, and the Turkish earthquake-science report,
+   which routes only because the Turkish home was restored. The currency-crisis story no longer
+   routes. One more headline is excluded as a sports fixture. So the honest number is 2 real routes
+   out of 54, one of them from the Turkish home.
+7. Question words (`why`, `how`, `nasıl`, `neden`, `wie`, `warum`, `comment`, `pourquoi`, `cómo`,
+   `por qué`, `come`, `perché`, and the phrase forms) are weak in every language now, because they
+   say a question is being asked, not what about. The cost is visible and belongs here: the French,
+   Spanish and Portuguese properties carry almost nothing but question words in their seeds, so
+   "Pourquoi le ciel est bleu", "¿Por qué el cielo es azul?" and "Por que o céu é azul?" stopped
+   routing, and so did the German "Wie funktioniert ein Kernreaktor?". Those three properties need
+   subject seeds of their own (`ciel`, `cielo`, `céu`, `espace`, `espacio`, `espaço`) before they can
+   route on a subject rather than on a question mark.
 
 ## Two lessons recorded from 2026-12-09
 
