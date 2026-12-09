@@ -1,7 +1,83 @@
 {
- "updated_at": "2026-12-09T07:32:48Z",
- "count": 14,
+ "updated_at": "2026-12-09T07:46:52Z",
+ "count": 16,
  "taken": [
+  {
+   "topic": "\"يفلت من سيطرتنا\".. رئيس مايكروسوفت يطالب الكونغرس بكبح جماح الذكاء الاصطناعي",
+   "score": 44.1,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/2027.html",
+   "story_words": [
+    "الكونغرس",
+    "بكبح",
+    "جماح",
+    "رئيس",
+    "سيطرتنا",
+    "مايكروسوفت",
+    "يطالب",
+    "يفلت"
+   ],
+   "lang": "ar",
+   "post": "رئيس مايكروسوفت: الذكاء الاصطناعي يخرج عن سيطرتنا ونريد قانونًا في 2027",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/2027.html",
+   "published": "2026-12-08T12:49:41.408-08:00",
+   "age_days": 0.46,
+   "matched_on": [
+    "الكونغرس",
+    "رئيس",
+    "سيطرتنا",
+    "مايكروسوفت"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [
+     "رئيس مايكروسوفت"
+    ],
+    "distinctive_words": [
+     "الكونغرس",
+     "رئيس",
+     "سيطرتنا"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.46 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:46:52Z"
+  },
+  {
+   "topic": "F5 تعتزم الاستحواذ على Zenity مقابل نحو 700 مليون دولار لتعزيز أمن وكلاء الذكاء الاصطناعي",
+   "score": 38.1,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/10-2027.html",
+   "story_words": [
+    "zenity",
+    "الاستحواذ",
+    "تعتزم",
+    "دولار",
+    "لتعزيز",
+    "مقابل",
+    "وكلاء"
+   ],
+   "lang": "ar",
+   "post": "10 شركات حكومية إلى البورصة في 2027: الرقم وحده لا يقول شيئًا",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/10-2027.html",
+   "published": "2026-12-08T08:15:10.874-08:00",
+   "age_days": 0.65,
+   "matched_on": [
+    "تعتزم",
+    "دولار",
+    "مقابل"
+   ],
+   "coverage": 0.43,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "تعتزم",
+     "دولار",
+     "مقابل"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.65 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:46:52Z"
+  },
   {
    "topic": "أسرع بـ 100 مرة.. كيف تسرّع تقنية Nuclera تطوير الأدوية بالذكاء الاصطناعي؟",
    "score": 38.3,
@@ -505,19 +581,127 @@
  ],
  "skipped": [
   {
-   "at": "2026-12-09T07:32:55Z",
+   "at": "2026-12-09T07:46:56Z",
+   "topic": "يوفر تلسكوب \"رومان\" الفضائي التابع لناسا نظرة مذهلة على \"علكة كونية\" | صورة الفضاء لهذا اليوم 8 ديسمبر 2026",
+   "score": 52.4,
+   "story_id": "nasa-s-roman-space-telescope-takes-a-stunning-look-at-cosmic",
+   "blocked_by": {
+    "story_id": "nasa-s-roman-space-telescope-takes-a-stunning-look-at-cosmic",
+    "url": null,
+    "blog": "oneworld-explained",
+    "published": null,
+    "age_days": 0.01,
+    "source": "picks"
+   },
+   "reason": "already in the ledger inside the 30-day window"
+  },
+  {
+   "at": "2026-12-09T07:46:56Z",
+   "topic": "\"من أكبر العمليات في التاريخ\".. واشنطن تضبط مواد لإنتاج ملياري جرعة مخدرات فردية",
+   "score": 46.4,
+   "story_id": "من-أكبر-العمليات-في-التاريخ-واشنطن-تضبط-مواد-لإنتاج-ملياري-ج",
+   "lang": "ar",
+   "entity": "مواد",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T15:14:29.553-08:00",
+    "age_hours": 8.6,
+    "source": "taken"
+   },
+   "reason": "same subject 'مواد' already published in ar on mostaqbal-alalam, 8.6 hours ago"
+  },
+  {
+   "at": "2026-12-09T07:46:56Z",
    "topic": "\"أب آند أتوم!\": سارة أدلمان \"مضحكة للغاية\"، وينبغي أن يكون التواصل العلمي كذلك أيضًا",
-   "score": 47.2,
+   "score": 45.5,
    "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
    "blocked_by": {
     "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
     "url": null,
     "blog": "oneworld-explained",
     "published": null,
-    "age_days": 0.07,
+    "age_days": 0.08,
     "source": "picks"
    },
    "reason": "already in the ledger inside the 30-day window"
+  },
+  {
+   "topic": "\"يفلت من سيطرتنا\".. رئيس مايكروسوفت يطالب الكونغرس بكبح جماح الذكاء الاصطناعي",
+   "score": 44.1,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/2027.html",
+   "story_words": [
+    "الكونغرس",
+    "بكبح",
+    "جماح",
+    "رئيس",
+    "سيطرتنا",
+    "مايكروسوفت",
+    "يطالب",
+    "يفلت"
+   ],
+   "lang": "ar",
+   "post": "رئيس مايكروسوفت: الذكاء الاصطناعي يخرج عن سيطرتنا ونريد قانونًا في 2027",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/2027.html",
+   "published": "2026-12-08T12:49:41.408-08:00",
+   "age_days": 0.46,
+   "matched_on": [
+    "الكونغرس",
+    "رئيس",
+    "سيطرتنا",
+    "مايكروسوفت"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [
+     "رئيس مايكروسوفت"
+    ],
+    "distinctive_words": [
+     "الكونغرس",
+     "رئيس",
+     "سيطرتنا"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.46 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:46:52Z"
+  },
+  {
+   "topic": "F5 تعتزم الاستحواذ على Zenity مقابل نحو 700 مليون دولار لتعزيز أمن وكلاء الذكاء الاصطناعي",
+   "score": 38.1,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/10-2027.html",
+   "story_words": [
+    "zenity",
+    "الاستحواذ",
+    "تعتزم",
+    "دولار",
+    "لتعزيز",
+    "مقابل",
+    "وكلاء"
+   ],
+   "lang": "ar",
+   "post": "10 شركات حكومية إلى البورصة في 2027: الرقم وحده لا يقول شيئًا",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/10-2027.html",
+   "published": "2026-12-08T08:15:10.874-08:00",
+   "age_days": 0.65,
+   "matched_on": [
+    "تعتزم",
+    "دولار",
+    "مقابل"
+   ],
+   "coverage": 0.43,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "تعتزم",
+     "دولار",
+     "مقابل"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.65 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:46:52Z"
   },
   {
    "at": "2026-12-09T07:32:55Z",
@@ -1095,6 +1279,32 @@
   }
  ],
  "picks": [
+  {
+   "at": "2026-12-09T07:46:56Z",
+   "deadline": "2026-12-09T09:46:56Z",
+   "topic": "ستضيف Asylon روبوت Digit إلى عمليات تفتيش الطائرات بموجب عقد مع القوات الجوية الأمريكية",
+   "score": 43.7,
+   "route_to": "mostaqbal-alalam",
+   "blog": "mostaqbal-alalam",
+   "story_id": "ستضيف-asylon-روبوت-digit-إلى-عمليات-تفتيش-الطائرات-بموجب-عقد",
+   "beat": {
+    "topic": "أستاذ علوم سياسية: متابعة الرئيس لاختبارات المتقدمين للكليات العسكرية تعكس الاهتمام باختيار أفضل العناصر",
+    "score": 42.9
+   },
+   "considered": 14,
+   "lang": "ar",
+   "angle": "cover it as howto, compare: no fetched headline does",
+   "story_words": [
+    "asylon",
+    "digit",
+    "الجوية",
+    "الطائرات",
+    "القوات",
+    "بموجب",
+    "تفتيش",
+    "روبوت"
+   ]
+  },
   {
    "at": "2026-12-09T07:32:55Z",
    "deadline": "2026-12-09T09:32:55Z",
