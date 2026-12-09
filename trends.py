@@ -704,6 +704,23 @@ WEAK = frozenset(norm(w) for w in (
     "come", "come funziona", "perché", "perche",
     "wie funktioniert", "nasıl çalışır"))
 
+# A seed word that names a field or a metaphor, not a thing. "clima" alone can be a tax story, a
+# war story or a quote in a speech; "estrella emergente" is a rising politician, not a star. Those
+# need a second word before they route. A seed that names a thing ("Kernreaktor", "étoiles", "بركان")
+# carries a topic on its own. This is a property of the word in its language, so it lives here and
+# not in the index, and it replaces the earlier rule that counted seed words: the count was wrong
+# in both directions, throwing away "Kernreaktor" and letting "clima" through.
+BROAD = frozenset(norm(w) for w in (
+    "clima", "climat", "klima", "iklim", "climate", "climas", "klimas",
+    "energy", "energia", "energie", "enerji", "energía", "energias",
+    "science", "ciencia", "ciência", "scienza", "wissenschaft", "bilim", "sciences",
+    "health", "salud", "saúde", "salute", "gesundheit", "sağlık", "صحة",
+    "economy", "economia", "économie", "wirtschaft", "ekonomi", "اقتصاد",
+    "estrella", "estrellas", "star", "stars", "stella", "stelle",
+    "crisis", "crisi", "crise", "krise", "kriz", "أزمة",
+    "guerra", "guerre", "savaş", "حرب",
+    "ai", "الذكاء الاصطناعي"))
+
 GENERIC = {"why", "how", "does", "لماذا", "كيف", "ماذا", "هل", "news", "2026", "explained",
            "why does", "how does", "how do", "what is", "لماذا السماء", "ai",
            # "one question at a time" and "everyday science" are the explainer properties'
@@ -873,7 +890,7 @@ def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properti
         return False
     field_w = norm(field or "")
     best = None
-    single_seed = False
+    broad_only = False
     for n in niches:
         if n["lang"] != lang:
             continue
@@ -891,8 +908,9 @@ def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properti
         # a subject word or the field, is a fit. One bare seed word is not: that is a coincidence.
         seed_support = bool(lex_hits or subj_hits or field_hit)
         seed_words = sum(len(t.split()) for t in seed_hits)
-        if seed_hits and seed_words < 2 and not seed_support:
-            single_seed = True
+        specific = [t for t in seed_hits if norm(t) not in BROAD and len(t.split()) == 1]
+        if seed_hits and not specific and seed_words < 2 and not seed_support:
+            broad_only = True
             continue
         # A phrase carries its subject; a single word often carries none. That is the whole reason
         # for the floor: one ordinary word in a headline must never be enough to fit a blog.
@@ -909,16 +927,17 @@ def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properti
         if score < 4.0:
             continue
         cand = {"slug": n["slug"], "name": n["name"], "url": n["url"], "language": n["lang"],
-                "score": round(score, 1), "seed_hits": seed_hits, "lexicon_hits": lex_hits,
+                "score": round(score, 1), "seed_hits": seed_hits, "seed_specific": bool(specific),
+                "lexicon_hits": lex_hits,
                 "subject_hits": subj_hits, "field_hit": field_hit, "order": n["order"],
                 "basis": ("index_seed_terms" if seed_hits else "engine_lexicon")}
         if best is None or (cand["score"], -cand["order"]) > (best["score"], -best["order"]):
             best = cand
     if not best:
-        if single_seed:
-            return {"niche": None, "reason": "one seed word without a second seed or a subject "
-                    "word: a coincidence of vocabulary, not a topic", "language": lang,
-                    "gate": "single_seed"}
+        if broad_only:
+            return {"niche": None, "reason": "a broad seed word on its own (a field or a "
+                    "metaphor) without a second word or a subject word: not a topic",
+                    "language": lang, "gate": "broad_seed"}
         return {"niche": None, "reason": "no blog in the index covers this topic's words or field",
                 "language": lang}
     parts = []
