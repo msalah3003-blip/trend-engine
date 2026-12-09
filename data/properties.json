@@ -622,52 +622,40 @@
    ]
   },
   {
-   "slug": "dunya-aciklandi",
-   "name": "Dünya Açıklanan",
-   "kind": "blog",
-   "language": "Türkçe",
-   "lang_code": "tr",
-   "subject": "Everyday science in Turkish, one question at a time.",
-   "not_for": "haber, ya da yalnızca Arapça bir yazının çevirisi olacak bir parça",
+   "slug": "thughrat",
+   "name": "ثغرات (thughrat)",
+   "url": "https://msalah3003-blip.github.io/thughrat/",
+   "kind": "site",
+   "language": "العربية",
+   "lang_code": "ar",
+   "subject": "AI-enabled attacks and the breaches they produce: what happened, the numbers, who said it, and what defends against it, in five lines a story.",
+   "not_for": "general AI product news, tool reviews, opinion, or security advice not taken from the body that issued it.",
    "match_terms": [
-    "neden",
-    "nasıl",
-    "bilim",
-    "gökyüzü",
-    "uzay",
-    "evren"
+    "أمن الذكاء الاصطناعي",
+    "هجوم إلكتروني",
+    "اختراق بيانات",
+    "ثغرة أمنية",
+    "قراصنة",
+    "هجمات سيبرانية",
+    "تصيد"
    ]
   },
   {
-   "slug": "die-welt-erklaert",
-   "name": "Die Welt Erklärt",
-   "kind": "blog",
-   "language": "Deutsch",
-   "lang_code": "de",
-   "subject": "Everyday science in German, one question at a time.",
-   "not_for": "Nachrichten, oder ein Stück, das nur eine Übersetzung eines arabischen Beitrags wäre",
+   "slug": "namazij",
+   "name": "نماذج ووثائق (namazij)",
+   "url": "https://msalah3003-blip.github.io/namazij/",
+   "kind": "site",
+   "language": "العربية",
+   "lang_code": "ar",
+   "subject": "Ten Arabic documents a person actually needs: a complaint, a leave request, an appeal, a receipt, a salary certificate, a transfer, a service complaint, a refund, an instalment request, a resignation.",
+   "not_for": "legal advice, official fees or deadlines, or documents that require a lawyer to draft.",
    "match_terms": [
-    "warum",
-    "wie funktioniert",
-    "wissenschaft",
-    "himmel",
-    "weltall"
-   ]
-  },
-  {
-   "slug": "il-mondo-spiegato",
-   "name": "Il Mondo Spiegato",
-   "kind": "blog",
-   "language": "Italiano",
-   "lang_code": "it",
-   "subject": "Everyday science in Italian, one question at a time.",
-   "not_for": "notizie, o un pezzo che sarebbe solo la traduzione di un articolo arabo",
-   "match_terms": [
-    "perché",
-    "come funziona",
-    "scienza",
-    "cielo",
-    "spazio"
+    "نموذج خطاب",
+    "طلب إجازة",
+    "تظلم",
+    "شكوى",
+    "استقالة",
+    "إقرار استلام"
    ]
   }
  ]
