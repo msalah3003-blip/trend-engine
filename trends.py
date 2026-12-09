@@ -2402,6 +2402,19 @@ POLITICAL_TERMS = [
     "religio", "fatwa", "sect",
 ]
 
+def subject_words(title, n=3):
+    """The words in the subject position of a headline, in order.
+
+    Arabic headlines open with a frame, so the subject is read after the first colon when there is
+    one, and otherwise from the first content words. These are the words an article has to carry to
+    count as being about the topic.
+    """
+    text = title or ""
+    if ":" in text:
+        text = text.split(":", 1)[1]
+    return entity_words(text)[:n]
+
+
 def _word_hit(word, t):
     """A short word only matches whole; a long one may match inside an inflection of itself."""
     n = _pol_norm(word).strip()
@@ -4513,11 +4526,22 @@ def _demand_row(b, traffic_map, cache, counters):
                "matched": traffic.get("matched")} if traffic else None)
     ar_probe = probes.get("ar-EG") or {}
     pv_views = (attention or {}).get("views")
+    pv_match = (attention or {}).get("match")
+    suggest_sum = (ar_probe.get("count") or 0) + (yt.get("count") or 0)
+    if suggest_sum:
+        # the number a row is ranked and taken on is the Arabic Suggest count: the completion has to
+        # carry the topic's own needle, so it is measured on the topic and not near it
+        match, match_basis = "strong", ("the number is the Arabic Suggest count for the topic's own seed: "
+                                       "Google and YouTube complete it %d way(s) from Egypt" % suggest_sum)
+        arabic_value, arabic_unit = suggest_sum, "suggest_completions"
+    else:
+        match, match_basis = "weak", "no Arabic Suggest completion carries this topic's seed"
+        arabic_value, arabic_unit = 0, "none"
     arabic_volume = {
-        "value": (pv_views if pv_views is not None
-                  else (ar_probe.get("count") or 0) + (yt.get("count") or 0)),
-        "unit": ("wikipedia_pageviews_7d" if pv_views is not None else "suggest_completions"),
-        "wikipedia_ar": {"article": (attention or {}).get("article"), "views_7d": pv_views,
+        "value": arabic_value,
+        "unit": arabic_unit,
+        "wikipedia_ar": {"match": pv_match,
+                         "article": (attention or {}).get("article"), "views_7d": pv_views,
                          "views_prev_7d": (attention or {}).get("views_prev_7d"),
                          "change_pct": (attention or {}).get("change_pct"),
                          "endpoint": (attention or {}).get("endpoint"),
@@ -4532,8 +4556,11 @@ def _demand_row(b, traffic_map, cache, counters):
                                   "matched_on": yt.get("matched_on"), "endpoint": yt.get("endpoint"),
                                   "fetched_at": yt.get("fetched_at"), "error": yt.get("error")},
         "locale": "ar-EG",
-        "note": "the Arabic demand: reads of the topic's Arabic encyclopedia page over seven days when it "
-                "has one, plus the Google and YouTube completions for the Arabic seed from Egypt",
+        "note": "the value is the Google plus YouTube completions for the Arabic seed read from Egypt, "
+                "because that number is tied to the topic itself. wikipedia_ar carries the Arabic "
+                "encyclopedia reads beside it with the article they were read from and its own match: "
+                "strong when the article carries a word from the subject position of the headline, weak "
+                "when it is a look-alike.",
     }
     volume_note = None
     if not volume:
@@ -4574,7 +4601,9 @@ def _demand_row(b, traffic_map, cache, counters):
                            % ((attention or {}).get("miss") or (attention or {}).get("error")
                               or "no encyclopedia pageview measure"))
     suggest_points = min(100, 12 * len(with_suggest) + (10 if (yt["rank"] and _script_ok("ar-EG", yt["matched_on"])) else 0))
-    attention_points = _attention_points((attention or {}).get("views"))
+    # a pageview count on a look-alike article must not move the row's opportunity
+    attention_points = (_attention_points((attention or {}).get("views"))
+                        if (attention or {}).get("match") == "strong" else 0)
     demand_points = max(volume_points, suggest_points, attention_points)
     opportunity = round(100.0 * demand_points / (100 + competition), 1) if (demand_points and competition is not None) else None
     if attention_points and not (volume_points or suggest_points):
@@ -4623,6 +4652,8 @@ def _demand_row(b, traffic_map, cache, counters):
         "volume": volume,
         "volume_note": volume_note,
         "arabic_volume": arabic_volume,
+        "match": match,
+        "match_basis": match_basis,
         "suggest": {"locales_probed": ["%s-%s" % l for l in DEMAND_LOCALES],
                     "locales_demanding": with_suggest, "by_locale": probes,
                     "note": "a locale counts when Google completes the seed to this topic in that "
@@ -4729,6 +4760,7 @@ def wiki_resolve(lang, probe, cache):
     words = sorted(entity_words(probe), key=len, reverse=True)
     if not words:
         return None, None, None, "the wording carries no entity to match an article against"
+    subject = set(subject_words(probe)) or set(words[:3])
     must = words[0]
     wanted = set(words)
     url = WIKI_SEARCH_URL % (lang, urllib.parse.quote(probe))
@@ -4750,17 +4782,24 @@ def wiki_resolve(lang, probe, cache):
             title_now = pg.get("title") or ""
             if title_now.endswith(("\u062a\u0648\u0636\u064a\u062d)", "disambiguation)")):
                 continue
-            if wanted & set(_norm_words(title_now)):
+            title_words = set(_norm_words(title_now))
+            if subject & title_words:
                 got["title"] = title_now
-                got["match"] = "title"
+                got["match"] = "strong"
                 break
+            if wanted & title_words and not got.get("weak_title"):
+                got["weak_title"] = title_now
+                got["weak_match"] = sorted(wanted & title_words)[:3]
         cache[key] = {k: v for k, v in got.items() if k != "cached"}
     if got.get("error"):
         return None, url, got.get("top"), got["error"]
+    if not got.get("title") and got.get("weak_title"):
+        return None, url, got.get("top"), ("the only article carrying a word of this topic is «%s», "
+                                           "which is not its subject" % got["weak_title"]), "weak", got["weak_title"]
     if not got.get("title"):
-        return None, url, got.get("top"), ("no article title carries the topic's entity «%s»"
-                                           % (got.get("must") or probe))
-    return got["title"], url, got.get("top"), None
+        return None, url, got.get("top"), ("no article title carries the topic's subject words «%s»"
+                                           % (got.get("must") or probe)), None, None
+    return got["title"], url, got.get("top"), None, got.get("match") or "strong", None
 
 
 def pageviews_probe(cache, query, lang, days=14):
@@ -4777,7 +4816,10 @@ def pageviews_probe(cache, query, lang, days=14):
     out = {"article": None, "views": None, "days": days, "lang": lang,
            "endpoint": None, "search_endpoint": None,
            "fetched_at": now_iso(), "error": None, "miss": None}
-    title, surl, top, err = wiki_resolve(lang, query, cache)
+    resolved = wiki_resolve(lang, query, cache)
+    title, surl, top, err = resolved[0], resolved[1], resolved[2], resolved[3]
+    out["match"] = resolved[4] if len(resolved) > 4 else None
+    out["lookalike_article"] = resolved[5] if len(resolved) > 5 else None
     out["search_endpoint"] = surl
     out["top_article"] = top
     out["probe_entities"] = entity_words(query)[:6]
@@ -4827,8 +4869,11 @@ def attention_for_topic(cache, counters, title, phrase, lang):
     The article is resolved from the shortest wording first, because a full headline almost never
     matches an article title; the wording that resolved, the article and both endpoints are kept.
     """
+    # the probe is the subject words of the headline, not the whole sentence and not its frame:
+    # a full headline almost never matches an article title, and the opening words are often a
+    # country or a place whose article is exactly the look-alike to avoid
     tries = []
-    for cand in (title, phrase, (phrase or "").split()[-1] if phrase else None):
+    for cand in (title,):
         if cand and cand not in tries:
             tries.append(cand)
     best = None
@@ -4837,8 +4882,11 @@ def attention_for_topic(cache, counters, title, phrase, lang):
         counters["pageviews"] += 1
         counters["errors"] += 1 if pv.get("error") else 0
         pv["probed"] = cand
-        if pv.get("views") is not None:
+        if pv.get("views") is not None and pv.get("match") == "strong":
             return pv
+        if pv.get("views") is not None and best is None:
+            best = pv
+            continue
         # the reason worth reporting comes from a wording that actually carried an entity
         if best is None or (pv.get("probe_entities") and not best.get("probe_entities")):
             best = pv
@@ -4934,6 +4982,8 @@ def _seed_row(q, r, cache, counters, log):
         "why_it_can_rank": why,
         "unavailable": unavailable,
         "source_url": r.get("endpoint"), "source_url_kind": "feed",
+        "match": "strong",
+        "match_basis": "the trending query itself is the demand; the traffic figure is read on it",
     }
 
 
@@ -5016,9 +5066,21 @@ def demand_list(built, items, log):
                  "suggestqueries.google.com", "%d of %d demand probes failed"
                  % (counters["errors"], counters["suggest"] + counters["youtube"] + counters["gnews"]))
     rows = seed_rows + rows
-    rows.sort(key=lambda r: (-(r["opportunity"] if r["opportunity"] is not None else -1.0),
-                             -(r["score"] or 0)))
-    return {"note": note, "count": len(rows), "topics_probed": min(len(built), DEMAND_TOPICS),
+    strong = [r for r in rows if r.get("match") == "strong"]
+    weak = [r for r in rows if r.get("match") != "strong"]
+    # the order is the Arabic pageview count, as asked: the biggest measured Arabic interest first
+    # the Arabic number is the demand, and the order is opportunity: demand against the competition
+    # already answering it. Suggestion counts sit at ten completions each, so the raw Arabic value
+    # alone would rank almost every row level.
+    strong.sort(key=lambda r: (-(r["opportunity"] if r["opportunity"] is not None else -1.0),
+                               -(((r.get("arabic_volume") or {}).get("value")) or 0)))
+    weak.sort(key=lambda r: -(((r.get("arabic_volume") or {}).get("value")) or 0))
+    return {"note": note, "count": len(strong), "topics_probed": min(len(built), DEMAND_TOPICS),
+            "weak": {"count": len(weak),
+                     "note": "rows whose number sits on a look-alike article, not on the topic: kept here so "
+                             "the research is not lost, and no video is taken from them. Production reads "
+                             "rows only.",
+                     "rows": weak},
             "seed_path": {"note": "rows taken from Google Trends first: the query exists before the "
                                   "article does. Unmatched trend queries are counted, not dressed up.",
                           "geographies": list(DEMAND_SEED_GEOS), "rows": len(seed_rows),
@@ -5036,7 +5098,7 @@ def demand_list(built, items, log):
             "cache": {"path": DEMAND_CACHE_PATH, "hours": DEMAND_CACHE_HOURS,
                       "note": "probes are reused for %d hours, so a two-hourly pass does not ask "
                               "Google the same question twelve times a day" % DEMAND_CACHE_HOURS},
-            "rows": rows}
+            "rows": strong}
 
 
 AUDIENCE_PATH = os.path.join(DATA, "audience_map.json")
