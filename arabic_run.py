@@ -135,7 +135,12 @@ def campus_guard(it):
 # names the archive separately: a reader must not be sent to the copy that stops updating.
 PUB_FEED = "https://msalah3003-blip.github.io/data/trends/latest.json"
 PUB_HISTORY = "https://msalah3003-blip.github.io/data/trends/history.json"
-ARCHIVE_FEED = "https://msalah3003-blip.github.io/trend-engine/data/latest.json"
+# Retired on 2026-12-09. The archive copy at /trend-engine/data/latest.json is now a static notice:
+# it was written only by a scheduled GitHub Action that stopped firing, and the publishing line read
+# it as if it were current. One feed is the source of truth.
+ARCHIVE_FEED = None
+ARCHIVE_FEED_NOTE = ("retired 2026-12-09: the archive copy is a static notice, not a feed; read the "
+                     "primary feed")
 
 
 SLOT_HOURS = 2
@@ -288,8 +293,9 @@ def published_address(payload):
     e["feed"] = PUB_FEED
     e["feed_history"] = PUB_HISTORY
     e["archive_feed"] = ARCHIVE_FEED
-    e["dashboard_note"] = ("the dashboard at /trend-engine/ renders the archive copy inside trend-engine; "
-                           "the published feed is the one that moves")
+    e["archive_feed_note"] = ARCHIVE_FEED_NOTE
+    e["dashboard_note"] = ("the dashboard at /trend-engine/ reads the published feed; the archive copy "
+                           "that used to live inside trend-engine was retired on 2026-12-09")
     return payload
 
 
