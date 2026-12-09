@@ -2242,6 +2242,32 @@ def families(g, news=None):
     return out
 
 
+def headline_sources(g):
+    """The outlet headlines behind a candidate, with their link, language and publication time."""
+    out = []
+    for d in g.get("discovery") or []:
+        sig = d.get("signal") or {}
+        if sig.get("kind") == "world_feed":
+            out.append({"outlet": sig.get("outlet"), "lang": sig.get("lang"),
+                        "published_at": sig.get("published_at"), "link": sig.get("link"),
+                        "endpoint": d.get("endpoint"), "fetched_at": d.get("fetched_at")})
+    return out
+
+
+def publishing_use(g):
+    """What this candidate is for.
+
+    A headline that arrived from an outlet's feed is a signal to write our own piece about the thing
+    behind it: the headline is evidence that something happened, not a sentence to republish. The
+    payload therefore hands over the topic and the angle, and marks a feed headline as a signal with
+    its outlet, link and publication time so nobody downstream can mistake it for a draft.
+    """
+    if headline_sources(g):
+        return ("signal: write our own piece about the thing behind this headline; the headline text is "
+                "not republished, and the outlet is credited as the signal, not as the source of the article")
+    return "topic: no outlet headline stands behind this candidate"
+
+
 def has_story(g, news):
     if any((d.get("signal") or {}).get("news") for d in g["discovery"]):
         return True
@@ -2619,6 +2645,8 @@ def build(item, wiki, news, hist):
         "outlets": outlets[:15], "outlet_count": len(outlets), "platforms": platforms,
         "reach": comps["reach"]["raw"],
         "discovery": item["discovery"][:12],
+        "headline_sources": headline_sources(item),
+        "publishing_use": publishing_use(item),
         "history": {"runs": len(hist.get("points") or []), "first_seen": hist.get("first_seen")},
         "pattern": comps["sustained"]["raw"].get("pattern", "unknown"),
     }
