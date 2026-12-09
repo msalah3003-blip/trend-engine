@@ -717,6 +717,9 @@ BROAD = frozenset(norm(w) for w in (
     "health", "salud", "saúde", "salute", "gesundheit", "sağlık", "صحة",
     "economy", "economia", "économie", "wirtschaft", "ekonomi", "اقتصاد",
     "estrella", "estrellas", "star", "stars", "stella", "stelle",
+    # The parent's decision, 2026-12-09: "etoile montante" is the same metaphor as
+    # "estrella emergente", so the French word is broad too. Consistency beats one control.
+    "étoile", "etoile", "étoiles", "etoiles",
     "crisis", "crisi", "crise", "krise", "kriz", "أزمة",
     "guerra", "guerre", "savaş", "حرب",
     "ai", "الذكاء الاصطناعي"))
