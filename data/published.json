@@ -1,7 +1,82 @@
 {
- "updated_at": "2026-12-09T03:41:55Z",
- "count": 7,
+ "updated_at": "2026-12-09T05:56:02Z",
+ "count": 9,
  "taken": [
+  {
+   "topic": "لماذا لا ينبغي أن تحصل الصين على رقائق “إنفيديا“؟ خبير يشرح",
+   "score": 43.8,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_42.html",
+   "story_words": [
+    "الصين",
+    "انفيديا",
+    "تحصل",
+    "خبير",
+    "رقائق",
+    "يشرح",
+    "ينبغي"
+   ],
+   "lang": "ar",
+   "post": "تعافي أسهم الذكاء الاصطناعي يرفع العقود الآجلة قبل قرار الفيدرالي الأربعاء",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_42.html",
+   "published": "2026-12-08T09:16:57.525-08:00",
+   "age_days": 0.53,
+   "matched_on": [
+    "الصين",
+    "انفيديا",
+    "رقائق",
+    "يشرح"
+   ],
+   "coverage": 0.57,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "الصين",
+     "انفيديا",
+     "رقائق"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.53 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T05:56:02Z"
+  },
+  {
+   "topic": "«دورداش» تؤكد تعرّضها لهجوم إلكتروني بأدوات ذكاء اصطناعي",
+   "score": 39.4,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/273.html",
+   "story_words": [
+    "اصطناعي",
+    "الكتروني",
+    "بادوات",
+    "تؤكد",
+    "تعرضها",
+    "دورداش",
+    "ذكاء",
+    "لهجوم"
+   ],
+   "lang": "ar",
+   "post": "اختراق دورداش: 273 مليون حساب، وماذا نعرف عن الهجوم حتى الآن",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/273.html",
+   "published": "2026-12-08T14:15:54.369-08:00",
+   "age_days": 0.32,
+   "matched_on": [
+    "اصطناعي",
+    "الكتروني",
+    "دورداش",
+    "ذكاء"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "اصطناعي",
+     "الكتروني",
+     "دورداش"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.32 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T05:56:02Z"
+  },
   {
    "topic": "مبيعات FFR من الروبوتات منذ بداية العام تصل إلى 1,597 بعد تسجيل نوفمبر رقمًا قياسيًا",
    "score": 47.0,
@@ -239,6 +314,118 @@
  ],
  "skipped": [
   {
+   "at": "2026-12-09T05:56:09Z",
+   "topic": "بأدوات الذكاء الاصطناعي.. قراصنة يستهدفون كبرى شركات الاتصالات الأمريكية",
+   "score": 38.7,
+   "story_id": "بأدوات-الذكاء-الاصطناعي-قراصنة-يستهدفون-كبرى-شركات-الاتصالات",
+   "lang": "ar",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_39.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_39.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T06:04:31.673-08:00",
+    "age_days": 0.27,
+    "source": "taken",
+    "matched_words": [
+     "بادوات",
+     "قراصنة"
+    ]
+   },
+   "reason": "same story already published in ar on mostaqbal-alalam"
+  },
+  {
+   "at": "2026-12-09T05:56:09Z",
+   "topic": "رئيس الوزراء يكتب لـ\"أخبار اليوم\" : تاريخ عريق من الوطنية في تدوين مسيرة الوطن وتشكيل الوعي الجمعي للمصريين",
+   "score": 36.0,
+   "story_id": "رئيس-الوزراء-يكتب-ل-أخبار-اليوم-تاريخ-عريق-من-الوطنية-في-تدو",
+   "lang": "ar",
+   "entity": "رئيس",
+   "blocked_by": {
+    "story_id": "رئيس-مايكروسوفت-يحذر-من-كارثة-بسبب-الذكاء-الاصطناعي-وينتقد-ت",
+    "url": null,
+    "blog": "mostaqbal-alalam",
+    "published": null,
+    "age_hours": 9.4,
+    "source": "picks"
+   },
+   "reason": "same subject 'رئيس' already published in ar on mostaqbal-alalam, 9.4 hours ago"
+  },
+  {
+   "topic": "لماذا لا ينبغي أن تحصل الصين على رقائق “إنفيديا“؟ خبير يشرح",
+   "score": 43.8,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_42.html",
+   "story_words": [
+    "الصين",
+    "انفيديا",
+    "تحصل",
+    "خبير",
+    "رقائق",
+    "يشرح",
+    "ينبغي"
+   ],
+   "lang": "ar",
+   "post": "تعافي أسهم الذكاء الاصطناعي يرفع العقود الآجلة قبل قرار الفيدرالي الأربعاء",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_42.html",
+   "published": "2026-12-08T09:16:57.525-08:00",
+   "age_days": 0.53,
+   "matched_on": [
+    "الصين",
+    "انفيديا",
+    "رقائق",
+    "يشرح"
+   ],
+   "coverage": 0.57,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "الصين",
+     "انفيديا",
+     "رقائق"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.53 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T05:56:02Z"
+  },
+  {
+   "topic": "«دورداش» تؤكد تعرّضها لهجوم إلكتروني بأدوات ذكاء اصطناعي",
+   "score": 39.4,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/273.html",
+   "story_words": [
+    "اصطناعي",
+    "الكتروني",
+    "بادوات",
+    "تؤكد",
+    "تعرضها",
+    "دورداش",
+    "ذكاء",
+    "لهجوم"
+   ],
+   "lang": "ar",
+   "post": "اختراق دورداش: 273 مليون حساب، وماذا نعرف عن الهجوم حتى الآن",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/273.html",
+   "published": "2026-12-08T14:15:54.369-08:00",
+   "age_days": 0.32,
+   "matched_on": [
+    "اصطناعي",
+    "الكتروني",
+    "دورداش",
+    "ذكاء"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "اصطناعي",
+     "الكتروني",
+     "دورداش"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.32 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T05:56:02Z"
+  },
+  {
    "topic": "مبيعات FFR من الروبوتات منذ بداية العام تصل إلى 1,597 بعد تسجيل نوفمبر رقمًا قياسيًا",
    "score": 47.0,
    "blog": "mostaqbal-alalam",
@@ -474,6 +661,32 @@
   }
  ],
  "picks": [
+  {
+   "at": "2026-12-09T05:56:09Z",
+   "deadline": "2026-12-09T07:56:09Z",
+   "topic": "\"أب آند أتوم!\": سارة أدلمان \"مضحكة للغاية\"، وينبغي أن يكون التواصل العلمي كذلك أيضًا",
+   "score": 50.9,
+   "route_to": "oneworld-explained",
+   "blog": "oneworld-explained",
+   "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
+   "beat": {
+    "topic": "الهند",
+    "score": 46.8
+   },
+   "considered": 18,
+   "lang": "en",
+   "angle": "cover it as howto: no fetched headline does",
+   "story_words": [
+    "اتوم",
+    "ادلمان",
+    "التواصل",
+    "العلمي",
+    "ايضا",
+    "سارة",
+    "كذلك",
+    "للغاية"
+   ]
+  },
   {
    "at": "2026-12-09T03:42:02Z",
    "deadline": "2026-12-09T05:42:02Z",
