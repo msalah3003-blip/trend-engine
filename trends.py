@@ -5066,21 +5066,27 @@ def _demand_row(b, traffic_map, cache, counters):
     # four letters or more: the Arabic function words that glue a headline together are shorter,
     # and a match on one of those says nothing about the story
     topic_words = set(w for w in re.split(r"[^\w]+", norm_title(title)) if len(w) >= 4)
+    # both surfaces, because the audience is on YouTube as much as on search: the same frame is asked
+    # of the same word on each, and the same two-word test decides whether the answer is about this story
     for prefix, kind in DEMAND_QUESTION_FRAMES:
         for target in (seed, phrase):
-            qp = suggest_probe(cache, "%s %s" % (prefix, target), "ar", "EG")
-            counters["suggest"] += 1
-            counters["errors"] += 1 if qp.get("error") else 0
-            for sug in (qp.get("items") or [])[:4]:
-                s = (sug or "").strip()
-                if not s.startswith(prefix) or s in seen_q:
-                    continue
-                if sum(1 for w in topic_words if w in s) < 2:
-                    continue
-                seen_q.add(s)
-                questions.append({"query": s, "kind": kind, "endpoint": qp["endpoint"],
-                                  "fetched_at": qp["fetched_at"], "asked_of": target,
-                                  "surface": "google_suggest", "locale": "ar-EG"})
+            for surface in ("web", "yt"):
+                qp = suggest_probe(cache, "%s %s" % (prefix, target), "ar", "EG", surface)
+                counters["youtube" if surface == "yt" else "suggest"] += 1
+                counters["errors"] += 1 if qp.get("error") else 0
+                for sug in (qp.get("items") or [])[:4]:
+                    s = (sug or "").strip()
+                    if not s.startswith(prefix) or s in seen_q:
+                        continue
+                    if sum(1 for w in topic_words if w in s) < 2:
+                        continue
+                    seen_q.add(s)
+                    questions.append({"query": s, "kind": kind, "endpoint": qp["endpoint"],
+                                      "fetched_at": qp["fetched_at"], "asked_of": target,
+                                      "surface": "youtube_suggest" if surface == "yt" else "google_suggest",
+                                      "locale": "ar-EG"})
+                if len(questions) >= 6:
+                    break
             if len(questions) >= 6:
                 break
         if len(questions) >= 6:
