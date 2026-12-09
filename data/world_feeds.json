@@ -92,7 +92,8 @@
   {
    "lang": "id",
    "outlet": "Tempo",
-   "url": "https://rss.tempo.co/nasional"
+   "url": "https://rss.tempo.co/",
+   "note": "the main feed. The section feeds /nasional and /bisnis answer 200 but their newest items were 6 Dec and 26 Nov while the main feed carried 9 Dec 09:04 +0700, so the sections are stale, not the site. Rechecked 2026-12-09."
   }
  ],
  "rejected": [
@@ -126,5 +127,7 @@
    "url": "https://feeds.skynewsarabia.com/rss/ar/world.xml",
    "why": "no response"
   }
- ]
+ ],
+ "rechecked_at": "2026-12-09T02:26:00Z",
+ "recheck_note": "Tempo moved from the /nasional section to the main feed; BBC Arabic and BBC World were rechecked and are fresh at the top (14 minutes and 3.2 hours), so the age filter handles their individual older items rather than the feeds being changed."
 }
