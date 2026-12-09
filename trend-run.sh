@@ -159,6 +159,16 @@ sync_repo "$CODE_URL" "$DIR/code"
 # this clone's. Printed at the start of every run, so a report can show it growing across runs.
 sync_repo "$HUB_URL" "$DIR/hub"
 merge_ledger "$DIR/hub/$PUB_PATH/published.json" "$DIR/code/data/published.json" "$DIR/code/data/published.json"
+# seed the previous payload too. Without it the engine compares against whatever data/latest.json the
+# code repo was last committed with, which lags the feed by however many runs have happened since, so
+# every "new entry" and every route-change count in the payload is measured against the wrong run.
+if [ -f "$DIR/hub/$PUB_PATH/latest.json" ]; then
+  cp "$DIR/hub/$PUB_PATH/latest.json" "$DIR/code/data/latest.json" \
+    || fail "cannot seed the previous payload from the hub"
+  echo "previous: seeded from the hub, $(gen "$DIR/code/data/latest.json")"
+else
+  echo "previous: no hub payload to seed, using the code repo copy $(gen "$DIR/code/data/latest.json")"
+fi
 cd "$DIR/code" || fail "cd $DIR/code"
 OLD=$(gen data/latest.json)
 TREND_ENGINE_CACHE_TTL=0 timeout 1500 python3 arabic_run.py >>"$LOG" 2>&1
