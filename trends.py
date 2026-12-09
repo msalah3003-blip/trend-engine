@@ -688,9 +688,21 @@ STRONG = frozenset(norm(w) for w in (
     "whale", "octopus", "dinosaur", "ناسا", "تلسكوب", "مجرة", "فرعون", "مومياء", "اهرامات",
     "ديناصور", "زلزال", "بركان", "لقاح"))
 
+# Question-shaped words are the shape of a headline, not its subject: "nasıl" or "pourquoi" in a
+# title says a question is being asked, not what it is about. They count for a little instead of a
+# lot, in every language the estate publishes in, so a news story cannot ride one onto a science
+# property. Added 2026-12-09 after a Turkish currency-crisis headline routed to the Turkish science
+# blog on "nasıl" alone.
 WEAK = frozenset(norm(w) for w in (
     "قديم", "طلب", "علم", "أطفال", "طفل", "عام", "خبر", "أخبار", "ازاي", "ازاى", "كيف", "شرح", "مكونات",
-    "chip", "heat", "light", "new", "news", "report", "study", "year", "first", "world", "time", "day"))
+    "chip", "heat", "light", "new", "news", "report", "study", "year", "first", "world", "time", "day",
+    "why", "how", "what",
+    "nasıl", "neden", "niye", "nasil",
+    "wie", "warum",
+    "comment", "pourquoi",
+    "cómo", "como", "por qué", "por que", "porque", "como funciona",
+    "come", "come funziona", "perché", "perche",
+    "wie funktioniert", "nasıl çalışır"))
 
 GENERIC = {"why", "how", "does", "لماذا", "كيف", "ماذا", "هل", "news", "2026", "explained",
            "why does", "how does", "how do", "what is", "لماذا السماء", "ai"}
