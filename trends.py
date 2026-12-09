@@ -453,6 +453,7 @@ PRODUCT_FIELDS = {
     "gifts": {"field_ar": "هدايا", "ar": ["هدايا"], "owned": None, "interest_seed": "هدية",
              "added_at": "2026-12-09T21:24:37Z"},
     "prayer": {"field_ar": "صلاة", "ar": ["سجادة صلاة"], "owned": None, "interest_seed": "صلاة",
+             "interest_article": "صلاة",
              "added_at": "2026-12-09T21:24:41Z"},
     "kitchen": {"field_ar": "مطبخ", "ar": ["أدوات مطبخ"], "owned": None, "interest_seed": "مطبخ",
              "added_at": "2026-12-09T21:24:33Z"},
@@ -5455,26 +5456,36 @@ def wiki_resolve(lang, probe, cache):
     return got["title"], url, got.get("top"), None, got.get("match") or "strong", None
 
 
-def pageviews_probe(cache, query, lang, days=14):
+def pageviews_probe(cache, query, lang, days=14, article=None):
     """How many times the topic's encyclopedia article was read in the last week.
 
     A free, keyless measure of attention that exists for subjects with no search query of their own:
     the article is resolved first, then its daily views are summed, and both endpoints travel with
-    the number so the figure can be opened and checked.
+    the number so the figure can be opened and checked. `article` pins the page by its exact title
+    instead of resolving one, for a field whose plain word resolves to a neighbouring article; the
+    pinned title is recorded as such, so a pinned number is never mistaken for a search match.
     """
-    key = "pv|%s|%s|%s" % (lang, query, days)
+    key = ("pv|%s|%s|%s" % (lang, query, days) if article is None else
+           "pv|%s|%s|%s|pin:%s" % (lang, query, days, article))
     hit = cache.get(key)
     if _cached(hit):
         return dict(hit, cached=True)
     out = {"article": None, "views": None, "days": days, "lang": lang,
            "endpoint": None, "search_endpoint": None,
            "fetched_at": now_iso(), "error": None, "miss": None}
-    resolved = wiki_resolve(lang, query, cache)
-    title, surl, top, err = resolved[0], resolved[1], resolved[2], resolved[3]
-    out["match"] = resolved[4] if len(resolved) > 4 else None
-    out["lookalike_article"] = resolved[5] if len(resolved) > 5 else None
-    out["search_endpoint"] = surl
-    out["top_article"] = top
+    if article:
+        title, surl, top, err = article, None, None, None
+        out["match"] = "pinned"
+        out["pinned_article"] = article
+        out["search_endpoint"] = None
+        out["top_article"] = article
+    else:
+        resolved = wiki_resolve(lang, query, cache)
+        title, surl, top, err = resolved[0], resolved[1], resolved[2], resolved[3]
+        out["match"] = resolved[4] if len(resolved) > 4 else None
+        out["lookalike_article"] = resolved[5] if len(resolved) > 5 else None
+        out["search_endpoint"] = surl
+        out["top_article"] = top
     out["probe_entities"] = entity_words(query)[:6]
     if err or not title:
         out["miss"] = err or "no encyclopedia article matched this wording"
@@ -5516,7 +5527,7 @@ def _attention_points(views):
     return 90
 
 
-def attention_for_topic(cache, counters, title, phrase, lang):
+def attention_for_topic(cache, counters, title, phrase, lang, article=None):
     """Real interest when Google has no query for the topic: how often its encyclopedia page is read.
 
     The article is resolved from the shortest wording first, because a full headline almost never
@@ -5531,7 +5542,7 @@ def attention_for_topic(cache, counters, title, phrase, lang):
             tries.append(cand)
     best = None
     for cand in tries:
-        pv = pageviews_probe(cache, cand, lang)
+        pv = pageviews_probe(cache, cand, lang, article=article)
         counters["pageviews"] += 1
         counters["errors"] += 1 if pv.get("error") else 0
         pv["probed"] = cand
@@ -6139,8 +6150,9 @@ def _audience_row(field, platforms, cache, counters):
     interest = None
     seeds_ar = _field_seeds(field, "ar")
     interest_seed = _field_def(field).get("interest_seed") or (seeds_ar[0] if seeds_ar else None)
+    interest_article = _field_def(field).get("interest_article")
     if interest_seed:
-        interest = attention_for_topic(cache, counters, interest_seed, None, "ar")
+        interest = attention_for_topic(cache, counters, interest_seed, None, "ar", article=interest_article)
     competition, probes_comp = None, []
     if top_query:
         queries = [top_query]
