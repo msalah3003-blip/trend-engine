@@ -131,5 +131,82 @@
   "match": 0.85,
   "endpoint": "https://api.mymemory.translated.net/get",
   "fetched_at": "2026-12-09T08:21:40Z"
+ },
+ "NASA’s Roman Reveals Milky Way Heart, Home of Monster Black Hole": {
+  "ar": "يكشف تلسكوب رومان التابع لناسا عن قلب درب التبانة، موطن الثقب الأسود العملاق",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T08:39:13Z"
+ },
+ "Watch This NASA Astronaut Spin a Dreidel in Zero Gravity": {
+  "ar": "شاهد رائد فضاء من ناسا يدير لعبة دريدل في حالة انعدام الوزن",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T08:39:13Z"
+ },
+ "NASA’s Mars Rovers Close Out Year of Records, New Science": {
+  "ar": "مركبات ناسا المتنقلة على المريخ تختتم عامًا من الأرقام القياسية والعلوم الجديدة",
+  "src_lang": "autodetect",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T08:39:13Z"
+ },
+ "American satellites capture interior of China's mysterious Shenlong space plane (photos)": {
+  "ar": "الأقمار الصناعية الأمريكية تلتقط صورًا للداخلية الخاصة بالطائرة الفضائية الصينية الغامضة \"شينلونغ\" (صور)",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T08:39:13Z"
+ },
+ "Climate-impact science still has an internal-variability blind spot": {
+  "ar": "لا يزال علم تأثير المناخ يعاني من نقطة عمياء في التباين الداخلي",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T08:39:13Z"
+ },
+ "Should You Buy Anthropic Stock Before Dec. 14? Here's What History Suggests.": {
+  "ar": "هل يجب عليك شراء سهم أنثروبيك قبل 14 ديسمبر؟ إليك ما يوحي به التاريخ.",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T08:39:13Z"
+ },
+ "Why Anthropic Stock Could Hit Some Trouble Above $120": {
+  "ar": "لماذا قد تواجه أسهم أنثروبيك بعض المشاكل فوق 120 دولارًا",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T08:39:13Z"
+ },
+ "Wall Street Analysts Set Anthropic Stock Price for 2027": {
+  "ar": "محللو وول ستريت يحددون سعر سهم أنثروبيك لعام 2027",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T08:39:13Z"
+ },
+ "'Zoom in!' Scientists urge you to explore amazing 1st images from the Roman Space Telescope": {
+  "ar": "\"قم بالتكبير!\" يحثك العلماء على استكشاف الصور الأولى المذهلة من التلسكوب الفضائي الروماني",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T08:39:13Z"
+ },
+ "Earth's 'temporary moon' QQ8 drifts away from our planet into deep space": {
+  "ar": "\"القمر المؤقت\" للأرض QQ8 يبتعد عن كوكبنا إلى أعماق الفضاء",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T08:39:13Z"
+ },
+ "Perseverance Update: When Hearing Hoofbeats, Think… Zebras": {
+  "ar": "تحديث بشأن بيرسيفيرانس: عندما تسمع صوت حوافر، فكر... في الحمير الوحشية",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T08:39:13Z"
  }
 }

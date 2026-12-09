@@ -1532,6 +1532,14 @@
     "velocity": null,
     "volume": null,
     "rank": 5
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 42.7,
+    "velocity": 46.2,
+    "volume": 0.0,
+    "rank": 13
    }
   ]
  },
@@ -2028,6 +2036,14 @@
     "velocity": null,
     "volume": null,
     "rank": 9
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 41.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 18
    }
   ]
  },
@@ -3040,6 +3056,14 @@
     "velocity": null,
     "volume": null,
     "rank": 27
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 34.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 48
    }
   ]
  },
@@ -3100,6 +3124,14 @@
     "velocity": null,
     "volume": null,
     "rank": 37
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 30.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 56
    }
   ]
  },
@@ -3208,6 +3240,14 @@
     "velocity": null,
     "volume": null,
     "rank": 31
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 32.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 53
    }
   ]
  },
@@ -3566,6 +3606,14 @@
     "velocity": null,
     "volume": null,
     "rank": 10
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 40.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 20
    }
   ]
  },
@@ -3816,6 +3864,14 @@
     "velocity": null,
     "volume": null,
     "rank": 34
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 31.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 54
    }
   ]
  },
@@ -4061,6 +4117,14 @@
     "date": "2026-12-08",
     "ts": "2026-12-08T10:43:43Z",
     "score": 42.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 42.9,
     "velocity": null,
     "volume": null,
     "rank": 11
@@ -4842,6 +4906,14 @@
     "velocity": null,
     "volume": null,
     "rank": 23
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 35.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 46
    }
   ]
  },
@@ -5846,6 +5918,14 @@
     "velocity": 100.0,
     "volume": 77.6,
     "rank": 5
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 43.0,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 10
    }
   ]
  },
@@ -5892,6 +5972,14 @@
     "velocity": null,
     "volume": null,
     "rank": 11
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 40.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 21
    }
   ]
  },
@@ -6766,6 +6854,14 @@
     "velocity": 45.8,
     "volume": null,
     "rank": 4
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 43.5,
+    "velocity": 44.6,
+    "volume": null,
+    "rank": 9
    }
   ]
  },
@@ -6980,6 +7076,14 @@
     "velocity": null,
     "volume": null,
     "rank": 34
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 28.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 59
    }
   ]
  },
@@ -7225,6 +7329,14 @@
     "velocity": null,
     "volume": null,
     "rank": 8
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 41.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 17
    }
   ]
  },
@@ -7279,6 +7391,14 @@
     "velocity": null,
     "volume": null,
     "rank": 12
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 40.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 19
    }
   ]
  },
@@ -7309,6 +7429,14 @@
     "velocity": null,
     "volume": null,
     "rank": 7
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 39.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 22
    }
   ]
  },
@@ -7377,6 +7505,14 @@
     "velocity": null,
     "volume": null,
     "rank": 15
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 37.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 34
    }
   ]
  },
@@ -7564,6 +7700,14 @@
     "velocity": null,
     "volume": null,
     "rank": 16
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 38.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 30
    }
   ]
  },
@@ -7616,6 +7760,14 @@
     "velocity": null,
     "volume": null,
     "rank": 17
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 36.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 39
    }
   ]
  },
@@ -7692,6 +7844,14 @@
     "velocity": null,
     "volume": null,
     "rank": 30
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 34.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 52
    }
   ]
  },
@@ -7795,6 +7955,14 @@
     "velocity": 100.0,
     "volume": 77.6,
     "rank": 7
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 41.8,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 16
    }
   ]
  },
@@ -7849,6 +8017,14 @@
     "velocity": 57.5,
     "volume": null,
     "rank": 2
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 46.2,
+    "velocity": 56.2,
+    "volume": null,
+    "rank": 5
    }
   ]
  },
@@ -7937,6 +8113,14 @@
     "velocity": null,
     "volume": null,
     "rank": 27
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 34.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 47
    }
   ]
  },
@@ -8220,6 +8404,14 @@
     "velocity": 84.2,
     "volume": null,
     "rank": 3
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 41.9,
+    "velocity": 82.1,
+    "volume": null,
+    "rank": 15
    }
   ]
  },
@@ -8250,6 +8442,14 @@
     "velocity": 100.0,
     "volume": 77.6,
     "rank": 1
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 54.1,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 1
    }
   ]
  },
@@ -8272,6 +8472,14 @@
     "velocity": 92.1,
     "volume": null,
     "rank": 12
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 36.7,
+    "velocity": 90.0,
+    "volume": null,
+    "rank": 37
    }
   ]
  },
@@ -8294,6 +8502,14 @@
     "velocity": 51.3,
     "volume": null,
     "rank": 14
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 36.3,
+    "velocity": 49.2,
+    "volume": null,
+    "rank": 42
    }
   ]
  },
@@ -8352,6 +8568,14 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 24
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 34.4,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 51
    }
   ]
  },
@@ -8452,6 +8676,14 @@
     "velocity": null,
     "volume": null,
     "rank": 33
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 27.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 60
    }
   ]
  },
@@ -8490,6 +8722,207 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 15
+   }
+  ]
+ },
+ "تلسكوب نانسي غريس رومان الفضائي التابع لناسا": {
+  "title": "تلسكوب نانسي غريس رومان الفضائي التابع لناسا",
+  "field": "science",
+  "points": []
+ },
+ "العقود المستقبلية ل ناسداك تتراجع بفعل مخاوف الذكاء الاصطناعي والسندات تصعد": {
+  "title": "العقود المستقبلية لـ\"ناسداك\" تتراجع بفعل مخاوف الذكاء الاصطناعي والسندات تصعد",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 48.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 2
+   }
+  ]
+ },
+ "اختراق بيانات عملاء دور داش باستخدام أدوات الذكاء الاصطناعي": {
+  "title": "اختراق بيانات عملاء «دور داش» باستخدام أدوات الذكاء الاصطناعي",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 48.2,
+    "velocity": 75.0,
+    "volume": 0.0,
+    "rank": 3
+   }
+  ]
+ },
+ "جوجل توقف تشغيل أدوات الذكاء الاصطناعي لطلاب المدارس ما القصة؟": {
+  "title": "جوجل توقف تشغيل أدوات الذكاء الاصطناعي لطلاب المدارس| ما القصة؟",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 48.1,
+    "velocity": 49.6,
+    "volume": 29.4,
+    "rank": 4
+   }
+  ]
+ },
+ "nasa s roman reveals milky way heart home of monster black hole": {
+  "title": "NASA’s Roman Reveals Milky Way Heart, Home of Monster Black Hole",
+  "field": "space",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 45.8,
+    "velocity": 67.6,
+    "volume": 47.7,
+    "rank": 6
+   }
+  ]
+ },
+ "العلوم الصحية إعادة تكليف الحاصلين على البكالوريوس ضمن حركة يناير 2027": {
+  "title": "العلوم الصحية: إعادة تكليف الحاصلين على البكالوريوس ضمن حركة يناير 2027",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 44.9,
+    "velocity": 60.3,
+    "volume": 25.8,
+    "rank": 7
+   }
+  ]
+ },
+ "كوريا الجنوبية تحقق في تسريب بيانات جواز سفر الرئيس على الإنترنت": {
+  "title": "كوريا الجنوبية تحقق في تسريب بيانات جواز سفر الرئيس على الإنترنت",
+  "field": "travel",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 43.9,
+    "velocity": 50.0,
+    "volume": 0.0,
+    "rank": 8
+   }
+  ]
+ },
+ "watch this nasa astronaut spin a dreidel in zero gravity": {
+  "title": "Watch This NASA Astronaut Spin a Dreidel in Zero Gravity",
+  "field": "religion",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 42.9,
+    "velocity": 54.4,
+    "volume": 36.9,
+    "rank": 12
+   }
+  ]
+ },
+ "nasa s mars rovers close out year of records new science": {
+  "title": "NASA’s Mars Rovers Close Out Year of Records, New Science",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 42.6,
+    "velocity": 56.0,
+    "volume": 0.5,
+    "rank": 14
+   }
+  ]
+ },
+ "أخبار اليوم للتدريب يشارك بورشة عمل حول مهارات الصحفي في عصر الذكاء الاصطناعي": {
+  "title": "أخبار اليوم للتدريب يشارك بورشة عمل حول «مهارات الصحفي في عصر الذكاء الاصطناعي»",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 39.8,
+    "velocity": 50.0,
+    "volume": 0.0,
+    "rank": 23
+   }
+  ]
+ },
+ "climate impact science still has an internal variability blind spot": {
+  "title": "Climate-impact science still has an internal-variability blind spot",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 39.8,
+    "velocity": 48.1,
+    "volume": 9.7,
+    "rank": 24
+   }
+  ]
+ },
+ "كيف تعيد مصر هندسة الحصيلة الضريبية؟": {
+  "title": "كيف تعيد مصر هندسة الحصيلة الضريبية؟",
+  "field": "religion",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 39.7,
+    "velocity": 47.0,
+    "volume": 0.0,
+    "rank": 26
+   }
+  ]
+ },
+ "should you buy anthropic stock before dec 14 here s what history suggests": {
+  "title": "Should You Buy Anthropic Stock Before Dec. 14? Here's What History Suggests.",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 39.0,
+    "velocity": 50.0,
+    "volume": 51.0,
+    "rank": 28
+   }
+  ]
+ },
+ "why anthropic stock could hit some trouble above 120": {
+  "title": "Why Anthropic Stock Could Hit Some Trouble Above $120",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 38.9,
+    "velocity": 52.1,
+    "volume": 53.2,
+    "rank": 29
+   }
+  ]
+ },
+ "wall street analysts set anthropic stock price for 2027": {
+  "title": "Wall Street Analysts Set Anthropic Stock Price for 2027",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 37.5,
+    "velocity": 47.4,
+    "volume": 54.4,
+    "rank": 32
    }
   ]
  }
