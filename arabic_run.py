@@ -179,6 +179,16 @@ def open_slot(payload, ledger_path=os.path.join(DATA, "published.json")):
     except Exception:  # noqa: BLE001
         ledger = {}
     line = list((payload.get("handoff") or {}).get("publishing_line") or [])
+    # a word is name-like only if it is rare across everything the engine has seen, not just tonight:
+    # fifteen titles are too few to tell a name from an adjective that happens to be unusual today
+    titles = [it.get("title") for it in payload.get("items") or []]
+    titles += [str(r.get("topic") or "") for k in ("taken", "picks", "skipped")
+               for r in (ledger.get(k) or [])]
+    try:
+        with open(os.path.join(DATA, "topics.json")) as f:
+            titles += [str(h.get("title") or "") for h in (json.load(f) or {}).values()]
+    except Exception:  # noqa: BLE001
+        pass
     # the handoff row does not carry the item's slug, so take the identity from the item with the
     # same title rather than inventing one from the wording here
     slug_by_title = {it.get("title"): it.get("slug") for it in payload.get("items") or []}
@@ -220,6 +230,16 @@ def open_slot(payload, ledger_path=os.path.join(DATA, "published.json")):
                                     "reason": "same story already published in %s on %s"
                                               % (lang, cross.get("blog"))})
                 continue
+        ent = consume.ledger_entity_block(ledger, r.get("title"), lang, titles)
+        if ent:
+            skipped_now.append({"at": payload.get("generated_at"), "topic": r.get("title"),
+                                "score": r.get("score"), "story_id": sid, "lang": lang,
+                                "entity": ent.get("entity"),
+                                "blocked_by": {k: ent.get(k) for k in
+                                               ("story_id", "url", "blog", "published", "age_hours", "source")},
+                                "reason": "same subject %r already published in %s on %s, %.1f hours ago"
+                                          % (ent.get("entity"), lang, ent.get("blog"), ent.get("age_hours") or 0.0)})
+            continue
         eligible.append(r)
     prod = payload.setdefault("production", {})
     prod["slot_rule"] = ("one slot per pass: the highest-scoring topic that is neither taken nor skipped "
