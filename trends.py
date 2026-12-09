@@ -4671,7 +4671,7 @@ def wiki_resolve(lang, probe, cache):
     return got["title"], url, got.get("top"), None
 
 
-def pageviews_probe(cache, query, lang, days=7):
+def pageviews_probe(cache, query, lang, days=14):
     """How many times the topic's encyclopedia article was read in the last week.
 
     A free, keyless measure of attention that exists for subjects with no search query of their own:
@@ -4703,7 +4703,18 @@ def pageviews_probe(cache, query, lang, days=7):
             out["error"] = err2
         else:
             items = (data or {}).get("items") or []
-            out["views"] = sum(int(i.get("views") or 0) for i in items) if items else 0
+            series = [(i.get("timestamp") or "")[:8] for i in items]
+            views = [int(i.get("views") or 0) for i in items]
+            half = len(views) // 2
+            if views:
+                out["views"] = sum(views[-half:]) if half else sum(views)
+                out["views_prev"] = sum(views[:-half]) if half else None
+                out["views_14d"] = sum(views)
+                if out["views_prev"]:
+                    out["change_pct"] = round(100.0 * (out["views"] - out["views_prev"]) / out["views_prev"], 1)
+                out["series_days"] = len(views)
+                out["series_from"] = series[0] if series else None
+                out["series_to"] = series[-1] if series else None
     cache[key] = {k: v for k, v in out.items() if k != "cached"}
     return dict(out, cached=False)
 
@@ -4809,7 +4820,8 @@ def _seed_row(q, r, cache, counters, log):
                             "fetched_at": None, "error": "not probed for a trending query"},
         "demand_locales": [loc] if questions else [],
         "attention": ({"views_7d": pv.get("views"), "article": pv.get("article"),
-                       "days": pv.get("days"), "endpoint": pv.get("endpoint"),
+                       "days": pv.get("days"), "views_prev_7d": pv.get("views_prev"),
+                       "change_pct": pv.get("change_pct"), "endpoint": pv.get("endpoint"),
                        "search_endpoint": pv.get("search_endpoint"),
                        "fetched_at": pv.get("fetched_at"), "error": pv.get("error")} if pv else None),
         "direction": {"signal_score": None, "pattern": "trending in Google Trends today",
@@ -4927,6 +4939,188 @@ def demand_list(built, items, log):
                       "note": "probes are reused for %d hours, so a two-hourly pass does not ask "
                               "Google the same question twelve times a day" % DEMAND_CACHE_HOURS},
             "rows": rows}
+
+
+AUDIENCE_PATH = os.path.join(DATA, "audience_map.json")
+AUDIENCE_REFRESH_HOURS = 168
+AUDIENCE_MAX_FIELDS = 12
+AUDIENCE_SEEDS = 3
+AUDIENCE_LOCALES = [("ar", "EG"), ("ar", "SA"), ("en", "US"), ("es", "ES"),
+                    ("fr", "FR"), ("de", "DE"), ("tr", "TR"), ("pt", "BR")]
+LANGUAGE_NAME = {"ar": "Arabic", "en": "English", "es": "Spanish", "fr": "French",
+                 "de": "German", "tr": "Turkish", "pt": "Portuguese", "it": "Italian"}
+
+
+def _field_seeds(field, lang):
+    """The words a field is searched with, longest first, because a long term is the specific one."""
+    words = [w.strip() for w in FIELDS.get(field, {}).get(lang, []) if w and w.strip()]
+    words.sort(key=len, reverse=True)
+    return words[:AUDIENCE_SEEDS]
+
+
+def _field_platforms(field):
+    """Where this field already has a home in the estate, with the format each one is written in."""
+    rows = []
+    for slug, p in PROPERTIES.items():
+        if field in (p.get("fields") or []):
+            rows.append({"platform": "video" if "video" in slug or p.get("kind") == "video" else
+                         ("site" if p.get("kind") == "site" else "blog"),
+                         "property": slug, "url": p.get("url"), "language": p.get("lang"),
+                         "format": p.get("identity"), "basis": "our estate, from the property index"})
+    return rows
+
+
+def audience_map(built, log):
+    """Who searches for each field, in what words, in which language and country, and where it lives.
+
+    The base every product and post starts from: for each field, the real queries Google completes its
+    seeds to in each locale (with the endpoint and the time), the interest measured on the encyclopedia
+    page over the last two weeks, the competition that already answers the top query, and the platforms
+    in the estate that carry it. Rebuilt weekly, because an audience does not change every two hours.
+    """
+    prev = load_json(AUDIENCE_PATH, {})
+    age = _age_hours((prev or {}).get("generated_at"))
+    if prev and age is not None and age < AUDIENCE_REFRESH_HOURS:
+        return dict(prev, reused=True,
+                    reuse_note="rebuilt weekly; this copy is %.1f hours old" % age)
+    cache = load_json(DEMAND_CACHE_PATH, {})
+    if not isinstance(cache, dict):
+        cache = {}
+    counters = {"suggest": 0, "gnews": 0, "pageviews": 0, "errors": 0}
+    fields, rows = [], []
+    seen = set()
+    for field in FIELDS:
+        if len(rows) >= AUDIENCE_MAX_FIELDS:
+            break
+        if field in seen:
+            continue
+        props = _field_platforms(field)
+        if not props:
+            continue
+        seen.add(field)
+        try:
+            rows.append(_audience_row(field, props, cache, counters))
+        except Exception as e:  # noqa: BLE001
+            log.fail("audience_map", "field", field, e)
+    try:
+        if os.path.dirname(DEMAND_CACHE_PATH) and not os.path.isdir(os.path.dirname(DEMAND_CACHE_PATH)):
+            os.makedirs(os.path.dirname(DEMAND_CACHE_PATH))
+        write_json(DEMAND_CACHE_PATH, cache)
+    except Exception as e:  # noqa: BLE001
+        log.fail("audience_cache", "audience probe cache", DEMAND_CACHE_PATH, e)
+    if counters["errors"]:
+        log.fail("audience_probe", "Google Suggest, news and pageviews for the audience map",
+                 "suggestqueries.google.com", "%d probe(s) failed" % counters["errors"])
+    return {
+        "generated_at": now_iso(),
+        "note": ("one row per field: the audiences that search it by language and country, the queries "
+                 "they actually type, the interest measured on the encyclopedia page over two weeks, the "
+                 "competition already answering the top query, the platforms in the estate that carry the "
+                 "field and the format each is written in. Every number carries its endpoint and the time "
+                 "it was read. Rebuilt weekly, not every pass."),
+        "refresh_hours": AUDIENCE_REFRESH_HOURS,
+        "count": len(rows),
+        "calls": {"google_suggest": counters["suggest"], "google_news_searches": counters["gnews"],
+                  "wikipedia_pageviews": counters["pageviews"], "failed": counters["errors"]},
+        "fields": rows,
+    }
+
+
+def _audience_row(field, platforms, cache, counters):
+    """One field: audiences, keywords, interest, competition, platforms, and the gap to appear."""
+    langs = sorted({p.get("language") or "ar" for p in platforms})
+    audiences, keywords, demand_total = [], {}, 0
+    top_query = None
+    for lang in langs:
+        seeds = _field_seeds(field, lang)
+        if not seeds:
+            continue
+        for hl, gl in AUDIENCE_LOCALES:
+            if hl != lang:
+                continue
+            loc = "%s-%s" % (hl, gl)
+            got, loc_count = [], 0
+            for seed in seeds:
+                ex = suggest_probe(cache, seed, hl, gl)
+                counters["suggest"] += 1
+                counters["errors"] += 1 if ex.get("error") else 0
+                for q in (ex.get("items") or [])[:5]:
+                    got.append({"query": q, "seed": seed, "endpoint": ex.get("endpoint"),
+                                "fetched_at": ex.get("fetched_at")})
+                loc_count += ex.get("count") or 0
+            if not got:
+                continue
+            demand_total += loc_count
+            keywords[loc] = got[:12]
+            if top_query is None:
+                top_query = dict(got[0], locale=loc)
+            audiences.append({
+                "locale": loc, "language": hl, "language_name": LANGUAGE_NAME.get(hl, hl),
+                "country": gl,
+                "who": ("people searching in %s, in %s; the thing they ask for most is \u00ab%s\u00bb"
+                        % (loc, LANGUAGE_NAME.get(hl, hl), got[0]["query"])),
+                "queries_seen": len(got),
+                "demand": {"type": "google_suggest_completions", "value": loc_count, "locale": loc,
+                           "endpoint": got[0]["endpoint"], "fetched_at": got[0]["fetched_at"],
+                           "note": "completions Google returned for this field's seed words in this locale"},
+            })
+    interest = None
+    seeds_ar = _field_seeds(field, "ar")
+    if seeds_ar:
+        interest = attention_for_topic(cache, counters, seeds_ar[0], None, "ar")
+    competition, probes_comp = None, []
+    if top_query:
+        queries = [top_query]
+        for k in queries:
+            ans = news_answers_probe(cache, k["query"], top_query["locale"][:2], top_query["locale"][3:])
+            counters["gnews"] += 1
+            counters["errors"] += 1 if ans.get("error") else 0
+            probes_comp.append({"query": k["query"], "news_results": ans.get("count"),
+                                "endpoint": ans.get("endpoint"), "fetched_at": ans.get("fetched_at"),
+                                "error": ans.get("error")})
+        counts = [c["news_results"] for c in probes_comp if c["news_results"] is not None]
+        competition = {"news_results_for_top_query": (counts[0] if counts else None),
+                       "news_results_cap": 100, "probes": probes_comp,
+                       "note": "the news results already answering the field's top query, in the language "
+                               "and country it is asked in"}
+    demand_points = max(min(100, 3 * demand_total), _attention_points((interest or {}).get("views")))
+    # a field is too broad for one opportunity number: the per-topic opportunity is measured in
+    # handoff.demand_list against the topic's own query and its own competition
+    opportunity = None
+    return {
+        "field": field,
+        "platforms": platforms,
+        "best_platform": (max(sorted({p["platform"] for p in platforms}),
+                              key=lambda k: sum(1 for p in platforms if p["platform"] == k))
+                          if platforms else None),
+        "best_platform_basis": "counted in the estate: the platform this field already has the most "
+                               "properties on, not a measured preference",
+        "audiences": audiences,
+        "audiences_count": len(audiences),
+        "keywords": keywords,
+        "languages": sorted(keywords),
+        "interest": ({"measure": "wikipedia_pageviews", "seed": seeds_ar[0],
+                      "article": interest.get("article"), "views_7d": interest.get("views"),
+                      "views_prev_7d": interest.get("views_prev"),
+                      "change_pct": interest.get("change_pct"),
+                      "endpoint": interest.get("endpoint"),
+                      "fetched_at": interest.get("fetched_at"),
+                      "error": interest.get("error") or interest.get("miss")} if interest else None),
+        "direction": ((None if (interest or {}).get("change_pct") is None else
+                       ("rising" if interest["change_pct"] > 10 else
+                        "falling" if interest["change_pct"] < -10 else "flat")) if interest else None),
+        "competition": competition,
+        "opportunity": opportunity,
+        "opportunity_note": ("not given per field: a whole field is too broad for one number. The "
+                             "opportunity to appear is measured per topic in handoff.demand_list, on the "
+                             "topic's own query and its own competition."),
+        "unavailable": [u for u in [
+            None if audiences else "audiences: no locale completed this field's seed words",
+            None if (interest or {}).get("views") is not None else "interest: no encyclopedia pageview measure",
+            None if (competition or {}).get("news_results_for_top_query") is not None
+            else "competition: the news search failed for the top query",
+        ] if u],
+    }
 
 
 def new_property_filter(built):
@@ -5238,6 +5432,11 @@ def main():
                              "source_url_kind": b.get("source_url_kind")})
         else:
             built_ok.append(b)
+    try:
+        aud = audience_map(built_ok, log)
+    except Exception as e:  # noqa: BLE001
+        log.fail("audience_map", "audience map", AUDIENCE_PATH, e)
+        aud = {"count": 0, "generated_at": None, "error": str(e)}
     payload = {
         "engine": {"name": "trend-engine", "version": "1.0", "repo": "https://github.com/msalah3003-blip/trend-engine",
                    "dashboard": "https://msalah3003-blip.github.io/trend-engine/",
@@ -5341,6 +5540,13 @@ def main():
                                 "words or a two-word phrase with it. Taken topics stay out of "
                                 "handoff.publishing_line and stay in the ledger across runs."},
         "new_property_filter": new_property_filter(built),
+        "audience_map": {"url": "https://msalah3003-blip.github.io/data/trends/audience_map.json",
+                         "path": AUDIENCE_PATH, "count": aud.get("count"),
+                         "generated_at": aud.get("generated_at"), "reused": bool(aud.get("reused")),
+                         "refresh_hours": AUDIENCE_REFRESH_HOURS,
+                         "note": "the research base every product and post starts from: per field the "
+                                 "audiences by language and country, the queries they type, the measured "
+                                 "interest, the competition and the platforms. Rebuilt weekly."},
         "dupcheck": dup_result,
         "refresh_signals": dup_result.get("refresh_signals") or {"count": 0, "rows": []},
         "direction": [{"title": b["title"], "pattern": b["pattern"],
@@ -5355,6 +5561,10 @@ def main():
                                                 "news_set_size": len(news_set)}
 
     write_json(os.path.join(DATA, "latest.json"), payload)
+    try:
+        write_json(AUDIENCE_PATH, aud)
+    except Exception as e:  # noqa: BLE001
+        log.fail("audience_map", "audience map file", AUDIENCE_PATH, e)
     # The demand list also goes out on its own address, because the app reads it directly and a
     # missing field there shows up in front of a person. generated_at is the run's, not the file's.
     demand = (payload.get("handoff") or {}).get("demand_list") or {}
