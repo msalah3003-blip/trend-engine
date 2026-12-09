@@ -1,0 +1,36 @@
+{
+ "note": "Per-property beat sources. A topic from one of these feeds is bound to that property, not routed by the niche fitter: a political headline has no business on an architecture blog. Verified 2026-12-09, each feed fetched and its item count and newest item read.",
+ "verified_at": "2026-12-09T07:10:00Z",
+ "feeds": [
+  {
+   "property": "architecture-engineer",
+   "outlet": "ArchDaily",
+   "url": "https://www.archdaily.com/rss",
+   "lang": "en"
+  },
+  {
+   "property": "arabic-animal-world-ar",
+   "outlet": "ScienceDaily Animals",
+   "url": "https://www.sciencedaily.com/rss/plants_animals.xml",
+   "lang": "en"
+  },
+  {
+   "property": "simple-science-explained",
+   "outlet": "NASA",
+   "url": "https://www.nasa.gov/feed/",
+   "lang": "en"
+  },
+  {
+   "property": "9amazon",
+   "outlet": "Slickdeals frontpage",
+   "url": "https://slickdeals.net/newsearch.php?mode=frontpage&searcharea=deals&searchin=first&rss=1",
+   "lang": "en"
+  },
+  {
+   "property": "hekayat-alnojoom",
+   "outlet": "Space.com",
+   "url": "https://www.space.com/feeds/all",
+   "lang": "en"
+  }
+ ]
+}

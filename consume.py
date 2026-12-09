@@ -242,7 +242,52 @@ def fetch_json(url, timeout=25):
         return json.loads(r.read().decode("utf-8", "replace"))
 
 
-def feed_posts(host, limit=40):
+def fetch_text(url, timeout=25):
+    req = urllib.request.Request(url, headers={"User-Agent": "trend-engine/1.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+# Two feed shapes, chosen per host. Blogger answers a JSON endpoint; WordPress answers RSS at /feed/.
+# A blogmap entry can force the kind with {"blog": "host", "feed_kind": "wordpress"}.
+FEED_KINDS = ("blogger", "wordpress")
+
+
+def feed_kind(host, kind=None):
+    if kind in FEED_KINDS:
+        return kind
+    return "blogger" if (host or "").endswith(".blogspot.com") else "wordpress"
+
+
+def _rss_posts(raw, limit):
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.fromstring(raw)
+    except Exception:  # noqa: BLE001
+        return []
+    out = []
+    for it in root.iter("item"):
+        title = (it.findtext("title") or "").strip()
+        if not title:
+            continue
+        body = re.sub(r"<[^>]+>", " ", it.findtext("description") or "")
+        out.append({"title": title, "url": (it.findtext("link") or "").strip(),
+                    "published": (it.findtext("pubDate") or "").strip(),
+                    "body": _WS.sub(" ", body)[:3000]})
+        if len(out) >= limit:
+            break
+    return out
+
+
+def feed_posts(host, limit=40, kind=None):
+    kind = feed_kind(host, kind)
+    if kind == "wordpress":
+        url = "https://%s/feed/" % host
+        try:
+            raw = fetch_text(url)
+        except Exception as exc:  # noqa: BLE001
+            return [], url, str(exc)[:160]
+        return _rss_posts(raw, limit), url, None
     url = "https://%s/feeds/posts/default?alt=json&max-results=%d" % (host, limit)
     try:
         data = fetch_json(url)
@@ -309,10 +354,12 @@ def taken(built, log=None, limit=40, now=None):
     wanted = sorted({b.get("target_blog") for b in built if b.get("target_blog")})
     posts, checked, seen, failed = {}, 0, 0, 0
     for slug in wanted:
-        host = (bmap.get(slug) or {}).get("blog")
+        entry = bmap.get(slug) or {}
+        host = entry.get("blog") if isinstance(entry, dict) else entry
+        kind = entry.get("feed_kind") if isinstance(entry, dict) else None
         if not host:
             continue
-        items, url, err = feed_posts(host, limit)
+        items, url, err = feed_posts(host, limit, kind)
         if err:
             failed += 1
             if log is not None:

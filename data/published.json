@@ -1,7 +1,198 @@
 {
- "updated_at": "2026-12-09T05:56:02Z",
- "count": 9,
+ "updated_at": "2026-12-09T07:32:48Z",
+ "count": 14,
  "taken": [
+  {
+   "topic": "أسرع بـ 100 مرة.. كيف تسرّع تقنية Nuclera تطوير الأدوية بالذكاء الاصطناعي؟",
+   "score": 38.3,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "story_words": [
+    "nuclera",
+    "اسرع",
+    "الادوية",
+    "الاصطناعي؟",
+    "بالذكاء",
+    "تسرع",
+    "تطوير",
+    "تقنية"
+   ],
+   "lang": "ar",
+   "post": "اختراق DoorDash: أدوات ذكاء اصطناعي آلية هي التي فتحت الباب",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "published": "2026-12-08T06:35:44.014-08:00",
+   "age_days": 0.71,
+   "matched_on": [
+    "بالذكاء",
+    "تسرع",
+    "تقنية"
+   ],
+   "coverage": 0.38,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "بالذكاء",
+     "تسرع",
+     "تقنية"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.71 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:32:48Z"
+  },
+  {
+   "topic": "وكالة FBI تحذر من تسارع الهجمات السيبرانية المؤتمتة بواسطة أدوات ذكاء اصطناعي متقدمة",
+   "score": 38.2,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+   "story_words": [
+    "اصطناعي",
+    "السيبرانية",
+    "المؤتمتة",
+    "الهجمات",
+    "بواسطة",
+    "تحذر",
+    "تسارع",
+    "ذكاء"
+   ],
+   "lang": "ar",
+   "post": "Artex: أداة ذكاء اصطناعي استخدمها قراصنة مرتبطون بالصين لاختراق وكالات أميركية",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+   "published": "2026-12-08T15:14:29.553-08:00",
+   "age_days": 0.35,
+   "matched_on": [
+    "اصطناعي",
+    "السيبرانية",
+    "ذكاء",
+    "وكالة"
+   ],
+   "coverage": 0.4,
+   "evidence": {
+    "shared_phrases": [
+     "ذكاء اصطناعي"
+    ],
+    "distinctive_words": [
+     "اصطناعي",
+     "السيبرانية",
+     "ذكاء"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.35 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:32:48Z"
+  },
+  {
+   "topic": "بعد اختراق الـ«CIA».. تقارير تُشير بأصابع الاتهام لـ«أداة ذكاء اصطناعي صينية»",
+   "score": 41.9,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+   "story_words": [
+    "اختراق",
+    "الاتهام",
+    "باصابع",
+    "تشير",
+    "تقارير",
+    "صينية"
+   ],
+   "lang": "ar",
+   "post": "Artex: أداة ذكاء اصطناعي استخدمها قراصنة مرتبطون بالصين لاختراق وكالات أميركية",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+   "published": "2026-12-08T15:14:29.553-08:00",
+   "age_days": 0.34,
+   "matched_on": [
+    "اختراق",
+    "صينية",
+    "اصطناعي",
+    "ذكاء"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [
+     "اداة ذكاء",
+     "ذكاء اصطناعي"
+    ],
+    "distinctive_words": [
+     "اختراق",
+     "صينية"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.34 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:23:48Z"
+  },
+  {
+   "topic": "«جي 42» تنجز مرحلة رئيسية بمجمّع الذكاء الاصطناعي الإماراتي الأمريكي",
+   "score": 40.4,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/200.html",
+   "story_words": [
+    "الاماراتي",
+    "الامريكي",
+    "بمجمع",
+    "تنجز",
+    "رئيسية",
+    "مرحلة"
+   ],
+   "lang": "ar",
+   "post": "مجمع الذكاء الاصطناعي الإماراتي-الأمريكي: 200 ميجاواط تدخل مرحلة الاختبار",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/200.html",
+   "published": "2026-12-08T08:17:28.752-08:00",
+   "age_days": 0.63,
+   "matched_on": [
+    "الاماراتي",
+    "الامريكي",
+    "رئيسية",
+    "مرحلة"
+   ],
+   "coverage": 0.67,
+   "evidence": {
+    "shared_phrases": [
+     "الاصطناعي الاماراتي",
+     "الاماراتي الامريكي"
+    ],
+    "distinctive_words": [
+     "الاماراتي",
+     "الامريكي",
+     "رئيسية"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.63 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:23:48Z"
+  },
+  {
+   "topic": "\"مايكروسوفت\" تدعو لتقييد أخطر قدرات الذكاء الاصطناعى لاختراق أنظمة التشفير",
+   "score": 40.1,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_08.html",
+   "story_words": [
+    "اخطر",
+    "التشفير",
+    "انظمة",
+    "تدعو",
+    "قدرات",
+    "لاختراق",
+    "لتقييد",
+    "مايكروسوفت"
+   ],
+   "lang": "ar",
+   "post": "البنوك الكبرى تمنع وكلاء الذكاء الاصطناعي من حسابات العملاء… والسبب «الوكيل المارق»",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_08.html",
+   "published": "2026-12-08T01:02:30.806-08:00",
+   "age_days": 0.93,
+   "matched_on": [
+    "التشفير",
+    "انظمة",
+    "قدرات"
+   ],
+   "coverage": 0.38,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "التشفير",
+     "انظمة",
+     "قدرات"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.93 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:23:48Z"
+  },
   {
    "topic": "لماذا لا ينبغي أن تحصل الصين على رقائق “إنفيديا“؟ خبير يشرح",
    "score": 43.8,
@@ -313,6 +504,249 @@
   }
  ],
  "skipped": [
+  {
+   "at": "2026-12-09T07:32:55Z",
+   "topic": "\"أب آند أتوم!\": سارة أدلمان \"مضحكة للغاية\"، وينبغي أن يكون التواصل العلمي كذلك أيضًا",
+   "score": 47.2,
+   "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
+   "blocked_by": {
+    "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
+    "url": null,
+    "blog": "oneworld-explained",
+    "published": null,
+    "age_days": 0.07,
+    "source": "picks"
+   },
+   "reason": "already in the ledger inside the 30-day window"
+  },
+  {
+   "at": "2026-12-09T07:32:55Z",
+   "topic": "«التحالف»: إحباط هجوم بصاروخين باليستيين باتجاه الرياض.. وأضرار مادية بأحد الأبراج",
+   "score": 43.3,
+   "story_id": "التحالف-إحباط-هجوم-بصاروخين-باليستيين-باتجاه-الرياض-وأضرار-م",
+   "lang": "ar",
+   "entity": "هجوم",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T06:35:44.014-08:00",
+    "age_hours": 17.0,
+    "source": "taken"
+   },
+   "reason": "same subject 'هجوم' already published in ar on mostaqbal-alalam, 17.0 hours ago"
+  },
+  {
+   "topic": "أسرع بـ 100 مرة.. كيف تسرّع تقنية Nuclera تطوير الأدوية بالذكاء الاصطناعي؟",
+   "score": 38.3,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "story_words": [
+    "nuclera",
+    "اسرع",
+    "الادوية",
+    "الاصطناعي؟",
+    "بالذكاء",
+    "تسرع",
+    "تطوير",
+    "تقنية"
+   ],
+   "lang": "ar",
+   "post": "اختراق DoorDash: أدوات ذكاء اصطناعي آلية هي التي فتحت الباب",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "published": "2026-12-08T06:35:44.014-08:00",
+   "age_days": 0.71,
+   "matched_on": [
+    "بالذكاء",
+    "تسرع",
+    "تقنية"
+   ],
+   "coverage": 0.38,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "بالذكاء",
+     "تسرع",
+     "تقنية"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.71 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:32:48Z"
+  },
+  {
+   "topic": "وكالة FBI تحذر من تسارع الهجمات السيبرانية المؤتمتة بواسطة أدوات ذكاء اصطناعي متقدمة",
+   "score": 38.2,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+   "story_words": [
+    "اصطناعي",
+    "السيبرانية",
+    "المؤتمتة",
+    "الهجمات",
+    "بواسطة",
+    "تحذر",
+    "تسارع",
+    "ذكاء"
+   ],
+   "lang": "ar",
+   "post": "Artex: أداة ذكاء اصطناعي استخدمها قراصنة مرتبطون بالصين لاختراق وكالات أميركية",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+   "published": "2026-12-08T15:14:29.553-08:00",
+   "age_days": 0.35,
+   "matched_on": [
+    "اصطناعي",
+    "السيبرانية",
+    "ذكاء",
+    "وكالة"
+   ],
+   "coverage": 0.4,
+   "evidence": {
+    "shared_phrases": [
+     "ذكاء اصطناعي"
+    ],
+    "distinctive_words": [
+     "اصطناعي",
+     "السيبرانية",
+     "ذكاء"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.35 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:32:48Z"
+  },
+  {
+   "at": "2026-12-09T07:23:55Z",
+   "topic": "أداة ذكاء اصطناعي جديدة تكشف سرطان الكلى مبكراً",
+   "score": 41.5,
+   "story_id": "أداة-ذكاء-اصطناعي-جديدة-تكشف-سرطان-الكلى-مبكرا",
+   "lang": "ar",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/273.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/273.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T14:15:54.369-08:00",
+    "age_days": 0.32,
+    "source": "taken",
+    "matched_words": [
+     "اصطناعي",
+     "ذكاء"
+    ]
+   },
+   "reason": "same story already published in ar on mostaqbal-alalam"
+  },
+  {
+   "topic": "بعد اختراق الـ«CIA».. تقارير تُشير بأصابع الاتهام لـ«أداة ذكاء اصطناعي صينية»",
+   "score": 41.9,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+   "story_words": [
+    "اختراق",
+    "الاتهام",
+    "باصابع",
+    "تشير",
+    "تقارير",
+    "صينية"
+   ],
+   "lang": "ar",
+   "post": "Artex: أداة ذكاء اصطناعي استخدمها قراصنة مرتبطون بالصين لاختراق وكالات أميركية",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+   "published": "2026-12-08T15:14:29.553-08:00",
+   "age_days": 0.34,
+   "matched_on": [
+    "اختراق",
+    "صينية",
+    "اصطناعي",
+    "ذكاء"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [
+     "اداة ذكاء",
+     "ذكاء اصطناعي"
+    ],
+    "distinctive_words": [
+     "اختراق",
+     "صينية"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.34 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:23:48Z"
+  },
+  {
+   "topic": "«جي 42» تنجز مرحلة رئيسية بمجمّع الذكاء الاصطناعي الإماراتي الأمريكي",
+   "score": 40.4,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/200.html",
+   "story_words": [
+    "الاماراتي",
+    "الامريكي",
+    "بمجمع",
+    "تنجز",
+    "رئيسية",
+    "مرحلة"
+   ],
+   "lang": "ar",
+   "post": "مجمع الذكاء الاصطناعي الإماراتي-الأمريكي: 200 ميجاواط تدخل مرحلة الاختبار",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/200.html",
+   "published": "2026-12-08T08:17:28.752-08:00",
+   "age_days": 0.63,
+   "matched_on": [
+    "الاماراتي",
+    "الامريكي",
+    "رئيسية",
+    "مرحلة"
+   ],
+   "coverage": 0.67,
+   "evidence": {
+    "shared_phrases": [
+     "الاصطناعي الاماراتي",
+     "الاماراتي الامريكي"
+    ],
+    "distinctive_words": [
+     "الاماراتي",
+     "الامريكي",
+     "رئيسية"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.63 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:23:48Z"
+  },
+  {
+   "topic": "\"مايكروسوفت\" تدعو لتقييد أخطر قدرات الذكاء الاصطناعى لاختراق أنظمة التشفير",
+   "score": 40.1,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_08.html",
+   "story_words": [
+    "اخطر",
+    "التشفير",
+    "انظمة",
+    "تدعو",
+    "قدرات",
+    "لاختراق",
+    "لتقييد",
+    "مايكروسوفت"
+   ],
+   "lang": "ar",
+   "post": "البنوك الكبرى تمنع وكلاء الذكاء الاصطناعي من حسابات العملاء… والسبب «الوكيل المارق»",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_08.html",
+   "published": "2026-12-08T01:02:30.806-08:00",
+   "age_days": 0.93,
+   "matched_on": [
+    "التشفير",
+    "انظمة",
+    "قدرات"
+   ],
+   "coverage": 0.38,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "التشفير",
+     "انظمة",
+     "قدرات"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.93 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:23:48Z"
+  },
   {
    "at": "2026-12-09T05:56:09Z",
    "topic": "بأدوات الذكاء الاصطناعي.. قراصنة يستهدفون كبرى شركات الاتصالات الأمريكية",
@@ -661,6 +1095,58 @@
   }
  ],
  "picks": [
+  {
+   "at": "2026-12-09T07:32:55Z",
+   "deadline": "2026-12-09T09:32:55Z",
+   "topic": "يوفر تلسكوب \"رومان\" الفضائي التابع لناسا نظرة مذهلة على \"علكة كونية\" | صورة الفضاء لهذا اليوم 8 ديسمبر 2026",
+   "score": 47.7,
+   "route_to": "oneworld-explained",
+   "blog": "oneworld-explained",
+   "story_id": "nasa-s-roman-space-telescope-takes-a-stunning-look-at-cosmic",
+   "beat": {
+    "topic": "بعد رحلة 8 سنوات.. مركبتان تستعدان لافتراق تاريخي عند عطارد",
+    "score": 43.5
+   },
+   "considered": 15,
+   "lang": "en",
+   "angle": "cover it as why, numbers: no fetched headline does",
+   "story_words": [
+    "2026",
+    "التابع",
+    "الفضاء",
+    "الفضائي",
+    "تلسكوب",
+    "ديسمبر",
+    "رومان",
+    "علكة"
+   ]
+  },
+  {
+   "at": "2026-12-09T07:23:55Z",
+   "deadline": "2026-12-09T09:23:55Z",
+   "topic": "«موديرنا» تبدأ اختبار لقاح جديد لمواجهة تفشي إيبولا في الكونغو",
+   "score": 48.4,
+   "route_to": "simple-explainers",
+   "blog": "simple-explainers",
+   "story_id": "موديرنا-تبدأ-اختبار-لقاح-جديد-لمواجهة-تفشي-إيبولا-في-الكونغو",
+   "beat": {
+    "topic": "تنشر ناسا أول صور للمجرات البعيدة التقطها تلسكوب نانسي غريس رومان الفضائي",
+    "score": 44.1
+   },
+   "considered": 14,
+   "lang": "ar",
+   "angle": "cover it as howto, numbers, safety: no fetched headline does",
+   "story_words": [
+    "اختبار",
+    "الكونغو",
+    "ايبولا",
+    "تبدا",
+    "تفشي",
+    "جديد",
+    "لقاح",
+    "لمواجهة"
+   ]
+  },
   {
    "at": "2026-12-09T05:56:09Z",
    "deadline": "2026-12-09T07:56:09Z",

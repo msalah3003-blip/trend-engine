@@ -298,7 +298,7 @@ FIELDS = {
                "species", "fossil", "discovery", "experiment", "nobel"],
         "ar": ["دراسة", "بحث علمي", "علماء", "ناسا", "الفضاء", "المريخ", "القمر", "فيزياء", "كيمياء",
                "أحياء", "جين", "كم", "تلسكوب", "مناخ", "حفرية", "اكتشاف"],
-        "owned": "simple-science", "angle_gap": "the mechanism explained step by step with a diagram",
+        "owned": "ulum-basita-science", "angle_gap": "the mechanism explained step by step with a diagram",
     },
     "space": {
         "en": ["spacex", "rocket", "satellite", "astronaut", "galaxy", "black hole", "orbit", "iss",
@@ -439,10 +439,11 @@ PROPERTIES = {
     "sharh-bebasata": {"ar": "شرح ببساطة", "url": "https://sharh-bebasata.blogspot.com",
                        "fields": ["home", "health", "food", "money"], "lang": "ar",
                        "identity": "practical Arabic how-to with steps, numbers and a source"},
-    "simple-science": {"ar": "علم بسيط", "url": "https://simple-science.blogspot.com",
-                       "fields": ["science"], "lang": "ar", "identity": "one phenomenon explained"},
     "ulum-basita-science": {"ar": "علوم بسيطة", "url": "https://ulum-basita-science.blogspot.com",
                             "fields": ["science", "space"], "lang": "ar", "identity": "science explainers"},
+    "simple-science-explained": {"ar": "لماذا؟", "url": "https://simple-science-explained.blogspot.com/",
+                                 "fields": ["science"], "lang": "ar",
+                                 "identity": "one everyday question answered with a why"},
     "star-stories": {"ar": "حكايات النجوم", "url": "https://hekayat-alnojoom.blogspot.com",
                      "fields": ["space", "kids"], "lang": "ar", "identity": "space told as story"},
     "history-civilizations": {"ar": "تاريخ وحضارات", "url": "https://tarikh-hadarat.blogspot.com",
@@ -1496,6 +1497,17 @@ def load_world_feeds(path="data/world_feeds.json"):
     return [x for x in (d.get("feeds") or []) if x.get("url") and x.get("lang")]
 
 
+def load_specialist_feeds(path="data/niche_feeds.json"):
+    """Per-property beat sources: a topic from one of these belongs to that property by construction."""
+    try:
+        with open(path) as f:
+            d = json.load(f)
+    except Exception:  # noqa: BLE001
+        return []
+    return [x for x in (d.get("feeds") or [])
+            if x.get("url") and x.get("lang") and x.get("property")]
+
+
 AGE_LIMIT_HOURS = 24
 AGE_DROPS = {}
 
@@ -1519,6 +1531,16 @@ def _item_time(it):
             dt = dt.replace(tzinfo=timezone.utc)
         return dt
     return None
+
+
+def specialist_feed(log, spec, limit=10):
+    """A property's own beat source. Same reader as a world feed, but the topic is bound to the
+    property instead of being routed by the niche fitter, so an architecture feed cannot land on a
+    politics blog and a deals feed cannot land on a science one."""
+    items = world_feed(log, spec, limit)
+    for it in items:
+        it["forced_property"] = spec["property"]
+    return items
 
 
 def world_feed(log, feed, limit=10):
@@ -1610,6 +1632,8 @@ def discover(log, workers=10):
             jobs.append(ex.submit(wiki_top, log, lang, proj))
         for feed in load_world_feeds():
             jobs.append(ex.submit(world_feed, log, feed))
+        for spec in load_specialist_feeds():
+            jobs.append(ex.submit(specialist_feed, log, spec))
         jobs.append(ex.submit(hacker_news, log, 60))
         jobs.append(ex.submit(github_trending, log))
         jobs.append(ex.submit(coingecko, log))
@@ -2828,7 +2852,8 @@ def build(item, wiki, news, hist):
         "suggested_property": fit.get("property"),
         "route_to": fit.get("route_to"), "route_confidence": fit.get("confidence"),
         "niche": fit.get("niche"), "niche_reason": fit.get("niche_reason"),
-        "target_blog": fit.get("property"), "niche_basis": fit.get("confidence"),
+        "target_blog": item.get("forced_property") or fit.get("property"),
+        "niche_basis": fit.get("confidence"),
         "sentiment": sent, "frames": comps["angle"]["raw"].get("frames_present", {}),
         "unused_angle": comps["angle"].get("unused_angle"),
         "outlets": outlets[:15], "outlet_count": len(outlets), "platforms": platforms,
@@ -2847,8 +2872,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ESTATE_PROPERTIES = [
     ("sharh-bebasata", "https://sharh-bebasata.blogspot.com"),
-    ("simple-science", "https://simple-science.blogspot.com"),
     ("ulum-basita-science", "https://ulum-basita-science.blogspot.com"),
+    ("simple-science-explained", "https://simple-science-explained.blogspot.com/"),
     ("star-stories", "https://hekayat-alnojoom.blogspot.com"),
     ("history-civilizations", "https://tarikh-hadarat.blogspot.com"),
     ("arabic-animal-world", "https://arabic-animal-world-ar.blogspot.com"),
@@ -3679,7 +3704,9 @@ def main():
     write_json(os.path.join(DATA, "latest.json"), payload)
     write_json(os.path.join(DATA, "history", today + ".json"), payload)
     write_json(os.path.join(DATA, "topics.json"), topics)
-    write_json(os.path.join(DOCS, "data", "latest.json"), payload)
+    # The archive copy under docs/ was retired on 2026-12-09: that path holds a static notice and the
+    # dashboard reads the published feed, so writing it here only brings back the address that goes
+    # stale without anyone noticing. docs/data/topics.json stays: the dashboard reads it.
     write_json(os.path.join(DOCS, "data", "topics.json"),
                {k: {"title": v["title"], "field": v["field"], "points": v["points"][-30:]}
                 for k, v in topics.items()})

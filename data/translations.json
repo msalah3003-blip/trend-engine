@@ -75,5 +75,54 @@
   "match": 0.85,
   "endpoint": "https://api.mymemory.translated.net/get",
   "fetched_at": "2026-12-09T03:42:02Z"
+ },
+ "NASA releases first images of distant galaxies captured by Nancy Grace Roman Space Telescope": {
+  "ar": "تنشر ناسا أول صور للمجرات البعيدة التقطها تلسكوب نانسي غريس رومان الفضائي",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T07:23:55Z"
+ },
+ "NASA's Roman Space Telescope takes a stunning look at 'cosmic bubble gum' | Space photo of the day for Dec. 8, 2026": {
+  "ar": "يوفر تلسكوب \"رومان\" الفضائي التابع لناسا نظرة مذهلة على \"علكة كونية\" | صورة الفضاء لهذا اليوم 8 ديسمبر 2026",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T07:23:55Z"
+ },
+ "NASA Unveils First Images From Roman Space Telescope": {
+  "ar": "وكالة ناسا تكشف عن الصور الأولى من التلسكوب الفضائي رومان",
+  "src_lang": "autodetect",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T07:23:55Z"
+ },
+ "NASA’s Perseverance Views Boulder-Strewn ‘Idubi’ Region": {
+  "ar": "مركبة بيرسيفيرانس التابعة لناسا تشاهد منطقة \"إيدوبي\" المليئة بالصخور",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T07:23:55Z"
+ },
+ "incred holdings ipo": {
+  "ar": "الاكتتاب العام الأولي لشركة إنكِرِد القابضة",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T07:23:55Z"
+ },
+ "« Changer l’eau des fleurs » : Jean-Pierre Jeunet retrouve la forme, Leïla Bekthi au top... Pourquoi cette adaptation va cartonner": {
+  "ar": "\"تغيير ماء الزهور\": جان بيير جونيه يعود إلى سابق عهده، وليلى بيكتي في أفضل حالاتها... لماذا ستحقق هذه النسخة من الرواية نجاحًا كبيرًا؟",
+  "src_lang": "fr",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T07:23:55Z"
+ },
+ "El telescopio Roman de la NASA muestra sus asombrosas primeras imágenes": {
+  "ar": "تلسكوب رومان التابع لناسا يعرض صوره الأولى المذهلة",
+  "src_lang": "es",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T07:32:55Z"
  }
 }

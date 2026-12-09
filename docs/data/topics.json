@@ -2218,6 +2218,14 @@
     "velocity": null,
     "volume": null,
     "rank": 13
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 41.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 12
    }
   ]
  },
@@ -2548,6 +2556,22 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 19
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 36.9,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 24
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 36.8,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 24
    }
   ]
  },
@@ -2696,6 +2720,14 @@
     "velocity": null,
     "volume": null,
     "rank": 29
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 38.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 17
    }
   ]
  },
@@ -2909,6 +2941,22 @@
     "date": "2026-12-09",
     "ts": "2026-12-09T05:56:05Z",
     "score": 34.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 32
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 34.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 31
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 34.5,
     "velocity": null,
     "volume": null,
     "rank": 32
@@ -3382,6 +3430,22 @@
     "velocity": null,
     "volume": null,
     "rank": 11
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 40.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 14
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 40.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 13
    }
   ]
  },
@@ -3939,6 +4003,14 @@
     "date": "2026-12-08",
     "ts": "2026-12-08T09:19:26Z",
     "score": 41.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 41.9,
     "velocity": null,
     "volume": null,
     "rank": 11
@@ -5606,6 +5678,22 @@
     "velocity": 100.0,
     "volume": 62.6,
     "rank": 6
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 42.6,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 7
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 42.8,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 6
    }
   ]
  },
@@ -5620,6 +5708,22 @@
     "velocity": null,
     "volume": null,
     "rank": 12
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 42.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 6
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 41.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 10
    }
   ]
  },
@@ -6376,6 +6480,22 @@
     "velocity": null,
     "volume": null,
     "rank": 6
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 42.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 8
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 42.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 7
    }
   ]
  },
@@ -6406,6 +6526,22 @@
     "velocity": 55.8,
     "volume": null,
     "rank": 1
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 49.3,
+    "velocity": 50.0,
+    "volume": null,
+    "rank": 1
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 47.2,
+    "velocity": 49.2,
+    "volume": null,
+    "rank": 2
    }
   ]
  },
@@ -6572,6 +6708,14 @@
     "velocity": null,
     "volume": null,
     "rank": 31
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 29.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 35
    }
   ]
  },
@@ -6602,6 +6746,22 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 33
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 29.0,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 36
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 28.7,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 38
    }
   ]
  },
@@ -6667,6 +6827,22 @@
     "velocity": null,
     "volume": null,
     "rank": 3
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 43.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 5
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 41.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 9
    }
   ]
  },
@@ -6689,6 +6865,22 @@
     "velocity": null,
     "volume": null,
     "rank": 4
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 42.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 9
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 40.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
    }
   ]
  },
@@ -6703,6 +6895,14 @@
     "velocity": null,
     "volume": null,
     "rank": 10
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 43.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 4
    }
   ]
  },
@@ -6739,6 +6939,14 @@
     "velocity": null,
     "volume": null,
     "rank": 7
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 41.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 8
    }
   ]
  },
@@ -6761,6 +6969,14 @@
     "velocity": null,
     "volume": null,
     "rank": 9
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 38.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 15
    }
   ]
  },
@@ -6783,6 +6999,14 @@
     "velocity": null,
     "volume": null,
     "rank": 10
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 38.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 17
    }
   ]
  },
@@ -6805,6 +7029,14 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 29
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 33.6,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 33
    }
   ]
  },
@@ -6852,6 +7084,22 @@
     "velocity": null,
     "volume": null,
     "rank": 8
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 42.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 10
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 39.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 14
    }
   ]
  },
@@ -6880,6 +7128,22 @@
     "velocity": null,
     "volume": null,
     "rank": 13
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 39.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 16
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 38.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 16
    }
   ]
  },
@@ -6908,6 +7172,22 @@
     "velocity": null,
     "volume": null,
     "rank": 20
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 36.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 23
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 35.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 31
    }
   ]
  },
@@ -6936,6 +7216,261 @@
     "velocity": null,
     "volume": null,
     "rank": 30
+   }
+  ]
+ },
+ "الهند": {
+  "title": "الهند",
+  "field": "health",
+  "points": []
+ },
+ "التقط تلسكوب رومان التابع لناسا صورا لنجوم غريبه تومض في سحابه ماجلان الكبيره": {
+  "title": "التقط تلسكوب رومان التابع لناسا صورًا لنجوم غريبة تومض في سحابة ماجلان الكبيرة",
+  "field": "history",
+  "points": []
+ },
+ "الذكاء الاصطناعي": {
+  "title": "الذكاء الاصطناعي",
+  "field": "ai",
+  "points": []
+ },
+ "موديرنا تبدأ اختبار لقاح جديد لمواجهة تفشي إيبولا في الكونغو": {
+  "title": "«موديرنا» تبدأ اختبار لقاح جديد لمواجهة تفشي إيبولا في الكونغو",
+  "field": "health",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 48.4,
+    "velocity": 95.4,
+    "volume": null,
+    "rank": 2
+   }
+  ]
+ },
+ "nasa releases first images of distant galaxies captured by nancy grace roman space telescope": {
+  "title": "NASA releases first images of distant galaxies captured by Nancy Grace Roman Space Telescope",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 44.1,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 3
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 44.1,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 3
+   }
+  ]
+ },
+ "nasa s roman space telescope takes a stunning look at cosmic bubble gum space photo of the day for dec 8 2026": {
+  "title": "NASA's Roman Space Telescope takes a stunning look at 'cosmic bubble gum' | Space photo of the day for Dec. 8, 2026",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 43.2,
+    "velocity": 61.2,
+    "volume": null,
+    "rank": 4
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 47.7,
+    "velocity": 60.8,
+    "volume": null,
+    "rank": 1
+   }
+  ]
+ },
+ "جي 42 تنجز مرحلة رئيسية بمجمع الذكاء الاصطناعي الإماراتي الأمريكي": {
+  "title": "«جي 42» تنجز مرحلة رئيسية بمجمّع الذكاء الاصطناعي الإماراتي الأمريكي",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 40.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 13
+   }
+  ]
+ },
+ "مايكروسوفت تدعو لتقييد أخطر قدرات الذكاء الاصطناعى لاختراق أنظمة التشفير": {
+  "title": "\"مايكروسوفت\" تدعو لتقييد أخطر قدرات الذكاء الاصطناعى لاختراق أنظمة التشفير",
+  "field": "politics",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 40.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 15
+   }
+  ]
+ },
+ "nasa s perseverance views boulder strewn idubi region": {
+  "title": "NASA’s Perseverance Views Boulder-Strewn ‘Idubi’ Region",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 38.4,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 18
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 38.3,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 18
+   }
+  ]
+ },
+ "خطوات استخراج جواز سفر لأول مرة 2026 المستندات المطلوبة والرسوم حسب سرعة الاستلام": {
+  "title": "خطوات استخراج جواز سفر لأول مرة 2026.. المستندات المطلوبة والرسوم حسب سرعة الاستلام",
+  "field": "travel",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 38.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 19
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 38.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 19
+   }
+  ]
+ },
+ "incred holdings ipo": {
+  "title": "incred holdings ipo",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 31.3,
+    "velocity": 47.8,
+    "volume": 30.3,
+    "rank": 32
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 31.3,
+    "velocity": 47.8,
+    "volume": 30.3,
+    "rank": 34
+   }
+  ]
+ },
+ "changer l eau des fleurs jean pierre jeunet retrouve la forme leïla bekthi au top pourquoi cette adaptation va cartonner": {
+  "title": "« Changer l’eau des fleurs » : Jean-Pierre Jeunet retrouve la forme, Leïla Bekthi au top... Pourquoi cette adaptation va cartonner",
+  "field": "cars",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:23:50Z",
+    "score": 30.1,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 33
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 30.1,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 36
+   }
+  ]
+ },
+ "تنشر ناسا اول صور للمجرات البعيده التقطها تلسكوب نانسي غريس رومان الفضائي": {
+  "title": "تنشر ناسا أول صور للمجرات البعيدة التقطها تلسكوب نانسي غريس رومان الفضائي",
+  "field": "science",
+  "points": []
+ },
+ "مركبه بيرسيفيرانس التابعه لناسا تشاهد منطقه ايدوبي المليئه بالصخور": {
+  "title": "مركبة بيرسيفيرانس التابعة لناسا تشاهد منطقة \"إيدوبي\" المليئة بالصخور",
+  "field": "science",
+  "points": []
+ },
+ "التحالف إحباط هجوم بصاروخين باليستيين باتجاه الرياض وأضرار مادية بأحد الأبراج": {
+  "title": "«التحالف»: إحباط هجوم بصاروخين باليستيين باتجاه الرياض.. وأضرار مادية بأحد الأبراج",
+  "field": "space",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 43.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 5
+   }
+  ]
+ },
+ "حكومة الإمارات تصدر مرسوما بقانون اتحادي لتنظيم استخدام أنظمة الذكاء الاصطناعي اتحاديا": {
+  "title": "حكومة الإمارات تصدر مرسوماً بقانون اتحادي لتنظيم استخدام أنظمة الذكاء الاصطناعي اتحادياً",
+  "field": "politics",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 40.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 12
+   }
+  ]
+ },
+ "وكالة fbi تحذر من تسارع الهجمات السيبرانية المؤتمتة بواسطة أدوات ذكاء اصطناعي متقدمة": {
+  "title": "وكالة FBI تحذر من تسارع الهجمات السيبرانية المؤتمتة بواسطة أدوات ذكاء اصطناعي متقدمة",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 38.2,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 20
+   }
+  ]
+ },
+ "el telescopio roman de la nasa muestra sus asombrosas primeras imágenes": {
+  "title": "El telescopio Roman de la NASA muestra sus asombrosas primeras imágenes",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T07:32:52Z",
+    "score": 30.7,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 35
    }
   ]
  }
