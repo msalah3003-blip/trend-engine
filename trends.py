@@ -2747,7 +2747,20 @@ def signal_summary(built):
             without_home.append({"title": b.get("title"), "field": b.get("field"),
                                  "question": sl.get("question"),
                                  "question_kind": sl.get("question_kind")})
-    return {"counts": counts, "topic_without_home": without_home[:25],
+    total = sum(counts.values())
+    judged = total - counts.get("no_headline", 0)
+    if judged == 0:
+        coverage = ("the layer judged 0 of %d rows: every row came from a trend list with no outlet "
+                    "headline behind it. This is zero coverage, not a zero verdict - the layer has "
+                    "nothing to say about these rows and must not be read as saying they are signals."
+                    % total)
+    elif judged < total:
+        coverage = ("the layer judged %d of %d rows; the other %d came from trend lists with no outlet "
+                    "headline, so they are uncovered rather than judged." % (judged, total, total - judged))
+    else:
+        coverage = "the layer judged every row in this run."
+    return {"counts": counts, "rows": total, "judged": judged, "coverage": coverage,
+            "topic_without_home": without_home[:25],
             "note": "topic: it has a home on the estate. topic_without_home: a real subject no property "
                     "publishes, which is the verdict worth seeing. signal: something happened with no "
                     "article behind it for us. no_headline: the row came from a trend list, not an "
