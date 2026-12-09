@@ -4701,7 +4701,7 @@ def trends_compare(cache, counters, terms, geo="EG", hl="ar"):
 
 def wikidata_entity(cache, name, lang="ar"):
     """The entity a name points at, and its Arabic encyclopedia article, verified rather than guessed."""
-    key = "wd|%s|%s" % (lang, name)
+    key = "wd3|%s|%s" % (lang, name)  # v2: entries carry label_match
     hit = cache.get(key)
     if _cached(hit):
         return dict(hit, cached=True)
@@ -4719,10 +4719,29 @@ def wikidata_entity(cache, name, lang="ar"):
         out["error"] = "wikidata knows no entity by this name"
         cache[key] = dict(out)
         return out
-    qid = hits[0].get("id")
+    # the name has to BE the entity, not merely start it: "شركة بهارات" also prefixes an electrical
+    # company, and "الحظر الأمريكي" prefixes an embargo on another country. Only an exact label counts
+    # as the same thing; a prefix is kept, marked, and cannot carry a strong number.
+    def _words(h):
+        return _norm_words(h.get("label") or ((h.get("match") or {}).get("text")) or "")
+
+    want = _norm_words(name)
+    exact = [h for h in hits if _words(h) == want]
+    # the name may also carry a generic word the label does not ("وكالة ناسا" -> "ناسا"): that still
+    # names the same thing, so it counts. The other direction is the dangerous one, a label that only
+    # starts with the name ("شركة بهارات" -> an electrical company), and that stays weak.
+    subset = [h for h in hits if want and _words(h) and
+              all(w in want for w in _words(h)) and len(_words(h)) < len(want)]
+    prefix = [h for h in hits if want and _words(h) and
+              all(w in _words(h) for w in want) and len(_words(h)) > len(want)]
+    pick = (exact or subset or prefix or hits)[0]
+    out["label_match"] = ("exact" if pick in exact else "subset" if pick in subset
+                          else "prefix" if pick in prefix else "other")
+    out["candidates"] = [h.get("label") for h in hits[:3]]
+    qid = pick.get("id")
     out["qid"] = qid
-    out["label"] = hits[0].get("label") or ((hits[0].get("match") or {}).get("text"))
-    out["description"] = hits[0].get("description")
+    out["label"] = pick.get("label") or ((pick.get("match") or {}).get("text"))
+    out["description"] = pick.get("description")
     eurl = WIKIDATA_ENTITY % qid
     out["entity_endpoint"] = eurl
     status2, ent, err2 = fetch_json(eurl)
@@ -4797,6 +4816,7 @@ def verified_pageviews(cache, counters, title, lang="ar"):
     asked which entity the candidate name is, and only the Arabic article that entity links to is read.
     A name Wikidata cannot place gives no number at all, rather than the pageviews of a look-alike.
     """
+    fallback = None
     for cand in headline_entities(title):
         ent = wikidata_entity(cache, cand, lang)
         counters["wikidata"] = counters.get("wikidata", 0) + 1
@@ -4806,14 +4826,27 @@ def verified_pageviews(cache, counters, title, lang="ar"):
         pv = pageviews_for_article(cache, ent["article"], lang)
         counters["pageviews"] += 1
         counters["errors"] += 1 if pv.get("error") else 0
-        pv.update({"entity": {"name": cand, "qid": ent.get("qid"), "label": ent.get("label"),
-                              "description": ent.get("description"),
-                              "wikidata_endpoint": ent.get("endpoint"),
-                              "entity_endpoint": ent.get("entity_endpoint")},
-                   "match": "strong" if pv.get("views") is not None else "weak",
-                   "verified": True,
-                   "basis": "the article of the entity Wikidata resolved from \u00ab%s\u00bb" % cand})
-        return pv
+        rec = dict(pv)
+        rec.update({"entity": {"name": cand, "qid": ent.get("qid"), "label": ent.get("label"),
+                               "label_match": ent.get("label_match"),
+                               "description": ent.get("description"),
+                               "wikidata_endpoint": ent.get("endpoint"),
+                               "entity_endpoint": ent.get("entity_endpoint")},
+                    "match": "strong" if (pv.get("views") is not None
+                                          and ent.get("label_match") in ("exact", "subset")) else "weak",
+                    "verified": True,
+                    "basis": ("the article of the entity Wikidata resolved from \u00ab%s\u00bb, whose "
+                              "label is %s the name" % (cand, "exactly" if ent.get("label_match") in
+                                                        ("exact", "subset") else "not exactly"))})
+        if rec["match"] == "strong":
+            return rec
+        if fallback is None:
+            fallback = rec
+    if fallback is not None:
+        fallback["why_weak"] = ("Wikidata resolved \u00ab%s\u00bb to \u00ab%s\u00bb, which is not the same name, "
+                                "so the number stays weak" % (fallback["entity"]["name"],
+                                                              fallback["entity"]["label"]))
+        return fallback
     return {"article": None, "views": None, "match": None, "verified": False,
             "miss": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata",
             "endpoint": None, "fetched_at": now_iso(), "error": None}
@@ -4880,6 +4913,9 @@ def _demand_row(b, traffic_map, cache, counters):
         "value": arabic_value,
         "unit": arabic_unit,
         "wikipedia_ar": {"match": pv_match,
+                         "entity": (attention or {}).get("entity"),
+                         "basis": (attention or {}).get("basis"),
+                         "why_weak": (attention or {}).get("why_weak"),
                          "article": (attention or {}).get("article"), "views_7d": pv_views,
                          "views_prev_7d": (attention or {}).get("views_prev_7d"),
                          "change_pct": (attention or {}).get("change_pct"),
@@ -4915,7 +4951,7 @@ def _demand_row(b, traffic_map, cache, counters):
                                  % (ar_probe.get("count"), yt.get("count"))}
             volume_note = ("the Arabic demand number: Google Suggest and YouTube Suggest completions for "
                            "this topic's Arabic seed, read from Egypt")
-        elif attention and attention.get("views") is not None:
+        elif pv_match == "strong" and attention and attention.get("views") is not None:
             volume = {"value": attention["views"], "number": attention["views"],
                       "type": "wikipedia_pageviews_7d", "locale": attention.get("lang"),
                       "endpoint": attention.get("endpoint"),
