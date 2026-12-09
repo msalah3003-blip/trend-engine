@@ -443,48 +443,58 @@ FIELDS = {
 }
 
 # Fields the product line reads an audience for, before any property carries them. Kept out of
-# FIELDS on purpose: a field in FIELDS takes part in topic classification and in the channel pick,
-# so adding one would move topics between properties. These are measured, not routed.
+# FIELDS on purpose: a field in FIELDS takes part in topic classification and in the channel pick, so
+# adding one there would move topics between properties. These are measured, not routed. One seed each:
+# Google returns ten completions for a single seed, which is the whole suggestion surface for the word.
+# The interest axis is measured on the plain word (هدية, مطبخ, بشرة...) because that is the article the
+# hand-built map recorded: its seed labels named the product word while the pageview it stored was the
+# plain one, so the label and the number disagreed. Here they agree.
 PRODUCT_FIELDS = {
-    # The product line needs the audience for fields the estate has no property in yet: the map says who
-    # searches and what they type before a site exists, which is what a product decision needs. Their
-    # interest is measured on a named article, because the field's own word may still be a stub.
-    "gifts": {
-        "ar": ["هدايا", "هدية", "أفكار هدايا", "هدايا رجالية", "هدايا نسائية", "تغليف هدايا"],
-        "owned": None, "interest_seed": "هدية",
-        "angle_gap": "a gift list with a budget and where to buy it in Egypt",
-    },
-    "prayer": {
-        "ar": ["صلاة", "مواقيت الصلاة", "أذكار", "صلاة الفجر", "الصلوات الخمس"],
-        "owned": None, "interest_seed": "صلاة",
-        "angle_gap": "a printable prayer-time and adhkar sheet for one city",
-    },
-    "kitchen": {
-        "ar": ["مطبخ", "أدوات مطبخ", "وصفات", "طبخ", "تنظيم المطبخ"],
-        "owned": None, "interest_seed": "مطبخ",
-        "angle_gap": "one kitchen job done with a cheap tool, in steps",
-    },
-    "clothing": {
-        "ar": ["ملابس", "ملابس رجالية", "ملابس نسائية", "مقاسات الملابس", "أزياء"],
-        "owned": None, "interest_seed": "ملابس",
-        "angle_gap": "how to pick a size and a fabric that survives the Egyptian summer",
-    },
-    "stationery": {
-        "ar": ["ورقيات", "قرطاسية", "أدوات مدرسية", "دفاتر", "أقلام"],
-        "owned": None, "interest_seed": "قرطاسية",
-        "angle_gap": "a back-to-school list with prices",
-    },
-    "care": {
-        "ar": ["عناية", "العناية بالبشرة", "العناية بالشعر", "روتين عناية", "مرطب"],
-        "owned": None, "interest_seed": "بشرة",
-        "angle_gap": "a short routine for one skin problem, with what to buy",
-    },
-    "accessories": {
-        "ar": ["إكسسوار", "إكسسوارات", "حلي", "أكسسوارات نسائية"],
-        "owned": None, "interest_seed": "حلي",
-        "angle_gap": "how to style one piece for two occasions",
-    },
+    "gifts": {"field_ar": "هدايا", "ar": ["هدايا"], "owned": None, "interest_seed": "هدية",
+             "added_at": "2026-12-09T21:24:37Z"},
+    "prayer": {"field_ar": "صلاة", "ar": ["سجادة صلاة"], "owned": None, "interest_seed": "صلاة",
+             "added_at": "2026-12-09T21:24:41Z"},
+    "kitchen": {"field_ar": "مطبخ", "ar": ["أدوات مطبخ"], "owned": None, "interest_seed": "مطبخ",
+             "added_at": "2026-12-09T21:24:33Z"},
+    "clothing": {"field_ar": "ملابس", "ar": ["ملابس"], "owned": None, "interest_seed": "ملابس",
+             "added_at": "2026-12-09T21:24:48Z"},
+    "stationery": {"field_ar": "ورقيات", "ar": ["قرطاسية"], "owned": None, "interest_seed": "قرطاسية",
+             "added_at": "2026-12-09T21:24:52Z"},
+    "care": {"field_ar": "عناية", "ar": ["عناية بالبشرة"], "owned": None, "interest_seed": "بشرة",
+             "added_at": "2026-12-09T21:24:56Z"},
+    "accessories": {"field_ar": "إكسسوار", "ar": ["إكسسوارات"], "owned": None, "interest_seed": "حلي",
+             "added_at": "2026-12-09T21:24:45Z"},
 }
+PRODUCT_FIELD_ADDED_BY = "audience engine (product fields)"
+PRODUCT_FIELD_BASIS = ("no property in our estate covers this field yet; it is a product/marketplace "
+                       "field, not a blog field")
+PRODUCT_FIELD_ADDED_AT = '2026-12-09T21:25:09Z'
+PRODUCT_FIELD_ADDED = ['kitchen', 'gifts', 'prayer', 'accessories', 'clothing', 'stationery', 'care']
+PRODUCT_FIELD_NOTE_AR = "7 حقول منتجات اتضافت (مطبخ، هدايا، صلاة، إكسسوار، ملابس، ورقيات، عناية) عشان 13 منتج في products.json كانوا من غير حقل. كل رقم فيهم مقروء من نفس نقاط النهاية اللي الحقول الـ12 بتستخدمها، ومفيش حقل منهم ليه property في الاستيت (منتج/سوق مش بلوج)."
+# The shape every row of fields[] has, in Arabic, because the product engine reads this file by key.
+FIELD_SHAPE_DOC = json.loads(r'''{
+ "note_ar": "شكل كل صف في fields[] — نفس الشكل للحقول الـ12 القديمة والـ7 الجديدة، من غير أي فرق.",
+ "keys": {
+  "field": "معرّف إنجليزي قصير للحقل",
+  "field_ar": "اسم الحقل بالعربي (زودته للحقول الجديدة عشان محرك المنتجات يطابقه بالعربي)",
+  "seed_ar": "كلمة البذرة اللي قرينا بيها الاقتراحات",
+  "platforms[]": "{platform, property, url, language, format, basis} — كل property عندنا بتغطي الحقل؛ [] لو مفيش",
+  "best_platform": "أكتر منصة عندنا بتغطي الحقل، أو null",
+  "best_platform_basis": "سبب اختيار best_platform (عدد الخصائص في الاستيت، مش تفضيل مقاس)",
+  "audiences[]": "{locale, language, language_name, country, who, queries_seen, demand{type,value,locale,endpoint,fetched_at,note}}",
+  "audiences_count": "عدد صفوف الجمهور",
+  "keywords{locale:[{query,seed,endpoint,fetched_at}]}": "الاقتراحات اللي جوجل رجعها",
+  "languages[]": "لغات الجمهور",
+  "interest": "{measure, seed, article, views_7d, views_prev_7d, change_pct, endpoint, fetched_at, error} — مشاهدة صفحة الموسوعة العربية 14 يوم مقسومة نصين",
+  "direction": "up / down / flat من تغير المشاهدات (عتبة 10%)",
+  "competition": "{news_results_for_top_query, news_results_cap, probes[], note} — نتايج الأخبار اللي بتجاوب على أشهر كلمة",
+  "opportunity": "null للحقل كله (الحقل واسع أوي لرقم واحد)",
+  "opportunity_note": "سبب إن opportunity فاضي",
+  "unavailable[]": "{what, reason} — أي قراءة فشلت، عشان يبان الفراغ مش صفر"
+ },
+ "example_query_path": "fields[] -> keywords['ar-EG'][0].query"
+}''')
+
 
 def _field_def(field):
     """A field definition, whether it is a routed field or a product field measured for the map."""
@@ -6046,10 +6056,13 @@ def audience_map(built, log):
             continue
         seen.add(field)
         try:
+            d = _field_def(field)
             row = _audience_row(field, _field_platforms(field), cache, counters)
-            row["field_note"] = ("product field: no property in the estate carries it yet, so there is no "
-                                 "platform row and no format; the audience and the queries are measured")
-            row["product_field"] = True
+            row["field_ar"] = d.get("field_ar") or field
+            row["seed_ar"] = (_field_seeds(field, "ar") or [None])[0]
+            row["added_at"] = d.get("added_at")
+            row["added_by"] = PRODUCT_FIELD_ADDED_BY
+            row["best_platform_basis"] = PRODUCT_FIELD_BASIS
             rows.append(row)
         except Exception as e:  # noqa: BLE001
             log.fail("audience_map", "product field", field, e)
@@ -6073,6 +6086,10 @@ def audience_map(built, log):
         "count": len(rows),
         "calls": {"google_suggest": counters["suggest"], "google_news_searches": counters["gnews"],
                   "wikipedia_pageviews": counters["pageviews"], "failed": counters["errors"]},
+        "product_fields_added_at": PRODUCT_FIELD_ADDED_AT,
+        "product_fields_added": PRODUCT_FIELD_ADDED,
+        "product_fields_note_ar": PRODUCT_FIELD_NOTE_AR,
+        "fields_shape": FIELD_SHAPE_DOC,
         "fields": rows,
     }
 
@@ -6115,7 +6132,9 @@ def _audience_row(field, platforms, cache, counters):
                 "queries_seen": len(got),
                 "demand": {"type": "google_suggest_completions", "value": loc_count, "locale": loc,
                            "endpoint": got[0]["endpoint"], "fetched_at": got[0]["fetched_at"],
-                           "note": "completions Google returned for this field's seed words in this locale"},
+                           "note": ("completions Google returned for this field's seed words in this "
+                                    "locale" + (" (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى "
+                                                "للبذرة)" if len(seeds) == 1 else ""))},
             })
     interest = None
     seeds_ar = _field_seeds(field, "ar")
