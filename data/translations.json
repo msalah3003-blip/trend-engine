@@ -222,5 +222,82 @@
   "match": 0.85,
   "endpoint": "https://api.mymemory.translated.net/get",
   "fetched_at": "2026-12-09T08:47:23Z"
+ },
+ "MaPrimeRénov’ n’aidera plus les petits travaux d’économie d’énergie, annonce le ministre du logement": {
+  "ar": "أعلن وزير الإسكان أن برنامج \"ما بريم رينوف\" لن يقدم المساعدة في الأعمال الصغيرة المتعلقة بترشيد استهلاك الطاقة",
+  "src_lang": "fr",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T21:22:38Z"
+ },
+ "NASA’s EXCITE Balloon Mission Ready for Antarctic Flight": {
+  "ar": "بعثة بالون إكسايت التابعة لناسا جاهزة للتحليق في القارة القطبية الجنوبية",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T21:22:38Z"
+ },
+ "NASA’s Europa Clipper Spotted by Palomar Observatory Hale Telescope": {
+  "ar": "رصد مرصد بالومار بالتلسكوب هيل مركبة يوروبا كليبر التابعة لناسا",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T21:22:38Z"
+ },
+ "SpaceGodzilla strikes Earth in bombastic 1st trailer for 'Godzilla x Kong: Supernova' (video)": {
+  "ar": "غودزيلا الفضائي يضرب الأرض في المقطع الدعائي الأول المثير لفيلم \"غودزيلا × كونغ: سوبرنوفا\" (فيديو)",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T21:22:38Z"
+ },
+ "Bill Ackman’s Pershing Square Switches to Legora Pre-IPO": {
+  "ar": "شركة بيرشينغ سكوير التابعة لبيل أكمان تنتقل إلى مرحلة ما قبل الاكتتاب العام في ليغورا",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T21:22:38Z"
+ },
+ "Polymarket launches pre-IPO perpetual futures for Cognition, Anduril and Perplexity": {
+  "ar": "بوليماركت تطلق العقود الآجلة الدائمة قبل الاكتتاب العام لشركات Cognition وAnduril وPerplexity",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T21:22:38Z"
+ },
+ "Should You Buy Anthropic Stock Before 2027? Here's What I'm Doing.": {
+  "ar": "هل يجب عليك شراء سهم أنثروبيك قبل عام 2027؟ إليك ما أفعله.",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T21:22:38Z"
+ },
+ "Anthropic stock eyes an all-time high": {
+  "ar": "سهم أنثروبيك يستهدف أعلى مستوى له على الإطلاق",
+  "src_lang": "autodetect",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T21:22:38Z"
+ },
+ "SpaceX ships Super Heavy booster to Florida ahead of 1st Starship launch from Space Coast (photos)": {
+  "ar": "شركة سبيس إكس تشحن صاروخ سوبر هيفي الداعم إلى فلوريدا قبل إطلاق المركبة الفضائية الأولى من ساحل الفضاء (صور)",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T21:22:38Z"
+ },
+ "NASA's Roman telescope sent its first images. One mosaic of the Milky Way's core holds 300 million stars": {
+  "ar": "أرسل تلسكوب رومان التابع لناسا صوره الأولى. تحتوي إحدى الصور الفسيفسائية لمركز درب التبانة على 300 مليون نجم",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T21:22:38Z"
+ },
+ "Anthropic Stock Will Join the Nasdaq 100 Early—and There’s More Good News": {
+  "ar": "ستنضم أسهم أنثروبيك إلى ناسداك 100 مبكرًا - وهناك المزيد من الأخبار الجيدة",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T21:22:38Z"
  }
 }

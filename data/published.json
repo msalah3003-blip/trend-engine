@@ -1,7 +1,299 @@
 {
- "updated_at": "2026-12-09T08:47:16Z",
- "count": 21,
+ "updated_at": "2026-12-09T21:19:30Z",
+ "count": 29,
  "taken": [
+  {
+   "topic": "مايكروسوفت: أنظمة الذكاء الاصطناعي بدأت بالتواصل بلغة خاصة",
+   "score": 47.4,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/2027.html",
+   "story_words": [
+    "انظمة",
+    "بالتواصل",
+    "بدات",
+    "بلغة",
+    "خاصة",
+    "مايكروسوفت"
+   ],
+   "lang": "ar",
+   "post": "رئيس مايكروسوفت: الذكاء الاصطناعي يخرج عن سيطرتنا ونريد قانونًا في 2027",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/2027.html",
+   "published": "2026-12-08T12:49:41.408-08:00",
+   "age_days": 1.02,
+   "matched_on": [
+    "بدات",
+    "مايكروسوفت"
+   ],
+   "coverage": 0.33,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "بدات",
+     "مايكروسوفت"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 1.02 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T21:19:30Z"
+  },
+  {
+   "topic": "هل يمكن الاستغناء عن الباحثين؟: وكلاء الذكاء الاصطناعي يدخلون المختبرات",
+   "score": 45.6,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_368.html",
+   "story_words": [
+    "الاستغناء",
+    "الباحثين؟",
+    "المختبرات",
+    "وكلاء",
+    "يدخلون",
+    "يمكن"
+   ],
+   "lang": "ar",
+   "post": "مايكروسوفت تقول إن أداة تشخيص بالذكاء الاصطناعي تتفوق على الأطباء… فما حدود هذا الرقم؟",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_368.html",
+   "published": "2026-12-08T01:04:05.443-08:00",
+   "age_days": 1.51,
+   "matched_on": [
+    "وكلاء",
+    "يمكن"
+   ],
+   "coverage": 0.33,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "وكلاء",
+     "يمكن"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 1.51 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T21:19:30Z"
+  },
+  {
+   "topic": "تموّل Google DeepMind زمالةً لبناء أدوات ذكاء اصطناعي لأبحاث السرطان",
+   "score": 45.5,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_992.html",
+   "story_words": [
+    "deepmind",
+    "google",
+    "اصطناعي",
+    "السرطان",
+    "تمول",
+    "ذكاء",
+    "زمالة",
+    "لابحاث"
+   ],
+   "lang": "ar",
+   "post": "جوجل ديب مايند تموّل زمالة ثلاث سنوات لربط بيانات السرطان بالذكاء الاصطناعي",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_992.html",
+   "published": "2026-12-09T13:13:56.429-08:00",
+   "age_days": 0.0,
+   "matched_on": [
+    "deepmind",
+    "google",
+    "اصطناعي",
+    "السرطان",
+    "تمول"
+   ],
+   "coverage": 0.78,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "deepmind",
+     "google",
+     "اصطناعي"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.0 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T21:19:30Z"
+  },
+  {
+   "topic": "«الموانئ والجمارك» توظف وكلاء ذكاء اصطناعي لمتابعة الالتزامات التعاقدية",
+   "score": 44.4,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_992.html",
+   "story_words": [
+    "اصطناعي",
+    "الالتزامات",
+    "التعاقدية",
+    "الموانئ",
+    "توظف",
+    "ذكاء",
+    "لمتابعة",
+    "والجمارك"
+   ],
+   "lang": "ar",
+   "post": "جوجل ديب مايند تموّل زمالة ثلاث سنوات لربط بيانات السرطان بالذكاء الاصطناعي",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_992.html",
+   "published": "2026-12-09T13:13:56.429-08:00",
+   "age_days": 0.0,
+   "matched_on": [
+    "اصطناعي",
+    "ذكاء",
+    "وكلاء"
+   ],
+   "coverage": 0.33,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "اصطناعي",
+     "ذكاء",
+     "وكلاء"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.0 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T21:19:30Z"
+  },
+  {
+   "topic": "تفوق كتالوني وفوز إنجليزي وحيد.. تاريخ مواجهات برشلونة ومانشستر سيتي",
+   "score": 43.5,
+   "blog": "tarikh-hadarat",
+   "story_id": "https://tarikh-hadarat.blogspot.com/2026/12/blog-post_42.html",
+   "story_words": [
+    "برشلونة",
+    "تفوق",
+    "سيتي",
+    "كتالوني",
+    "مواجهات",
+    "وحيد",
+    "وفوز",
+    "ومانشستر"
+   ],
+   "lang": "ar",
+   "post": "تفوق كتالوني وفوز إنجليزي وحيد: تاريخ مواجهات برشلونة ومانشستر سيتي",
+   "url": "https://tarikh-hadarat.blogspot.com/2026/12/blog-post_42.html",
+   "published": "2026-12-09T13:05:55.383-08:00",
+   "age_days": 0.01,
+   "matched_on": [
+    "برشلونة",
+    "تفوق",
+    "سيتي",
+    "انجليزي",
+    "كتالوني"
+   ],
+   "coverage": 1.0,
+   "evidence": {
+    "shared_phrases": [
+     "انجليزي وحيد",
+     "برشلونة ومانشستر"
+    ],
+    "distinctive_words": [
+     "برشلونة",
+     "تفوق",
+     "سيتي"
+    ]
+   },
+   "reason": "published on tarikh-hadarat 0.01 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T21:19:30Z"
+  },
+  {
+   "topic": "إذا رحل فينيسيوس فلن يكون الأول.. 7 نجوم غادروا أنديتهم بعد موسم واحد من تجديد عقودهم",
+   "score": 43.0,
+   "blog": "hekayat-alnojoom",
+   "story_id": "https://hekayat-alnojoom.blogspot.com/2026/12/7-10.html",
+   "story_words": [
+    "الاول",
+    "انديتهم",
+    "تجديد",
+    "عقودهم",
+    "غادروا",
+    "فينيسيوس",
+    "موسم",
+    "نجوم"
+   ],
+   "lang": "ar",
+   "post": "ليه القمر بيبان أكبر لما يكون عند الأفق؟",
+   "url": "https://hekayat-alnojoom.blogspot.com/2026/12/7-10.html",
+   "published": "2026-12-08T21:23:19.845-08:00",
+   "age_days": 0.66,
+   "matched_on": [
+    "نجوم",
+    "واحد",
+    "يكون"
+   ],
+   "coverage": 0.3,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "نجوم",
+     "واحد",
+     "يكون"
+    ]
+   },
+   "reason": "published on hekayat-alnojoom 0.66 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T21:19:30Z"
+  },
+  {
+   "topic": "عين جديدة بالفضاء.. \"رومان\" يرسم خريطة الكون ويقترب من فك أكبر ألغاز الفلك",
+   "score": 41.5,
+   "blog": "ghumood-wa-alghaz",
+   "story_id": "https://ghumood-wa-alghaz.blogspot.com/2026/12/7.html",
+   "story_words": [
+    "اكبر",
+    "الغاز",
+    "الفلك",
+    "الكون",
+    "بالفضاء",
+    "جديدة",
+    "خريطة",
+    "رومان"
+   ],
+   "lang": "ar",
+   "post": "تلسكوب رومان بعت أول 7 صور: ليه الصورة الواسعة أهم من الصورة الجميلة؟",
+   "url": "https://ghumood-wa-alghaz.blogspot.com/2026/12/7.html",
+   "published": "2026-12-07T23:18:22.497-08:00",
+   "age_days": 1.58,
+   "matched_on": [
+    "اكبر",
+    "الكون",
+    "رومان",
+    "يرسم"
+   ],
+   "coverage": 0.4,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "اكبر",
+     "الكون",
+     "رومان"
+    ]
+   },
+   "reason": "published on ghumood-wa-alghaz 1.58 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T21:19:30Z"
+  },
+  {
+   "topic": "الطيران الكهربائي.. هل تتغلب البطاريات على قيود الفيزياء؟",
+   "score": 36.9,
+   "blog": "ulum-basita-science",
+   "story_id": "https://ulum-basita-science.blogspot.com/2026/12/blog-post_161.html",
+   "story_words": [
+    "البطاريات",
+    "الطيران",
+    "الفيزياء؟",
+    "الكهربائي",
+    "تتغلب",
+    "قيود"
+   ],
+   "lang": "ar",
+   "post": "كيف تعمل البطارية؟ من التفاعل الكيميائي إلى الكهرباء",
+   "url": "https://ulum-basita-science.blogspot.com/2026/12/blog-post_161.html",
+   "published": "2026-12-03T01:44:53.619-08:00",
+   "age_days": 6.48,
+   "matched_on": [
+    "البطاريات",
+    "الكهربائي"
+   ],
+   "coverage": 0.33,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "البطاريات",
+     "الكهربائي"
+    ]
+   },
+   "reason": "published on ulum-basita-science 6.48 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T21:19:30Z"
+  },
   {
    "topic": "اختراق بيانات عملاء «دور داش» باستخدام أدوات الذكاء الاصطناعي",
    "score": 48.2,
@@ -756,6 +1048,349 @@
   }
  ],
  "skipped": [
+  {
+   "at": "2026-12-09T21:20:42Z",
+   "topic": "AMD تستحوذ على Robotec.ai لإضافة أدوات لمحاكاة الروبوتات واختبارها",
+   "score": 47.2,
+   "story_id": "amd-تستحوذ-على-robotec-ai-لإضافة-أدوات-لمحاكاة-الروبوتات-واخ",
+   "lang": "ar",
+   "entity": "الروبوتات",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/10-2027.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/10-2027.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T08:15:10.874-08:00",
+    "age_hours": 29.0,
+    "source": "taken"
+   },
+   "reason": "same subject 'الروبوتات' already published in ar on mostaqbal-alalam, 29.0 hours ago"
+  },
+  {
+   "at": "2026-12-09T21:20:42Z",
+   "topic": "معهد تكنولوجيا المعلومات يدعم تأهيل الشباب في الذكاء الاصطناعي وعلوم البيانات",
+   "score": 45.4,
+   "story_id": "معهد-تكنولوجيا-المعلومات-يدعم-تأهيل-الشباب-في-الذكاء-الاصطنا",
+   "lang": "ar",
+   "entity": "يدعم",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_42.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_42.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T09:16:57.525-08:00",
+    "age_hours": 28.1,
+    "source": "taken"
+   },
+   "reason": "same subject 'يدعم' already published in ar on mostaqbal-alalam, 28.1 hours ago"
+  },
+  {
+   "at": "2026-12-09T21:20:42Z",
+   "topic": "ذئاب روبوتية وطائرات شبحية.. الصين تكشف ملامح قوتها العسكرية القادمة",
+   "score": 45.0,
+   "story_id": "ذئاب-روبوتية-وطائرات-شبحية-الصين-تكشف-ملامح-قوتها-العسكرية-ا",
+   "lang": "ar",
+   "entity": "الصين",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_42.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_42.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T09:16:57.525-08:00",
+    "age_hours": 28.1,
+    "source": "taken"
+   },
+   "reason": "same subject 'الصين' already published in ar on mostaqbal-alalam, 28.1 hours ago"
+  },
+  {
+   "topic": "مايكروسوفت: أنظمة الذكاء الاصطناعي بدأت بالتواصل بلغة خاصة",
+   "score": 47.4,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/2027.html",
+   "story_words": [
+    "انظمة",
+    "بالتواصل",
+    "بدات",
+    "بلغة",
+    "خاصة",
+    "مايكروسوفت"
+   ],
+   "lang": "ar",
+   "post": "رئيس مايكروسوفت: الذكاء الاصطناعي يخرج عن سيطرتنا ونريد قانونًا في 2027",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/2027.html",
+   "published": "2026-12-08T12:49:41.408-08:00",
+   "age_days": 1.02,
+   "matched_on": [
+    "بدات",
+    "مايكروسوفت"
+   ],
+   "coverage": 0.33,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "بدات",
+     "مايكروسوفت"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 1.02 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T21:19:30Z"
+  },
+  {
+   "topic": "هل يمكن الاستغناء عن الباحثين؟: وكلاء الذكاء الاصطناعي يدخلون المختبرات",
+   "score": 45.6,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_368.html",
+   "story_words": [
+    "الاستغناء",
+    "الباحثين؟",
+    "المختبرات",
+    "وكلاء",
+    "يدخلون",
+    "يمكن"
+   ],
+   "lang": "ar",
+   "post": "مايكروسوفت تقول إن أداة تشخيص بالذكاء الاصطناعي تتفوق على الأطباء… فما حدود هذا الرقم؟",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_368.html",
+   "published": "2026-12-08T01:04:05.443-08:00",
+   "age_days": 1.51,
+   "matched_on": [
+    "وكلاء",
+    "يمكن"
+   ],
+   "coverage": 0.33,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "وكلاء",
+     "يمكن"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 1.51 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T21:19:30Z"
+  },
+  {
+   "topic": "تموّل Google DeepMind زمالةً لبناء أدوات ذكاء اصطناعي لأبحاث السرطان",
+   "score": 45.5,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_992.html",
+   "story_words": [
+    "deepmind",
+    "google",
+    "اصطناعي",
+    "السرطان",
+    "تمول",
+    "ذكاء",
+    "زمالة",
+    "لابحاث"
+   ],
+   "lang": "ar",
+   "post": "جوجل ديب مايند تموّل زمالة ثلاث سنوات لربط بيانات السرطان بالذكاء الاصطناعي",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_992.html",
+   "published": "2026-12-09T13:13:56.429-08:00",
+   "age_days": 0.0,
+   "matched_on": [
+    "deepmind",
+    "google",
+    "اصطناعي",
+    "السرطان",
+    "تمول"
+   ],
+   "coverage": 0.78,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "deepmind",
+     "google",
+     "اصطناعي"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.0 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T21:19:30Z"
+  },
+  {
+   "topic": "«الموانئ والجمارك» توظف وكلاء ذكاء اصطناعي لمتابعة الالتزامات التعاقدية",
+   "score": 44.4,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_992.html",
+   "story_words": [
+    "اصطناعي",
+    "الالتزامات",
+    "التعاقدية",
+    "الموانئ",
+    "توظف",
+    "ذكاء",
+    "لمتابعة",
+    "والجمارك"
+   ],
+   "lang": "ar",
+   "post": "جوجل ديب مايند تموّل زمالة ثلاث سنوات لربط بيانات السرطان بالذكاء الاصطناعي",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_992.html",
+   "published": "2026-12-09T13:13:56.429-08:00",
+   "age_days": 0.0,
+   "matched_on": [
+    "اصطناعي",
+    "ذكاء",
+    "وكلاء"
+   ],
+   "coverage": 0.33,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "اصطناعي",
+     "ذكاء",
+     "وكلاء"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.0 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T21:19:30Z"
+  },
+  {
+   "topic": "تفوق كتالوني وفوز إنجليزي وحيد.. تاريخ مواجهات برشلونة ومانشستر سيتي",
+   "score": 43.5,
+   "blog": "tarikh-hadarat",
+   "story_id": "https://tarikh-hadarat.blogspot.com/2026/12/blog-post_42.html",
+   "story_words": [
+    "برشلونة",
+    "تفوق",
+    "سيتي",
+    "كتالوني",
+    "مواجهات",
+    "وحيد",
+    "وفوز",
+    "ومانشستر"
+   ],
+   "lang": "ar",
+   "post": "تفوق كتالوني وفوز إنجليزي وحيد: تاريخ مواجهات برشلونة ومانشستر سيتي",
+   "url": "https://tarikh-hadarat.blogspot.com/2026/12/blog-post_42.html",
+   "published": "2026-12-09T13:05:55.383-08:00",
+   "age_days": 0.01,
+   "matched_on": [
+    "برشلونة",
+    "تفوق",
+    "سيتي",
+    "انجليزي",
+    "كتالوني"
+   ],
+   "coverage": 1.0,
+   "evidence": {
+    "shared_phrases": [
+     "انجليزي وحيد",
+     "برشلونة ومانشستر"
+    ],
+    "distinctive_words": [
+     "برشلونة",
+     "تفوق",
+     "سيتي"
+    ]
+   },
+   "reason": "published on tarikh-hadarat 0.01 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T21:19:30Z"
+  },
+  {
+   "topic": "إذا رحل فينيسيوس فلن يكون الأول.. 7 نجوم غادروا أنديتهم بعد موسم واحد من تجديد عقودهم",
+   "score": 43.0,
+   "blog": "hekayat-alnojoom",
+   "story_id": "https://hekayat-alnojoom.blogspot.com/2026/12/7-10.html",
+   "story_words": [
+    "الاول",
+    "انديتهم",
+    "تجديد",
+    "عقودهم",
+    "غادروا",
+    "فينيسيوس",
+    "موسم",
+    "نجوم"
+   ],
+   "lang": "ar",
+   "post": "ليه القمر بيبان أكبر لما يكون عند الأفق؟",
+   "url": "https://hekayat-alnojoom.blogspot.com/2026/12/7-10.html",
+   "published": "2026-12-08T21:23:19.845-08:00",
+   "age_days": 0.66,
+   "matched_on": [
+    "نجوم",
+    "واحد",
+    "يكون"
+   ],
+   "coverage": 0.3,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "نجوم",
+     "واحد",
+     "يكون"
+    ]
+   },
+   "reason": "published on hekayat-alnojoom 0.66 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T21:19:30Z"
+  },
+  {
+   "topic": "عين جديدة بالفضاء.. \"رومان\" يرسم خريطة الكون ويقترب من فك أكبر ألغاز الفلك",
+   "score": 41.5,
+   "blog": "ghumood-wa-alghaz",
+   "story_id": "https://ghumood-wa-alghaz.blogspot.com/2026/12/7.html",
+   "story_words": [
+    "اكبر",
+    "الغاز",
+    "الفلك",
+    "الكون",
+    "بالفضاء",
+    "جديدة",
+    "خريطة",
+    "رومان"
+   ],
+   "lang": "ar",
+   "post": "تلسكوب رومان بعت أول 7 صور: ليه الصورة الواسعة أهم من الصورة الجميلة؟",
+   "url": "https://ghumood-wa-alghaz.blogspot.com/2026/12/7.html",
+   "published": "2026-12-07T23:18:22.497-08:00",
+   "age_days": 1.58,
+   "matched_on": [
+    "اكبر",
+    "الكون",
+    "رومان",
+    "يرسم"
+   ],
+   "coverage": 0.4,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "اكبر",
+     "الكون",
+     "رومان"
+    ]
+   },
+   "reason": "published on ghumood-wa-alghaz 1.58 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T21:19:30Z"
+  },
+  {
+   "topic": "الطيران الكهربائي.. هل تتغلب البطاريات على قيود الفيزياء؟",
+   "score": 36.9,
+   "blog": "ulum-basita-science",
+   "story_id": "https://ulum-basita-science.blogspot.com/2026/12/blog-post_161.html",
+   "story_words": [
+    "البطاريات",
+    "الطيران",
+    "الفيزياء؟",
+    "الكهربائي",
+    "تتغلب",
+    "قيود"
+   ],
+   "lang": "ar",
+   "post": "كيف تعمل البطارية؟ من التفاعل الكيميائي إلى الكهرباء",
+   "url": "https://ulum-basita-science.blogspot.com/2026/12/blog-post_161.html",
+   "published": "2026-12-03T01:44:53.619-08:00",
+   "age_days": 6.48,
+   "matched_on": [
+    "البطاريات",
+    "الكهربائي"
+   ],
+   "coverage": 0.33,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "البطاريات",
+     "الكهربائي"
+    ]
+   },
+   "reason": "published on ulum-basita-science 6.48 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T21:19:30Z"
+  },
   {
    "at": "2026-12-09T08:47:23Z",
    "topic": "تلسكوب نانسي غريس رومان الفضائي التابع لناسا",
@@ -1869,6 +2504,32 @@
   }
  ],
  "picks": [
+  {
+   "at": "2026-12-09T21:20:42Z",
+   "deadline": "2026-12-09T23:20:42Z",
+   "topic": "بعثة بالون إكسايت التابعة لناسا جاهزة للتحليق في القارة القطبية الجنوبية",
+   "score": 50.7,
+   "route_to": "oneworld-explained",
+   "blog": "simple-science-explained",
+   "story_id": "nasa-s-excite-balloon-mission-ready-for-antarctic-flight",
+   "beat": {
+    "topic": "غودزيلا الفضائي يضرب الأرض في المقطع الدعائي الأول المثير لفيلم \"غودزيلا × كونغ: سوبرنوفا\" (فيديو)",
+    "score": 49.6
+   },
+   "considered": 13,
+   "lang": "en",
+   "angle": "cover it as why, numbers: no fetched headline does",
+   "story_words": [
+    "اكسايت",
+    "التابعة",
+    "الجنوبية",
+    "القارة",
+    "القطبية",
+    "بالون",
+    "بعثة",
+    "جاهزة"
+   ]
+  },
   {
    "at": "2026-12-09T08:47:23Z",
    "deadline": "2026-12-09T10:47:23Z",
