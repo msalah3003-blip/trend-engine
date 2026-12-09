@@ -1544,7 +1544,7 @@ def specialist_feed(log, spec, limit=10):
     return items
 
 
-def specialist_reach(ranked, measure_set, built, items, cut=90):
+def specialist_reach(ranked, measure_set, built, items, cut=90, watch=None, capped=None):
     """Where each per-property beat source's candidates ended up.
 
     A source that is read and never arrives looks exactly like a working source in the counts. Every
@@ -1553,7 +1553,16 @@ def specialist_reach(ranked, measure_set, built, items, cut=90):
     """
     pos = {it["title"]: i + 1 for i, it in enumerate(ranked)}
     measured = {it["title"] for it in measure_set}
-    scored = {b.get("title"): b.get("score") for b in built}
+    # built is only the topics that passed the gates and the per-blog cap. A candidate that was
+    # scored and then held back sits in the watchlist or in the capped list with its score and the
+    # reason, so every list is read, and the place it ended up is recorded.
+    scored, where = {}, {}
+    for label, group in (("feed_pool", built), ("watchlist", watch or []), ("capped_by_blog", capped or [])):
+        for b in group:
+            t = b.get("title")
+            if t not in scored:
+                scored[t] = b.get("score")
+                where[t] = (label, b.get("not_ranked_because") or b.get("dropped_by"))
     feed = {r.get("title") for r in items}
     rows = []
     by_status = {}
@@ -1567,15 +1576,17 @@ def specialist_reach(ranked, measure_set, built, items, cut=90):
         if not was_measured:
             status, reason = "not_measured", "outside the top %d by pre_rank and not rescued" % cut
         elif it["title"] not in scored:
-            status, reason = "measured_no_score", "build() raised or dropped it; see the scoring failures in sources"
+            status, reason = "measured_no_score", "build() raised before it produced a result; see the scoring failures in sources"
         elif sc is None:
             status, reason = "measured_no_score", "no scoring component could be computed for it"
         else:
             status, reason = "scored", None
+        place, held = where.get(it["title"], (None, None))
         by_status[status] = by_status.get(status, 0) + 1
         rows.append({"property": prop, "title": it.get("title"), "pre_rank": rank,
                      "inside_cut": bool(rank and rank <= cut), "measured": was_measured,
-                     "status": status, "reason": reason,
+                     "status": status, "reason": reason, "held_in": place,
+                     "not_ranked_because": held if place != "feed_pool" else None,
                      "score": sc, "in_feed": it["title"] in feed})
     rows.sort(key=lambda r: r.get("pre_rank") or 10 ** 6)
     by_prop = {}
@@ -1592,7 +1603,7 @@ def specialist_reach(ranked, measure_set, built, items, cut=90):
     return {"cut": cut,
             "note": "the top %d by pre_rank are measured at all, plus the per-property rescue. status is "
                     "one of three: not_measured (never entered scoring; score null), measured_no_score "
-                    "(entered scoring, no score came out; reason says why), scored. rows lists every "
+                    "(entered scoring, no score came out; reason says why), scored (held_in says where it ended: feed_pool, watchlist or capped_by_blog, with not_ranked_because). rows lists every "
                     "candidate, none cut." % cut,
             "candidates": len(rows), "rows_listed": len(rows),
             "by_status": by_status, "by_property": by_prop, "rows": rows}
@@ -3778,7 +3789,8 @@ def main():
                        "field": b["field"]} for b in built[:20]],
     }
 
-    payload["specialist_reach"] = specialist_reach(ranked, measure_set, built, payload.get("items") or [])
+    payload["specialist_reach"] = specialist_reach(ranked, measure_set, built, payload.get("items") or [],
+                                                   watch=watch, capped=capped_topics)
 
     write_json(os.path.join(DATA, "latest.json"), payload)
     write_json(os.path.join(DATA, "history", today + ".json"), payload)
