@@ -2268,6 +2268,41 @@ def publishing_use(g):
     return "topic: no outlet headline stands behind this candidate"
 
 
+SIGNAL_VERDICTS = ("topic", "topic_without_home", "signal")
+
+
+def signal_layer(g, fit, field):
+    """What a headline from an outlet's feed actually is.
+
+    topic: it has a home on the estate, so it can become a candidate.
+    topic_without_home: a real subject that no property publishes, which is the verdict worth seeing,
+      because it names work we cannot do yet rather than work we chose not to do.
+    signal: something happened, and there is no article behind it for us. A statement, a protest, a
+      fixture, a physical attack.
+
+    The question is a template built from the headline, not editorial judgment, and it says so.
+    """
+    heads = headline_sources(g)
+    if not heads:
+        return None
+    route = fit.get("route_to")
+    has_home = bool(fit.get("niche")) and route not in (None, "excluded", "needs a new property")
+    if has_home:
+        verdict = "topic"
+    elif route == "needs a new property" or (field and field != "general"):
+        verdict = "topic_without_home"
+    else:
+        verdict = "signal"
+    title = g.get("title") or ""
+    question = None
+    if verdict != "signal":
+        question = ("اكتب عن «%s»: إيه اللي حصل، مين المتأثر، وإيه اللي لسه مش معروف؟" % title)
+    return {"verdict": verdict, "language": heads[0].get("lang") or g.get("lang"),
+            "field": field, "route_to": route, "has_home": has_home,
+            "question": question, "question_kind": "template" if question else None,
+            "headline_sources": heads}
+
+
 def has_story(g, news):
     if any((d.get("signal") or {}).get("news") for d in g["discovery"]):
         return True
@@ -2647,6 +2682,7 @@ def build(item, wiki, news, hist):
         "discovery": item["discovery"][:12],
         "headline_sources": headline_sources(item),
         "publishing_use": publishing_use(item),
+        "signal_layer": signal_layer(item, fit, field),
         "history": {"runs": len(hist.get("points") or []), "first_seen": hist.get("first_seen")},
         "pattern": comps["sustained"]["raw"].get("pattern", "unknown"),
     }
