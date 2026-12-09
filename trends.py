@@ -1150,20 +1150,43 @@ def property_news(log, prop):
         log.fail(sid, "Property news: %s" % slug, url, "xml parse: %s" % e, status)
         return []
     out = []
-    for rank, item in enumerate(root.iter("item"), 1):
+    dropped_old = undated = 0
+    newest_hours = None
+    now = datetime.now(timezone.utc)
+    items = list(root.iter("item"))
+    for rank, item in enumerate(items, 1):
         raw = strip_tags(item.findtext("title") or "")
         outlet = ""
         if " - " in raw:
             raw, outlet = raw.rsplit(" - ", 1)
+        # the date that matters is the article's own publication date, not the day the search served
+        # it: this search keeps returning posts from months ago, and they were entering the payload as
+        # if they were today's news
+        when = _item_time(item)
+        if when is None:
+            undated += 1
+        else:
+            age = (now - when).total_seconds() / 3600.0
+            newest_hours = age if newest_hours is None else min(newest_hours, age)
+            if age > PROPERTY_NEWS_MAX_AGE_HOURS:
+                dropped_old += 1
+                continue
         c = _cand(raw, lang=hl, geo=gl, source=sid, endpoint=url,
                   signal={"kind": "property_news", "property": slug,
                           "subject": prop.get("subject"), "rank": rank, "outlet": outlet,
                           "pub_date": item.findtext("pubDate"),
+                          "published_at": when.isoformat() if when else None,
                           "link": (item.findtext("link") or "").strip()})
         if c:
             out.append(c)
+    AGE_DROPS[sid] = {"source": sid, "outlet": "Google News search for %s" % slug,
+                      "lang": hl, "endpoint": url,
+                      "fetched_at": now.isoformat().replace("+00:00", "Z"),
+                      "items_in_feed": len(items), "kept": len(out),
+                      "dropped_older_than_limit": dropped_old, "undated": undated,
+                      "newest_hours": round(newest_hours, 1) if newest_hours is not None else None}
     log.ok(sid, "Property news: %s (%s)" % (slug, prop.get("subject") or ""), url,
-           len(out), 0, status)
+           len(out), dropped_old, status)
     return out
 
 
@@ -1519,6 +1542,7 @@ def load_specialist_feeds(path="data/niche_feeds.json"):
 
 
 AGE_LIMIT_HOURS = 24
+PROPERTY_NEWS_MAX_AGE_HOURS = 168  # a week: the same window the demand axis reads, applied before scoring
 AGE_DROPS = {}
 
 
@@ -5622,8 +5646,20 @@ def demand_list(built, items, log):
                                     "not demand for a story" % kind)
             excluded.append(r)
             return
+        srcs = sorted({(sig.get("source") or "") for sig in (b or {}).get("discovery") or []})
+        external = [x for x in srcs if x and not x.startswith("pnews_")]
+        r["coverage"] = {"sources": srcs, "external": external}
+        if b is not None and not external:
+            r["excluded_reason"] = ("no coverage outside our own property search: a lesson or a catalogue "
+                                    "post, not a story the world is carrying")
+            excluded.append(r)
+            return
         ea = _event_age_hours(b)
         r["event_age_hours"] = ea
+        if b is not None and ea is None:
+            r["excluded_reason"] = "no publication date on the story: nothing says it is this week's event"
+            excluded.append(r)
+            return
         if ea is not None and ea > DEMAND_EVENT_DAYS * 24:
             r["excluded_reason"] = ("the newest publication date for this story is %.0f hours old: not this "
                                     "week's event" % ea)
@@ -5718,6 +5754,8 @@ def demand_list(built, items, log):
                                       "excluded, once the week has at least %d videos to take a share "
                                       "over" % (YT_TOP_SHARE_MAX * 100, YT_SHARE_MIN_VIDEOS),
                                       "a seed whose entity is a country or a person is excluded",
+                                      "a story carried only by our own property search is excluded: no coverage outside it",
+                                      "a story with no publication date at all is excluded",
                                       "a story whose newest publication date is more than seven days old is "
                                       "excluded: an event has a date",
                                       "a week where half the videos come from one channel, or share one title "
