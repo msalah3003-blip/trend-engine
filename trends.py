@@ -747,11 +747,37 @@ def _build_niches(index_path):
     return out
 
 
+# The languages the estate publishes in, and the words that only one of them uses. Arabic is read
+# from the script; the rest from these. This matters more than it looks: a French headline labelled
+# English can only ever be offered an English property, which is how oneworld-explained came to be
+# offered a French story while lemondeexplique sat unused.
+LANG_HINTS = {
+    "fr": "le la les des une du dans pour avec sur par est sont qui que pas plus cette ces au aux ce",
+    "es": "el los las una del para con por que es son mas pero como esta este sus",
+    "pt": "os umas uma do da dos das para com por nao mais como esta este seus",
+    "de": "der die das und mit fur von den dem des ist sind nicht auch ein eine",
+    "tr": "ve bir bu icin ile da de cok daha gibi olan ne nasil",
+    "it": "il gli della delle che con per non sono piu anche questo questa",
+    "id": "yang dan untuk dengan dari pada ini itu tidak akan juga sudah bisa lebih tahun baru"
+          "bagi dalam kepada secara belum hari orang rilis gambar perdana sampel ilmu",
+    "en": "the and for with from that this what when which how why its his her their our your",
+}
+
+
 def topic_lang(title, title_ar=None):
-    text = title or ""
-    if is_arabic(text) or (title_ar and is_arabic(title_ar)):
+    """The language of the headline, which decides who can read the piece."""
+    # the Arabic rendering is a translation the engine makes, so reading it would label every row
+    # Arabic. Only the headline as the source wrote it says what language the reader speaks.
+    text = title or title_ar or ""
+    if is_arabic(text):
         return "ar"
-    return "en"
+    words = set(norm(text).split())
+    best, best_hits = "en", 0
+    for code, hints in LANG_HINTS.items():
+        hits = len(words & set(hints.split()))
+        if hits > best_hits:
+            best, best_hits = code, hits
+    return best
 
 
 # A phrase in a seminar notice, a ministry statement or a workshop announcement says nothing about
@@ -768,10 +794,15 @@ def is_notice(topic, title_ar=None):
     return any((" " + w + " ") in q for w in NOTICE)
 
 
-def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properties.json"):
-    """Best blog for this topic, or a record saying nothing here fits. Never forces a fit."""
+def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properties.json", lang=None):
+    """Best blog for this topic, or a record saying nothing here fits. Never forces a fit.
+
+    A property is only offered a topic in its own language, so a wrong language label is a wrong
+    route. The caller passes the language its source declared when it has one; otherwise it is read
+    from the headline.
+    """
     niches = niches if niches is not None else blog_niches(index_path)
-    lang = topic_lang(topic, title_ar)
+    lang = (lang or topic_lang(topic, title_ar) or "en")[:2]
     # Two families of story route nowhere on this estate whatever words they share: sport fixtures
     # and club news, and religious-institution enrolment notices. Excluded before scoring, so a
     # single common word cannot carry them onto a blog that has nothing to do with them.
@@ -847,7 +878,8 @@ def summarise(items, index_path="data/properties.json"):
     per = {}
     fitted = 0
     for it in items:
-        r = fit(it.get("title"), it.get("title_ar"), it.get("field"), niches)
+        r = fit(it.get("title"), it.get("title_ar"), it.get("field"), niches,
+                lang=(it.get("lang") or None))
         if r["niche"]:
             fitted += 1
             per[r["niche"]["slug"]] = per.get(r["niche"]["slug"], 0) + 1
