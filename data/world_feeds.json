@@ -1,0 +1,130 @@
+{
+ "generated": "2026-12-09T02:20:00Z",
+ "note": "The world-language discovery layer, replacing a global API that stopped answering. One or two outlets per language the estate publishes in, chosen so a story arrives in the language it was written in and routes to the property that publishes in that language, with no translation guess. This is configuration: edit it, do not code around it. A feed that dies is dropped by the family breaker like any other source.",
+ "verified_at": "2026-12-09T02:20:00Z",
+ "verified_note": "each URL fetched once from the box and parsed; item counts in items_at_check",
+ "feeds": [
+  {
+   "lang": "ar",
+   "outlet": "BBC Arabic",
+   "url": "https://feeds.bbci.co.uk/arabic/rss.xml"
+  },
+  {
+   "lang": "ar",
+   "outlet": "Al Jazeera Arabic",
+   "url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9"
+  },
+  {
+   "lang": "en",
+   "outlet": "BBC World",
+   "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
+  },
+  {
+   "lang": "en",
+   "outlet": "The Guardian World",
+   "url": "https://www.theguardian.com/world/rss"
+  },
+  {
+   "lang": "fr",
+   "outlet": "Le Monde",
+   "url": "https://www.lemonde.fr/rss/une.xml"
+  },
+  {
+   "lang": "fr",
+   "outlet": "France 24",
+   "url": "https://www.france24.com/fr/rss"
+  },
+  {
+   "lang": "es",
+   "outlet": "El Pais",
+   "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada"
+  },
+  {
+   "lang": "es",
+   "outlet": "BBC Mundo",
+   "url": "https://feeds.bbci.co.uk/mundo/rss.xml"
+  },
+  {
+   "lang": "pt",
+   "outlet": "G1",
+   "url": "https://g1.globo.com/rss/g1/"
+  },
+  {
+   "lang": "pt",
+   "outlet": "Folha de S.Paulo",
+   "url": "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml"
+  },
+  {
+   "lang": "de",
+   "outlet": "Tagesschau",
+   "url": "https://www.tagesschau.de/xml/rss2"
+  },
+  {
+   "lang": "de",
+   "outlet": "Spiegel",
+   "url": "https://www.spiegel.de/schlagzeilen/index.rss"
+  },
+  {
+   "lang": "tr",
+   "outlet": "BBC Turkce",
+   "url": "https://feeds.bbci.co.uk/turkce/rss.xml"
+  },
+  {
+   "lang": "tr",
+   "outlet": "Hurriyet",
+   "url": "https://www.hurriyet.com.tr/rss/anasayfa"
+  },
+  {
+   "lang": "it",
+   "outlet": "ANSA",
+   "url": "https://www.ansa.it/sito/notizie/topnews/topnews_rss.xml"
+  },
+  {
+   "lang": "it",
+   "outlet": "Repubblica",
+   "url": "https://www.repubblica.it/rss/homepage/rss2.0.xml"
+  },
+  {
+   "lang": "id",
+   "outlet": "CNN Indonesia",
+   "url": "https://www.cnnindonesia.com/rss/"
+  },
+  {
+   "lang": "id",
+   "outlet": "Tempo",
+   "url": "https://rss.tempo.co/nasional"
+  }
+ ],
+ "rejected": [
+  {
+   "lang": "pt",
+   "outlet": "BBC Brasil",
+   "url": "https://feeds.bbci.co.uk/brasil/rss.xml",
+   "why": "HTTP 404"
+  },
+  {
+   "lang": "pt",
+   "outlet": "Publico",
+   "url": "https://www.publico.pt/rss",
+   "why": "HTTP 403"
+  },
+  {
+   "lang": "tr",
+   "outlet": "DW Turkce",
+   "url": "https://rss.dw.com/rdf/rss-tur-tr",
+   "why": "not parseable as RSS or Atom"
+  },
+  {
+   "lang": "id",
+   "outlet": "Kompas",
+   "url": "https://rss.kompas.com/",
+   "why": "not parseable as RSS or Atom"
+  },
+  {
+   "lang": "ar",
+   "outlet": "Sky News Arabia",
+   "url": "https://feeds.skynewsarabia.com/rss/ar/world.xml",
+   "why": "no response"
+  }
+ ]
+}
