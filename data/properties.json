@@ -955,6 +955,36 @@
     "acqua",
     "calore"
    ]
+  },
+  {
+   "slug": "simple-science",
+   "name": "علوم بسيطة (simple-science)",
+   "url": "https://msalah3003-blip.github.io/simple-science/",
+   "kind": "site",
+   "language": "العربية",
+   "lang_code": "ar",
+   "subject": "Science explained in plain Arabic: one question per page, the numbers behind it, and the source read in full.",
+   "not_for": "news, deals, or opinion"
+  },
+  {
+   "slug": "shop",
+   "name": "أوبن شيلف (Open Shelf)",
+   "url": "https://msalah3003-blip.github.io/shop/",
+   "kind": "site",
+   "language": "العربية",
+   "lang_code": "ar",
+   "subject": "Reviewed tools, software and hardware: what each one actually is, a marked buy link, and a price only when it was read on the seller's page.",
+   "not_for": "news, or anything without a readable seller page"
+  },
+  {
+   "slug": "portfolio",
+   "name": "بورتفوليو (portfolio)",
+   "url": "https://msalah3003-blip.github.io/portfolio/",
+   "kind": "site",
+   "language": "العربية",
+   "lang_code": "ar",
+   "subject": "The estate itself: every property, what it covers and where it lives.",
+   "not_for": "reader-facing topics; it is an index page"
   }
  ]
 }

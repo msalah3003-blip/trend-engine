@@ -1,7 +1,150 @@
 {
- "updated_at": "2026-12-09T07:32:48Z",
- "count": 14,
+ "updated_at": "2026-12-09T08:21:38Z",
+ "count": 18,
  "taken": [
+  {
+   "topic": "اختراق DoorDash: أدوات الذكاء الاصطناعي، و274 مليونًا غير موثّق",
+   "score": 36.3,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "story_words": [
+    "doordash",
+    "اختراق",
+    "الاصطناعي،",
+    "مليونا",
+    "موثق",
+    "و274"
+   ],
+   "lang": "ar",
+   "post": "اختراق DoorDash: أدوات ذكاء اصطناعي آلية هي التي فتحت الباب",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "published": "2026-12-08T06:35:44.014-08:00",
+   "age_days": 0.73,
+   "matched_on": [
+    "doordash",
+    "اختراق"
+   ],
+   "coverage": 0.33,
+   "evidence": {
+    "shared_phrases": [
+     "doordash ادوات",
+     "اختراق doordash"
+    ],
+    "distinctive_words": [
+     "doordash",
+     "اختراق"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.73 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T08:10:27Z"
+  },
+  {
+   "topic": "بياناتك في خطر.. تحذير من استخدام أدوات الذكاء الاصطناعي المجانية",
+   "score": 36.4,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+   "story_words": [
+    "استخدام",
+    "المجانية",
+    "بياناتك",
+    "تحذير"
+   ],
+   "lang": "ar",
+   "post": "كانفا: كيف توقف الذكاء الاصطناعي التوليدي في حسابك، وماذا يتوقف فعلًا",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+   "published": "2026-12-08T16:14:14.966-08:00",
+   "age_days": 0.32,
+   "matched_on": [
+    "استخدام",
+    "المجانية"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "استخدام",
+     "المجانية"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.32 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:55:38Z"
+  },
+  {
+   "topic": "\"يفلت من سيطرتنا\".. رئيس مايكروسوفت يطالب الكونغرس بكبح جماح الذكاء الاصطناعي",
+   "score": 44.1,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/2027.html",
+   "story_words": [
+    "الكونغرس",
+    "بكبح",
+    "جماح",
+    "رئيس",
+    "سيطرتنا",
+    "مايكروسوفت",
+    "يطالب",
+    "يفلت"
+   ],
+   "lang": "ar",
+   "post": "رئيس مايكروسوفت: الذكاء الاصطناعي يخرج عن سيطرتنا ونريد قانونًا في 2027",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/2027.html",
+   "published": "2026-12-08T12:49:41.408-08:00",
+   "age_days": 0.46,
+   "matched_on": [
+    "الكونغرس",
+    "رئيس",
+    "سيطرتنا",
+    "مايكروسوفت"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [
+     "رئيس مايكروسوفت"
+    ],
+    "distinctive_words": [
+     "الكونغرس",
+     "رئيس",
+     "سيطرتنا"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.46 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:46:52Z"
+  },
+  {
+   "topic": "F5 تعتزم الاستحواذ على Zenity مقابل نحو 700 مليون دولار لتعزيز أمن وكلاء الذكاء الاصطناعي",
+   "score": 38.1,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/10-2027.html",
+   "story_words": [
+    "zenity",
+    "الاستحواذ",
+    "تعتزم",
+    "دولار",
+    "لتعزيز",
+    "مقابل",
+    "وكلاء"
+   ],
+   "lang": "ar",
+   "post": "10 شركات حكومية إلى البورصة في 2027: الرقم وحده لا يقول شيئًا",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/10-2027.html",
+   "published": "2026-12-08T08:15:10.874-08:00",
+   "age_days": 0.65,
+   "matched_on": [
+    "تعتزم",
+    "دولار",
+    "مقابل"
+   ],
+   "coverage": 0.43,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "تعتزم",
+     "دولار",
+     "مقابل"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.65 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:46:52Z"
+  },
   {
    "topic": "أسرع بـ 100 مرة.. كيف تسرّع تقنية Nuclera تطوير الأدوية بالذكاء الاصطناعي؟",
    "score": 38.3,
@@ -505,19 +648,365 @@
  ],
  "skipped": [
   {
-   "at": "2026-12-09T07:32:55Z",
+   "at": "2026-12-09T08:21:40Z",
+   "topic": "تلسكوب نانسي غريس رومان الفضائي التابع لناسا",
+   "score": 50.1,
+   "story_id": "nasa-nancy-grace-roman-space-telescope",
+   "lang": "en",
+   "blocked_by": {
+    "story_id": "nasa-s-roman-space-telescope-takes-a-stunning-look-at-cosmic",
+    "url": null,
+    "blog": "oneworld-explained",
+    "published": null,
+    "age_days": 0.03,
+    "source": "picks",
+    "matched_words": [
+     "التابع",
+     "الفضائي",
+     "تلسكوب",
+     "رومان"
+    ]
+   },
+   "reason": "same story already published in en on oneworld-explained"
+  },
+  {
+   "at": "2026-12-09T08:21:40Z",
+   "topic": "Canva تمنح المستخدمين حرية إيقاف الذكاء الاصطناعى.. التحديث يصل لملايين الحسابات",
+   "score": 43.9,
+   "story_id": "canva-تمنح-المستخدمين-حرية-إيقاف-الذكاء-الاصطناعى-التحديث-يص",
+   "lang": "ar",
+   "entity": "المستخدمين",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T06:35:44.014-08:00",
+    "age_hours": 17.8,
+    "source": "taken"
+   },
+   "reason": "same subject 'المستخدمين' already published in ar on mostaqbal-alalam, 17.8 hours ago"
+  },
+  {
+   "at": "2026-12-09T08:21:40Z",
    "topic": "\"أب آند أتوم!\": سارة أدلمان \"مضحكة للغاية\"، وينبغي أن يكون التواصل العلمي كذلك أيضًا",
-   "score": 47.2,
+   "score": 43.6,
    "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
    "blocked_by": {
     "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
     "url": null,
     "blog": "oneworld-explained",
     "published": null,
-    "age_days": 0.07,
+    "age_days": 0.1,
     "source": "picks"
    },
    "reason": "already in the ledger inside the 30-day window"
+  },
+  {
+   "at": "2026-12-09T08:21:40Z",
+   "topic": "واتساب يطور أداة ذكاء اصطناعي لإدارة تخزين لقطات الشاشة",
+   "score": 39.9,
+   "story_id": "واتساب-يطور-أداة-ذكاء-اصطناعي-لإدارة-تخزين-لقطات-الشاشة",
+   "lang": "ar",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T15:14:29.553-08:00",
+    "age_days": 0.35,
+    "source": "taken",
+    "matched_words": [
+     "اصطناعي",
+     "ذكاء"
+    ]
+   },
+   "reason": "same story already published in ar on mostaqbal-alalam"
+  },
+  {
+   "at": "2026-12-09T08:21:40Z",
+   "topic": "المفوضية الأوروبية تؤكد هجوما إلكترونيا نفذ بأدوات الذكاء الاصطناعي | رويترز",
+   "score": 38.7,
+   "story_id": "المفوضية-الأوروبية-تؤكد-هجوما-إلكترونيا-نفذ-بأدوات-الذكاء-ال",
+   "lang": "ar",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/273.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/273.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T14:15:54.369-08:00",
+    "age_days": 0.32,
+    "source": "taken",
+    "matched_words": [
+     "بادوات",
+     "تؤكد"
+    ]
+   },
+   "reason": "same story already published in ar on mostaqbal-alalam"
+  },
+  {
+   "at": "2026-12-09T08:21:40Z",
+   "topic": "تبدأ 24X National Exchange تداول الأسهم الأمريكية ليلًا",
+   "score": 35.1,
+   "story_id": "تبدأ-24x-national-exchange-تداول-الأسهم-الأمريكية-ليلا",
+   "lang": "ar",
+   "entity": "تبدا",
+   "blocked_by": {
+    "story_id": "موديرنا-تبدأ-اختبار-لقاح-جديد-لمواجهة-تفشي-إيبولا-في-الكونغو",
+    "url": null,
+    "blog": "simple-explainers",
+    "published": null,
+    "age_hours": 1.0,
+    "source": "picks"
+   },
+   "reason": "same subject 'تبدا' already published in ar on simple-explainers, 1.0 hours ago"
+  },
+  {
+   "at": "2026-12-09T08:10:31Z",
+   "topic": "يوفر تلسكوب \"رومان\" الفضائي التابع لناسا نظرة مذهلة على \"علكة كونية\" | صورة الفضاء لهذا اليوم 8 ديسمبر 2026",
+   "score": 48.4,
+   "story_id": "nasa-s-roman-space-telescope-takes-a-stunning-look-at-cosmic",
+   "blocked_by": {
+    "story_id": "nasa-s-roman-space-telescope-takes-a-stunning-look-at-cosmic",
+    "url": null,
+    "blog": "oneworld-explained",
+    "published": null,
+    "age_days": 0.03,
+    "source": "picks"
+   },
+   "reason": "already in the ledger inside the 30-day window"
+  },
+  {
+   "at": "2026-12-09T08:10:31Z",
+   "topic": "كيف تستخدم الذكاء الاصطناعي دون تعريض بياناتك الشخصية للخطر؟.. 8 نصائح لحماية خصوصيتك",
+   "score": 39.8,
+   "story_id": "كيف-تستخدم-الذكاء-الاصطناعي-دون-تعريض-بياناتك-الشخصية-للخطر؟",
+   "lang": "ar",
+   "entity": "بياناتك",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T16:14:14.966-08:00",
+    "age_hours": 7.9,
+    "source": "taken"
+   },
+   "reason": "same subject 'بياناتك' already published in ar on mostaqbal-alalam, 7.9 hours ago"
+  },
+  {
+   "at": "2026-12-09T08:10:31Z",
+   "topic": "إطلاق أداة ذكاء اصطناعي للتنبؤ بتفشي حمى الضنك قبل حدوثها",
+   "score": 38.0,
+   "story_id": "إطلاق-أداة-ذكاء-اصطناعي-للتنبؤ-بتفشي-حمى-الضنك-قبل-حدوثها",
+   "lang": "ar",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T15:14:29.553-08:00",
+    "age_days": 0.35,
+    "source": "taken",
+    "matched_words": [
+     "اصطناعي",
+     "ذكاء"
+    ]
+   },
+   "reason": "same story already published in ar on mostaqbal-alalam"
+  },
+  {
+   "topic": "اختراق DoorDash: أدوات الذكاء الاصطناعي، و274 مليونًا غير موثّق",
+   "score": 36.3,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "story_words": [
+    "doordash",
+    "اختراق",
+    "الاصطناعي،",
+    "مليونا",
+    "موثق",
+    "و274"
+   ],
+   "lang": "ar",
+   "post": "اختراق DoorDash: أدوات ذكاء اصطناعي آلية هي التي فتحت الباب",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "published": "2026-12-08T06:35:44.014-08:00",
+   "age_days": 0.73,
+   "matched_on": [
+    "doordash",
+    "اختراق"
+   ],
+   "coverage": 0.33,
+   "evidence": {
+    "shared_phrases": [
+     "doordash ادوات",
+     "اختراق doordash"
+    ],
+    "distinctive_words": [
+     "doordash",
+     "اختراق"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.73 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T08:10:27Z"
+  },
+  {
+   "at": "2026-12-09T07:55:42Z",
+   "topic": "تنضم Deutsche Telekom إلى VANEA لتطوير أنظمة لمكافحة الطائرات المسيّرة بالذكاء الاصطناعي",
+   "score": 40.5,
+   "story_id": "تنضم-deutsche-telekom-إلى-vanea-لتطوير-أنظمة-لمكافحة-الطائرا",
+   "lang": "ar",
+   "entity": "بالذكاء",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T06:35:44.014-08:00",
+    "age_hours": 17.3,
+    "source": "taken"
+   },
+   "reason": "same subject 'بالذكاء' already published in ar on mostaqbal-alalam, 17.3 hours ago"
+  },
+  {
+   "at": "2026-12-09T07:55:42Z",
+   "topic": "وكالة ناسا تنشر أول صور التقطها تلسكوب نانسي غريس رومان الفضائي",
+   "score": 38.0,
+   "story_id": "nasa-nancy-grace-roman-uzay-teleskobu-nun-elde-ettii-ilk-grn",
+   "lang": "en",
+   "blocked_by": {
+    "story_id": "nasa-s-roman-space-telescope-takes-a-stunning-look-at-cosmic",
+    "url": null,
+    "blog": "oneworld-explained",
+    "published": null,
+    "age_days": 0.02,
+    "source": "picks",
+    "matched_words": [
+     "الفضائي",
+     "تلسكوب",
+     "رومان"
+    ]
+   },
+   "reason": "same story already published in en on oneworld-explained"
+  },
+  {
+   "topic": "بياناتك في خطر.. تحذير من استخدام أدوات الذكاء الاصطناعي المجانية",
+   "score": 36.4,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+   "story_words": [
+    "استخدام",
+    "المجانية",
+    "بياناتك",
+    "تحذير"
+   ],
+   "lang": "ar",
+   "post": "كانفا: كيف توقف الذكاء الاصطناعي التوليدي في حسابك، وماذا يتوقف فعلًا",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+   "published": "2026-12-08T16:14:14.966-08:00",
+   "age_days": 0.32,
+   "matched_on": [
+    "استخدام",
+    "المجانية"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "استخدام",
+     "المجانية"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.32 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:55:38Z"
+  },
+  {
+   "at": "2026-12-09T07:46:56Z",
+   "topic": "\"من أكبر العمليات في التاريخ\".. واشنطن تضبط مواد لإنتاج ملياري جرعة مخدرات فردية",
+   "score": 46.4,
+   "story_id": "من-أكبر-العمليات-في-التاريخ-واشنطن-تضبط-مواد-لإنتاج-ملياري-ج",
+   "lang": "ar",
+   "entity": "مواد",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T15:14:29.553-08:00",
+    "age_hours": 8.6,
+    "source": "taken"
+   },
+   "reason": "same subject 'مواد' already published in ar on mostaqbal-alalam, 8.6 hours ago"
+  },
+  {
+   "topic": "\"يفلت من سيطرتنا\".. رئيس مايكروسوفت يطالب الكونغرس بكبح جماح الذكاء الاصطناعي",
+   "score": 44.1,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/2027.html",
+   "story_words": [
+    "الكونغرس",
+    "بكبح",
+    "جماح",
+    "رئيس",
+    "سيطرتنا",
+    "مايكروسوفت",
+    "يطالب",
+    "يفلت"
+   ],
+   "lang": "ar",
+   "post": "رئيس مايكروسوفت: الذكاء الاصطناعي يخرج عن سيطرتنا ونريد قانونًا في 2027",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/2027.html",
+   "published": "2026-12-08T12:49:41.408-08:00",
+   "age_days": 0.46,
+   "matched_on": [
+    "الكونغرس",
+    "رئيس",
+    "سيطرتنا",
+    "مايكروسوفت"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [
+     "رئيس مايكروسوفت"
+    ],
+    "distinctive_words": [
+     "الكونغرس",
+     "رئيس",
+     "سيطرتنا"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.46 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:46:52Z"
+  },
+  {
+   "topic": "F5 تعتزم الاستحواذ على Zenity مقابل نحو 700 مليون دولار لتعزيز أمن وكلاء الذكاء الاصطناعي",
+   "score": 38.1,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/10-2027.html",
+   "story_words": [
+    "zenity",
+    "الاستحواذ",
+    "تعتزم",
+    "دولار",
+    "لتعزيز",
+    "مقابل",
+    "وكلاء"
+   ],
+   "lang": "ar",
+   "post": "10 شركات حكومية إلى البورصة في 2027: الرقم وحده لا يقول شيئًا",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/10-2027.html",
+   "published": "2026-12-08T08:15:10.874-08:00",
+   "age_days": 0.65,
+   "matched_on": [
+    "تعتزم",
+    "دولار",
+    "مقابل"
+   ],
+   "coverage": 0.43,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "تعتزم",
+     "دولار",
+     "مقابل"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.65 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T07:46:52Z"
   },
   {
    "at": "2026-12-09T07:32:55Z",
@@ -1095,6 +1584,102 @@
   }
  ],
  "picks": [
+  {
+   "at": "2026-12-09T08:21:40Z",
+   "deadline": "2026-12-09T10:21:40Z",
+   "topic": "راجورام راجان يكتب: هل حان الوقت لإبطاء سباق الذكاء الاصطناعى؟",
+   "score": 42.0,
+   "route_to": "mostaqbal-alalam",
+   "blog": "mostaqbal-alalam",
+   "story_id": "راجورام-راجان-يكتب-هل-حان-الوقت-لإبطاء-سباق-الذكاء-الاصطناعى",
+   "beat": {
+    "topic": "تامر مرتضى: الذكاء الاصطناعى فتح آفاقا إبداعية جديدة أمام صناع السينما",
+    "score": 41.1
+   },
+   "considered": 14,
+   "lang": "ar",
+   "angle": "cover it as numbers, howto, compare: no fetched headline does",
+   "story_words": [
+    "الاصطناعى؟",
+    "الوقت",
+    "راجان",
+    "راجورام",
+    "سباق",
+    "لابطاء",
+    "يكتب"
+   ]
+  },
+  {
+   "at": "2026-12-09T08:10:31Z",
+   "deadline": "2026-12-09T10:10:31Z",
+   "topic": "الفضاء",
+   "score": 44.2,
+   "route_to": "needs a new property",
+   "blog": "hekayat-alnojoom",
+   "story_id": "american-satellites-capture-interior-of-china-s-mysterious-s",
+   "beat": {
+    "topic": "راجورام راجان يكتب: هل حان الوقت لإبطاء سباق الذكاء الاصطناعى؟",
+    "score": 41.7
+   },
+   "considered": 14,
+   "lang": "ar",
+   "angle": "cover it as numbers: no fetched headline does",
+   "story_words": [
+    "الفضاء"
+   ]
+  },
+  {
+   "at": "2026-12-09T07:55:42Z",
+   "deadline": "2026-12-09T09:55:42Z",
+   "topic": "«روبلوكس» تطلق أداة ذكاء اصطناعي تتيح إنشاء الألعاب بالوصف النصي في الولايات المتحدة",
+   "score": 42.5,
+   "route_to": "thikaa",
+   "blog": "thikaa",
+   "story_id": "روبلوكس-تطلق-أداة-ذكاء-اصطناعي-تتيح-إنشاء-الألعاب-بالوصف-الن",
+   "beat": {
+    "topic": "راجورام راجان يكتب: هل حان الوقت لإبطاء سباق الذكاء الاصطناعى؟",
+    "score": 41.3
+   },
+   "considered": 14,
+   "lang": "ar",
+   "angle": "cover it as howto, compare: no fetched headline does",
+   "story_words": [
+    "اصطناعي",
+    "الالعاب",
+    "المتحدة",
+    "النصي",
+    "الولايات",
+    "انشاء",
+    "بالوصف",
+    "تتيح"
+   ]
+  },
+  {
+   "at": "2026-12-09T07:46:56Z",
+   "deadline": "2026-12-09T09:46:56Z",
+   "topic": "ستضيف Asylon روبوت Digit إلى عمليات تفتيش الطائرات بموجب عقد مع القوات الجوية الأمريكية",
+   "score": 43.7,
+   "route_to": "mostaqbal-alalam",
+   "blog": "mostaqbal-alalam",
+   "story_id": "ستضيف-asylon-روبوت-digit-إلى-عمليات-تفتيش-الطائرات-بموجب-عقد",
+   "beat": {
+    "topic": "أستاذ علوم سياسية: متابعة الرئيس لاختبارات المتقدمين للكليات العسكرية تعكس الاهتمام باختيار أفضل العناصر",
+    "score": 42.9
+   },
+   "considered": 14,
+   "lang": "ar",
+   "angle": "cover it as howto, compare: no fetched headline does",
+   "story_words": [
+    "asylon",
+    "digit",
+    "الجوية",
+    "الطائرات",
+    "القوات",
+    "بموجب",
+    "تفتيش",
+    "روبوت"
+   ]
+  },
   {
    "at": "2026-12-09T07:32:55Z",
    "deadline": "2026-12-09T09:32:55Z",
