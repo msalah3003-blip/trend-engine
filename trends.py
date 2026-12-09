@@ -1406,12 +1406,42 @@ def load_world_feeds(path="data/world_feeds.json"):
     return [x for x in (d.get("feeds") or []) if x.get("url") and x.get("lang")]
 
 
+AGE_LIMIT_HOURS = 24
+AGE_DROPS = {}
+
+
+def _item_time(it):
+    """The item's own timestamp, whichever element the feed uses, or None when it gives none."""
+    from email.utils import parsedate_to_datetime
+    for tag in ("pubDate", "published", "updated", "date"):
+        raw = it.findtext(tag) or it.findtext("{http://www.w3.org/2005/Atom}%s" % tag)
+        if not raw:
+            continue
+        raw = raw.strip()
+        try:
+            dt = parsedate_to_datetime(raw)
+        except Exception:  # noqa: BLE001
+            try:
+                dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+            except Exception:  # noqa: BLE001
+                continue
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt
+    return None
+
+
 def world_feed(log, feed, limit=10):
     """One world-language outlet, read as candidates in its own language.
 
     The language is the point: a French headline arrives labelled fr, so it routes to the French
     property without a translation guess. A dead feed is dropped by the family breaker like any other
     source instead of being retried to the end of the pass.
+
+    An item older than AGE_LIMIT_HOURS is dropped before it can become a candidate, and the count is
+    recorded per feed: a feed that keeps serving the same week-old list would otherwise hand us the
+    same topic every pass. An item with no timestamp is kept and counted as undated, because a
+    missing date is not evidence that the item is old.
     """
     lang, url = feed["lang"], feed["url"]
     outlet = feed.get("outlet") or url
@@ -1430,26 +1460,46 @@ def world_feed(log, feed, limit=10):
         for it in root.iter("item"):
             t = strip_tags(it.findtext("title") or "")
             if t:
-                heads.append((t, it.findtext("link") or ""))
+                heads.append((t, it.findtext("link") or "", _item_time(it)))
         for it in root.iter("{http://www.w3.org/2005/Atom}entry"):
             t = strip_tags(it.findtext("{http://www.w3.org/2005/Atom}title") or "")
             if t:
-                heads.append((t, it.findtext("{http://www.w3.org/2005/Atom}link") or ""))
+                heads.append((t, it.findtext("{http://www.w3.org/2005/Atom}link") or "", _item_time(it)))
     except Exception as e:  # noqa: BLE001
         log.fail(sid, "World feed %s (%s)" % (outlet, lang), url, "unparseable: %s" % str(e)[:80], status)
         family_failed(fam, log, "World feeds %s" % lang, url, "unparseable")
         return []
     out = []
-    for t, link in heads[:limit]:
+    dropped_old = undated = 0
+    newest_hours = None
+    now = datetime.now(timezone.utc)
+    for t, link, when in heads:
+        if when is None:
+            undated += 1
+        else:
+            age = (now - when).total_seconds() / 3600.0
+            newest_hours = age if newest_hours is None else min(newest_hours, age)
+            if age > AGE_LIMIT_HOURS:
+                dropped_old += 1
+                continue
+        if len(out) >= limit:
+            continue
         c = _cand(t, lang=lang, source=sid, endpoint=url,
-                  signal={"kind": "world_feed", "outlet": outlet, "lang": lang, "link": link})
+                  signal={"kind": "world_feed", "outlet": outlet, "lang": lang, "link": link,
+                          "published_at": when.isoformat() if when else None})
         if c:
             out.append(c)
-    log.ok(sid, "World feed %s (%s)" % (outlet, lang), url, len(out), 0, status)
+    AGE_DROPS[sid] = {"source": sid, "outlet": outlet, "lang": lang, "endpoint": url,
+                      "fetched_at": now.isoformat().replace("+00:00", "Z"),
+                      "items_in_feed": len(heads), "kept": len(out),
+                      "dropped_older_than_limit": dropped_old, "undated": undated,
+                      "newest_hours": round(newest_hours, 1) if newest_hours is not None else None}
+    log.ok(sid, "World feed %s (%s)" % (outlet, lang), url, len(out), dropped_old, status)
     return out
 
 
 def discover(log, workers=10):
+    AGE_DROPS.clear()
     cands = []
     jobs = []
     with ThreadPoolExecutor(max_workers=workers) as ex:
@@ -2136,6 +2186,21 @@ def story_headlines(g, news):
             if ni.get("title"):
                 heads.append(ni["title"])
     return heads
+
+
+def angle_words(g, news):
+    """How many words the best fetched headline shares with the title, and how many headlines exist.
+
+    One shared word is a weak angle and is recorded as such: a title and a seed can share a subject
+    word like "فيزياء" and still be about nothing. The count is what tells us whether the one-word
+    case is rare or is doing most of the work.
+    """
+    title_words = (_tokens(g.get("title") or "") | _tokens(g.get("title_ar") or "")) - GENERIC_WORDS
+    heads = story_headlines(g, news)
+    best = 0
+    for h in heads:
+        best = max(best, len(title_words & (_tokens(h) - GENERIC_WORDS)))
+    return best, len(heads)
 
 
 def angle_from_story(g, news):
@@ -3080,6 +3145,7 @@ def main():
             "single_outlet": (b.get("outlet_count") or 0) <= 1,
             "no_angle": not angle_from_story(it, news_map.get(it.get("key"))),
             "angle_heads": len(story_headlines(it, news_map.get(it.get("key")))),
+            "angle_words": angle_words(it, news_map.get(it.get("key")))[0],
         }
         b["seed_guard"] = guard
         reason = None
@@ -3248,6 +3314,15 @@ def main():
                         for b in sorted([b for b in built if b.get("target_blog")],
                                         key=lambda b: -b["score"])[:12]],
         "watchlist": watch[:25],
+        "feed_age": {
+            "limit_hours": AGE_LIMIT_HOURS,
+            "note": "Items older than the limit are dropped before they become candidates, counted per "
+                    "feed. An item with no timestamp is kept and counted as undated: a missing date is "
+                    "not evidence that the item is old. A feed whose newest item is already older than "
+                    "the limit is reported here with zero kept rather than silently vanishing.",
+            "feeds": sorted(AGE_DROPS.values(),
+                            key=lambda f: (-(f.get("dropped_older_than_limit") or 0), f["outlet"])),
+        },
         "seed_guard": {
             "note": "Candidates kept out because they exist only as a seed-term match: routed by the "
                     "property's own seed terms, at most one outlet behind them, and no angle pointing "
@@ -3256,8 +3331,9 @@ def main():
                     "the seeds or the filter is doing the work.",
             "dropped": [{"title": b["title"], "route_to": b.get("route_to"),
                          "missing": sorted(k for k, v in b["seed_guard"].items()
-                                           if v and k != "angle_heads"),
+                                           if v and k not in ("angle_heads", "angle_words")),
                          "angle_heads": b["seed_guard"].get("angle_heads"),
+                         "angle_words": b["seed_guard"].get("angle_words"),
                          "outlet_count": b.get("outlet_count") or 0,
                          "discovery_sources": b.get("discovery_sources"),
                          "score": b["score"]}
