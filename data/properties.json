@@ -657,6 +657,24 @@
     "استقالة",
     "إقرار استلام"
    ]
+  },
+  {
+   "slug": "ai-sehha",
+   "name": "الذكاء والصحة (ai-sehha)",
+   "url": "https://msalah3003-blip.github.io/ai-sehha/",
+   "kind": "site",
+   "language": "العربية",
+   "lang_code": "ar",
+   "subject": "AI tools in medicine, explained with the source: what the tool claims, who tested it, what the study says, and what was never tested. An English mirror lives at /en/.",
+   "not_for": "general health advice, diagnosis, drug prices, or a story that only repeats a press release about a model.",
+   "match_terms": [
+    "الذكاء الاصطناعي في الطب",
+    "تشخيص بالذكاء الاصطناعي",
+    "أداة طبية",
+    "دراسة سريرية",
+    "صحة رقمية",
+    "التصوير الطبي"
+   ]
   }
  ]
 }
