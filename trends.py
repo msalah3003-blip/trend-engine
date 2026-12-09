@@ -4482,6 +4482,11 @@ def _demand_row(b, traffic_map, cache, counters):
                                  % (len(with_suggest), len(DEMAND_LOCALES))}
             volume_note = ("not a search-volume figure: the number of locales whose Google Suggest "
                            "completes the seed to this topic")
+        else:
+            volume_note = ("no demand number this pass: no Google Trends traffic figure, no Suggest "
+                           "completion carrying the topic, and %s"
+                           % ((attention or {}).get("miss") or (attention or {}).get("error")
+                              or "no encyclopedia pageview measure"))
     suggest_points = min(100, 12 * len(with_suggest) + (10 if (yt["rank"] and _script_ok("ar-EG", yt["matched_on"])) else 0))
     attention_points = _attention_points((attention or {}).get("views"))
     demand_points = max(volume_points, suggest_points, attention_points)
@@ -4592,6 +4597,35 @@ def _norm_words(text):
     return out
 
 
+# A pageview figure is only worth carrying when the article is about the topic's own entity: a name of
+# a person, an organisation, a place or a named phenomenon. A descriptive word (lower, level, new,
+# first, big, worst) is neutral and never matches an article on its own, because a shared adjective
+# lands on an unrelated page and the count then looks like evidence for the wrong subject.
+DESCRIPTIVE_WORDS = {
+    "ادني", "اعلي", "مستوي", "جديد", "جديده", "اول", "اكبر", "اصغر", "كبير", "كبيره",
+    "صغير", "صغيره", "اسوا", "افضل", "اليوم", "امس", "غدا", "عاجل", "الان", "سبب", "اسباب",
+    "طريقه", "كيف", "لماذا", "هل", "بعد", "قبل", "خلال", "حسب", "نحو", "ضد", "بين", "حول",
+    "هذا", "هذه", "ذلك", "التي", "الذي", "كما", "علي", "الي", "من", "في", "عن", "مع", "كل",
+    "بعض", "اكثر", "اقل", "عدد", "الف", "مليون", "مليار", "نسبه", "المئويه", "تقرير", "خبر",
+    "اخبار", "جديدا", "مره", "اولي", "ثاني", "ثالث", "اخير", "سابق", "مقبل", "حالي",
+    "طلبه", "طلاب", "مستخدمين", "الناس", "سكان", "اطفال", "نساء", "رجال", "شخص", "اشخاص",
+    "new", "first", "big", "small", "worst", "best", "today", "why", "how", "top", "level",
+    "lowest", "highest", "near", "me", "now", "report", "news", "the", "and", "with", "for",
+    "students", "users", "people", "residents", "children", "women", "men", "person", "many",
+    "more", "less", "number", "percent", "after", "before", "during", "about", "against",
+}
+
+
+def entity_words(text):
+    """The words of a topic that name something an encyclopedia article could be about."""
+    out = []
+    for w in _norm_words(text):
+        if w in DESCRIPTIVE_WORDS or len(w) < 3:
+            continue
+        out.append(w)
+    return out
+
+
 def wiki_resolve(lang, probe, cache):
     """The encyclopedia article that is really about this wording, or nothing at all.
 
@@ -4600,9 +4634,9 @@ def wiki_resolve(lang, probe, cache):
     snippet actually carries the subject word is taken. Anything else is a miss, because a pageview
     count on an unrelated article is a number that looks like evidence and is not.
     """
-    words = sorted(_norm_words(probe), key=len, reverse=True)
+    words = sorted(entity_words(probe), key=len, reverse=True)
     if not words:
-        return None, None, None, "no subject word to resolve"
+        return None, None, None, "the wording carries no entity to match an article against"
     must = words[0]
     wanted = set(words)
     url = WIKI_SEARCH_URL % (lang, urllib.parse.quote(probe))
@@ -4632,9 +4666,8 @@ def wiki_resolve(lang, probe, cache):
     if got.get("error"):
         return None, url, got.get("top"), got["error"]
     if not got.get("title"):
-        return None, url, got.get("top"), ("the top article %s is not about «%s»"
-                                           % (("«%s»" % got["top"]) if got.get("top") else "found",
-                                              got.get("must") or probe))
+        return None, url, got.get("top"), ("no article title carries the topic's entity «%s»"
+                                           % (got.get("must") or probe))
     return got["title"], url, got.get("top"), None
 
 
@@ -4655,6 +4688,7 @@ def pageviews_probe(cache, query, lang, days=7):
     title, surl, top, err = wiki_resolve(lang, query, cache)
     out["search_endpoint"] = surl
     out["top_article"] = top
+    out["probe_entities"] = entity_words(query)[:6]
     if err or not title:
         out["miss"] = err or "no encyclopedia article matched this wording"
     else:
@@ -4691,10 +4725,10 @@ def attention_for_topic(cache, counters, title, phrase, lang):
     matches an article title; the wording that resolved, the article and both endpoints are kept.
     """
     tries = []
-    for cand in (phrase, (phrase or "").split()[-1] if phrase else None, title):
+    for cand in (title, phrase, (phrase or "").split()[-1] if phrase else None):
         if cand and cand not in tries:
             tries.append(cand)
-    last = None
+    best = None
     for cand in tries:
         pv = pageviews_probe(cache, cand, lang)
         counters["pageviews"] += 1
@@ -4702,8 +4736,10 @@ def attention_for_topic(cache, counters, title, phrase, lang):
         pv["probed"] = cand
         if pv.get("views") is not None:
             return pv
-        last = pv
-    return last
+        # the reason worth reporting comes from a wording that actually carried an entity
+        if best is None or (pv.get("probe_entities") and not best.get("probe_entities")):
+            best = pv
+    return best
 
 
 def _seed_row(q, r, cache, counters, log):
