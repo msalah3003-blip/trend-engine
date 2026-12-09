@@ -441,6 +441,9 @@ PROPERTIES = {
                        "identity": "practical Arabic how-to with steps, numbers and a source"},
     "ulum-basita-science": {"ar": "علوم بسيطة", "url": "https://ulum-basita-science.blogspot.com",
                             "fields": ["science", "space"], "lang": "ar", "identity": "science explainers"},
+    "simple-science-explained": {"ar": "لماذا؟", "url": "https://simple-science-explained.blogspot.com/",
+                                 "fields": ["science"], "lang": "ar",
+                                 "identity": "one everyday question answered with a why"},
     "star-stories": {"ar": "حكايات النجوم", "url": "https://hekayat-alnojoom.blogspot.com",
                      "fields": ["space", "kids"], "lang": "ar", "identity": "space told as story"},
     "history-civilizations": {"ar": "تاريخ وحضارات", "url": "https://tarikh-hadarat.blogspot.com",
@@ -2870,6 +2873,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 ESTATE_PROPERTIES = [
     ("sharh-bebasata", "https://sharh-bebasata.blogspot.com"),
     ("ulum-basita-science", "https://ulum-basita-science.blogspot.com"),
+    ("simple-science-explained", "https://simple-science-explained.blogspot.com/"),
     ("star-stories", "https://hekayat-alnojoom.blogspot.com"),
     ("history-civilizations", "https://tarikh-hadarat.blogspot.com"),
     ("arabic-animal-world", "https://arabic-animal-world-ar.blogspot.com"),
