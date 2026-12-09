@@ -620,6 +620,55 @@
     "مستقبل",
     "فيديو"
    ]
+  },
+  {
+   "slug": "dunya-aciklandi",
+   "name": "Dünya Açıklanan",
+   "kind": "blog",
+   "language": "Türkçe",
+   "lang_code": "tr",
+   "subject": "Everyday science in Turkish, one question at a time.",
+   "not_for": "haber, ya da yalnızca Arapça bir yazının çevirisi olacak bir parça",
+   "match_terms": [
+    "neden",
+    "nasıl",
+    "bilim",
+    "gökyüzü",
+    "uzay",
+    "evren"
+   ]
+  },
+  {
+   "slug": "die-welt-erklaert",
+   "name": "Die Welt Erklärt",
+   "kind": "blog",
+   "language": "Deutsch",
+   "lang_code": "de",
+   "subject": "Everyday science in German, one question at a time.",
+   "not_for": "Nachrichten, oder ein Stück, das nur eine Übersetzung eines arabischen Beitrags wäre",
+   "match_terms": [
+    "warum",
+    "wie funktioniert",
+    "wissenschaft",
+    "himmel",
+    "weltall"
+   ]
+  },
+  {
+   "slug": "il-mondo-spiegato",
+   "name": "Il Mondo Spiegato",
+   "kind": "blog",
+   "language": "Italiano",
+   "lang_code": "it",
+   "subject": "Everyday science in Italian, one question at a time.",
+   "not_for": "notizie, o un pezzo che sarebbe solo la traduzione di un articolo arabo",
+   "match_terms": [
+    "perché",
+    "come funziona",
+    "scienza",
+    "cielo",
+    "spazio"
+   ]
   }
  ]
 }
