@@ -97,6 +97,11 @@ def build(payload, path):
     rows.sort(key=lambda r: -(r.get("score") or 0))
     seen = {r.get("title") for r in rows}
     for it in payload.get("items") or []:
+        # A topic the duplicate guard marked taken stays off the production line as well. The
+        # publishing line filters those rows, but this loop re-adds anything from items that is not
+        # already on that line, which put a blocked topic back on the line one function later.
+        if it.get("taken"):
+            continue
         if it.get("title") not in seen and len(rows) < 40:
             rows.append(it); seen.add(it.get("title"))
     rows.sort(key=lambda r: -(r.get("score") or 0))

@@ -29,7 +29,7 @@ from datetime import datetime, timezone
 
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/124.0 Safari/537.36 trend-engine/1.0 "
-      "(+https://github.com/msalah3003-blip/trend-engine; contact m.salah3003@gmail.com)")
+      "(+https://github.com/msalah3003-blip/trend-engine)")
 
 _throttle_lock = threading.Lock()
 _host_next = {}
@@ -730,7 +730,15 @@ GENERIC = {"why", "how", "does", "لماذا", "كيف", "ماذا", "هل", "ne
            # "one question at a time" and "everyday science" are the explainer properties'
            # tagline, not their subject. "Time" as a subject word is how a Spanish senator
            # story reached a science blog through the magazine's name.
-           "time", "question", "everyday"}
+           "time", "question", "everyday",
+           # The owner's decision, 2026-12-09: a word that names the shape of a piece, not a
+           # subject, must never fit a property on its own. "خطوات" (steps) is how three
+           # passport how-tos and one AI how-to reached a site whose every page is a "why"
+           # question, while the paperwork site that owns "جواز سفر" got none of them. A seed
+           # list may keep such words, but here they count for nothing: the fit has to come
+           # from the subject.
+           "خطوات", "خطوة", "شرح", "ازاي", "إزاي بيشتغل", "ما هو", "مراجعة", "اختبار قصير",
+           "steps", "step", "guide", "tips", "how to", "tutorial", "checklist"}
 
 # Properties whose demand arrives as a search query rather than as a news topic, so a trend topic is
 # not evidence about them: a calculator, a lesson, a paperwork guide, a news digest, a games board.
@@ -3415,6 +3423,30 @@ LEAD_SKIP = ("cookie", "cookies", "subscribe", "newsletter", "sign in", "sign up
 LEAD_BLOCKED_HOSTS = ("news.google.com", "googleusercontent.com")
 
 
+# Words that say who published or attributed a story, or come from the page furniture around it, never
+# what the story is about. The 09:10Z pass called two space stories duplicates of an Arabic piece on
+# English mistakes because both leads carried "agree" and "information" from a consent line, and called
+# a Perseverance update a duplicate of a piece on twinkling stars because both credit Caltech and JPL.
+# A newsroom name is a source, not a subject, so it is removed from both sides before anything is
+# compared. This is a word list, not a threshold: no score is moved.
+NOISE_TOKENS = frozenset(norm(w) for w in (
+    "cookie cookies consent privacy policy terms javascript browser website newsletter subscribe "
+    "subscription advertisement advertising information agree agreed disagreement share shares "
+    "follow following comments comment copyright rights reserved updated published author editor "
+    "source sources credit image images photo photos getty shutterstock afp epa reuters ap bbc cnn "
+    "caltech jpl nasa esa spacecom spacenews xinhua sputnik anadolu aljazeera npr cbs abc nbc "
+    "كوكيز الخصوصيه سياسه الشروط معلومات نوافق موافق اشترك النشره الاعلانات حقوق محفوظه المصدر "
+    "المصادر صوره صور وكاله ناسا رويترز").split())
+
+
+def _toks(text):
+    """Tokens with the noise list removed, so a source name cannot stand in for a subject."""
+    if dupcheck_tool is None:
+        return set()
+    return {t for t in set(dupcheck_tool.norm_tokens(text)) if t not in NOISE_TOKENS}
+
+
+
 def _usable_link(link):
     try:
         host = urllib.parse.urlsplit(link or "").netloc.lower()
@@ -3654,14 +3686,70 @@ def _prep_estate(items, df, cut):
     for it in items:
         t = it.get("title") or ""
         l = it.get("lead") or ""
-        tt = set(dupcheck_tool.norm_tokens(t))
-        lt = set(dupcheck_tool.norm_tokens(l))
-        allt = set(dupcheck_tool.norm_tokens(t + " " + l))
-        out.append((it, tt, lt, {x for x in allt if df.get(x, 0) <= cut}))
+        # A post is in the language its headline is in, judged by the script that has most of the
+        # letters, so a Latin site suffix on an Arabic title or an Arabic one on a Latin title does
+        # not change it. A lead in the other script is page furniture or a quoted fragment, not
+        # the piece, and counts for nothing in a same-language comparison.
+        plang = _script_lang(t)
+        if l and _script_lang(l) != plang:
+            l = ""
+        l = _lead_body(l)
+        tt = _script_tokens(t, plang)
+        lt = _script_tokens(l, plang)
+        allt = tt | lt
+        out.append((it, tt, lt, {x for x in allt if df.get(x, 0) <= cut}, plang))
     return out
 
 
-def _best_match(ct, cl, cand_dist, prep, df, cut, n):
+# A caption, a photo credit and a quoted fragment are not the piece. The 09:51 replay marked a
+# Perseverance update TAKEN because the post it was compared with described an image in its lead:
+# a Mars rotate true-colour credit to Wikimedia. Those words belong to the picture.
+# No straight single quote: in French and Italian it is the elision in l'atmosphère, and a span
+# between two of them swallowed the sentence the lead was about.
+_QUOTED_SPAN = re.compile(r"«[^»]*»|\"[^\"]*\"|“[^”]*”|\([^)]*\)")
+_CREDIT_MARKS = ("ملكية عامة", "ويكيميديا", "عبر ويكيميديا", "image credit", "getty images",
+                 "shutterstock", "via wikimedia", "ap photo", "photo by", "تصوير:")
+
+
+def _lead_body(text):
+    """The lead with the quoted fragments, the bracketed asides and the credit sentences out."""
+    t = _QUOTED_SPAN.sub(" ", text or "")
+    keep = []
+    for sent in re.split(r"(?<=[.!?\u061F])\s+", t):
+        low = norm(sent)
+        if low and any(m in low for m in _CREDIT_MARKS):
+            continue
+        keep.append(sent)
+    return " ".join(keep)
+
+
+def _script_tokens(text, lang):
+    """Only the tokens written in the language's own script.
+
+    The owner's rule is "same question, same language". An Arabic post about English grammar carries
+    Latin words inside its Arabic lead, and those words matched English headlines: a shopping item
+    was TAKEN because it shared "get" and "off" with a phrasal-verbs post. A Latin word is not part
+    of an Arabic sentence's phrasing, so it does not count in an Arabic-to-Arabic comparison. The
+    cost, accepted by the owner: a Latin name inside an Arabic post (NASA, Perseverance) no longer
+    counts there either; the Arabic subject words still do.
+    """
+    out = set()
+    for t in _toks(text):
+        if bool(re.search(r"[\u0600-\u06FF]", t)) == (lang == "ar"):
+            out.add(t)
+    return out
+
+
+def _script_lang(text):
+    """'ar' when Arabic letters outnumber Latin ones, 'en' for Latin text, else the hinted language."""
+    ar = len(re.findall(r"[\u0600-\u06FF]", text or ""))
+    la = len(re.findall(r"[A-Za-z\u00C0-\u024F]", text or ""))
+    if ar > la:
+        return "ar"
+    return (topic_lang(re.sub(r"[\u0600-\u06FF]+", " ", text or "")) or "en")[:2]
+
+
+def _best_match(ct, cl, cand_dist, prep, df, cut, n, target_lang=None):
     """The published item that most looks like this candidate, with the numbers behind the verdict.
 
     Same arithmetic as dupcheck.compare(): title and lead Jaccard, the rare terms in common, and their
@@ -3669,7 +3757,11 @@ def _best_match(ct, cl, cand_dist, prep, df, cut, n):
     reference for what counts as a duplicate.
     """
     best = None
-    for it, tt, lt, dist in prep:
+    for it, tt, lt, dist, plang in prep:
+        # The owner's rule is "same question, same language". A post in another language is not
+        # the same piece for the reader this one is written for, so it is not compared at all.
+        if target_lang and plang != target_lang:
+            continue
         shared = sorted(cand_dist & dist)
         weight = sum(dupcheck_tool.idf(df, n, t) for t in shared) if shared else 0.0
         s = {"title": dupcheck_tool.jac(ct, tt), "lead": dupcheck_tool.jac(cl, lt),
@@ -3687,6 +3779,21 @@ def _best_match(ct, cl, cand_dist, prep, df, cut, n):
                       "title": best[2].get("title"), "url": best[2].get("url")},
             "title_overlap": round(best[3]["title"], 3), "lead_overlap": round(best[3]["lead"], 3),
             "shared": best[3]["shared"][:8], "weight": round(best[3]["weight"], 2)}
+
+
+def _target_lang(b, index_path="data/properties.json"):
+    """The language this topic will be written in: its target blog's, else the headline's own."""
+    slug = b.get("target_blog") or b.get("route_to")
+    if slug:
+        try:
+            rows = load_json(index_path, {}) or {}
+            rows = rows.get("properties") if isinstance(rows, dict) else rows
+            for r in (rows or []):
+                if isinstance(r, dict) and r.get("slug") == slug and r.get("lang_code"):
+                    return str(r["lang_code"]).lower()[:2]
+        except Exception:  # noqa: BLE001
+            pass
+    return (topic_lang(b.get("title"), b.get("title_ar")) or "en")[:2]
 
 
 def blocked_entries(path=BLOCKED_PATH):
@@ -3715,6 +3822,40 @@ def blocked_hit(b, entries):
     return None
 
 
+# The owner's rule, 2026-12-09: a country and "government" are not a subject. A DUP verdict needs
+# a real title overlap and at least one shared term that is not a generic place or actor, and a
+# comparison that fails that bar comes back as CHECK, not CLEAR: a wrong CLEAR publishes a repeat,
+# a wrong CHECK costs one read. "بريطانيا ترجح مسؤولية إيران عن هجوم سيبراني" was TAKEN against a
+# post about the social-media age in Britain on "بريطانيا" and "الحكومه" alone.
+GENERIC_ENTITIES = frozenset(norm(w) for w in (
+    "مصر", "السعوديه", "الامارات", "قطر", "الكويت", "البحرين", "عمان", "بريطانيا", "امريكا", "فرنسا",
+    "المانيا", "ايطاليا", "اسبانيا", "الصين", "روسيا", "اليابان", "الهند", "تركيا", "ايران",
+    "اسرائيل", "فلسطين", "غزه", "لبنان", "سوريا", "العراق", "الاردن", "المغرب", "تونس", "الجزاير",
+    "ليبيا", "السودان", "اليمن", "كندا", "استراليا", "البرازيل", "الحكومه", "حكومه", "وزاره",
+    "الوزاره", "الشركه", "شركه", "المدينه", "مدينه", "البرلمان", "الرئيس", "الوزير", "الجيش",
+    "egypt", "saudi", "emirates", "qatar", "kuwait", "bahrain", "oman", "britain", "uk", "usa",
+    "america", "france", "germany", "italy", "spain", "china", "russia", "japan", "india", "turkey",
+    "iran", "israel", "palestine", "gaza", "lebanon", "syria", "iraq", "jordan", "morocco", "tunisia",
+    "algeria", "libya", "sudan", "yemen", "canada", "australia", "brazil", "government", "ministry",
+    "company", "city", "parliament", "president", "minister", "officials"))
+DUP_TITLE_FLOOR = 0.12
+
+
+def _strong_duplicate(m):
+    """Whether a DUP verdict has a subject behind it, not just two names every headline carries."""
+    if (m.get("title_overlap") or 0.0) < DUP_TITLE_FLOOR:
+        return False, "title overlap %.3f is below %.2f" % (m.get("title_overlap") or 0.0, DUP_TITLE_FLOOR)
+    shared = [t for t in (m.get("shared") or []) if t not in GENERIC_ENTITIES]
+    if not shared:
+        return False, "every shared term is a generic place or actor (%s)" % ", ".join(m.get("shared") or [])
+    return True, "shared %s" % ", ".join(shared[:4])
+
+
+DUPLICATE_RULE = ("an identical copy of the post is refused. Write it only as a different piece: other "
+                  "tools, elements and definitions, or another angle, or turn it into a different topic. "
+                  "A rewording of the same thing is not enough.")
+
+
 def dupcheck_pass(log, built, cap=LEAD_CAP):
     """Compare every ranked topic with the whole estate and mark what is already published.
 
@@ -3725,7 +3866,7 @@ def dupcheck_pass(log, built, cap=LEAD_CAP):
     result = {"checked_at": now_iso(),
               "rule": ("estate-wide: a topic any blog or site on the estate has published is TAKEN for "
                        "every blog, judged on the headline and the opening paragraph, plus the "
-                       "operator's named block list. TAKEN leaves the pick; CHECK stays marked "
+                       "operator's named block list. BLOCKED leaves the pick; TAKEN and CHECK stay marked "
                        "«%s»." % REVIEW_NOTE),
               "estate": {}, "lead_pass": {}, "counts": {}, "comparisons": []}
     entries, err = blocked_entries()
@@ -3764,25 +3905,45 @@ def dupcheck_pass(log, built, cap=LEAD_CAP):
             counts["CLEAR"] += 1
             result["comparisons"].append(row)
             continue
-        ct = set(dupcheck_tool.norm_tokens(b["title"]))
-        cl = set(dupcheck_tool.norm_tokens(b.get("lead") or ""))
+        tl = _target_lang(b)
+        row["compared_language"] = tl
+        ct = _script_tokens(b["title"], tl)
+        cl = _script_tokens(_lead_body(b.get("lead") or ""), tl)
         cand_dist = {t for t in (ct | cl) if df.get(t, 0) <= cut}
-        m = _best_match(ct, cl, cand_dist, prep, df, cut, len(items))
+        m = _best_match(ct, cl, cand_dist, prep, df, cut, len(items), tl)
         row["compared"] = len(items)
         if m:
             row.update(m)
             raw = m["raw_verdict"]
-            if raw in ("DUP title", "DUP lead", "DUP topic"):
+            strong, why = _strong_duplicate(m)
+            row["strong_duplicate"] = strong
+            row["strong_reason"] = why
+            if raw in ("DUP title", "DUP lead", "DUP topic") and not strong:
+                row.update(verdict="CHECK",
+                           reason=("%s on %s, but %s, so it is not TAKEN; read the post before writing"
+                                   % (raw, m["match"].get("where"), why)))
+                b["review_before_writing"] = {"verdict": "CHECK", "reason": row["reason"],
+                                              "note": REVIEW_NOTE}
+                counts["CHECK"] += 1
+            elif raw in ("DUP title", "DUP lead", "DUP topic"):
                 if b.get("lead"):
                     row.update(verdict="TAKEN",
                                reason=("already published: %s on %s shares %s"
                                        % (raw, m["match"].get("where"),
                                           ", ".join(m["shared"][:4]) or "the headline")))
-                    b["taken"] = {"source": "dupcheck", "verdict": "TAKEN", "raw_verdict": raw,
-                                  "blog": m["match"].get("where"), "url": m["match"].get("url"),
-                                  "post_title": m["match"].get("title"),
-                                  "matched_on": m["shared"][:8], "matched_at": result["checked_at"],
-                                  "instance_id": b.get("slug") or b.get("title")}
+                    # Owner's rule, 2026-12-09: an identical copy is refused, a second piece on the
+                    # same subject with other tools, elements and definitions is wanted. So a
+                    # dupcheck TAKEN does not leave the line: it stays, marked, with the post it
+                    # resembles and the angle that has not been used. Only the operator's own block
+                    # list takes a topic out for good.
+                    b["duplicate_of"] = {"verdict": "TAKEN", "raw_verdict": raw,
+                                         "blog": m["match"].get("where"), "url": m["match"].get("url"),
+                                         "post_title": m["match"].get("title"),
+                                         "matched_on": m["shared"][:8], "matched_at": result["checked_at"],
+                                         "instance_id": b.get("slug") or b.get("title"),
+                                         "rule": DUPLICATE_RULE}
+                    b["review_before_writing"] = {"verdict": "TAKEN", "reason": row["reason"],
+                                                  "note": DUPLICATE_RULE}
                     counts["TAKEN"] += 1
                 else:
                     row.update(verdict="CHECK",
@@ -3825,6 +3986,10 @@ def _handoff_row(b):
         row["dupcheck"] = {k: dc.get(k) for k in ("verdict", "reason", "shared", "match", "weight")}
     if b.get("review_before_writing"):
         row["review_before_writing"] = REVIEW_NOTE
+    if b.get("duplicate_of"):
+        row["duplicate_of"] = {k: b["duplicate_of"].get(k) for k in
+                               ("blog", "url", "post_title", "matched_on", "rule")}
+        row["review_before_writing"] = DUPLICATE_RULE
     return row
 
 

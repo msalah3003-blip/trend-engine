@@ -184,6 +184,23 @@ def open_slot(payload, ledger_path=os.path.join(DATA, "published.json")):
     except Exception:  # noqa: BLE001
         ledger = {}
     line = list((payload.get("handoff") or {}).get("publishing_line") or [])
+    # A topic the duplicate guard could not clear is not evidence of a new subject: CHECK means it
+    # resembles something the estate already published and nobody has read that post yet. The slot
+    # therefore goes to the best cleared topic first. A pass where nothing cleared still moves: the
+    # best CHECK takes the slot carrying verify_before_write and the post it resembles, so whoever
+    # writes it compares the two before writing and drops it if it is the same story. A row with no
+    # verdict at all counts as cleared: it was never compared, which is not the same as suspect.
+    def _verdict(r):
+        return ((r.get("dupcheck") or {}).get("verdict") or "CLEAR")
+    review = [r for r in line if _verdict(r) != "CLEAR"]
+    for r in review:
+        r["verify_before_write"] = True
+        r["verify_against"] = (r.get("dupcheck") or {}).get("match")
+        r["verify_note"] = ("the duplicate guard could not clear this topic: compare it with the post in "
+                            "verify_against before writing; if it is the same story, drop it and say so")
+    # The CLEAR-first choice is made after the ledger check, not before it: narrowing the line to
+    # the cleared rows here let one stale CLEAR that the ledger blocks take the pass's only slot
+    # away from twelve eligible CHECK rows, and the 09:24 replay handed production nothing.
     # a word is name-like only if it is rare across everything the engine has seen, not just tonight:
     # fifteen titles are too few to tell a name from an adjective that happens to be unusual today
     titles = [it.get("title") for it in payload.get("items") or []]
@@ -251,10 +268,19 @@ def open_slot(payload, ledger_path=os.path.join(DATA, "published.json")):
                          "inside the %d-day window; nothing is handed over when none qualifies" % consume.WINDOW_DAYS)
     prod["slot_window_hours"] = SLOT_HOURS
     prod["slot_skipped"] = skipped_now
+    prod["slot_mode"] = None  # decided below, once the topics that are free to run are known
+    prod["slot_needs_review"] = [{"title": r.get("title"), "score": r.get("score"),
+                                  "verdict": _verdict(r), "verify_against": r.get("verify_against")}
+                                 for r in review]
+    prod["slot_needs_review_note"] = ("topics the duplicate guard left at CHECK. The slot takes one of "
+                                      "them only when nothing cleared, and it carries verify_before_write: "
+                                      "compare it with verify_against before writing, and drop it if it is "
+                                      "the same story.")
     prod["second_angle"] = second_angle
     if not eligible:
         prod["slot"] = None
         prod["slot_note"] = "no topic qualified this pass; nothing handed to production"
+        prod["slot_mode"] = "none"
         prod["briefs_considered"] = considered
         prod["briefs"] = []
         payload.setdefault("run", {})["slot"] = {"picked": None, "considered": considered,
@@ -265,7 +291,11 @@ def open_slot(payload, ledger_path=os.path.join(DATA, "published.json")):
         except Exception as exc:  # noqa: BLE001
             payload.setdefault("failures", []).append({"source": "slot_skip_record", "error": str(exc)[:120]})
         return payload
-    pick, beat = eligible[0], (eligible[1] if len(eligible) > 1 else None)
+    cleared_now = [r for r in eligible if _verdict(r) == "CLEAR"]
+    slot_mode = "cleared" if cleared_now else "best_check"
+    prod["slot_mode"] = slot_mode
+    pool = cleared_now or eligible
+    pick, beat = pool[0], (pool[1] if len(pool) > 1 else None)
     at = payload.get("generated_at")
     slot = {"at": at, "deadline": _plus_hours(at, SLOT_HOURS), "topic": pick.get("title"),
             "score": pick.get("score"), "route_to": pick.get("route_to"),
@@ -566,6 +596,19 @@ def main():
         payload = open_slot(payload)
     except Exception as exc:  # noqa: BLE001
         payload.setdefault("failures", []).append({"source": "production_slot", "error": str(exc)[:160]})
+    # Topics with no home are a demand signal, not a routing decision. Nothing is routed from here:
+    # the weekly sites round reads this list. Each row says what the topic is and how it scored.
+    try:
+        homeless = [it for it in payload.get("items") or [] if not it.get("target_blog")]
+        payload["demand_signals"] = {
+            "note": ("topics that matched no property, recorded as demand evidence only; the engine "
+                     "routes none of them"),
+            "count": len(homeless),
+            "rows": [{"title": it.get("title"), "field": it.get("field"), "score": it.get("score"),
+                      "lang": it.get("lang") or (it.get("languages") or [None])[0],
+                      "reason": it.get("niche_reason") or it.get("route_to")} for it in homeless]}
+    except Exception as exc:  # noqa: BLE001
+        payload.setdefault("failures", []).append({"source": "demand_signals", "error": str(exc)[:120]})
     body = json.dumps(payload, ensure_ascii=False, indent=1)
     # The archive copy under docs/ was retired on 2026-12-09: the served path holds a static notice
     # now, and writing it here would overwrite that notice on every run. The repo feed and its
