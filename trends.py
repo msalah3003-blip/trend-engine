@@ -1556,14 +1556,27 @@ def specialist_reach(ranked, measure_set, built, items, cut=90):
     scored = {b.get("title"): b.get("score") for b in built}
     feed = {r.get("title") for r in items}
     rows = []
+    by_status = {}
     for it in ranked:
         prop = it.get("forced_property")
         if not prop:
             continue
         rank = pos.get(it["title"])
+        was_measured = it["title"] in measured
+        sc = scored.get(it["title"])
+        if not was_measured:
+            status, reason = "not_measured", "outside the top %d by pre_rank and not rescued" % cut
+        elif it["title"] not in scored:
+            status, reason = "measured_no_score", "build() raised or dropped it; see the scoring failures in sources"
+        elif sc is None:
+            status, reason = "measured_no_score", "no scoring component could be computed for it"
+        else:
+            status, reason = "scored", None
+        by_status[status] = by_status.get(status, 0) + 1
         rows.append({"property": prop, "title": it.get("title"), "pre_rank": rank,
-                     "inside_cut": bool(rank and rank <= cut), "measured": it["title"] in measured,
-                     "score": scored.get(it["title"]), "in_feed": it["title"] in feed})
+                     "inside_cut": bool(rank and rank <= cut), "measured": was_measured,
+                     "status": status, "reason": reason,
+                     "score": sc, "in_feed": it["title"] in feed})
     rows.sort(key=lambda r: r.get("pre_rank") or 10 ** 6)
     by_prop = {}
     for r in rows:
@@ -1577,9 +1590,12 @@ def specialist_reach(ranked, measure_set, built, items, cut=90):
         if r["in_feed"]:
             p["in_feed"] += 1
     return {"cut": cut,
-            "note": "the top %d by pre_rank are measured at all, plus the per-property rescue; a null "
-                    "score means the candidate was never measured" % cut,
-            "candidates": len(rows), "by_property": by_prop, "rows": rows[:40]}
+            "note": "the top %d by pre_rank are measured at all, plus the per-property rescue. status is "
+                    "one of three: not_measured (never entered scoring; score null), measured_no_score "
+                    "(entered scoring, no score came out; reason says why), scored. rows lists every "
+                    "candidate, none cut." % cut,
+            "candidates": len(rows), "rows_listed": len(rows),
+            "by_status": by_status, "by_property": by_prop, "rows": rows}
 
 
 def world_feed(log, feed, limit=10, label=None):
