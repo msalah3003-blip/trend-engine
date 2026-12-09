@@ -1537,13 +1537,52 @@ def specialist_feed(log, spec, limit=10):
     """A property's own beat source. Same reader as a world feed, but the topic is bound to the
     property instead of being routed by the niche fitter, so an architecture feed cannot land on a
     politics blog and a deals feed cannot land on a science one."""
-    items = world_feed(log, spec, limit)
+    label = "Beat feed %s -> %s" % (spec.get("outlet") or spec.get("url"), spec["property"])
+    items = world_feed(log, spec, limit, label=label)
     for it in items:
         it["forced_property"] = spec["property"]
     return items
 
 
-def world_feed(log, feed, limit=10):
+def specialist_reach(ranked, measure_set, built, items, cut=90):
+    """Where each per-property beat source's candidates ended up.
+
+    A source that is read and never arrives looks exactly like a working source in the counts. Every
+    candidate from one of these feeds is reported with its pre_rank position, whether it was measured
+    at all, and the score it got, so a feed that is decoration says so in the payload.
+    """
+    pos = {it["title"]: i + 1 for i, it in enumerate(ranked)}
+    measured = {it["title"] for it in measure_set}
+    scored = {b.get("title"): b.get("score") for b in built}
+    feed = {r.get("title") for r in items}
+    rows = []
+    for it in ranked:
+        prop = it.get("forced_property")
+        if not prop:
+            continue
+        rank = pos.get(it["title"])
+        rows.append({"property": prop, "title": it.get("title"), "pre_rank": rank,
+                     "inside_cut": bool(rank and rank <= cut), "measured": it["title"] in measured,
+                     "score": scored.get(it["title"]), "in_feed": it["title"] in feed})
+    rows.sort(key=lambda r: r.get("pre_rank") or 10 ** 6)
+    by_prop = {}
+    for r in rows:
+        p = by_prop.setdefault(r["property"], {"candidates": 0, "best_pre_rank": None,
+                                               "best_score": None, "in_feed": 0})
+        p["candidates"] += 1
+        if p["best_pre_rank"] is None or (r["pre_rank"] or 10 ** 6) < p["best_pre_rank"]:
+            p["best_pre_rank"] = r["pre_rank"]
+        if r["score"] is not None and (p["best_score"] is None or r["score"] > p["best_score"]):
+            p["best_score"] = r["score"]
+        if r["in_feed"]:
+            p["in_feed"] += 1
+    return {"cut": cut,
+            "note": "the top %d by pre_rank are measured at all, plus the per-property rescue; a null "
+                    "score means the candidate was never measured" % cut,
+            "candidates": len(rows), "by_property": by_prop, "rows": rows[:40]}
+
+
+def world_feed(log, feed, limit=10, label=None):
     """One world-language outlet, read as candidates in its own language.
 
     The language is the point: a French headline arrives labelled fr, so it routes to the French
@@ -1557,13 +1596,14 @@ def world_feed(log, feed, limit=10):
     """
     lang, url = feed["lang"], feed["url"]
     outlet = feed.get("outlet") or url
+    name = label or "World feed %s (%s)" % (outlet, lang)
     fam = "wfeed_%s" % lang
     sid = "wfeed_%s_%s" % (lang, re.sub(r"[^a-z0-9]+", "_", outlet.lower())[:20])
     if family_down(fam):
         return []
     status, text, err = fetch_text(url, timeout=20)
     if err:
-        log.fail(sid, "World feed %s (%s)" % (outlet, lang), url, err, status)
+        log.fail(sid, name, url, err, status)
         family_failed(fam, log, "World feeds %s" % lang, url, err)
         return []
     heads = []
@@ -1578,7 +1618,7 @@ def world_feed(log, feed, limit=10):
             if t:
                 heads.append((t, it.findtext("{http://www.w3.org/2005/Atom}link") or "", _item_time(it)))
     except Exception as e:  # noqa: BLE001
-        log.fail(sid, "World feed %s (%s)" % (outlet, lang), url, "unparseable: %s" % str(e)[:80], status)
+        log.fail(sid, name, url, "unparseable: %s" % str(e)[:80], status)
         family_failed(fam, log, "World feeds %s" % lang, url, "unparseable")
         return []
     out = []
@@ -1606,7 +1646,7 @@ def world_feed(log, feed, limit=10):
                       "items_in_feed": len(heads), "kept": len(out),
                       "dropped_older_than_limit": dropped_old, "undated": undated,
                       "newest_hours": round(newest_hours, 1) if newest_hours is not None else None}
-    log.ok(sid, "World feed %s (%s)" % (outlet, lang), url, len(out), dropped_old, status)
+    log.ok(sid, name, url, len(out), dropped_old, status)
     return out
 
 
@@ -3103,7 +3143,7 @@ HTML = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <style>__CSS__</style></head><body>
 <header><h1>Trend Engine <span dir="rtl">محرك التريندات</span></h1>
 <div class="sub">Generated <b id="gen">__GEN__</b> UTC &middot; every number below carries the endpoint it came from &middot;
-JSON feed: <a href="./data/latest.json">data/latest.json</a> &middot; <span id="count"></span></div>
+JSON feed: <a href="https://msalah3003-blip.github.io/data/trends/latest.json">data/trends/latest.json</a> &middot; <span id="count"></span></div>
 <div class="lead" id="lead">__LEAD__</div>
 <div class="chips" id="stats">__STATS__</div></header>
 <main>
@@ -3429,6 +3469,22 @@ def main():
                 measure_set.append(it)
                 seen_titles.add(it["title"])
                 break
+    # A per-property beat source is bound to its property by construction: its candidates carry
+    # forced_property and no discovery signal, so the rescue above never sees them and they sit
+    # outside the top 90, dropped before any score exists. Give them their own budget so a source
+    # that is read can actually arrive, and report where each one ended up.
+    beat_budget = 10
+    for it in ranked:
+        if beat_budget <= 0:
+            break
+        prop = it.get("forced_property")
+        if not prop or it["title"] in seen_titles:
+            continue
+        if per_prop.get(prop, 0) < 3:
+            per_prop[prop] = per_prop.get(prop, 0) + 1
+            beat_budget -= 1
+            measure_set.append(it)
+            seen_titles.add(it["title"])
     wiki_map = enrich(log, measure_set)
 
     # First-pass score without news, to decide who deserves the expensive news pass.
@@ -3700,6 +3756,8 @@ def main():
                        "sustained": b["components"]["sustained"]["score"], "score": b["score"],
                        "field": b["field"]} for b in built[:20]],
     }
+
+    payload["specialist_reach"] = specialist_reach(ranked, measure_set, built, payload.get("items") or [])
 
     write_json(os.path.join(DATA, "latest.json"), payload)
     write_json(os.path.join(DATA, "history", today + ".json"), payload)
