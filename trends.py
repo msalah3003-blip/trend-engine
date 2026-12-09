@@ -2468,7 +2468,7 @@ def fit_for(title, title_ar=None, field=None, market=None):
                 "route_to": "needs a new property", "confidence": "no_niche",
                 "basis": r.get("reason"), "needs_new_site": True,
                 "matched_terms": [], "vetoed": [], "widened_subject": None, "market": None,
-                "niche": None, "niche_reason": r.get("reason")}
+                "niche": None, "niche_reason": r.get("reason"), "gate": r.get("gate")}
     return {"score": min(100.0, 40.0 + 5.0 * n["score"]), "property": n["slug"],
             "properties": [n["slug"]],
             "route_to": n["slug"], "confidence": n.get("basis"),
@@ -2700,6 +2700,58 @@ def component_sustained(hist, velocity_score):
     return {"score": score, "basis": "slope of this topic's score over %d runs across %d days" % (n, days),
             "raw": {"runs": n, "days_seen": days, "score_slope_per_run": round(slope, 2),
                     "pattern": pattern, "score_history": scores[-14:]}, "evidence": []}
+
+
+def no_fit_summary(built):
+    """What the routing rule turned away, and why. The count is the cost of the rule.
+
+    A rule whose cost is invisible is not being run, it is being guessed at: the broad/specific gate
+    can only be judged if every pass says how many topics it kept out and under which verdict.
+    """
+    counts = {}
+    for b in built:
+        if (b.get("niche") or {}).get("slug"):
+            continue
+        f = b.get("fit") or {}
+        if f.get("gate") == "broad_seed":
+            key = "broad_seed"
+        elif (b.get("route_to") or f.get("route_to")) == "excluded":
+            key = "excluded"
+        else:
+            key = "no_topic"
+        counts[key] = counts.get(key, 0) + 1
+    return {"counts": counts, "total": sum(counts.values()),
+            "note": "broad_seed: a broad seed word on its own, a field or a metaphor without a second "
+                    "word beside it. excluded: a family the estate does not publish (a sport fixture, "
+                    "an enrolment notice). no_topic: no blog in the index covers it."}
+
+
+def signal_summary(built):
+    """How the candidates split between topic, topic without a home, and signal.
+
+    no_headline is not a failure: a row that came from a trend list has no outlet headline behind it,
+    so there is nothing to judge. It is counted rather than hidden, because a layer that returns
+    nothing for every row and a layer that returns nothing because there is nothing to say look the
+    same from outside.
+    """
+    counts = {}
+    without_home = []
+    for b in built:
+        sl = b.get("signal_layer")
+        if not sl:
+            counts["no_headline"] = counts.get("no_headline", 0) + 1
+            continue
+        v = sl.get("verdict") or "unknown"
+        counts[v] = counts.get(v, 0) + 1
+        if v == "topic_without_home":
+            without_home.append({"title": b.get("title"), "field": b.get("field"),
+                                 "question": sl.get("question"),
+                                 "question_kind": sl.get("question_kind")})
+    return {"counts": counts, "topic_without_home": without_home[:25],
+            "note": "topic: it has a home on the estate. topic_without_home: a real subject no property "
+                    "publishes, which is the verdict worth seeing. signal: something happened with no "
+                    "article behind it for us. no_headline: the row came from a trend list, not an "
+                    "outlet feed."}
 
 
 def build(item, wiki, news, hist):
@@ -3571,6 +3623,8 @@ def main():
                          "score": b["score"]}
                         for b in watch if b.get("dropped_by") == "seed_guard"],
         },
+        "no_fit": no_fit_summary(built),
+        "signal_layer": signal_summary(built),
         "alerts": alerts,
         "estate": estate,
         "changes": {"new_entries": new_entries[:25], "movers": movers[:15],
