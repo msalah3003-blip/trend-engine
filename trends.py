@@ -34,7 +34,8 @@ UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
 _throttle_lock = threading.Lock()
 _host_next = {}
 MIN_GAP = {"wikimedia.org": 0.35, "wikipedia.org": 0.9, "news.google.com": 0.25,
-           "trends.google.com": 0.15, "api.gdeltproject.org": 2.0}
+           "trends.google.com": 0.15, "api.gdeltproject.org": 2.0,
+           "suggestqueries.google.com": 0.2}
 
 
 def _throttle(url):
@@ -4204,6 +4205,328 @@ def _publishing_line(built, ledger, index_path="data/properties.json"):
     return line
 
 
+
+# ==================== demand: what people search for, and what is left unanswered
+DEMAND_LOCALES = [("ar", "EG"), ("ar", "SA"), ("en", "US"), ("es", "ES"),
+                  ("de", "DE"), ("tr", "TR"), ("fr", "FR"), ("pt", "BR")]
+DEMAND_TOPICS = 12
+DEMAND_CACHE_PATH = os.path.join(DATA, "cache", "demand.json")
+DEMAND_CACHE_HOURS = 20
+SUGGEST_WEB = "https://suggestqueries.google.com/complete/search?client=firefox&hl=%s&gl=%s&q=%s"
+SUGGEST_YT = "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=%s&gl=%s&q=%s"
+GNEWS_SEARCH = "https://news.google.com/rss/search?q=%s&hl=ar&gl=EG&ceid=EG:ar"
+DEMAND_QUESTION_FRAMES = (("ليه", "why"), ("إزاي", "how"))
+
+
+def _phrase_candidates(title):
+    """Two-word phrasings of the subject, in the order they appear in the headline."""
+    words = []
+    for w in norm_title(title or "").split():
+        w = w.strip(".,:;!?\"'()[]«»،؛")
+        if len(w) < 3 or w in GENERIC_WORDS or w in GENERIC_ENTITIES or w in SIGNAL_STOP:
+            continue
+        if w not in words:
+            words.append(w)
+    out = []
+    for i in range(max(0, len(words) - 1)):
+        out.append(" ".join(words[i:i + 2]))
+        if len(out) >= 3:
+            break
+    if not out and words:
+        out = [" ".join(words[:2])]
+    return out
+
+
+def _pick_phrase(cache, counters, cands):
+    """The phrasing Google actually completes, chosen by asking rather than by guessing grammar.
+
+    A headline opens with a verb, so its first words are a poor search phrase. The picker asks the
+    Arabic endpoint which candidate pair people type, keeps the one with the most completions, and
+    records every probe it used so the choice can be checked.
+    """
+    best = cands[0] if cands else None
+    best_n = -1
+    probes = []
+    for p in cands:
+        r = suggest_probe(cache, p, "ar", "EG")
+        counters["suggest"] += 1
+        counters["errors"] += 1 if r.get("error") else 0
+        probes.append({"phrase": p, "count": r["count"], "endpoint": r["endpoint"],
+                       "fetched_at": r["fetched_at"], "error": r.get("error")})
+        if (r["count"] or 0) > best_n:
+            best, best_n = p, r["count"] or 0
+    return best, probes
+
+
+def _cached(entry):
+    age = _age_hours((entry or {}).get("fetched_at"))
+    return entry is not None and age is not None and age < DEMAND_CACHE_HOURS
+
+
+def suggest_probe(cache, phrase, hl, gl, surface="web"):
+    """What Google completes a phrase to, in one language and country.
+
+    The completion list is the demand evidence: it is what people type next after these words. The
+    endpoint and the time it was read travel with the count, and a cached read keeps its own
+    fetched_at so a row never claims to be fresher than it is.
+    """
+    url = (SUGGEST_YT if surface == "yt" else SUGGEST_WEB) % (hl, gl, urllib.parse.quote(phrase))
+    key = "%s|%s|%s|%s" % (surface, hl, gl, phrase)
+    hit = cache.get(key)
+    if _cached(hit):
+        return dict(hit, cached=True)
+    out = {"surface": surface, "locale": "%s-%s" % (hl, gl), "phrase": phrase, "endpoint": url,
+           "fetched_at": now_iso(), "count": 0, "items": [], "top": None, "error": None}
+    status, data, err = fetch_json(url)
+    if err:
+        out["error"] = err
+    elif not isinstance(data, list) or len(data) < 2:
+        out["error"] = "unexpected body from the suggest endpoint"
+    else:
+        items = [strip_tags(str(x)) for x in (data[1] or []) if x]
+        out["count"] = len(items)
+        out["items"] = items[:6]
+        out["top"] = items[0] if items else None
+    cache[key] = out
+    return dict(out, cached=False)
+
+
+def news_answers_probe(cache, phrase):
+    """How many news results already answer this phrase, searched in Arabic from Egypt."""
+    url = GNEWS_SEARCH % urllib.parse.quote('"%s"' % phrase)
+    key = "gnews|%s" % phrase
+    hit = cache.get(key)
+    if _cached(hit):
+        return dict(hit, cached=True)
+    out = {"endpoint": url, "fetched_at": now_iso(), "count": None, "error": None}
+    status, text, err = fetch_text(url)
+    if err:
+        out["error"] = err
+    else:
+        out["count"] = text.count("<item>")
+    cache[key] = out
+    return dict(out, cached=False)
+
+
+def trends_traffic(items):
+    """The traffic figures Google Trends published for its own trending queries, keyed by query."""
+    out = {}
+    for it in items:
+        for d in it.get("discovery") or []:
+            sig = d.get("signal") or {}
+            if sig.get("kind") != "google_trends" or not sig.get("approx_traffic"):
+                continue
+            k = norm_title(it.get("title"))
+            prev = out.get(k)
+            if not prev or (sig.get("approx_traffic") or 0) > (prev.get("traffic") or 0):
+                out[k] = {"traffic": sig.get("approx_traffic"), "text": sig.get("approx_traffic_text"),
+                          "geo": sig.get("geo"), "trend_rank": sig.get("rank"),
+                          "endpoint": d.get("endpoint"), "fetched_at": d.get("fetched_at")}
+    return out
+
+
+def _traffic_for(title, traffic):
+    k = norm_title(title or "")
+    if k in traffic:
+        return dict(traffic[k], matched="the trending query itself")
+    toks = set(k.split())
+    best, n_best = None, 0
+    for q, row in traffic.items():
+        n = len(toks & set(q.split()))
+        if n >= 2 and n > n_best:
+            best, n_best = dict(row, matched="shares %d words with the trending query «%s»" % (n, q)), n
+    return best
+
+
+def _traffic_points(traffic):
+    t = traffic or 0
+    for cut, pts in ((100000, 100), (10000, 85), (5000, 75), (1000, 60), (500, 45), (100, 30), (1, 15)):
+        if t >= cut:
+            return pts
+    return 0
+
+
+def _script_ok(locale, text):
+    """Whether a completion is written in the language of the locale it was asked in.
+
+    Google answers an Arabic seed with Arabic completions from every endpoint, so a count taken
+    without this would claim a topic is demanded in Spain and Germany when nothing there is in
+    Spanish or German. A locale counts only when the completion is written in its own script.
+    """
+    arabic_locale = locale.startswith("ar")
+    return is_arabic(text or "") if arabic_locale else not is_arabic(text or "")
+
+
+def suggest_match(cache, counters, seed, needle, hl, gl, surface="web"):
+    """Where the topic appears in what Google completes the seed to, in one language and country."""
+    r = suggest_probe(cache, seed, hl, gl, surface)
+    counters["suggest" if surface == "web" else "youtube"] += 1
+    counters["errors"] += 1 if r.get("error") else 0
+    rank, matched_on = None, None
+    for i, sug in enumerate(r.get("items") or [], 1):
+        if needle and needle in norm_title(sug):
+            rank, matched_on = i, sug
+            break
+    locale = "%s-%s" % (hl, gl)
+    return {"count": r["count"], "rank": rank, "matched_on": matched_on,
+            "in_locale_script": bool(matched_on) and _script_ok(locale, matched_on),
+            "top": r["top"], "endpoint": r["endpoint"], "fetched_at": r["fetched_at"],
+            "error": r.get("error")}
+
+
+def _demand_row(b, traffic_map, cache, counters):
+    phrase, phrase_probes = _pick_phrase(cache, counters, _phrase_candidates(b.get("title")))
+    if not phrase:
+        return None
+    words = phrase.split()
+    seed = max(words, key=len)                       # the subject word, not the verb
+    needle = next((w for w in words if w != seed), None)
+    probes = {}
+    for hl, gl in DEMAND_LOCALES:
+        probes["%s-%s" % (hl, gl)] = suggest_match(cache, counters, seed, needle, hl, gl)
+    with_suggest = [loc for loc, p in probes.items() if p["rank"] and p["in_locale_script"]]
+    yt = suggest_match(cache, counters, seed, needle, "ar", "EG", "yt")
+    questions = []
+    for prefix, kind in DEMAND_QUESTION_FRAMES:
+        qp = suggest_probe(cache, "%s %s" % (prefix, phrase), "ar", "EG")
+        counters["suggest"] += 1
+        counters["errors"] += 1 if qp.get("error") else 0
+        for sug in (qp.get("items") or [])[:3]:
+            questions.append({"query": sug, "kind": kind, "endpoint": qp["endpoint"],
+                              "fetched_at": qp["fetched_at"]})
+    traffic = _traffic_for(b.get("title"), traffic_map)
+    answer_for = (questions[0]["query"] if questions else phrase)
+    ans = news_answers_probe(cache, answer_for)
+    counters["gnews"] += 1
+    counters["errors"] += 1 if ans.get("error") else 0
+
+    outlets = b.get("outlet_count") or 0
+    loose = ans.get("count")
+    competition = min(100, 6 * outlets) if outlets else None
+    saturation = ("saturated" if outlets >= 12 else "some coverage" if outlets >= 5
+                  else "thin" if outlets else None)
+    volume_points = _traffic_points((traffic or {}).get("traffic"))
+    suggest_points = min(100, 12 * len(with_suggest) + (10 if (yt["rank"] and _script_ok("ar-EG", yt["matched_on"])) else 0))
+    demand_points = max(volume_points, suggest_points)
+    opportunity = round(100.0 * demand_points / (100 + competition), 1) if (demand_points and competition is not None) else None
+    question = (questions[0]["query"] if questions else
+                "إيه اللي بيحصل في «%s» وإيه اللي لسه مش معروف؟" % (b.get("title") or ""))
+    why = "Google completes «%s» to a query with «%s» in %d of %d locales probed" % (
+        seed, needle or seed, len(with_suggest), len(DEMAND_LOCALES))
+    if traffic:
+        why += "; Google Trends traffic %s (%s)" % (traffic.get("text") or traffic.get("traffic"), traffic.get("geo"))
+    if outlets:
+        why += "; %d outlets covered it in 24h" % outlets
+    if yt["rank"]:
+        why += "; YouTube Suggest completes it %d way(s)" % (yt["count"] or 0)
+    if demand_points and competition is not None and outlets <= 4:
+        why += ": the Arabic explainer is the gap"
+    unavailable = []
+    if not traffic:
+        unavailable.append("volume: no Google Trends traffic figure for this query in the geographies read")
+    if not with_suggest:
+        unavailable.append("suggestions: no locale completed the seed to this topic in its own script")
+    if not questions:
+        unavailable.append("question: no suggestion came back, so the row carries a template question")
+    if competition is None:
+        unavailable.append("competition: the topic had no measured outlet count this pass")
+    if not (yt["rank"]):
+        unavailable.append("youtube_suggest: no completion carrying the topic on the video surface")
+    return {
+        "topic": b.get("title"), "title_ar": b.get("title_ar"), "field": b.get("field"),
+        "score": b.get("score"), "rank": b.get("rank"), "route_to": b.get("route_to"),
+        "target_blog": b.get("target_blog"),
+        "search": {"phrase": phrase, "seed": seed, "needle": needle, "phrase_probes": phrase_probes},
+        "volume": ({"value": traffic.get("text") or traffic.get("traffic"), "number": traffic.get("traffic"),
+                    "type": "google_trends_approx_traffic", "locale": traffic.get("geo"),
+                    "endpoint": traffic.get("endpoint"), "fetched_at": traffic.get("fetched_at"),
+                    "matched": traffic.get("matched")} if traffic else None),
+        "volume_note": (None if traffic else
+                        "no Google Trends traffic figure for this query in the geographies read; the "
+                        "suggestion positions are the demand evidence for this row"),
+        "suggest": {"locales_probed": ["%s-%s" % l for l in DEMAND_LOCALES],
+                    "locales_demanding": with_suggest, "by_locale": probes,
+                    "note": "a locale counts when Google completes the seed to this topic in that "
+                            "locale's own script; rank is the completion's position, 1 is first"},
+        "youtube_suggest": {"count": yt["count"], "rank": yt["rank"], "matched_on": yt["matched_on"],
+                            "endpoint": yt["endpoint"], "fetched_at": yt["fetched_at"],
+                            "error": yt["error"]},
+        "demand_locales": with_suggest,
+        "direction": {"signal_score": b.get("score"), "pattern": b.get("pattern"),
+                      "sustained": (b.get("components") or {}).get("sustained", {}).get("score"),
+                      "basis": "our own score and the sustained component; pattern is the run history",
+                      "endpoint": "https://msalah3003-blip.github.io/data/trends/latest.json",
+                      "fetched_at": now_iso()},
+        "competition": {"outlets_covering": outlets, "saturation": saturation, "score": competition,
+                        "news_results_for_phrase": loose,
+                        "news_results_cap": 100,
+                        "news_results_note": "a loose phrase match from the Arabic news search, not "
+                                             "verified answers; the RSS page holds at most 100 items, "
+                                             "so 100 means 100 or more; saturation is read from the "
+                                             "outlet count",
+                        "endpoint": ans.get("endpoint"), "fetched_at": ans.get("fetched_at"),
+                        "error": ans.get("error")},
+        "opportunity": opportunity,
+        "question_ar": question,
+        "question_kind": ("what people type in Google Suggest" if questions else "template"),
+        "questions_seen": questions[:5],
+        "why_it_can_rank": why,
+        "unavailable": unavailable,
+        "source_url": b.get("source_url"), "source_url_kind": b.get("source_url_kind"),
+    }
+
+
+def demand_list(built, items, log):
+    """The daily demand list: what people search for, where, and what is still unanswered in Arabic.
+
+    Every row carries a number from a search source that can be opened: the Google Trends traffic
+    figure when the query trends in one of the geographies read, and the Google Suggest completion
+    counts in eight locales either way. Competition is the count of news results that already answer
+    the question, so "opportunity to appear" is high search against low competition, not our score.
+    A row with no measured demand is not given an opportunity number; it is listed last with the
+    reason instead of a zero.
+    """
+    note = ("one row per topic with the search demand measured today, the locales it is demanded in, "
+            "the competition that already answers it, and the Arabic question nobody answered. Order is "
+            "opportunity (demand against competition), not our score. Volume is a Google Trends traffic "
+            "figure only when the query actually trends; otherwise the suggestion counts are the "
+            "evidence and volume is null, never zero.")
+    cache = load_json(DEMAND_CACHE_PATH, {})
+    if not isinstance(cache, dict):
+        cache = {}
+    traffic_map = trends_traffic(items)
+    counters = {"suggest": 0, "youtube": 0, "gnews": 0, "errors": 0, "cached": 0}
+    rows = []
+    for b in built[:DEMAND_TOPICS]:
+        try:
+            r = _demand_row(b, traffic_map, cache, counters)
+        except Exception as e:  # noqa: BLE001
+            log.fail("demand", "demand row", b.get("title", "")[:40], e)
+            continue
+        if r:
+            rows.append(r)
+    try:
+        if os.path.dirname(DEMAND_CACHE_PATH) and not os.path.isdir(os.path.dirname(DEMAND_CACHE_PATH)):
+            os.makedirs(os.path.dirname(DEMAND_CACHE_PATH))
+        write_json(DEMAND_CACHE_PATH, cache)
+    except Exception as e:  # noqa: BLE001
+        log.fail("demand_cache", "demand probe cache", DEMAND_CACHE_PATH, e)
+    if counters["errors"]:
+        log.fail("demand_suggest", "Google Suggest and the Arabic answer search",
+                 "suggestqueries.google.com", "%d of %d demand probes failed"
+                 % (counters["errors"], counters["suggest"] + counters["youtube"] + counters["gnews"]))
+    rows.sort(key=lambda r: (-(r["opportunity"] if r["opportunity"] is not None else -1.0),
+                             -(r["score"] or 0)))
+    return {"note": note, "count": len(rows), "topics_probed": min(len(built), DEMAND_TOPICS),
+            "locales": ["%s-%s" % l for l in DEMAND_LOCALES],
+            "calls": {"google_suggest": counters["suggest"], "youtube_suggest": counters["youtube"],
+                      "google_news_searches": counters["gnews"], "failed": counters["errors"]},
+            "cache": {"path": DEMAND_CACHE_PATH, "hours": DEMAND_CACHE_HOURS,
+                      "note": "probes are reused for %d hours, so a two-hourly pass does not ask "
+                              "Google the same question twelve times a day" % DEMAND_CACHE_HOURS},
+            "rows": rows}
+
+
 def new_property_filter(built):
     """What the standing-subject test kept out of the new-property lists, with the reason.
 
@@ -4580,6 +4903,7 @@ def main():
                     "new_source_failures": len(new_failures), "previous_run": prev.get("generated_at")},
         "handoff": {
             "publishing_line": _publishing_line(built, published_ledger),
+            "demand_list": demand_list(built, items, log),
             "needs_new_property": [{"title": b["title"], "field": b["field"], "score": b["score"],
                                     "route_to": b.get("route_to"), "angle": b["unused_angle"],
                                     "rank": b["rank"], "source_url": b.get("source_url"),
@@ -4618,6 +4942,21 @@ def main():
                                                 "news_set_size": len(news_set)}
 
     write_json(os.path.join(DATA, "latest.json"), payload)
+    # The demand list also goes out on its own address, because the app reads it directly and a
+    # missing field there shows up in front of a person. generated_at is the run's, not the file's.
+    demand = (payload.get("handoff") or {}).get("demand_list") or {}
+    write_json(os.path.join(DATA, "demand_list.json"), {
+        "generated_at": payload.get("generated_at"),
+        "engine": payload.get("engine"),
+        "feed": "https://msalah3003-blip.github.io/data/trends/demand_list.json",
+        "note": demand.get("note"),
+        "count": demand.get("count"),
+        "topics_probed": demand.get("topics_probed"),
+        "locales": demand.get("locales"),
+        "calls": demand.get("calls"),
+        "cache": demand.get("cache"),
+        "rows": demand.get("rows") or [],
+    })
     write_json(os.path.join(DATA, "history", today + ".json"), payload)
     write_json(os.path.join(DATA, "topics.json"), topics)
     # The archive copy under docs/ was retired on 2026-12-09: that path holds a static notice and the
