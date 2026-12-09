@@ -456,7 +456,14 @@
     "oceano",
     "clima",
     "energia",
-    "nuclear"
+    "nuclear",
+    "cor",
+    "luz",
+    "azul",
+    "sol",
+    "lua",
+    "água",
+    "calor"
    ],
    "match_terms_subject": [
     "céu",
@@ -466,7 +473,14 @@
     "oceano",
     "clima",
     "energia",
-    "nuclear"
+    "nuclear",
+    "cor",
+    "luz",
+    "azul",
+    "sol",
+    "lua",
+    "água",
+    "calor"
    ]
   },
   {
@@ -490,7 +504,14 @@
     "océano",
     "clima",
     "energía",
-    "nuclear"
+    "nuclear",
+    "color",
+    "luz",
+    "azul",
+    "sol",
+    "luna",
+    "agua",
+    "calor"
    ],
    "match_terms_subject": [
     "cielo",
@@ -500,7 +521,14 @@
     "océano",
     "clima",
     "energía",
-    "nuclear"
+    "nuclear",
+    "color",
+    "luz",
+    "azul",
+    "sol",
+    "luna",
+    "agua",
+    "calor"
    ]
   },
   {
@@ -524,7 +552,14 @@
     "océan",
     "climat",
     "énergie",
-    "noyau"
+    "noyau",
+    "couleur",
+    "lumière",
+    "bleu",
+    "soleil",
+    "lune",
+    "eau",
+    "chaleur"
    ],
    "match_terms_subject": [
     "ciel",
@@ -534,7 +569,14 @@
     "océan",
     "climat",
     "énergie",
-    "noyau"
+    "noyau",
+    "couleur",
+    "lumière",
+    "bleu",
+    "soleil",
+    "lune",
+    "eau",
+    "chaleur"
    ]
   },
   {
@@ -786,7 +828,14 @@
     "iklim",
     "enerji",
     "okyanus",
-    "reaktör"
+    "reaktör",
+    "renk",
+    "ışık",
+    "mavi",
+    "güneş",
+    "su",
+    "ısı",
+    "deprem"
    ],
    "verified_at": "2026-12-09T02:52:00Z",
    "verified_note": "live: blogspot feed returns 4 posts, newest 2026-12-08T01:17:59-08:00; page title Dünya Açıklandı | ONE WORLD",
@@ -797,7 +846,14 @@
     "iklim",
     "enerji",
     "okyanus",
-    "reaktör"
+    "reaktör",
+    "renk",
+    "ışık",
+    "mavi",
+    "güneş",
+    "su",
+    "ısı",
+    "deprem"
    ]
   },
   {
@@ -822,7 +878,14 @@
     "planet",
     "klima",
     "energie",
-    "ozean"
+    "ozean",
+    "farbe",
+    "licht",
+    "blau",
+    "sonne",
+    "mond",
+    "wasser",
+    "wärme"
    ],
    "verified_at": "2026-12-09T02:52:00Z",
    "verified_note": "live: blogspot feed returns 4 posts, newest 2026-12-08T01:17:21-08:00; page title Die Welt Erklärt | ONE WORLD",
@@ -834,7 +897,14 @@
     "planet",
     "klima",
     "energie",
-    "ozean"
+    "ozean",
+    "farbe",
+    "licht",
+    "blau",
+    "sonne",
+    "mond",
+    "wasser",
+    "wärme"
    ]
   },
   {
@@ -858,7 +928,14 @@
     "clima",
     "energia",
     "oceano",
-    "reattore"
+    "reattore",
+    "colore",
+    "luce",
+    "blu",
+    "sole",
+    "luna",
+    "acqua",
+    "calore"
    ],
    "verified_at": "2026-12-09T02:52:00Z",
    "verified_note": "live: blogspot feed returns 4 posts, newest 2026-12-08T01:16:18-08:00",
@@ -869,7 +946,14 @@
     "clima",
     "energia",
     "oceano",
-    "reattore"
+    "reattore",
+    "colore",
+    "luce",
+    "blu",
+    "sole",
+    "luna",
+    "acqua",
+    "calore"
    ]
   }
  ]
