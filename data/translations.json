@@ -117,5 +117,12 @@
   "match": 0.85,
   "endpoint": "https://api.mymemory.translated.net/get",
   "fetched_at": "2026-12-09T07:23:55Z"
+ },
+ "El telescopio Roman de la NASA muestra sus asombrosas primeras imágenes": {
+  "ar": "تلسكوب رومان التابع لناسا يعرض صوره الأولى المذهلة",
+  "src_lang": "es",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T07:32:55Z"
  }
 }
