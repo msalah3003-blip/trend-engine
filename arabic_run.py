@@ -526,9 +526,11 @@ def dashboard(payload):
     new2 = (old2 + "+'<p class=\"note\" dir=\"rtl\"><b>الزاوية غير المطروحة:</b> '+esc(it.angle_ar||'')+'</p>'"
                    "+'<p class=\"note\" dir=\"rtl\"><b>لماذا يناسب:</b> '+esc(it.fit_ar||'')+'</p>'")
     html = html.replace(old2, new2)
+    # No fallback: the dashboard reads the one published feed. A second address that can go stale
+    # without anyone noticing is how a reader is shown last night's run; the template's own error
+    # path reports a failed read instead.
     html = html.replace("fetch('./data/latest.json')",
-                        "fetch('" + PUB_FEED + "',{cache:'no-store'})"
-                        ".catch(function(){return fetch('./data/latest.json')})", 1)
+                        "fetch('" + PUB_FEED + "',{cache:'no-store'})", 1)
     return html
 
 
@@ -565,9 +567,11 @@ def main():
     except Exception as exc:  # noqa: BLE001
         payload.setdefault("failures", []).append({"source": "production_slot", "error": str(exc)[:160]})
     body = json.dumps(payload, ensure_ascii=False, indent=1)
+    # The archive copy under docs/ was retired on 2026-12-09: the served path holds a static notice
+    # now, and writing it here would overwrite that notice on every run. The repo feed and its
+    # history are still written.
     for p in (path,
-              os.path.join(DATA, "history", str(payload.get("generated_at", ""))[:10] + ".json"),
-              os.path.join(DOCS, "data", "latest.json")):
+              os.path.join(DATA, "history", str(payload.get("generated_at", ""))[:10] + ".json")):
         if os.path.dirname(p) and os.path.isdir(os.path.dirname(p)):
             write(p, body)
     try:
