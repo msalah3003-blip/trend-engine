@@ -2588,6 +2588,14 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 20
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 36.5,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 17
    }
   ]
  },
@@ -3000,6 +3008,14 @@
     "velocity": null,
     "volume": null,
     "rank": 29
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 34.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 28
    }
   ]
  },
@@ -3502,6 +3518,14 @@
     "velocity": null,
     "volume": null,
     "rank": 12
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 40.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 9
    }
   ]
  },
@@ -4260,6 +4284,14 @@
     "velocity": null,
     "volume": null,
     "rank": 17
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 38.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 15
    }
   ]
  },
@@ -5758,6 +5790,14 @@
     "velocity": 100.0,
     "volume": 77.6,
     "rank": 7
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 43.0,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 5
    }
   ]
  },
@@ -6654,6 +6694,14 @@
     "velocity": 47.9,
     "volume": null,
     "rank": 2
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 44.1,
+    "velocity": 46.7,
+    "volume": null,
+    "rank": 4
    }
   ]
  },
@@ -7011,6 +7059,14 @@
     "velocity": null,
     "volume": null,
     "rank": 6
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 41.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 7
    }
   ]
  },
@@ -7065,6 +7121,14 @@
     "velocity": null,
     "volume": null,
     "rank": 10
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 40.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 8
    }
   ]
  },
@@ -7103,6 +7167,14 @@
     "velocity": null,
     "volume": null,
     "rank": 11
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 39.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 10
    }
   ]
  },
@@ -7239,6 +7311,14 @@
     "velocity": null,
     "volume": null,
     "rank": 19
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 36.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 18
    }
   ]
  },
@@ -7348,6 +7428,14 @@
     "velocity": null,
     "volume": null,
     "rank": 18
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 37.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 16
    }
   ]
  },
@@ -7452,6 +7540,14 @@
     "velocity": null,
     "volume": null,
     "rank": 30
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 33.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 30
    }
   ]
  },
@@ -7539,6 +7635,14 @@
     "velocity": 100.0,
     "volume": 77.6,
     "rank": 9
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 41.8,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 6
    }
   ]
  },
@@ -7575,6 +7679,14 @@
     "ts": "2026-12-09T07:55:41Z",
     "score": 47.9,
     "velocity": 59.2,
+    "volume": null,
+    "rank": 1
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 48.4,
+    "velocity": 57.9,
     "volume": null,
     "rank": 1
    }
@@ -7940,6 +8052,14 @@
     "velocity": 85.0,
     "volume": null,
     "rank": 3
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 44.2,
+    "velocity": 84.2,
+    "volume": null,
+    "rank": 3
    }
   ]
  },
@@ -7954,6 +8074,14 @@
     "velocity": 100.0,
     "volume": 62.6,
     "rank": 13
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 44.6,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 2
    }
   ]
  },
@@ -7968,6 +8096,14 @@
     "velocity": 93.3,
     "volume": null,
     "rank": 14
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 39.1,
+    "velocity": 92.1,
+    "volume": null,
+    "rank": 12
    }
   ]
  },
@@ -7982,6 +8118,14 @@
     "velocity": 52.5,
     "volume": null,
     "rank": 15
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 38.7,
+    "velocity": 51.3,
+    "volume": null,
+    "rank": 14
    }
   ]
  },
@@ -8010,6 +8154,14 @@
     "velocity": null,
     "volume": null,
     "rank": 22
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 36.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 19
    }
   ]
  },
@@ -8024,6 +8176,14 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 25
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 36.2,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 24
    }
   ]
  },
@@ -8052,6 +8212,62 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 37
+   }
+  ]
+ },
+ "كيف تستخدم الذكاء الاصطناعي دون تعريض بياناتك الشخصية للخطر؟ 8 نصائح لحماية خصوصيتك": {
+  "title": "كيف تستخدم الذكاء الاصطناعي دون تعريض بياناتك الشخصية للخطر؟.. 8 نصائح لحماية خصوصيتك",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 39.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
+   }
+  ]
+ },
+ "مدير القومي للترجمة أدوات الذكاء الاصطناعي تفكر باللغة الإنجليزية وتحمل تحيزات ثقافية لصانعها": {
+  "title": "مدير القومي للترجمة: أدوات الذكاء الاصطناعي تفكر باللغة الإنجليزية وتحمل تحيزات ثقافية لصانعها",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 38.8,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 13
+   }
+  ]
+ },
+ "اختراق doordash أدوات الذكاء الاصطناعي، و274 مليونا غير موثق": {
+  "title": "اختراق DoorDash: أدوات الذكاء الاصطناعي، و274 مليونًا غير موثّق",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 36.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 20
+   }
+  ]
+ },
+ "برنامج الإمارات لبحوث علوم الاستمطار يفتح باب استقبال المقترحات البحثية مع تخصيص تمويل بقيمة 3 ملايين دولار": {
+  "title": "برنامج الإمارات لبحوث علوم الاستمطار يفتح باب استقبال المقترحات البحثية مع تخصيص تمويل بقيمة 3 ملايين دولار",
+  "field": "business",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:10:30Z",
+    "score": 29.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 32
    }
   ]
  }

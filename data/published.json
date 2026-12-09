@@ -1,7 +1,43 @@
 {
- "updated_at": "2026-12-09T07:55:38Z",
- "count": 17,
+ "updated_at": "2026-12-09T08:10:27Z",
+ "count": 18,
  "taken": [
+  {
+   "topic": "اختراق DoorDash: أدوات الذكاء الاصطناعي، و274 مليونًا غير موثّق",
+   "score": 36.3,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "story_words": [
+    "doordash",
+    "اختراق",
+    "الاصطناعي،",
+    "مليونا",
+    "موثق",
+    "و274"
+   ],
+   "lang": "ar",
+   "post": "اختراق DoorDash: أدوات ذكاء اصطناعي آلية هي التي فتحت الباب",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "published": "2026-12-08T06:35:44.014-08:00",
+   "age_days": 0.73,
+   "matched_on": [
+    "doordash",
+    "اختراق"
+   ],
+   "coverage": 0.33,
+   "evidence": {
+    "shared_phrases": [
+     "doordash ادوات",
+     "اختراق doordash"
+    ],
+    "distinctive_words": [
+     "doordash",
+     "اختراق"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.73 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T08:10:27Z"
+  },
   {
    "topic": "بياناتك في خطر.. تحذير من استخدام أدوات الذكاء الاصطناعي المجانية",
    "score": 36.4,
@@ -612,34 +648,107 @@
  ],
  "skipped": [
   {
-   "at": "2026-12-09T07:55:42Z",
+   "at": "2026-12-09T08:10:31Z",
    "topic": "يوفر تلسكوب \"رومان\" الفضائي التابع لناسا نظرة مذهلة على \"علكة كونية\" | صورة الفضاء لهذا اليوم 8 ديسمبر 2026",
-   "score": 47.9,
+   "score": 48.4,
    "story_id": "nasa-s-roman-space-telescope-takes-a-stunning-look-at-cosmic",
    "blocked_by": {
     "story_id": "nasa-s-roman-space-telescope-takes-a-stunning-look-at-cosmic",
     "url": null,
     "blog": "oneworld-explained",
     "published": null,
-    "age_days": 0.02,
+    "age_days": 0.03,
     "source": "picks"
    },
    "reason": "already in the ledger inside the 30-day window"
   },
   {
-   "at": "2026-12-09T07:55:42Z",
+   "at": "2026-12-09T08:10:31Z",
    "topic": "\"أب آند أتوم!\": سارة أدلمان \"مضحكة للغاية\"، وينبغي أن يكون التواصل العلمي كذلك أيضًا",
-   "score": 44.7,
+   "score": 44.1,
    "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
    "blocked_by": {
     "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
     "url": null,
     "blog": "oneworld-explained",
     "published": null,
-    "age_days": 0.08,
+    "age_days": 0.09,
     "source": "picks"
    },
    "reason": "already in the ledger inside the 30-day window"
+  },
+  {
+   "at": "2026-12-09T08:10:31Z",
+   "topic": "كيف تستخدم الذكاء الاصطناعي دون تعريض بياناتك الشخصية للخطر؟.. 8 نصائح لحماية خصوصيتك",
+   "score": 39.8,
+   "story_id": "كيف-تستخدم-الذكاء-الاصطناعي-دون-تعريض-بياناتك-الشخصية-للخطر؟",
+   "lang": "ar",
+   "entity": "بياناتك",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T16:14:14.966-08:00",
+    "age_hours": 7.9,
+    "source": "taken"
+   },
+   "reason": "same subject 'بياناتك' already published in ar on mostaqbal-alalam, 7.9 hours ago"
+  },
+  {
+   "at": "2026-12-09T08:10:31Z",
+   "topic": "إطلاق أداة ذكاء اصطناعي للتنبؤ بتفشي حمى الضنك قبل حدوثها",
+   "score": 38.0,
+   "story_id": "إطلاق-أداة-ذكاء-اصطناعي-للتنبؤ-بتفشي-حمى-الضنك-قبل-حدوثها",
+   "lang": "ar",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T15:14:29.553-08:00",
+    "age_days": 0.35,
+    "source": "taken",
+    "matched_words": [
+     "اصطناعي",
+     "ذكاء"
+    ]
+   },
+   "reason": "same story already published in ar on mostaqbal-alalam"
+  },
+  {
+   "topic": "اختراق DoorDash: أدوات الذكاء الاصطناعي، و274 مليونًا غير موثّق",
+   "score": 36.3,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "story_words": [
+    "doordash",
+    "اختراق",
+    "الاصطناعي،",
+    "مليونا",
+    "موثق",
+    "و274"
+   ],
+   "lang": "ar",
+   "post": "اختراق DoorDash: أدوات ذكاء اصطناعي آلية هي التي فتحت الباب",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+   "published": "2026-12-08T06:35:44.014-08:00",
+   "age_days": 0.73,
+   "matched_on": [
+    "doordash",
+    "اختراق"
+   ],
+   "coverage": 0.33,
+   "evidence": {
+    "shared_phrases": [
+     "doordash ادوات",
+     "اختراق doordash"
+    ],
+    "distinctive_words": [
+     "doordash",
+     "اختراق"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.73 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T08:10:27Z"
   },
   {
    "at": "2026-12-09T07:55:42Z",
@@ -1379,6 +1488,25 @@
   }
  ],
  "picks": [
+  {
+   "at": "2026-12-09T08:10:31Z",
+   "deadline": "2026-12-09T10:10:31Z",
+   "topic": "الفضاء",
+   "score": 44.2,
+   "route_to": "needs a new property",
+   "blog": "hekayat-alnojoom",
+   "story_id": "american-satellites-capture-interior-of-china-s-mysterious-s",
+   "beat": {
+    "topic": "راجورام راجان يكتب: هل حان الوقت لإبطاء سباق الذكاء الاصطناعى؟",
+    "score": 41.7
+   },
+   "considered": 14,
+   "lang": "ar",
+   "angle": "cover it as numbers: no fetched headline does",
+   "story_words": [
+    "الفضاء"
+   ]
+  },
   {
    "at": "2026-12-09T07:55:42Z",
    "deadline": "2026-12-09T09:55:42Z",
