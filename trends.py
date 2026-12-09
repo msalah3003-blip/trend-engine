@@ -107,6 +107,10 @@ CACHE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 CACHE_TTL = int(os.environ.get("TREND_ENGINE_CACHE_TTL", "1800"))
 
 
+PROCESS_START = time.time()
+CACHE_HITS = []  # the age, in seconds, of every cache file this process served a request from
+
+
 def _cache_path(url):
     return os.path.join(CACHE_DIR, hashlib.sha1(url.encode("utf-8")).hexdigest() + ".gz")
 
@@ -116,8 +120,10 @@ def _cache_get(url):
         return None
     p = _cache_path(url)
     try:
-        if time.time() - os.path.getmtime(p) > CACHE_TTL:
+        age = time.time() - os.path.getmtime(p)
+        if age > CACHE_TTL:
             return None
+        CACHE_HITS.append(age)
         with gzip.open(p, "rb") as f:
             return json.loads(f.read().decode("utf-8"))
     except Exception:  # noqa: BLE001
@@ -5766,7 +5772,10 @@ def demand_list(built, items, log):
         if len(kept) >= DEMAND_ROWS:
             break
         tried += 1
-        if not is_arabic(b.get("title_ar") or ""):
+        # An Arabic headline is one the source published in Arabic. A machine translation we ran
+        # ourselves is our sentence, not the channel's, so it does not make a topic a row for an
+        # Arabic channel however well the script reads.
+        if not is_arabic(b.get("title_ar") or "") or b.get("title_ar_source") != "source":
             no_arabic.append(b.get("title"))
             continue
         try:
@@ -5871,7 +5880,10 @@ def demand_list(built, items, log):
                       "wikidata_lookups": counters.get("wikidata", 0),
                       "google_trends_requests": counters.get("trends", 0),
                       "failed": counters["errors"]},
-            "cache": {"path": DEMAND_CACHE_PATH, "hours": DEMAND_CACHE_HOURS,
+            "cache": {"hits": len(CACHE_HITS),
+                      "oldest_age_seconds": int(max(CACHE_HITS)) if CACHE_HITS else 0,
+                      "run_elapsed_seconds": int(time.time() - PROCESS_START),
+                      "path": DEMAND_CACHE_PATH, "hours": DEMAND_CACHE_HOURS,
                       "note": "probes are reused for %d hours, so a two-hourly pass does not ask "
                               "Google the same question twelve times a day" % DEMAND_CACHE_HOURS},
             "rows": strong}
