@@ -4480,6 +4480,345 @@ def arabic_channel_for(title, title_ar, field):
     return None, None
 
 
+
+TRENDS_EXPLORE = "https://trends.google.com/trends/api/explore?hl=%s&tz=120&req=%s"
+TRENDS_MULTI = "https://trends.google.com/trends/api/widgetdata/multiline?hl=%s&tz=120&req=%s&token=%s"
+WIKIDATA_SEARCH = ("https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%s&language=%s"
+                   "&uselang=%s&format=json&limit=3&origin=*")
+WIKIDATA_ENTITY = ("https://www.wikidata.org/w/api.php?action=wbgetentities&ids=%s"
+                   "&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*")
+
+
+def _strip_trends(text):
+    """Google's trends endpoints prefix the json with a )]}' line."""
+    if not text:
+        return None
+    t = text
+    if t.startswith(")]}'"):
+        t = t.split("\n", 1)[1] if "\n" in t else t[4:]
+    try:
+        return json.loads(t)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _trends_batch(cache, counters, terms, geo, hl):
+    """One Trends request: the average interest of each term over the week, on a 0-100 scale."""
+    key = "tcmp|%s|%s|%s" % (geo, hl, "|".join(terms))
+    hit = cache.get(key)
+    if _cached(hit):
+        return dict(hit, cached=True)
+    out = {"values": None, "endpoint": None, "fetched_at": now_iso(), "error": None}
+    req = json.dumps({"comparisonItem": [{"keyword": t, "geo": geo, "time": "now 7-d"} for t in terms],
+                      "category": 0, "property": ""}, ensure_ascii=False)
+    url = TRENDS_EXPLORE % (hl, urllib.parse.quote(req))
+    out["endpoint"] = url
+    status, text, err = fetch_text(url, extra_headers={"Accept-Language": hl})
+    counters["trends"] = counters.get("trends", 0) + 1
+    if err:
+        out["error"] = err
+        cache[key] = dict(out)
+        return out
+    data = _strip_trends(text)
+    widget = None
+    for w in (data or {}).get("widgets") or []:
+        if w.get("id") == "TIMESERIES":
+            widget = w
+            break
+    if not widget:
+        out["error"] = "trends returned no timeseries widget"
+        cache[key] = dict(out)
+        return out
+    murl = TRENDS_MULTI % (hl, urllib.parse.quote(json.dumps(widget.get("request"), ensure_ascii=False)),
+                           urllib.parse.quote(widget.get("token") or ""))
+    status2, text2, err2 = fetch_text(murl, extra_headers={"Accept-Language": hl})
+    counters["trends"] = counters.get("trends", 0) + 1
+    if err2:
+        out["error"] = err2
+        cache[key] = dict(out)
+        return out
+    d2 = _strip_trends(text2)
+    timeline = ((d2 or {}).get("default") or {}).get("timelineData") or []
+    if not timeline:
+        out["error"] = "trends timeseries was empty"
+        cache[key] = dict(out)
+        return out
+    sums = [0.0] * len(terms)
+    for point in timeline:
+        vals = point.get("value") or []
+        for i in range(min(len(terms), len(vals))):
+            sums[i] += float(vals[i] or 0)
+    n = len(timeline) or 1
+    out["values"] = {t: round(sums[i] / n, 1) for i, t in enumerate(terms)}
+    cache[key] = dict(out)
+    return out
+
+
+YT_SEARCH = "https://www.youtube.com/results?search_query=%s&hl=%s&gl=%s"
+_YT_NUM = (("K", 1e3), ("M", 1e6), ("B", 1e9), ("ألف", 1e3), ("مليون", 1e6), ("مليار", 1e9))
+
+
+def _yt_initial(raw):
+    """The JSON the search page carries, found by brace matching instead of a regex over the script."""
+    text = raw.decode("utf-8", "replace")
+    key = "ytInitialData"
+    i = text.find(key)
+    if i < 0:
+        return None
+    i = text.find("{", i)
+    if i < 0:
+        return None
+    depth, instr, esc = 0, False, False
+    for j in range(i, len(text)):
+        c = text[j]
+        if instr:
+            if esc:
+                esc = False
+            elif c == "\\":
+                esc = True
+            elif c == '"':
+                instr = False
+            continue
+        if c == '"':
+            instr = True
+        elif c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0:
+                try:
+                    return json.loads(text[i:j + 1])
+                except Exception:  # noqa: BLE001
+                    return None
+    return None
+
+
+def _yt_count(text):
+    """A view or result count as a number: Arabic-Indic digits, thousands marks and K/M/B suffixes."""
+    if not text:
+        return None
+    t = text.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+    t = t.replace("٬", "").replace(",", "").replace("\u00a0", " ")
+    mult = 1.0
+    for suf, m in _YT_NUM:
+        if suf in t:
+            mult = m
+            break
+    mm = re.search(r"(\d+(?:\.\d+)?)", t)
+    if not mm:
+        return None
+    return int(round(float(mm.group(1)) * mult))
+
+
+def youtube_demand(cache, counters, phrase, hl="ar", gl="EG"):
+    """The fallback demand axis when Trends refuses: how many results answer the query and how many
+    views the first ten of them carry. Competition is the result count, demand is the view sum, and
+    both come off one public search page with no key."""
+    url = YT_SEARCH % (urllib.parse.quote(phrase), hl, gl)
+    counters["youtube_search"] = counters.get("youtube_search", 0) + 1
+    out = {"phrase": phrase, "endpoint": url, "fetched_at": now_iso(), "result_count": None,
+           "top10_views": None, "videos": 0, "top_video_views": None, "top_video_share": None,
+           "error": None,
+           "note": "public YouTube search page: result count is the competition, the summed views of the "
+                   "first ten results is the demand. Views are a proxy for attention, not a search count."}
+    try:
+        status, raw, err = _get(url, extra_headers={"Accept-Language": "ar,en;q=0.8"})
+    except Exception as e:  # noqa: BLE001
+        status, raw, err = 0, b"", str(e)
+    if err or status != 200:
+        out["error"] = err or ("HTTP %s" % status)
+        counters["errors"] = counters.get("errors", 0) + 1
+        return out
+    data = _yt_initial(raw)
+    if not data:
+        out["error"] = "no ytInitialData on the page"
+        counters["errors"] = counters.get("errors", 0) + 1
+        return out
+    try:
+        primary = data["contents"]["twoColumnSearchResultsRenderer"]["primaryContents"]["sectionListRenderer"]
+        # estimatedResults sits at the top of ytInitialData on the search page, not inside the section list
+        out["result_count"] = _yt_count(str(data.get("estimatedResults")
+                                            or primary.get("estimatedResults") or ""))
+        views, n = 0, 0
+        for sec in primary.get("contents") or []:
+            for it in ((sec.get("itemSectionRenderer") or {}).get("contents") or []):
+                vr = it.get("videoRenderer")
+                if not vr:
+                    continue
+                v = _yt_count(((vr.get("viewCountText") or {}).get("simpleText")) or "")
+                if v is None:
+                    continue
+                views += v
+                n += 1
+                if v > (out.get("top_video_views") or 0):
+                    out["top_video_views"] = v
+                if n >= 10:
+                    break
+            if n >= 10:
+                break
+        out["videos"] = n
+        out["top10_views"] = views if n else None
+        tv = out.get("top_video_views") or 0
+        out["top_video_share"] = round(tv / float(views), 3) if (views and tv) else None
+    except Exception as e:  # noqa: BLE001
+        out["error"] = "parse: %s" % e
+        counters["errors"] = counters.get("errors", 0) + 1
+    return out
+
+
+def trends_compare(cache, counters, terms, geo="EG", hl="ar"):
+    """Relative interest for many terms on one 0-100 scale.
+
+    Google Trends answers only inside a request, so terms are read five at a time and every batch
+    carries the same anchor term; each batch is rescaled on that anchor, which is what makes the
+    numbers comparable across batches. Unlike a completion count this has no ceiling at ten.
+    """
+    terms = [t for t in dict.fromkeys(terms) if t]
+    if not terms:
+        return {"values": {}, "note": "no terms to compare"}
+    anchor = terms[0]
+    values, errors, anchor_base = {}, [], None
+    for i in range(0, len(terms), 5):
+        batch = terms[i:i + 5]
+        if anchor not in batch:
+            batch = [anchor] + batch[:4]
+        r = _trends_batch(cache, counters, batch, geo, hl)
+        if r.get("error") or not r.get("values"):
+            errors.append({"batch": batch, "error": r.get("error")})
+            continue
+        base = r["values"].get(anchor) or 0
+        if anchor_base is None:
+            anchor_base = base
+        scale = (anchor_base / base) if base else 1.0
+        for t, v in r["values"].items():
+            if t not in values:
+                values[t] = round(v * scale, 1)
+    return {"values": values, "anchor": anchor, "geo": geo, "language": hl, "errors": errors,
+            "fetched_at": now_iso(),
+            "note": "relative interest 0-100 for each term, measured inside one Trends request per five "
+                    "terms with a shared anchor; no ceiling at ten like a completion count"}
+
+
+def wikidata_entity(cache, name, lang="ar"):
+    """The entity a name points at, and its Arabic encyclopedia article, verified rather than guessed."""
+    key = "wd|%s|%s" % (lang, name)
+    hit = cache.get(key)
+    if _cached(hit):
+        return dict(hit, cached=True)
+    out = {"name": name, "qid": None, "label": None, "description": None, "article": None,
+           "endpoint": None, "entity_endpoint": None, "fetched_at": now_iso(), "error": None}
+    surl = WIKIDATA_SEARCH % (urllib.parse.quote(name), lang, lang)
+    out["endpoint"] = surl
+    status, data, err = fetch_json(surl)
+    if err:
+        out["error"] = err
+        cache[key] = dict(out)
+        return out
+    hits = (data or {}).get("search") or []
+    if not hits:
+        out["error"] = "wikidata knows no entity by this name"
+        cache[key] = dict(out)
+        return out
+    qid = hits[0].get("id")
+    out["qid"] = qid
+    out["label"] = hits[0].get("label") or ((hits[0].get("match") or {}).get("text"))
+    out["description"] = hits[0].get("description")
+    eurl = WIKIDATA_ENTITY % qid
+    out["entity_endpoint"] = eurl
+    status2, ent, err2 = fetch_json(eurl)
+    if err2:
+        out["error"] = err2
+    else:
+        e = ((ent or {}).get("entities") or {}).get(qid) or {}
+        link = ((e.get("sitelinks") or {}).get("arwiki") or {}).get("title")
+        out["article"] = link
+        if not link:
+            out["error"] = "the entity has no Arabic encyclopedia article"
+    cache[key] = dict(out)
+    return out
+
+
+def headline_entities(title, n=3):
+    """The named things a headline is about, in the order they are worth checking."""
+    text = title or ""
+    if ":" in text:
+        text = text.split(":", 1)[1]
+    raw = re.findall(r"[^\s\u060c.,;:!?()\[\]\u00ab\u00bb\"'|]+", text)
+    keep = []
+    for w in raw:
+        nw = _norm_words(w)
+        if not nw or all(x in DESCRIPTIVE_WORDS for x in nw):
+            continue
+        keep.append(w)
+    cands = []
+    for i in range(len(keep) - 1):
+        cands.append("%s %s" % (keep[i], keep[i + 1]))
+    cands += keep[:5]
+    out = []
+    for c in cands:
+        if c not in out:
+            out.append(c)
+    return out[:n]
+
+
+def pageviews_for_article(cache, article, lang, days=14):
+    """Reads of one named article over two weeks, split into this week and the week before."""
+    key = "pva|%s|%s|%s" % (lang, article, days)
+    hit = cache.get(key)
+    if _cached(hit):
+        return dict(hit, cached=True)
+    out = {"article": article, "views": None, "days": days, "lang": lang, "endpoint": None,
+           "fetched_at": now_iso(), "error": None, "match": "strong"}
+    end = datetime.now(timezone.utc).date()
+    start = end - timedelta(days=days)
+    url = PAGEVIEWS_URL % (lang, urllib.parse.quote(article.replace(" ", "_")),
+                           start.strftime("%Y%m%d"), end.strftime("%Y%m%d"))
+    out["endpoint"] = url
+    status, data, err = fetch_json(url)
+    if err:
+        out["error"] = err
+        cache[key] = dict(out)
+        return out
+    views = [int(i.get("views") or 0) for i in ((data or {}).get("items") or [])]
+    half = len(views) // 2
+    if views:
+        out["views"] = sum(views[-half:]) if half else sum(views)
+        out["views_prev"] = sum(views[:-half]) if half else None
+        if out["views_prev"]:
+            out["change_pct"] = round(100.0 * (out["views"] - out["views_prev"]) / out["views_prev"], 1)
+    cache[key] = dict(out)
+    return out
+
+
+def verified_pageviews(cache, counters, title, lang="ar"):
+    """Pageviews on the article of the entity the headline names, verified through Wikidata first.
+
+    A headline is not an article title, so the name is resolved before anything is read: Wikidata is
+    asked which entity the candidate name is, and only the Arabic article that entity links to is read.
+    A name Wikidata cannot place gives no number at all, rather than the pageviews of a look-alike.
+    """
+    for cand in headline_entities(title):
+        ent = wikidata_entity(cache, cand, lang)
+        counters["wikidata"] = counters.get("wikidata", 0) + 1
+        counters["errors"] += 1 if ent.get("error") and "no Arabic encyclopedia" not in (ent.get("error") or "") else 0
+        if not ent.get("article"):
+            continue
+        pv = pageviews_for_article(cache, ent["article"], lang)
+        counters["pageviews"] += 1
+        counters["errors"] += 1 if pv.get("error") else 0
+        pv.update({"entity": {"name": cand, "qid": ent.get("qid"), "label": ent.get("label"),
+                              "description": ent.get("description"),
+                              "wikidata_endpoint": ent.get("endpoint"),
+                              "entity_endpoint": ent.get("entity_endpoint")},
+                   "match": "strong" if pv.get("views") is not None else "weak",
+                   "verified": True,
+                   "basis": "the article of the entity Wikidata resolved from \u00ab%s\u00bb" % cand})
+        return pv
+    return {"article": None, "views": None, "match": None, "verified": False,
+            "miss": "no name in the headline resolved to an Arabic encyclopedia article through Wikidata",
+            "endpoint": None, "fetched_at": now_iso(), "error": None}
+
+
 def _demand_row(b, traffic_map, cache, counters):
     phrase, phrase_probes = _pick_phrase(cache, counters, _phrase_candidates(b.get("title")))
     if not phrase:
@@ -4507,7 +4846,7 @@ def _demand_row(b, traffic_map, cache, counters):
         return None
     # the Arabic pageview count is read for every row: it is the one number on the Arabic surface
     # that has a magnitude (suggestion counts stop at ten completions)
-    attention = attention_for_topic(cache, counters, b.get("title"), phrase, "ar")
+    attention = verified_pageviews(cache, counters, b.get("title") or b.get("title_ar"), "ar")
     traffic = _traffic_for(b.get("title"), traffic_map)
     answer_for = (questions[0]["query"] if questions else phrase)
     ans = news_answers_probe(cache, answer_for)
@@ -5030,7 +5369,10 @@ def demand_list(built, items, log):
     """
     note = ("one row per topic with the search demand measured today, the locales it is demanded in, "
             "the competition that already answers it, and the Arabic question nobody answered. Order is "
-            "opportunity (demand against competition), not our score. Volume is a Google Trends traffic "
+            "measured demand: Google Trends relative interest 0-100 across the row seeds, and the YouTube "
+            "fallback (views of the first ten results, result count as competition) wherever Trends "
+            "refused that seed. Opportunity is the tie-break inside a tier, not the order. Volume is a "
+            "Google Trends traffic "
             "figure only when the query actually trends; otherwise the suggestion counts are the "
             "evidence and volume is null, never zero.")
     cache = load_json(DEMAND_CACHE_PATH, {})
@@ -5066,14 +5408,53 @@ def demand_list(built, items, log):
                  "suggestqueries.google.com", "%d of %d demand probes failed"
                  % (counters["errors"], counters["suggest"] + counters["youtube"] + counters["gnews"]))
     rows = seed_rows + rows
+    # the axis the list is ordered by: relative interest from Google Trends, one request per five
+    # terms with a shared anchor, so the numbers compare and nothing stops at ten completions
+    seeds = [((r.get("search") or {}).get("phrase") or r.get("topic")) for r in rows]
+    tc = trends_compare(cache, counters, [x for x in seeds if x][:15], geo="EG", hl="ar")
+    for r in rows:
+        ph = (r.get("search") or {}).get("phrase") or r.get("topic")
+        r["trends_interest"] = {"value": (tc.get("values") or {}).get(ph), "geo": "EG", "language": "ar",
+                                "anchor": tc.get("anchor"), "errors": tc.get("errors"),
+                                "endpoint": "https://trends.google.com/trends/explore",
+                                "fetched_at": tc.get("fetched_at"),
+                                "note": tc.get("note")}
+    # when Trends refuses, the fallback axis is measured on the same seeds: how much attention the
+    # query pulls on YouTube and how many results already answer it
+    for r in rows[:15]:
+        if (r.get("trends_interest") or {}).get("value") is not None:
+            r["youtube_demand"] = None
+            r["demand_axis"] = "google_trends"
+            continue
+        ph = (r.get("search") or {}).get("phrase") or r.get("topic")
+        yd = youtube_demand(cache, counters, ph) if ph else None
+        r["youtube_demand"] = yd
+        r["demand_axis"] = "youtube_fallback" if (yd and yd.get("top10_views") is not None) else "unmeasured"
+    for r in rows[15:]:
+        r["youtube_demand"] = None
+        r["demand_axis"] = ("google_trends" if (r.get("trends_interest") or {}).get("value") is not None
+                            else "unmeasured")
     strong = [r for r in rows if r.get("match") == "strong"]
     weak = [r for r in rows if r.get("match") != "strong"]
     # the order is the Arabic pageview count, as asked: the biggest measured Arabic interest first
     # the Arabic number is the demand, and the order is opportunity: demand against the competition
     # already answering it. Suggestion counts sit at ten completions each, so the raw Arabic value
     # alone would rank almost every row level.
-    strong.sort(key=lambda r: (-(r["opportunity"] if r["opportunity"] is not None else -1.0),
-                               -(((r.get("arabic_volume") or {}).get("value")) or 0)))
+    def _axis(r):
+        """Order by measured demand, one tier per axis so a Trends row never mixes with a proxy row.
+
+        Tier 0 is Google Trends relative interest (0-100, no ceiling); tier 1 is the YouTube fallback
+        when Trends refused that seed (views of the first ten results); tier 2 is unmeasured and falls
+        back to opportunity so the row is still placed, and says so in demand_axis.
+        """
+        ti = (r.get("trends_interest") or {}).get("value")
+        if ti is not None:
+            return (0, -float(ti), -(r["opportunity"] if r["opportunity"] is not None else -1.0))
+        yd = (r.get("youtube_demand") or {}).get("top10_views")
+        if yd is not None:
+            return (1, -float(yd), -(r["opportunity"] if r["opportunity"] is not None else -1.0))
+        return (2, 0.0, -(r["opportunity"] if r["opportunity"] is not None else -1.0))
+    strong.sort(key=_axis)
     weak.sort(key=lambda r: -(((r.get("arabic_volume") or {}).get("value")) or 0))
     return {"note": note, "count": len(strong), "topics_probed": min(len(built), DEMAND_TOPICS),
             "weak": {"count": len(weak),
@@ -5092,9 +5473,23 @@ def demand_list(built, items, log):
                                    "carries them: a row aimed at a language channel or at a property that "
                                    "does not exist yet is not a row production can act on"},
             "locales": ["%s-%s" % l for l in DEMAND_LOCALES],
+            "demand_axis": {"primary": "google_trends_relative_interest_0_100",
+                            "fallback": "youtube_top10_views_and_result_count",
+                            "trends_rows": len([1 for r in strong if r.get("demand_axis") == "google_trends"]),
+                            "fallback_rows": len([1 for r in strong if r.get("demand_axis") == "youtube_fallback"]),
+                            "unmeasured_rows": len([1 for r in strong if r.get("demand_axis") == "unmeasured"]),
+                            "trends_errors": tc.get("errors"),
+                            "note": "relative interest is read in one Trends request per five seeds with a "
+                                    "shared anchor and rescaled on it, so the numbers compare across batches "
+                                    "and do not stop at ten like a completion count. Where Trends refused, "
+                                    "the row is ordered on the YouTube fallback instead and labelled."},
             "calls": {"google_suggest": counters["suggest"], "youtube_suggest": counters["youtube"],
+                      "youtube_searches": counters.get("youtube_search", 0),
                       "google_news_searches": counters["gnews"],
-                      "wikipedia_pageviews": counters["pageviews"], "failed": counters["errors"]},
+                      "wikipedia_pageviews": counters["pageviews"],
+                      "wikidata_lookups": counters.get("wikidata", 0),
+                      "google_trends_requests": counters.get("trends", 0),
+                      "failed": counters["errors"]},
             "cache": {"path": DEMAND_CACHE_PATH, "hours": DEMAND_CACHE_HOURS,
                       "note": "probes are reused for %d hours, so a two-hourly pass does not ask "
                               "Google the same question twelve times a day" % DEMAND_CACHE_HOURS},
