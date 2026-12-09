@@ -5033,7 +5033,12 @@ def verified_pageviews(cache, counters, title, lang="ar"):
 
 
 def _demand_row(b, traffic_map, cache, counters):
-    phrase, phrase_probes = _pick_phrase(cache, counters, _phrase_candidates(b.get("title")))
+    # the channel publishes in Arabic, so the row's subject is the Arabic headline and the probes run on
+    # it: an English wire title is not what the reader will see, and a topic with no Arabic headline is
+    # not a topic this channel can publish
+    title_ar = b.get("title_ar") or ""
+    title = title_ar if is_arabic(title_ar) else (b.get("title") or "")
+    phrase, phrase_probes = _pick_phrase(cache, counters, _phrase_candidates(title))
     if not phrase:
         return None
     words = phrase.split()
@@ -5197,7 +5202,8 @@ def _demand_row(b, traffic_map, cache, counters):
         unavailable.append("attention: %s" % (attention.get("miss") or attention.get("error")
                                               or "no encyclopedia pageviews"))
     return {
-        "topic": b.get("title"), "title_ar": b.get("title_ar"), "field": b.get("field"),
+        "topic": title, "topic_en": b.get("title"), "title_ar": title_ar or None,
+        "field": b.get("field"),
         "score": b.get("score"), "rank": b.get("rank"),
         "route_to": channel, "target_blog": channel,
         "channel": {"slug": channel, "language": "ar", "basis": channel_basis,
@@ -5573,6 +5579,58 @@ def demand_seed(items, traffic_map, cache, counters, log):
     return rows, unmatched
 
 
+EVENT_MERGE_JACCARD = 0.6  # this much shared wording means two outlets writing one event
+
+
+def _event_tokens(text):
+    """The words that identify the event, spelled the way the rest of the engine compares Arabic.
+
+    _norm_words drops the article and the short particles, so «الشيخ» and «شيخ» meet here; without that
+    two outlets writing one story kept two places in the list.
+    """
+    return {w for w in _norm_words(text or "") if w not in STOP and w not in GENERIC_WORDS}
+
+
+def _merge_same_event(rows):
+    """One row per event: two outlets writing the same story are one topic carrying both sources.
+
+    The row keeps the wider week (the rows arrive sorted by it) and gains the other row's coverage, so
+    the list does not spend two places on one piece of news and the sources stay with the topic.
+    """
+    out = []
+    for r in rows:
+        toks = _event_tokens("%s %s" % (r.get("topic") or "", r.get("topic_en") or ""))
+        hit = None
+        qid = ((r.get("seed_entity") or {}).get("qid"))
+        for k in out:
+            shared = toks & k["_toks"]
+            union = toks | k["_toks"]
+            same_event = bool(union) and (len(shared) / float(len(union))) >= EVENT_MERGE_JACCARD
+            # two headlines that only share the name still describe one event when they are about the
+            # same Wikidata entity and agree on three content words beside it
+            if not same_event and qid and qid == (k.get("seed_entity") or {}).get("qid") and len(shared) >= 3:
+                same_event = True
+            if same_event:
+                hit = k
+                break
+        if hit is None:
+            r["_toks"] = toks
+            out.append(r)
+            continue
+        hit.setdefault("merged_from", []).append({"topic": r.get("topic"),
+                                                  "topic_en": r.get("topic_en"),
+                                                  "target_blog": r.get("target_blog")})
+        cov = hit.setdefault("coverage", {"sources": [], "external": []})
+        for field in ("sources", "external"):
+            have = cov.setdefault(field, [])
+            for src in ((r.get("coverage") or {}).get(field) or []):
+                if src not in have:
+                    have.append(src)
+    for r in out:
+        r.pop("_toks", None)
+    return out
+
+
 COUNTRY_QIDS = {"Q6256", "Q3624078", "Q7275"}  # country, sovereign state, state
 HUMAN_QIDS = {"Q5"}  # human
 
@@ -5621,7 +5679,7 @@ def demand_list(built, items, log):
     traffic_map = trends_traffic(items)
     counters = {"suggest": 0, "youtube": 0, "gnews": 0, "errors": 0, "pageviews": 0}
     seed_rows, unmatched = demand_seed(items, traffic_map, cache, counters, log)
-    rows, no_channel, kept, excluded = [], [], [], []
+    rows, no_channel, kept, excluded, no_arabic = [], [], [], [], []
     tried = 0
     budget = min(len(built), DEMAND_TOPICS + DEMAND_BACKFILL)
 
@@ -5646,12 +5704,22 @@ def demand_list(built, items, log):
                                     "not demand for a story" % kind)
             excluded.append(r)
             return
-        srcs = sorted({(sig.get("source") or "") for sig in (b or {}).get("discovery") or []})
-        external = [x for x in srcs if x and not x.startswith("pnews_")]
-        r["coverage"] = {"sources": srcs, "external": external}
+        # coverage means a news outlet carried the story: the property search is a Google News query over
+        # the open web, so what matters is who wrote the piece, not which of our queries found it. A
+        # channel upload of our own lesson counts for nothing here.
+        sigs = []
+        for sig in (b or {}).get("discovery") or []:
+            src = sig.get("source") or ""
+            outlet = ((sig.get("signal") or {}).get("outlet") or "").strip()
+            news = (not src.startswith("pnews_")) or (bool(outlet) and outlet.lower() != "youtube")
+            sigs.append({"source": src, "outlet": outlet, "counts_as_coverage": bool(news)})
+        srcs = sorted({x["source"] for x in sigs if x["source"]})
+        external = sorted({x["source"] for x in sigs if x["counts_as_coverage"] and x["source"]})
+        outlets = sorted({x["outlet"] for x in sigs if x["counts_as_coverage"] and x["outlet"]})
+        r["coverage"] = {"sources": srcs, "external": external, "outlets": outlets}
         if b is not None and not external:
-            r["excluded_reason"] = ("no coverage outside our own property search: a lesson or a catalogue "
-                                    "post, not a story the world is carrying")
+            r["excluded_reason"] = ("no news outlet carried this story: only our own channel or an "
+                                    "unattributed feed, so it is a lesson or a catalogue post, not news")
             excluded.append(r)
             return
         ea = _event_age_hours(b)
@@ -5698,6 +5766,9 @@ def demand_list(built, items, log):
         if len(kept) >= DEMAND_ROWS:
             break
         tried += 1
+        if not is_arabic(b.get("title_ar") or ""):
+            no_arabic.append(b.get("title"))
+            continue
         try:
             r = _demand_row(b, traffic_map, cache, counters)
         except Exception as e:  # noqa: BLE001
@@ -5721,6 +5792,7 @@ def demand_list(built, items, log):
         return (1, 0.0, -(r["opportunity"] if r["opportunity"] is not None else -1.0))
 
     kept.sort(key=_axis)
+    kept = _merge_same_event(kept)
     strong = kept[:DEMAND_ROWS]
     # Trends is not used. One request is made so the ledger says what it answered today instead of
     # repeating an old status, and its result never enters the order.
@@ -5754,7 +5826,9 @@ def demand_list(built, items, log):
                                       "excluded, once the week has at least %d videos to take a share "
                                       "over" % (YT_TOP_SHARE_MAX * 100, YT_SHARE_MIN_VIDEOS),
                                       "a seed whose entity is a country or a person is excluded",
-                                      "a story carried only by our own property search is excluded: no coverage outside it",
+                                      "a topic with no Arabic headline is not a row for an Arabic channel",
+                                      "two outlets writing one event are one row carrying both sources",
+                                      "a story no news outlet carried is excluded: only our own channel or an unattributed feed",
                                       "a story with no publication date at all is excluded",
                                       "a story whose newest publication date is more than seven days old is "
                                       "excluded: an event has a date",
@@ -5782,6 +5856,9 @@ def demand_list(built, items, log):
                           "trend_queries_seen": len([1 for r in traffic_map.values()
                                                      if r.get("geo") in DEMAND_SEED_GEOS]),
                           "unmatched": unmatched[:10], "unmatched_count": len(unmatched)},
+            "no_arabic": {"count": len(no_arabic), "titles": no_arabic[:10],
+                          "note": "topics with no Arabic headline: the channel publishes in Arabic, so a "
+                                  "story that exists only in English is not a row for it"},
             "no_channel": {"count": len(no_channel), "titles": no_channel[:10],
                            "note": "topics dropped from the list because no Arabic property in the estate "
                                    "carries them: a row aimed at a language channel or at a property that "
