@@ -131,7 +131,7 @@ function render(){
       +'<h3>Evidence endpoints</h3><table><tr><th>metric</th><th>value</th><th>source</th><th>read at</th></tr>'+evrows+'</table></div></div></div></div>';
   }).join('') || '<p class="note">Nothing matches this filter.</p>';
 }
-fetch('https://msalah3003-blip.github.io/data/trends/latest.json',{cache:'no-store'}).catch(function(){return fetch('./data/latest.json')}).then(r=>r.json()).then(d=>{
+fetch('https://msalah3003-blip.github.io/data/trends/latest.json',{cache:'no-store'}).then(function(r){if(!r.ok) throw new Error('feed status '+r.status); return r.json()}).then(d=>{
   DATA=d;
   document.getElementById('gen').textContent = d.generated_at;
   var leadEl = document.getElementById('lead');
@@ -180,5 +180,5 @@ fetch('https://msalah3003-blip.github.io/data/trends/latest.json',{cache:'no-sto
       (r.topics.length?r.topics.slice(0,3).map(t=>esc(t.title)+' ('+Math.round(t.score)+')').join(' &middot; '):'nothing in this run')+
       '</td></tr>').join('');
   render();
-}).catch(e=>{S.innerHTML='<p class="note">Could not load data/latest.json: '+esc(String(e))+'</p>';});
+}).catch(e=>{S.innerHTML='<p class="note">Could not load the published feed. The archive copy inside this repo was retired on 2026-12-09, so there is no second copy to fall back to: '+esc(String(e))+'</p>';});
 </script></body></html>
