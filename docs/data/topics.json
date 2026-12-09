@@ -2020,6 +2020,14 @@
     "velocity": null,
     "volume": null,
     "rank": 15
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 40.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 9
    }
   ]
  },
@@ -2596,6 +2604,14 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 17
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 36.3,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 22
    }
   ]
  },
@@ -3016,6 +3032,14 @@
     "velocity": null,
     "volume": null,
     "rank": 28
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 34.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 27
    }
   ]
  },
@@ -3176,6 +3200,14 @@
     "velocity": null,
     "volume": null,
     "rank": 35
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 31.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 31
    }
   ]
  },
@@ -3526,6 +3558,14 @@
     "velocity": null,
     "volume": null,
     "rank": 9
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 40.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 10
    }
   ]
  },
@@ -5798,6 +5838,14 @@
     "velocity": 100.0,
     "volume": 77.6,
     "rank": 5
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 43.0,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 5
    }
   ]
  },
@@ -5836,6 +5884,14 @@
     "velocity": null,
     "volume": null,
     "rank": 15
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 40.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
    }
   ]
  },
@@ -6702,6 +6758,14 @@
     "velocity": 46.7,
     "volume": null,
     "rank": 4
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 43.6,
+    "velocity": 45.8,
+    "volume": null,
+    "rank": 4
    }
   ]
  },
@@ -6730,6 +6794,14 @@
     "velocity": null,
     "volume": null,
     "rank": 11
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 43.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 3
    }
   ]
  },
@@ -6900,6 +6972,14 @@
     "velocity": null,
     "volume": null,
     "rank": 36
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 28.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 34
    }
   ]
  },
@@ -7067,6 +7147,14 @@
     "velocity": null,
     "volume": null,
     "rank": 7
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 42.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 6
    }
   ]
  },
@@ -7129,6 +7217,14 @@
     "velocity": null,
     "volume": null,
     "rank": 8
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 41.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 8
    }
   ]
  },
@@ -7175,6 +7271,14 @@
     "velocity": null,
     "volume": null,
     "rank": 10
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 40.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 12
    }
   ]
  },
@@ -7319,6 +7423,14 @@
     "velocity": null,
     "volume": null,
     "rank": 18
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 36.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 18
    }
   ]
  },
@@ -7349,6 +7461,14 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 33
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 35.1,
+    "velocity": 19.2,
+    "volume": null,
+    "rank": 26
    }
   ]
  },
@@ -7436,6 +7556,14 @@
     "velocity": null,
     "volume": null,
     "rank": 16
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 38.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 16
    }
   ]
  },
@@ -7480,6 +7608,14 @@
     "velocity": null,
     "volume": null,
     "rank": 16
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 37.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 17
    }
   ]
  },
@@ -7545,6 +7681,14 @@
     "date": "2026-12-09",
     "ts": "2026-12-09T08:10:30Z",
     "score": 33.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 30
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 33.7,
     "velocity": null,
     "volume": null,
     "rank": 30
@@ -7643,6 +7787,14 @@
     "velocity": 100.0,
     "volume": 77.6,
     "rank": 6
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 41.7,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 7
    }
   ]
  },
@@ -7689,6 +7841,14 @@
     "velocity": 57.9,
     "volume": null,
     "rank": 1
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 47.2,
+    "velocity": 57.5,
+    "volume": null,
+    "rank": 2
    }
   ]
  },
@@ -8082,6 +8242,14 @@
     "velocity": 100.0,
     "volume": 77.6,
     "rank": 2
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 50.1,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 1
    }
   ]
  },
@@ -8240,6 +8408,14 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 13
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 38.8,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 14
    }
   ]
  },
@@ -8268,6 +8444,52 @@
     "velocity": null,
     "volume": null,
     "rank": 32
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 29.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 33
+   }
+  ]
+ },
+ "الفضاء": {
+  "title": "الفضاء",
+  "field": "science",
+  "points": []
+ },
+ "كوكب الفضاء": {
+  "title": "كوكب الفضاء",
+  "field": "science",
+  "points": []
+ },
+ "واتساب يطور أداة ذكاء اصطناعي لإدارة تخزين لقطات الشاشة": {
+  "title": "واتساب يطور أداة ذكاء اصطناعي لإدارة تخزين لقطات الشاشة",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 39.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 13
+   }
+  ]
+ },
+ "المفوضية الأوروبية تؤكد هجوما إلكترونيا نفذ بأدوات الذكاء الاصطناعي رويترز": {
+  "title": "المفوضية الأوروبية تؤكد هجوما إلكترونيا نفذ بأدوات الذكاء الاصطناعي | رويترز",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:21:39Z",
+    "score": 38.7,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 15
    }
   ]
  }

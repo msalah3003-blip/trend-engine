@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T08:10:27Z",
+ "updated_at": "2026-12-09T08:21:38Z",
  "count": 18,
  "taken": [
   {
@@ -648,6 +648,117 @@
  ],
  "skipped": [
   {
+   "at": "2026-12-09T08:21:40Z",
+   "topic": "تلسكوب نانسي غريس رومان الفضائي التابع لناسا",
+   "score": 50.1,
+   "story_id": "nasa-nancy-grace-roman-space-telescope",
+   "lang": "en",
+   "blocked_by": {
+    "story_id": "nasa-s-roman-space-telescope-takes-a-stunning-look-at-cosmic",
+    "url": null,
+    "blog": "oneworld-explained",
+    "published": null,
+    "age_days": 0.03,
+    "source": "picks",
+    "matched_words": [
+     "التابع",
+     "الفضائي",
+     "تلسكوب",
+     "رومان"
+    ]
+   },
+   "reason": "same story already published in en on oneworld-explained"
+  },
+  {
+   "at": "2026-12-09T08:21:40Z",
+   "topic": "Canva تمنح المستخدمين حرية إيقاف الذكاء الاصطناعى.. التحديث يصل لملايين الحسابات",
+   "score": 43.9,
+   "story_id": "canva-تمنح-المستخدمين-حرية-إيقاف-الذكاء-الاصطناعى-التحديث-يص",
+   "lang": "ar",
+   "entity": "المستخدمين",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T06:35:44.014-08:00",
+    "age_hours": 17.8,
+    "source": "taken"
+   },
+   "reason": "same subject 'المستخدمين' already published in ar on mostaqbal-alalam, 17.8 hours ago"
+  },
+  {
+   "at": "2026-12-09T08:21:40Z",
+   "topic": "\"أب آند أتوم!\": سارة أدلمان \"مضحكة للغاية\"، وينبغي أن يكون التواصل العلمي كذلك أيضًا",
+   "score": 43.6,
+   "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
+   "blocked_by": {
+    "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
+    "url": null,
+    "blog": "oneworld-explained",
+    "published": null,
+    "age_days": 0.1,
+    "source": "picks"
+   },
+   "reason": "already in the ledger inside the 30-day window"
+  },
+  {
+   "at": "2026-12-09T08:21:40Z",
+   "topic": "واتساب يطور أداة ذكاء اصطناعي لإدارة تخزين لقطات الشاشة",
+   "score": 39.9,
+   "story_id": "واتساب-يطور-أداة-ذكاء-اصطناعي-لإدارة-تخزين-لقطات-الشاشة",
+   "lang": "ar",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T15:14:29.553-08:00",
+    "age_days": 0.35,
+    "source": "taken",
+    "matched_words": [
+     "اصطناعي",
+     "ذكاء"
+    ]
+   },
+   "reason": "same story already published in ar on mostaqbal-alalam"
+  },
+  {
+   "at": "2026-12-09T08:21:40Z",
+   "topic": "المفوضية الأوروبية تؤكد هجوما إلكترونيا نفذ بأدوات الذكاء الاصطناعي | رويترز",
+   "score": 38.7,
+   "story_id": "المفوضية-الأوروبية-تؤكد-هجوما-إلكترونيا-نفذ-بأدوات-الذكاء-ال",
+   "lang": "ar",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/273.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/273.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T14:15:54.369-08:00",
+    "age_days": 0.32,
+    "source": "taken",
+    "matched_words": [
+     "بادوات",
+     "تؤكد"
+    ]
+   },
+   "reason": "same story already published in ar on mostaqbal-alalam"
+  },
+  {
+   "at": "2026-12-09T08:21:40Z",
+   "topic": "تبدأ 24X National Exchange تداول الأسهم الأمريكية ليلًا",
+   "score": 35.1,
+   "story_id": "تبدأ-24x-national-exchange-تداول-الأسهم-الأمريكية-ليلا",
+   "lang": "ar",
+   "entity": "تبدا",
+   "blocked_by": {
+    "story_id": "موديرنا-تبدأ-اختبار-لقاح-جديد-لمواجهة-تفشي-إيبولا-في-الكونغو",
+    "url": null,
+    "blog": "simple-explainers",
+    "published": null,
+    "age_hours": 1.0,
+    "source": "picks"
+   },
+   "reason": "same subject 'تبدا' already published in ar on simple-explainers, 1.0 hours ago"
+  },
+  {
    "at": "2026-12-09T08:10:31Z",
    "topic": "يوفر تلسكوب \"رومان\" الفضائي التابع لناسا نظرة مذهلة على \"علكة كونية\" | صورة الفضاء لهذا اليوم 8 ديسمبر 2026",
    "score": 48.4,
@@ -658,21 +769,6 @@
     "blog": "oneworld-explained",
     "published": null,
     "age_days": 0.03,
-    "source": "picks"
-   },
-   "reason": "already in the ledger inside the 30-day window"
-  },
-  {
-   "at": "2026-12-09T08:10:31Z",
-   "topic": "\"أب آند أتوم!\": سارة أدلمان \"مضحكة للغاية\"، وينبغي أن يكون التواصل العلمي كذلك أيضًا",
-   "score": 44.1,
-   "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
-   "blocked_by": {
-    "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
-    "url": null,
-    "blog": "oneworld-explained",
-    "published": null,
-    "age_days": 0.09,
     "source": "picks"
    },
    "reason": "already in the ledger inside the 30-day window"
@@ -1488,6 +1584,31 @@
   }
  ],
  "picks": [
+  {
+   "at": "2026-12-09T08:21:40Z",
+   "deadline": "2026-12-09T10:21:40Z",
+   "topic": "راجورام راجان يكتب: هل حان الوقت لإبطاء سباق الذكاء الاصطناعى؟",
+   "score": 42.0,
+   "route_to": "mostaqbal-alalam",
+   "blog": "mostaqbal-alalam",
+   "story_id": "راجورام-راجان-يكتب-هل-حان-الوقت-لإبطاء-سباق-الذكاء-الاصطناعى",
+   "beat": {
+    "topic": "تامر مرتضى: الذكاء الاصطناعى فتح آفاقا إبداعية جديدة أمام صناع السينما",
+    "score": 41.1
+   },
+   "considered": 14,
+   "lang": "ar",
+   "angle": "cover it as numbers, howto, compare: no fetched headline does",
+   "story_words": [
+    "الاصطناعى؟",
+    "الوقت",
+    "راجان",
+    "راجورام",
+    "سباق",
+    "لابطاء",
+    "يكتب"
+   ]
+  },
   {
    "at": "2026-12-09T08:10:31Z",
    "deadline": "2026-12-09T10:10:31Z",

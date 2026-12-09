@@ -124,5 +124,12 @@
   "match": 0.85,
   "endpoint": "https://api.mymemory.translated.net/get",
   "fetched_at": "2026-12-09T07:32:55Z"
+ },
+ "nasa nancy grace roman space telescope": {
+  "ar": "تلسكوب نانسي غريس رومان الفضائي التابع لناسا",
+  "src_lang": "autodetect",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T08:21:40Z"
  }
 }
