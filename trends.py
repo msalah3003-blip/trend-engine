@@ -2125,6 +2125,35 @@ def has_story(g, news):
     return False
 
 
+def story_headlines(g, news):
+    """Every fetched headline this candidate was scored against, from the news pass and its own feeds."""
+    heads = []
+    if news:
+        for lang in ("en", "ar"):
+            heads.extend((news.get(lang) or {}).get("headlines") or [])
+    for d in g.get("discovery") or []:
+        for ni in ((d.get("signal") or {}).get("news") or []):
+            if ni.get("title"):
+                heads.append(ni["title"])
+    return heads
+
+
+def angle_from_story(g, news):
+    """Whether there is an angle that points at this story.
+
+    An angle exists only when a fetched headline is about the story itself: it shares a word with
+    the title that is not one of the generic words every post in the field uses. A frame name taken
+    from the field's default list is a placeholder, not an angle, so a scored angle component does
+    not by itself prove there is anything to write. With no headline to read, there is no angle
+    either, and the count of headlines read is recorded so the log shows which case it was.
+    """
+    title_words = (_tokens(g.get("title") or "") | _tokens(g.get("title_ar") or "")) - GENERIC_WORDS
+    heads = story_headlines(g, news)
+    if not title_words or not heads:
+        return False
+    return any(title_words & (_tokens(h) - GENERIC_WORDS) for h in heads)
+
+
 def load_property_list():
     """The properties and the subjects each covers, supplied by the sites line. Absent means fit is unknown."""
     try:
@@ -2447,7 +2476,7 @@ def build(item, wiki, news, hist):
         "target_blog": fit.get("property"), "niche_basis": fit.get("confidence"),
         "sentiment": sent, "frames": comps["angle"]["raw"].get("frames_present", {}),
         "unused_angle": comps["angle"].get("unused_angle"),
-        "outlets": outlets[:15], "platforms": platforms,
+        "outlets": outlets[:15], "outlet_count": len(outlets), "platforms": platforms,
         "reach": comps["reach"]["raw"],
         "discovery": item["discovery"][:12],
         "history": {"runs": len(hist.get("points") or []), "first_seen": hist.get("first_seen")},
@@ -3038,14 +3067,34 @@ def main():
         it = by_title.get(b["title"], {"discovery": [], "geos": set()})
         fams = sorted(families(it, news_map.get(it.get("key"))))
         b["source_families"] = fams
-        b["cross_source"] = len(fams)
+        # discovery_sources counts where we heard about the topic, not how many newsrooms reported
+        # it; the old name cross_source read as independent outlets and was quoted that way.
+        b["discovery_sources"] = len(fams)
         story = has_story(it, news_map.get(it.get("key")))
         b["has_story"] = story
+        # A candidate that exists only because a seed word matched the title is not a signal to
+        # write anything. The three conditions are recorded one by one so the log shows which one
+        # does the work, and any single one of them resolving lets the candidate back in.
+        guard = {
+            "seed_only": b.get("route_confidence") in ("seed_terms", "index_seed_terms"),
+            "single_outlet": (b.get("outlet_count") or 0) <= 1,
+            "no_angle": not angle_from_story(it, news_map.get(it.get("key"))),
+            "angle_heads": len(story_headlines(it, news_map.get(it.get("key")))),
+        }
+        b["seed_guard"] = guard
         reason = None
         v = veto(b["title"], b.get("title_ar"), b["field"])
         if v:
             b["excluded_reason"] = v
             b["not_ranked_because"] = v
+            watch.append(b)
+            continue
+        if all(guard.values()):
+            n = b.get("outlet_count") or 0
+            b["dropped_by"] = "seed_guard"
+            b["not_ranked_because"] = (
+                "seed-only candidate: routed by the property's seed terms, %d outlet%s behind it, "
+                "and no angle pointing at the story" % (n, "" if n == 1 else "s"))
             watch.append(b)
             continue
         if not story:
@@ -3199,6 +3248,21 @@ def main():
                         for b in sorted([b for b in built if b.get("target_blog")],
                                         key=lambda b: -b["score"])[:12]],
         "watchlist": watch[:25],
+        "seed_guard": {
+            "note": "Candidates kept out because they exist only as a seed-term match: routed by the "
+                    "property's own seed terms, at most one outlet behind them, and no angle pointing "
+                    "at the story. Any one of the three resolving lets the candidate back in. The "
+                    "missing list names the conditions that held, so a week of this log shows whether "
+                    "the seeds or the filter is doing the work.",
+            "dropped": [{"title": b["title"], "route_to": b.get("route_to"),
+                         "missing": sorted(k for k, v in b["seed_guard"].items()
+                                           if v and k != "angle_heads"),
+                         "angle_heads": b["seed_guard"].get("angle_heads"),
+                         "outlet_count": b.get("outlet_count") or 0,
+                         "discovery_sources": b.get("discovery_sources"),
+                         "score": b["score"]}
+                        for b in watch if b.get("dropped_by") == "seed_guard"],
+        },
         "alerts": alerts,
         "estate": estate,
         "changes": {"new_entries": new_entries[:25], "movers": movers[:15],
