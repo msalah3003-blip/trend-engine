@@ -3348,7 +3348,7 @@ def main():
     # computed after it measures the sort rather than the supply; this is the denominator that
     # cannot be gamed by the ranking.
     pool_niches = blog_niches()
-    pool_fitted = pool_excluded = pool_errors = 0
+    pool_fitted = pool_excluded = pool_errors = pool_broad = 0
     for it in items:
         try:
             r = niche_fit(it["title"], it.get("title_ar"), None, pool_niches)
@@ -3363,8 +3363,13 @@ def main():
             pool_excluded += 1
         elif r["niche"]:
             pool_fitted += 1
+        elif r.get("gate") == "broad_seed":
+            # The cost of the broad/specific rule, measured on the whole candidate pool and before
+            # the ranking, not on the ninety rows that survived pre_rank: a share taken after the
+            # sort measures the sort. No field is passed here, so this is the strict count.
+            pool_broad += 1
     pool_stats = {"candidates": len(items), "fitted": pool_fitted, "excluded": pool_excluded,
-                  "errors": pool_errors}
+                  "errors": pool_errors, "broad_seed": pool_broad}
     ranked = pre_rank(items)
     measure_set = ranked[:90]
     # A property's own candidates get measured even when general trending is quiet on its subject,
@@ -3623,7 +3628,10 @@ def main():
                          "score": b["score"]}
                         for b in watch if b.get("dropped_by") == "seed_guard"],
         },
-        "no_fit": no_fit_summary(built),
+        "no_fit": dict(pool_stats, note="measured on the whole candidate pool before ranking: "
+                       "broad_seed is the broad/specific gate without a field (the strict count), "
+                       "excluded is a family the estate does not publish, the rest have no blog in "
+                       "the index covering them"),
         "signal_layer": signal_summary(built),
         "alerts": alerts,
         "estate": estate,
