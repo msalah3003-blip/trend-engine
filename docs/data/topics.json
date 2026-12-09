@@ -1812,6 +1812,14 @@
     "velocity": null,
     "volume": null,
     "rank": 12
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 43.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
    }
   ]
  },
@@ -2524,6 +2532,14 @@
     "velocity": 69.6,
     "volume": null,
     "rank": 5
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 37.2,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 22
    }
   ]
  },
@@ -3334,6 +3350,14 @@
     "velocity": null,
     "volume": null,
     "rank": 19
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 39.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 17
    }
   ]
  },
@@ -6210,18 +6234,34 @@
     "velocity": 93.3,
     "volume": null,
     "rank": 3
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 43.7,
+    "velocity": 63.8,
+    "volume": null,
+    "rank": 9
    }
   ]
  },
  "nasa nancy grace roman uzay teleskobu nun elde ettiği ilk görüntüleri yayınladı": {
   "title": "NASA, Nancy Grace Roman Uzay Teleskobu'nun elde ettiği ilk görüntüleri yayınladı",
-  "field": "history",
+  "field": "science",
   "points": [
    {
     "date": "2026-12-08",
     "ts": "2026-12-08T20:38:11Z",
     "score": 47.0,
     "velocity": 70.0,
+    "volume": null,
+    "rank": 4
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 46.2,
+    "velocity": 68.8,
     "volume": null,
     "rank": 4
    }
@@ -6280,12 +6320,20 @@
     "velocity": null,
     "volume": null,
     "rank": 8
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 44.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 6
    }
   ]
  },
  "up and atom sarah adelman is seriously funny and science communication should be too": {
   "title": "‘Up and Atom!’: Sarah Adelman is ‘seriously funny,’ and science communication should be too",
-  "field": "food",
+  "field": "education",
   "points": [
    {
     "date": "2026-12-08",
@@ -6294,6 +6342,14 @@
     "velocity": 95.0,
     "volume": null,
     "rank": 9
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 48.3,
+    "velocity": 65.4,
+    "volume": null,
+    "rank": 2
    }
   ]
  },
@@ -6336,6 +6392,14 @@
     "velocity": null,
     "volume": null,
     "rank": 12
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 44.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 7
    }
   ]
  },
@@ -6347,6 +6411,14 @@
     "date": "2026-12-08",
     "ts": "2026-12-08T20:38:11Z",
     "score": 43.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 14
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 41.2,
     "velocity": null,
     "volume": null,
     "rank": 14
@@ -6406,6 +6478,14 @@
     "velocity": 2.5,
     "volume": null,
     "rank": 34
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 30.9,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 29
    }
   ]
  },
@@ -6420,6 +6500,14 @@
     "velocity": null,
     "volume": null,
     "rank": 35
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 30.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 31
    }
   ]
  },
@@ -6434,6 +6522,169 @@
     "velocity": 4.6,
     "volume": null,
     "rank": 36
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 30.7,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 30
+   }
+  ]
+ },
+ "لماذا قد تقترب اسهم انثروبيك من سقف التقييم بعد ارتفاعها بعد الاكتتاب العام استراتيجي": {
+  "title": "لماذا قد تقترب أسهم أنثروبيك من \"سقف التقييم\" بعد ارتفاعها بعد الاكتتاب العام: استراتيجي",
+  "field": "money",
+  "points": []
+ },
+ "وكاله ناسا تنشر اول صور التقطها تلسكوب نانسي غريس رومان الفضائي": {
+  "title": "وكالة ناسا تنشر أول صور التقطها تلسكوب نانسي غريس رومان الفضائي",
+  "field": "history",
+  "points": []
+ },
+ "اب اند اتوم ساره ادلمان مضحكه للغايه ، وينبغي ان يكون التواصل العلمي كذلك ايضا": {
+  "title": "\"أب آند أتوم!\": سارة أدلمان \"مضحكة للغاية\"، وينبغي أن يكون التواصل العلمي كذلك أيضًا",
+  "field": "food",
+  "points": []
+ },
+ "microsoft calls for urgent safety laws as it says ai is slipping beyond our control ai artificial intelligence": {
+  "title": "Microsoft calls for urgent safety laws as it says AI is ‘slipping beyond our control’ | AI (artificial intelligence)",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 49.2,
+    "velocity": 89.2,
+    "volume": null,
+    "rank": 1
+   }
+  ]
+ },
+ "مبيعات ffr من الروبوتات منذ بداية العام تصل إلى 1 597 بعد تسجيل نوفمبر رقما قياسيا": {
+  "title": "مبيعات FFR من الروبوتات منذ بداية العام تصل إلى 1,597 بعد تسجيل نوفمبر رقمًا قياسيًا",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 47.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 3
+   }
+  ]
+ },
+ "راجورام راجان يكتب هل حان الوقت لإبطاء سباق الذكاء الاصطناعى؟": {
+  "title": "راجورام راجان يكتب: هل حان الوقت لإبطاء سباق الذكاء الاصطناعى؟",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 44.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 5
+   }
+  ]
+ },
+ "تامر مرتضى الذكاء الاصطناعى فتح آفاقا إبداعية جديدة أمام صناع السينما": {
+  "title": "تامر مرتضى: الذكاء الاصطناعى فتح آفاقا إبداعية جديدة أمام صناع السينما",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 43.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 8
+   }
+  ]
+ },
+ "بعد رحلة 8 سنوات مركبتان تستعدان لافتراق تاريخي عند عطارد": {
+  "title": "بعد رحلة 8 سنوات.. مركبتان تستعدان لافتراق تاريخي عند عطارد",
+  "field": "history",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 43.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 10
+   }
+  ]
+ },
+ "أستاذ علوم سياسية متابعة الرئيس لاختبارات المتقدمين للكليات العسكرية تعكس الاهتمام باختيار أفضل العناصر": {
+  "title": "أستاذ علوم سياسية: متابعة الرئيس لاختبارات المتقدمين للكليات العسكرية تعكس الاهتمام باختيار أفضل العناصر",
+  "field": "food",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 42.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 12
+   }
+  ]
+ },
+ "تنضم deutsche telekom إلى vanea لتطوير أنظمة لمكافحة الطائرات المسيرة بالذكاء الاصطناعي": {
+  "title": "تنضم Deutsche Telekom إلى VANEA لتطوير أنظمة لمكافحة الطائرات المسيّرة بالذكاء الاصطناعي",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 42.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 13
+   }
+  ]
+ },
+ "مؤشرات البورصة تتراجع جماعيا بضغط تسوية مراكز نهاية العام": {
+  "title": "مؤشرات البورصة تتراجع جماعيًا بضغط تسوية مراكز نهاية العام",
+  "field": "health",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 40.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 15
+   }
+  ]
+ },
+ "الذكاء الاصطناعي يرشد صحفيين في بي بي سي إلى كيفية صنع قنبلة": {
+  "title": "الذكاء الاصطناعي يرشد صحفيين في بي بي سي إلى كيفية صنع قنبلة",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 40.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 16
+   }
+  ]
+ },
+ "تبدأ 24x national exchange تداول الأسهم الأمريكية ليلا": {
+  "title": "تبدأ 24X National Exchange تداول الأسهم الأمريكية ليلًا",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T03:41:58Z",
+    "score": 34.9,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 27
    }
   ]
  }

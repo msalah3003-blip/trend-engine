@@ -1,7 +1,119 @@
 {
- "updated_at": "2026-12-08T20:36:04Z",
- "count": 4,
+ "updated_at": "2026-12-09T03:41:55Z",
+ "count": 7,
  "taken": [
+  {
+   "topic": "مبيعات FFR من الروبوتات منذ بداية العام تصل إلى 1,597 بعد تسجيل نوفمبر رقمًا قياسيًا",
+   "score": 47.0,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/10-2027.html",
+   "story_words": [
+    "الروبوتات",
+    "العام",
+    "بداية",
+    "تسجيل",
+    "رقما",
+    "قياسيا",
+    "مبيعات",
+    "نوفمبر"
+   ],
+   "lang": "ar",
+   "post": "10 شركات حكومية إلى البورصة في 2027: الرقم وحده لا يقول شيئًا",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/10-2027.html",
+   "published": "2026-12-08T08:15:10.874-08:00",
+   "age_days": 0.48,
+   "matched_on": [
+    "العام",
+    "رقما",
+    "نوفمبر"
+   ],
+   "coverage": 0.38,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "العام",
+     "رقما",
+     "نوفمبر"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.48 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T03:41:55Z"
+  },
+  {
+   "topic": "أمين الأعلى للشئون الإسلامية: أدوات الذكاء الاصطناعي لا تُعد مرجعًا دينيًا معتمدًا أو معيارًا للحكم الشرعي",
+   "score": 44.1,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_392.html",
+   "story_words": [
+    "الاسلامية",
+    "الاعلى",
+    "الشرعي",
+    "امين",
+    "دينيا",
+    "للحكم",
+    "للشئون",
+    "مرجعا"
+   ],
+   "lang": "ar",
+   "post": "هل الذكاء الاصطناعي مرجع للفتوى؟ ما قاله أمين الأعلى للشئون الإسلامية",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_392.html",
+   "published": "2026-12-08T17:14:09.618-08:00",
+   "age_days": 0.1,
+   "matched_on": [
+    "الاسلامية",
+    "الاعلى",
+    "الشرعي",
+    "امين",
+    "دينيا"
+   ],
+   "coverage": 1.0,
+   "evidence": {
+    "shared_phrases": [
+     "الاعلى للشئون",
+     "امين الاعلى"
+    ],
+    "distinctive_words": [
+     "الاسلامية",
+     "الاعلى",
+     "الشرعي"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.1 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T03:41:55Z"
+  },
+  {
+   "topic": "أدوات الذكاء الاصطناعي مرتبطة بارتفاع قضايا مواد إساءة استغلال الأطفال",
+   "score": 43.7,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+   "story_words": [
+    "اساءة",
+    "استغلال",
+    "بارتفاع",
+    "قضايا",
+    "مرتبطة",
+    "مواد"
+   ],
+   "lang": "ar",
+   "post": "Artex: أداة ذكاء اصطناعي استخدمها قراصنة مرتبطون بالصين لاختراق وكالات أميركية",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+   "published": "2026-12-08T15:14:29.553-08:00",
+   "age_days": 0.19,
+   "matched_on": [
+    "قضايا",
+    "مرتبطة"
+   ],
+   "coverage": 0.33,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "قضايا",
+     "مرتبطة"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.19 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T03:41:55Z"
+  },
   {
    "topic": "DoorDash تكشف تسريب بيانات مستخدمين بعد هجوم استخدم أدوات ذكاء اصطناعي آلية - أراجيك",
    "score": 45.7,
@@ -127,6 +239,118 @@
  ],
  "skipped": [
   {
+   "topic": "مبيعات FFR من الروبوتات منذ بداية العام تصل إلى 1,597 بعد تسجيل نوفمبر رقمًا قياسيًا",
+   "score": 47.0,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/10-2027.html",
+   "story_words": [
+    "الروبوتات",
+    "العام",
+    "بداية",
+    "تسجيل",
+    "رقما",
+    "قياسيا",
+    "مبيعات",
+    "نوفمبر"
+   ],
+   "lang": "ar",
+   "post": "10 شركات حكومية إلى البورصة في 2027: الرقم وحده لا يقول شيئًا",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/10-2027.html",
+   "published": "2026-12-08T08:15:10.874-08:00",
+   "age_days": 0.48,
+   "matched_on": [
+    "العام",
+    "رقما",
+    "نوفمبر"
+   ],
+   "coverage": 0.38,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "العام",
+     "رقما",
+     "نوفمبر"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.48 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T03:41:55Z"
+  },
+  {
+   "topic": "أمين الأعلى للشئون الإسلامية: أدوات الذكاء الاصطناعي لا تُعد مرجعًا دينيًا معتمدًا أو معيارًا للحكم الشرعي",
+   "score": 44.1,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_392.html",
+   "story_words": [
+    "الاسلامية",
+    "الاعلى",
+    "الشرعي",
+    "امين",
+    "دينيا",
+    "للحكم",
+    "للشئون",
+    "مرجعا"
+   ],
+   "lang": "ar",
+   "post": "هل الذكاء الاصطناعي مرجع للفتوى؟ ما قاله أمين الأعلى للشئون الإسلامية",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_392.html",
+   "published": "2026-12-08T17:14:09.618-08:00",
+   "age_days": 0.1,
+   "matched_on": [
+    "الاسلامية",
+    "الاعلى",
+    "الشرعي",
+    "امين",
+    "دينيا"
+   ],
+   "coverage": 1.0,
+   "evidence": {
+    "shared_phrases": [
+     "الاعلى للشئون",
+     "امين الاعلى"
+    ],
+    "distinctive_words": [
+     "الاسلامية",
+     "الاعلى",
+     "الشرعي"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.1 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T03:41:55Z"
+  },
+  {
+   "topic": "أدوات الذكاء الاصطناعي مرتبطة بارتفاع قضايا مواد إساءة استغلال الأطفال",
+   "score": 43.7,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+   "story_words": [
+    "اساءة",
+    "استغلال",
+    "بارتفاع",
+    "قضايا",
+    "مرتبطة",
+    "مواد"
+   ],
+   "lang": "ar",
+   "post": "Artex: أداة ذكاء اصطناعي استخدمها قراصنة مرتبطون بالصين لاختراق وكالات أميركية",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/artex.html",
+   "published": "2026-12-08T15:14:29.553-08:00",
+   "age_days": 0.19,
+   "matched_on": [
+    "قضايا",
+    "مرتبطة"
+   ],
+   "coverage": 0.33,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "قضايا",
+     "مرتبطة"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.19 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T03:41:55Z"
+  },
+  {
    "topic": "DoorDash تكشف تسريب بيانات مستخدمين بعد هجوم استخدم أدوات ذكاء اصطناعي آلية - أراجيك",
    "score": 45.7,
    "blog": "mostaqbal-alalam",
@@ -250,6 +474,32 @@
   }
  ],
  "picks": [
+  {
+   "at": "2026-12-09T03:42:02Z",
+   "deadline": "2026-12-09T05:42:02Z",
+   "topic": "مايكروسوفت تدعو إلى سن قوانين سلامة عاجلة لأنها تقول إن الذكاء الاصطناعي \"يتجاوز سيطرتنا\" | الذكاء الاصطناعي",
+   "score": 49.2,
+   "route_to": "oneworld-explained",
+   "blog": "oneworld-explained",
+   "story_id": "microsoft-calls-for-urgent-safety-laws-as-it-says-ai-is-slip",
+   "beat": {
+    "topic": "\"أب آند أتوم!\": سارة أدلمان \"مضحكة للغاية\"، وينبغي أن يكون التواصل العلمي كذلك أيضًا",
+    "score": 48.3
+   },
+   "considered": 15,
+   "lang": "en",
+   "angle": "cover it as howto, compare: no fetched headline does",
+   "story_words": [
+    "تدعو",
+    "تقول",
+    "سلامة",
+    "سيطرتنا",
+    "عاجلة",
+    "قوانين",
+    "لانها",
+    "مايكروسوفت"
+   ]
+  },
   {
    "at": "2026-12-08T20:38:15Z",
    "deadline": "2026-12-08T22:38:15Z",

@@ -68,5 +68,12 @@
   "match": 0.85,
   "endpoint": "https://api.mymemory.translated.net/get",
   "fetched_at": "2026-12-08T20:38:15Z"
+ },
+ "Microsoft calls for urgent safety laws as it says AI is ‘slipping beyond our control’ | AI (artificial intelligence)": {
+  "ar": "مايكروسوفت تدعو إلى سن قوانين سلامة عاجلة لأنها تقول إن الذكاء الاصطناعي \"يتجاوز سيطرتنا\" | الذكاء الاصطناعي",
+  "src_lang": "en",
+  "match": 0.85,
+  "endpoint": "https://api.mymemory.translated.net/get",
+  "fetched_at": "2026-12-09T03:42:02Z"
  }
 }
