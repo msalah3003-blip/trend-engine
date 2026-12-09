@@ -4428,6 +4428,45 @@ def suggest_match(cache, counters, seed, needle, hl, gl, surface="web"):
             "error": r.get("error")}
 
 
+_ARABIC_INDEX = {"rows": None}
+
+
+def _arabic_rows():
+    """The Arabic properties in the estate index, read once."""
+    if _ARABIC_INDEX["rows"] is None:
+        rows, _src = load_index("data/properties.json")
+        _ARABIC_INDEX["rows"] = [r for r in (rows or [])
+                                 if str(r.get("lang_code") or r.get("lang") or r.get("language") or "")
+                                 .lower().startswith("ar")]
+    return _ARABIC_INDEX["rows"]
+
+
+def arabic_channel_for(title, title_ar, field):
+    """The Arabic property that publishes this topic, by name, or nothing.
+
+    The list is handed to production, so every row has to name a channel that exists in Arabic: a
+    language blog is not a video target and a property that does not exist yet is not a channel. The
+    topic's own words are tried first; then the field's owned property; then a property whose subject
+    carries one of the field's own words. If none answers, the topic is not a row.
+    """
+    ar_slugs = {r.get("slug") for r in _arabic_rows()}
+    r = fit(title or "", title_ar, field, lang="ar")
+    slug = (r.get("niche") or {}).get("slug")
+    if slug and slug in ar_slugs:
+        return slug, "matched on the topic's own words: %s" % (r.get("basis") or "")
+    owned = FIELDS.get(field or "", {}).get("owned")
+    if owned and owned in ar_slugs:
+        return owned, "the field's owned property in the estate"
+    words = [w for w in (FIELDS.get(field or "", {}).get("ar") or []) if len(w) > 3][:8]
+    for row in _arabic_rows():
+        blob = norm(" ".join([row.get("subject") or "", row.get("name") or "",
+                              " ".join(row.get("match_terms") or [])]))
+        for w in words:
+            if norm(w) and norm(w) in blob:
+                return row.get("slug"), "the property's own subject carries the field's word \u00ab%s\u00bb" % w
+    return None, None
+
+
 def _demand_row(b, traffic_map, cache, counters):
     phrase, phrase_probes = _pick_phrase(cache, counters, _phrase_candidates(b.get("title")))
     if not phrase:
@@ -4448,10 +4487,14 @@ def _demand_row(b, traffic_map, cache, counters):
         for sug in (qp.get("items") or [])[:3]:
             questions.append({"query": sug, "kind": kind, "endpoint": qp["endpoint"],
                               "fetched_at": qp["fetched_at"]})
-    attention = None
-    if not with_suggest:
-        attention = attention_for_topic(cache, counters, b.get("title"), phrase,
-                                        "ar" if _script_ok("ar-EG", b.get("title") or "") else "en")
+    # the channel that publishes this is an Arabic property: a row aimed at a language blog or at a
+    # property that does not exist yet is not a row production can act on
+    channel, channel_basis = arabic_channel_for(b.get("title"), b.get("title_ar"), b.get("field"))
+    if not channel:
+        return None
+    # the Arabic pageview count is read for every row: it is the one number on the Arabic surface
+    # that has a magnitude (suggestion counts stop at ten completions)
+    attention = attention_for_topic(cache, counters, b.get("title"), phrase, "ar")
     traffic = _traffic_for(b.get("title"), traffic_map)
     answer_for = (questions[0]["query"] if questions else phrase)
     ans = news_answers_probe(cache, answer_for)
@@ -4468,9 +4511,45 @@ def _demand_row(b, traffic_map, cache, counters):
                "type": "google_trends_approx_traffic", "locale": traffic.get("geo"),
                "endpoint": traffic.get("endpoint"), "fetched_at": traffic.get("fetched_at"),
                "matched": traffic.get("matched")} if traffic else None)
+    ar_probe = probes.get("ar-EG") or {}
+    pv_views = (attention or {}).get("views")
+    arabic_volume = {
+        "value": (pv_views if pv_views is not None
+                  else (ar_probe.get("count") or 0) + (yt.get("count") or 0)),
+        "unit": ("wikipedia_pageviews_7d" if pv_views is not None else "suggest_completions"),
+        "wikipedia_ar": {"article": (attention or {}).get("article"), "views_7d": pv_views,
+                         "views_prev_7d": (attention or {}).get("views_prev_7d"),
+                         "change_pct": (attention or {}).get("change_pct"),
+                         "endpoint": (attention or {}).get("endpoint"),
+                         "fetched_at": (attention or {}).get("fetched_at"),
+                         "error": (attention or {}).get("error") or (attention or {}).get("miss")},
+        "google_suggest_ar_eg": {"count": ar_probe.get("count"), "rank": ar_probe.get("rank"),
+                                 "matched_on": ar_probe.get("matched_on"),
+                                 "endpoint": ar_probe.get("endpoint"),
+                                 "fetched_at": ar_probe.get("fetched_at"),
+                                 "error": ar_probe.get("error")},
+        "youtube_suggest_ar_eg": {"count": yt.get("count"), "rank": yt.get("rank"),
+                                  "matched_on": yt.get("matched_on"), "endpoint": yt.get("endpoint"),
+                                  "fetched_at": yt.get("fetched_at"), "error": yt.get("error")},
+        "locale": "ar-EG",
+        "note": "the Arabic demand: reads of the topic's Arabic encyclopedia page over seven days when it "
+                "has one, plus the Google and YouTube completions for the Arabic seed from Egypt",
+    }
     volume_note = None
     if not volume:
-        if attention and attention.get("views") is not None:
+        if arabic_volume["value"]:
+            volume = {"value": arabic_volume["value"], "number": arabic_volume["value"],
+                      "type": ("wikipedia_pageviews_7d_ar" if arabic_volume["unit"] == "wikipedia_pageviews_7d"
+                               else "google_youtube_suggest_ar_eg"), "locale": "ar-EG",
+                      "endpoint": arabic_volume["google_suggest_ar_eg"]["endpoint"]
+                                  or arabic_volume["youtube_suggest_ar_eg"]["endpoint"],
+                      "fetched_at": arabic_volume["google_suggest_ar_eg"]["fetched_at"]
+                                    or arabic_volume["youtube_suggest_ar_eg"]["fetched_at"],
+                      "matched": "Google %s + YouTube %s completions for the Arabic seed"
+                                 % (ar_probe.get("count"), yt.get("count"))}
+            volume_note = ("the Arabic demand number: Google Suggest and YouTube Suggest completions for "
+                           "this topic's Arabic seed, read from Egypt")
+        elif attention and attention.get("views") is not None:
             volume = {"value": attention["views"], "number": attention["views"],
                       "type": "wikipedia_pageviews_7d", "locale": attention.get("lang"),
                       "endpoint": attention.get("endpoint"),
@@ -4515,6 +4594,8 @@ def _demand_row(b, traffic_map, cache, counters):
         why += "; the %s article «%s» was read %d times in %d days" % (
             attention.get("lang") or "encyclopedia", attention.get("article"), attention["views"],
             attention.get("days") or 7)
+    if arabic_volume["value"]:
+        why += "; on the Arabic surface Google and YouTube complete the seed %d way(s) from Egypt" % arabic_volume["value"]
     if demand_points and competition is not None and outlets <= 4:
         why += ": the Arabic explainer is the gap"
     unavailable = []
@@ -4533,11 +4614,15 @@ def _demand_row(b, traffic_map, cache, counters):
                                               or "no encyclopedia pageviews"))
     return {
         "topic": b.get("title"), "title_ar": b.get("title_ar"), "field": b.get("field"),
-        "score": b.get("score"), "rank": b.get("rank"), "route_to": b.get("route_to"),
-        "target_blog": b.get("target_blog"),
+        "score": b.get("score"), "rank": b.get("rank"),
+        "route_to": channel, "target_blog": channel,
+        "channel": {"slug": channel, "language": "ar", "basis": channel_basis,
+                    "note": "the Arabic property in the estate that carries this topic; never a "
+                            "language channel and never a property that does not exist yet"},
         "search": {"phrase": phrase, "seed": seed, "needle": needle, "phrase_probes": phrase_probes},
         "volume": volume,
         "volume_note": volume_note,
+        "arabic_volume": arabic_volume,
         "suggest": {"locales_probed": ["%s-%s" % l for l in DEMAND_LOCALES],
                     "locales_demanding": with_suggest, "by_locale": probes,
                     "note": "a locale counts when Google completes the seed to this topic in that "
@@ -4766,11 +4851,11 @@ def _seed_row(q, r, cache, counters, log):
     lang = GEO_LANG.get(geo, "en")
     title = r.get("title") or q
     field = classify(title)["field"]
-    fit = fit_for(title, None, field, geo)
-    home, route = fit.get("property"), fit.get("route_to")
-    if not home or route in (None, "excluded", "needs a new property"):
+    home, _cb = arabic_channel_for(title, None, field)
+    route = home
+    if not home:
         return None, {"query": title, "geo": geo, "traffic": r.get("traffic"), "field": field,
-                      "reason": route or "no property in the index carries it"}
+                      "reason": "no Arabic property in the estate carries this trending query"}
     ex = suggest_probe(cache, title, lang, geo)
     counters["suggest"] += 1
     counters["errors"] += 1 if ex.get("error") else 0
@@ -4904,7 +4989,7 @@ def demand_list(built, items, log):
     traffic_map = trends_traffic(items)
     counters = {"suggest": 0, "youtube": 0, "gnews": 0, "errors": 0, "pageviews": 0}
     seed_rows, unmatched = demand_seed(items, traffic_map, cache, counters, log)
-    rows = []
+    rows, no_channel = [], []
     for b in built[:DEMAND_TOPICS]:
         try:
             r = _demand_row(b, traffic_map, cache, counters)
@@ -4918,6 +5003,8 @@ def demand_list(built, items, log):
                 continue
             r["source"] = "our list"
             rows.append(r)
+        else:
+            no_channel.append(b.get("title"))
     try:
         if os.path.dirname(DEMAND_CACHE_PATH) and not os.path.isdir(os.path.dirname(DEMAND_CACHE_PATH)):
             os.makedirs(os.path.dirname(DEMAND_CACHE_PATH))
@@ -4938,6 +5025,10 @@ def demand_list(built, items, log):
                           "trend_queries_seen": len([1 for r in traffic_map.values()
                                                      if r.get("geo") in DEMAND_SEED_GEOS]),
                           "unmatched": unmatched[:10], "unmatched_count": len(unmatched)},
+            "no_channel": {"count": len(no_channel), "titles": no_channel[:10],
+                           "note": "topics dropped from the list because no Arabic property in the estate "
+                                   "carries them: a row aimed at a language channel or at a property that "
+                                   "does not exist yet is not a row production can act on"},
             "locales": ["%s-%s" % l for l in DEMAND_LOCALES],
             "calls": {"google_suggest": counters["suggest"], "youtube_suggest": counters["youtube"],
                       "google_news_searches": counters["gnews"],
