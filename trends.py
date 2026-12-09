@@ -2853,7 +2853,9 @@ def signal_summary(built):
         if v == "topic_without_home":
             without_home.append({"title": b.get("title"), "field": b.get("field"),
                                  "question": sl.get("question"),
-                                 "question_kind": sl.get("question_kind")})
+                                 "question_kind": sl.get("question_kind"),
+                                 "source_url": b.get("source_url"),
+                                 "source_url_kind": b.get("source_url_kind")})
     total = sum(counts.values())
     judged = total - counts.get("no_headline", 0)
     if judged == 0:
@@ -4515,11 +4517,13 @@ def main():
             "publishing_line": _publishing_line(built, published_ledger),
             "needs_new_property": [{"title": b["title"], "field": b["field"], "score": b["score"],
                                     "route_to": b.get("route_to"), "angle": b["unused_angle"],
-                                    "rank": b["rank"]}
+                                    "rank": b["rank"], "source_url": b.get("source_url"),
+                                    "source_url_kind": b.get("source_url_kind")}
                                    for b in built[:25] if b.get("route_to") == "needs a new property"],
             "new_sites_line": [{"title": b["title"], "field": b["field"], "score": b["score"],
                                 "new_site": b["fit"].get("new_site"), "angle": b["unused_angle"],
-                                "rank": b["rank"]}
+                                "rank": b["rank"], "source_url": b.get("source_url"),
+                                "source_url_kind": b.get("source_url_kind")}
                                for b in built[:20] if b["needs_new_site"]],
         },
         "consumption": {"checked_at": consumption["checked_at"],
