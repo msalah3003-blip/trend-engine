@@ -3851,6 +3851,94 @@ def _strong_duplicate(m):
     return True, "shared %s" % ", ".join(shared[:4])
 
 
+# Topics the estate fit found no home for, filled over the whole pool before the ranking and read
+# again once the estate snapshot is in hand. The operator's rule is that a repeat is refused and a
+# different piece on the same subject is wanted, so a homeless topic that matches a page the estate
+# already publishes is reported as a refresh signal for that page, never as a route.
+HOMELESS = []
+HOMELESS_CAP = 800
+# The properties whose pages own a subject, so a page there can be refreshed. A news digest, a games
+# board and the shop are not: a shared word with them says nothing about demand for that page.
+REFRESH_PROPERTIES = frozenset(("awraq", "adawatik", "thikaa", "namazij", "ai-sehha", "mozakra"))
+# Words that carry no subject: prepositions and the site's own furniture words. The match has to
+# come from the page's subject phrase, so these cannot count towards it.
+SIGNAL_STOP = frozenset("علي على ايه يوم واحد عالم اساس كامل حاله صفحه صفحه the and for with what "
+                        "this from has claims more".split())
+
+
+def _bare(tok):
+    """The token without the Arabic definite article, so "سفر" meets "السفر"."""
+    return tok[2:] if tok.startswith("ال") and len(tok) > 4 else tok
+
+
+def _note_homeless(it):
+    if len(HOMELESS) >= HOMELESS_CAP:
+        return
+    HOMELESS.append({"title": it.get("title"), "title_ar": it.get("title_ar"),
+                     "field": it.get("field"),
+                     "outlets": it.get("outlet_count") or len(it.get("outlets") or [])})
+
+
+def _refresh_signals(estate_items, limit=8, min_shared=2):
+    """What the feed saw that no property covers and that a property already has a page about."""
+    note = ("topics the estate fit left without a home, matched against the pages a property "
+            "already publishes. A row is a refresh signal for that page, not a route: the same "
+            "subject with other elements, never the same post again.")
+    if not HOMELESS or not estate_items:
+        return {"note": note, "count": 0, "rows": []}
+    raw = {}
+    for it in estate_items:
+        where = it.get("where") or ""
+        if where not in REFRESH_PROPERTIES:
+            continue
+        title = it.get("title") or ""
+        subject = re.split(r"[·—]", title)[0]
+        toks = {x for x in (_bare(t) for t in _toks(subject + " " + (it.get("lead") or "")))
+                if len(x) >= 3 and x not in GENERIC_ENTITIES and x not in SIGNAL_STOP}
+        if toks:
+            raw.setdefault(where, []).append((it, toks))
+    # A token on most of one property's pages is the site's own furniture, not the subject of the
+    # page, so it cannot carry a match on its own.
+    pages, index = [], {}
+    for where, rows in raw.items():
+        df = {}
+        for _, toks in rows:
+            for t in toks:
+                df[t] = df.get(t, 0) + 1
+        ceiling = max(1, int(0.4 * len(rows)))
+        for it, toks in rows:
+            keep = {t for t in toks if df.get(t, 0) <= ceiling}
+            if len(keep) < 2:
+                continue
+            i = len(pages)
+            pages.append((where, it.get("title"), it.get("url"), keep))
+            for t in keep:
+                index.setdefault(t, set()).add(i)
+    rows, seen = [], set()
+    for cand in sorted(HOMELESS, key=lambda c: -(len(c.get("title") or ""))):
+        if len(rows) >= limit:
+            break
+        ct = {_bare(t) for t in _toks((cand.get("title") or "") + " " + (cand.get("title_ar") or ""))}
+        hits = {}
+        for t in ct:
+            for i in index.get(t, ()):
+                hits[i] = hits.get(i, 0) + 1
+        best = [(n, i) for i, n in hits.items() if n >= min_shared]
+        if not best:
+            continue
+        best.sort(reverse=True)
+        n, i = best[0]
+        where, ptitle, purl, ptoks = pages[i]
+        key = (cand.get("title") or "")[:80]
+        if key in seen:
+            continue
+        seen.add(key)
+        rows.append({"topic": cand.get("title"), "property": where, "page_title": ptitle,
+                     "page_url": purl, "matched": sorted(ct & ptoks)[:6],
+                     "outlets": cand.get("outlets") or None})
+    return {"note": note, "count": len(rows), "rows": rows}
+
+
 DUPLICATE_RULE = ("an identical copy of the post is refused. Write it only as a different piece: other "
                   "tools, elements and definitions, or another angle, or turn it into a different topic. "
                   "A rewording of the same thing is not enough.")
@@ -3876,6 +3964,12 @@ def dupcheck_pass(log, built, cap=LEAD_CAP):
                               for e in entries]
     result["lead_pass"] = lead_pass(log, built, cap=cap)
     items, estate_info = estate_snapshot(log)
+    try:
+        result["refresh_signals"] = _refresh_signals(items)
+    except Exception as e:  # noqa: BLE001
+        log.fail("refresh_signals", "homeless topics against published pages", ESTATE_CACHE_PATH, e)
+        result["refresh_signals"] = {"note": "failed this pass", "count": 0, "rows": [],
+                                     "error": str(e)[:200]}
     prep, df, cut = [], None, None
     if items and dupcheck_tool is not None:
         df, cut = dupcheck_tool.build_index(items)
@@ -4076,6 +4170,9 @@ def main():
             # the ranking, not on the ninety rows that survived pre_rank: a share taken after the
             # sort measures the sort. No field is passed here, so this is the strict count.
             pool_broad += 1
+            _note_homeless(it)
+        else:
+            _note_homeless(it)
     pool_stats = {"candidates": len(items), "fitted": pool_fitted, "excluded": pool_excluded,
                   "errors": pool_errors, "broad_seed": pool_broad}
     ranked = pre_rank(items)
@@ -4229,7 +4326,9 @@ def main():
     except Exception as e:  # noqa: BLE001
         log.fail("dupcheck", "estate-wide repeat guard", "data/cache/estate.json", e)
         dup_result = {"checked_at": now_iso(), "error": str(e)[:200], "comparisons": [],
-                      "counts": {}, "blocked_list": [], "estate": {}, "lead_pass": {}}
+                      "counts": {}, "blocked_list": [], "estate": {}, "lead_pass": {},
+                      "refresh_signals": {"note": "failed this pass", "count": 0, "rows": []}}
+
 
     # No global news read here any more. The GDELT API answered two passes in a row with 429s and
     # with bodies that were not JSON, and a discovery layer that fails quietly makes the payload look
@@ -4401,6 +4500,7 @@ def main():
                                 "words or a two-word phrase with it. Taken topics stay out of "
                                 "handoff.publishing_line and stay in the ledger across runs."},
         "dupcheck": dup_result,
+        "refresh_signals": dup_result.get("refresh_signals") or {"count": 0, "rows": []},
         "direction": [{"title": b["title"], "pattern": b["pattern"],
                        "sustained": b["components"]["sustained"]["score"], "score": b["score"],
                        "field": b["field"]} for b in built[:20]],
