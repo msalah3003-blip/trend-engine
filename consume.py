@@ -95,11 +95,16 @@ def lang_code(name):
 
 
 def lang_of(row):
-    """The property's language when the row knows it, otherwise the language of its headline."""
+    """The property's language when the row knows it, otherwise the language of its headline.
+
+    A ledger row keeps its wording under topic or post_title rather than title, so read whichever
+    of them carries it.
+    """
     if row.get("lang"):
         return lang_code(row["lang"])
     import re as _re
-    return "ar" if _re.search(r"[\u0600-\u06FF]", row.get("title") or "") else "other"
+    text = " ".join(str(row.get(k) or "") for k in ("title", "topic", "post_title"))
+    return "ar" if _re.search(r"[\u0600-\u06FF]", text) else "other"
 
 
 def story_words(title, title_ar=None, rare=None, limit=8):
@@ -120,6 +125,63 @@ def same_story_words(a, b, need=2):
     return len(set(a or []) & set(b or [])) >= need
 
 
+ENTITY_WINDOW_HOURS = 48
+
+
+def entity_words(text):
+    """Words that could name something: three characters or more, and not a word every title uses."""
+    return {w for w in norm(text or "").split()
+            if len(w) >= 3 and w not in STOP and w not in GENERIC}
+
+
+def run_df(titles):
+    """How many of this run's own titles carry each word."""
+    df = {}
+    for t in titles or []:
+        for w in entity_words(t):
+            df[w] = df.get(w, 0) + 1
+    return df
+
+
+def shared_entity(title_a, title_b, df=None, common=5):
+    """The name-like word two titles share, or None.
+
+    Arabic does not capitalise a name, so a name is read from the run's own list instead: a word
+    only a few titles use. A word that runs through the whole list is the subject everyone is
+    writing about, not an entity.
+    """
+    shared = entity_words(title_a) & entity_words(title_b)
+    if df is not None:
+        shared = {w for w in shared if df.get(w, 0) <= common}
+    return sorted(shared)[0] if shared else None
+
+
+def age_hours(text, now=None):
+    d = published_age_days(text, now)
+    return None if d is None else round(d * 24.0, 1)
+
+
+def ledger_entity_block(ledger, title, lang, titles, now=None, hours=ENTITY_WINDOW_HOURS, common=5):
+    """A row in the same language naming the same subject inside the last 48 hours, or None.
+
+    The story rule asks whether this is the same event. This asks whether it is the same subject,
+    which is the repeat the operator named, and it records the name it matched so an over-block can
+    be counted instead of argued about.
+    """
+    df = run_df(titles)
+    for key in ("taken", "picks"):
+        for row in (ledger or {}).get(key) or []:
+            if lang_code(lang_of(row)) != lang_code(lang):
+                continue
+            age = age_hours(row.get("published") or row.get("at"), now)
+            if age is None or age > hours:
+                continue
+            name = shared_entity(title, row.get("topic") or row.get("post_title") or "", df, common)
+            if name:
+                return dict(row, source=key, entity=name, age_hours=age)
+    return None
+
+
 def ledger_story_block(ledger, title, title_ar, lang, now=None, need=2):
     """A row already published in the same language on any property, or None.
 
@@ -132,7 +194,7 @@ def ledger_story_block(ledger, title, title_ar, lang, now=None, need=2):
         return None
     for key in ("taken", "picks"):
         for row in (ledger or {}).get(key) or []:
-            if lang_code(row.get("lang")) != lang_code(lang):
+            if lang_code(lang_of(row)) != lang_code(lang):
                 continue
             theirs = row.get("story_words") or story_words(row.get("topic") or row.get("post_title"))
             shared = sorted(set(words) & set(theirs))
