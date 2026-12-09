@@ -5799,6 +5799,16 @@ def demand_list(built, items, log):
                               "Google the same question twelve times a day" % DEMAND_CACHE_HOURS},
             "rows": strong}
 
+
+AUDIENCE_PATH = os.path.join(DATA, "audience_map.json")
+AUDIENCE_REFRESH_HOURS = 168
+AUDIENCE_MAX_FIELDS = 12
+AUDIENCE_SEEDS = 3
+AUDIENCE_LOCALES = [("ar", "EG"), ("ar", "SA"), ("en", "US"), ("es", "ES"),
+                    ("fr", "FR"), ("de", "DE"), ("tr", "TR"), ("pt", "BR")]
+LANGUAGE_NAME = {"ar": "Arabic", "en": "English", "es": "Spanish", "fr": "French",
+                 "de": "German", "tr": "Turkish", "pt": "Portuguese", "it": "Italian"}
+
 def _field_seeds(field, lang):
     """The words a field is searched with, longest first, because a long term is the specific one."""
     words = [w.strip() for w in FIELDS.get(field, {}).get(lang, []) if w and w.strip()]
