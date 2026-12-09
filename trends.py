@@ -1544,6 +1544,9 @@ def specialist_feed(log, spec, limit=10):
     return items
 
 
+NEWS_EXTRA_BUDGET = 30
+
+
 def specialist_reach(ranked, measure_set, built, items, cut=90, watch=None, capped=None):
     """Where each per-property beat source's candidates ended up.
 
@@ -3528,7 +3531,16 @@ def main():
         except Exception as e:  # noqa: BLE001
             log.fail("score_first", "first-pass scoring", it["title"][:40], e)
     first.sort(key=_score_key)
-    news_set = [it for it in measure_set if it["title"] in {f["title"] for f in first[:55]}]
+    # The top 55 by first-pass score get the news pass. A candidate added after the top 90 (a
+    # per-property rescue or a beat-feed item) scores low on the first pass because it has no news
+    # yet, so it never reached the top 55, then was held back for having no news. They get their
+    # own news budget, best first-pass score first, so a candidate that scored can be judged on
+    # its coverage instead of being dropped for lacking it.
+    news_titles = {f["title"] for f in first[:55]}
+    rescued_titles = {it["title"] for it in measure_set[90:]}
+    news_extra = [f["title"] for f in first[55:] if f["title"] in rescued_titles][:NEWS_EXTRA_BUDGET]
+    news_titles.update(news_extra)
+    news_set = [it for it in measure_set if it["title"] in news_titles]
     news_map = news_enrich(log, news_set)
 
     built = []
@@ -3791,6 +3803,9 @@ def main():
 
     payload["specialist_reach"] = specialist_reach(ranked, measure_set, built, payload.get("items") or [],
                                                    watch=watch, capped=capped_topics)
+    payload["specialist_reach"]["news_pass"] = {"top_by_first_score": 55, "extra_for_rescued": len(news_extra),
+                                                "extra_budget": NEWS_EXTRA_BUDGET,
+                                                "news_set_size": len(news_set)}
 
     write_json(os.path.join(DATA, "latest.json"), payload)
     write_json(os.path.join(DATA, "history", today + ".json"), payload)

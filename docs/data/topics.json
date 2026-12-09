@@ -1532,6 +1532,22 @@
     "velocity": null,
     "volume": null,
     "rank": 5
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 42.7,
+    "velocity": 46.2,
+    "volume": 0.0,
+    "rank": 13
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 42.8,
+    "velocity": 46.2,
+    "volume": 0.0,
+    "rank": 7
    }
   ]
  },
@@ -2028,6 +2044,22 @@
     "velocity": null,
     "volume": null,
     "rank": 9
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 41.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 18
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 41.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
    }
   ]
  },
@@ -3040,6 +3072,22 @@
     "velocity": null,
     "volume": null,
     "rank": 27
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 34.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 48
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 34.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 44
    }
   ]
  },
@@ -3100,6 +3148,22 @@
     "velocity": null,
     "volume": null,
     "rank": 37
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 30.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 56
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 30.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 55
    }
   ]
  },
@@ -3208,6 +3272,22 @@
     "velocity": null,
     "volume": null,
     "rank": 31
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 32.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 53
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 32.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 51
    }
   ]
  },
@@ -3566,6 +3646,22 @@
     "velocity": null,
     "volume": null,
     "rank": 10
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 40.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 20
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 40.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 15
    }
   ]
  },
@@ -3816,6 +3912,22 @@
     "velocity": null,
     "volume": null,
     "rank": 34
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 31.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 54
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 31.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 52
    }
   ]
  },
@@ -4061,6 +4173,14 @@
     "date": "2026-12-08",
     "ts": "2026-12-08T10:43:43Z",
     "score": 42.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 42.9,
     "velocity": null,
     "volume": null,
     "rank": 11
@@ -4842,6 +4962,22 @@
     "velocity": null,
     "volume": null,
     "rank": 23
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 35.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 46
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 35.1,
+    "velocity": null,
+    "volume": null,
+    "rank": 42
    }
   ]
  },
@@ -5846,6 +5982,22 @@
     "velocity": 100.0,
     "volume": 77.6,
     "rank": 5
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 43.0,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 10
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 43.0,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 5
    }
   ]
  },
@@ -5892,6 +6044,22 @@
     "velocity": null,
     "volume": null,
     "rank": 11
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 40.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 21
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 40.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 14
    }
   ]
  },
@@ -5964,6 +6132,14 @@
     "velocity": null,
     "volume": null,
     "rank": 34
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 30.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 56
    }
   ]
  },
@@ -6766,6 +6942,22 @@
     "velocity": 45.8,
     "volume": null,
     "rank": 4
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 43.5,
+    "velocity": 44.6,
+    "volume": null,
+    "rank": 9
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 43.4,
+    "velocity": 44.2,
+    "volume": null,
+    "rank": 3
    }
   ]
  },
@@ -6980,6 +7172,22 @@
     "velocity": null,
     "volume": null,
     "rank": 34
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 28.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 59
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 28.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 59
    }
   ]
  },
@@ -7225,6 +7433,22 @@
     "velocity": null,
     "volume": null,
     "rank": 8
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 41.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 17
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 41.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 12
    }
   ]
  },
@@ -7279,6 +7503,22 @@
     "velocity": null,
     "volume": null,
     "rank": 12
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 40.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 19
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 40.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 13
    }
   ]
  },
@@ -7309,6 +7549,22 @@
     "velocity": null,
     "volume": null,
     "rank": 7
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 39.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 22
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 39.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 22
    }
   ]
  },
@@ -7377,6 +7633,22 @@
     "velocity": null,
     "volume": null,
     "rank": 15
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 37.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 34
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 36.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 34
    }
   ]
  },
@@ -7564,6 +7836,22 @@
     "velocity": null,
     "volume": null,
     "rank": 16
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 38.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 30
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 38.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 25
    }
   ]
  },
@@ -7616,6 +7904,22 @@
     "velocity": null,
     "volume": null,
     "rank": 17
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 36.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 39
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 36.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 36
    }
   ]
  },
@@ -7692,6 +7996,22 @@
     "velocity": null,
     "volume": null,
     "rank": 30
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 34.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 52
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 34.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 49
    }
   ]
  },
@@ -7795,6 +8115,22 @@
     "velocity": 100.0,
     "volume": 77.6,
     "rank": 7
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 41.8,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 16
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 42.0,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 10
    }
   ]
  },
@@ -7847,6 +8183,22 @@
     "ts": "2026-12-09T08:21:39Z",
     "score": 47.2,
     "velocity": 57.5,
+    "volume": null,
+    "rank": 2
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 46.2,
+    "velocity": 56.2,
+    "volume": null,
+    "rank": 5
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 45.5,
+    "velocity": 55.4,
     "volume": null,
     "rank": 2
    }
@@ -7937,6 +8289,22 @@
     "velocity": null,
     "volume": null,
     "rank": 27
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 34.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 47
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 34.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 47
    }
   ]
  },
@@ -8220,6 +8588,22 @@
     "velocity": 84.2,
     "volume": null,
     "rank": 3
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 41.9,
+    "velocity": 82.1,
+    "volume": null,
+    "rank": 15
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 40.1,
+    "velocity": 81.7,
+    "volume": null,
+    "rank": 16
    }
   ]
  },
@@ -8250,6 +8634,22 @@
     "velocity": 100.0,
     "volume": 77.6,
     "rank": 1
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 54.1,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 1
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 54.0,
+    "velocity": 100.0,
+    "volume": 77.6,
+    "rank": 1
    }
   ]
  },
@@ -8272,6 +8672,22 @@
     "velocity": 92.1,
     "volume": null,
     "rank": 12
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 36.7,
+    "velocity": 90.0,
+    "volume": null,
+    "rank": 37
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 34.9,
+    "velocity": 89.6,
+    "volume": null,
+    "rank": 43
    }
   ]
  },
@@ -8294,6 +8710,22 @@
     "velocity": 51.3,
     "volume": null,
     "rank": 14
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 36.3,
+    "velocity": 49.2,
+    "volume": null,
+    "rank": 42
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 34.5,
+    "velocity": 48.8,
+    "volume": null,
+    "rank": 48
    }
   ]
  },
@@ -8352,6 +8784,22 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 24
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 34.4,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 51
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 33.0,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 50
    }
   ]
  },
@@ -8416,6 +8864,14 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 14
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 37.3,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 30
    }
   ]
  },
@@ -8452,6 +8908,22 @@
     "velocity": null,
     "volume": null,
     "rank": 33
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 27.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 60
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 26.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 60
    }
   ]
  },
@@ -8490,6 +8962,384 @@
     "velocity": 0.0,
     "volume": null,
     "rank": 15
+   }
+  ]
+ },
+ "تلسكوب نانسي غريس رومان الفضائي التابع لناسا": {
+  "title": "تلسكوب نانسي غريس رومان الفضائي التابع لناسا",
+  "field": "science",
+  "points": []
+ },
+ "العقود المستقبلية ل ناسداك تتراجع بفعل مخاوف الذكاء الاصطناعي والسندات تصعد": {
+  "title": "العقود المستقبلية لـ\"ناسداك\" تتراجع بفعل مخاوف الذكاء الاصطناعي والسندات تصعد",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 48.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 2
+   }
+  ]
+ },
+ "اختراق بيانات عملاء دور داش باستخدام أدوات الذكاء الاصطناعي": {
+  "title": "اختراق بيانات عملاء «دور داش» باستخدام أدوات الذكاء الاصطناعي",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 48.2,
+    "velocity": 75.0,
+    "volume": 0.0,
+    "rank": 3
+   }
+  ]
+ },
+ "جوجل توقف تشغيل أدوات الذكاء الاصطناعي لطلاب المدارس ما القصة؟": {
+  "title": "جوجل توقف تشغيل أدوات الذكاء الاصطناعي لطلاب المدارس| ما القصة؟",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 48.1,
+    "velocity": 49.6,
+    "volume": 29.4,
+    "rank": 4
+   }
+  ]
+ },
+ "nasa s roman reveals milky way heart home of monster black hole": {
+  "title": "NASA’s Roman Reveals Milky Way Heart, Home of Monster Black Hole",
+  "field": "space",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 45.8,
+    "velocity": 67.6,
+    "volume": 47.7,
+    "rank": 6
+   }
+  ]
+ },
+ "العلوم الصحية إعادة تكليف الحاصلين على البكالوريوس ضمن حركة يناير 2027": {
+  "title": "العلوم الصحية: إعادة تكليف الحاصلين على البكالوريوس ضمن حركة يناير 2027",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 44.9,
+    "velocity": 60.3,
+    "volume": 25.8,
+    "rank": 7
+   }
+  ]
+ },
+ "كوريا الجنوبية تحقق في تسريب بيانات جواز سفر الرئيس على الإنترنت": {
+  "title": "كوريا الجنوبية تحقق في تسريب بيانات جواز سفر الرئيس على الإنترنت",
+  "field": "travel",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 43.9,
+    "velocity": 50.0,
+    "volume": 0.0,
+    "rank": 8
+   }
+  ]
+ },
+ "watch this nasa astronaut spin a dreidel in zero gravity": {
+  "title": "Watch This NASA Astronaut Spin a Dreidel in Zero Gravity",
+  "field": "religion",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 42.9,
+    "velocity": 54.4,
+    "volume": 36.9,
+    "rank": 12
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 42.9,
+    "velocity": 54.4,
+    "volume": 36.9,
+    "rank": 6
+   }
+  ]
+ },
+ "nasa s mars rovers close out year of records new science": {
+  "title": "NASA’s Mars Rovers Close Out Year of Records, New Science",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 42.6,
+    "velocity": 56.0,
+    "volume": 0.5,
+    "rank": 14
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 42.6,
+    "velocity": 56.0,
+    "volume": 0.5,
+    "rank": 9
+   }
+  ]
+ },
+ "أخبار اليوم للتدريب يشارك بورشة عمل حول مهارات الصحفي في عصر الذكاء الاصطناعي": {
+  "title": "أخبار اليوم للتدريب يشارك بورشة عمل حول «مهارات الصحفي في عصر الذكاء الاصطناعي»",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 39.8,
+    "velocity": 50.0,
+    "volume": 0.0,
+    "rank": 23
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 39.8,
+    "velocity": 50.0,
+    "volume": 0.0,
+    "rank": 18
+   }
+  ]
+ },
+ "climate impact science still has an internal variability blind spot": {
+  "title": "Climate-impact science still has an internal-variability blind spot",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 39.8,
+    "velocity": 48.1,
+    "volume": 9.7,
+    "rank": 24
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 39.8,
+    "velocity": 48.1,
+    "volume": 9.7,
+    "rank": 19
+   }
+  ]
+ },
+ "كيف تعيد مصر هندسة الحصيلة الضريبية؟": {
+  "title": "كيف تعيد مصر هندسة الحصيلة الضريبية؟",
+  "field": "religion",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 39.7,
+    "velocity": 47.0,
+    "volume": 0.0,
+    "rank": 26
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 39.7,
+    "velocity": 47.0,
+    "volume": 0.0,
+    "rank": 21
+   }
+  ]
+ },
+ "should you buy anthropic stock before dec 14 here s what history suggests": {
+  "title": "Should You Buy Anthropic Stock Before Dec. 14? Here's What History Suggests.",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 39.0,
+    "velocity": 50.0,
+    "volume": 51.0,
+    "rank": 28
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 39.0,
+    "velocity": 50.0,
+    "volume": 51.0,
+    "rank": 24
+   }
+  ]
+ },
+ "why anthropic stock could hit some trouble above 120": {
+  "title": "Why Anthropic Stock Could Hit Some Trouble Above $120",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 38.9,
+    "velocity": 52.1,
+    "volume": 53.2,
+    "rank": 29
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 38.5,
+    "velocity": 49.3,
+    "volume": 52.5,
+    "rank": 28
+   }
+  ]
+ },
+ "wall street analysts set anthropic stock price for 2027": {
+  "title": "Wall Street Analysts Set Anthropic Stock Price for 2027",
+  "field": "money",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:39:09Z",
+    "score": 37.5,
+    "velocity": 47.4,
+    "volume": 54.4,
+    "rank": 32
+   },
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 37.5,
+    "velocity": 47.4,
+    "volume": 54.4,
+    "rank": 29
+   }
+  ]
+ },
+ "شاهد رائد فضاء من ناسا يدير لعبه دريدل في حاله انعدام الوزن": {
+  "title": "شاهد رائد فضاء من ناسا يدير لعبة دريدل في حالة انعدام الوزن",
+  "field": "religion",
+  "points": []
+ },
+ "مركبات ناسا المتنقله علي المريخ تختتم عاما من الارقام القياسيه والعلوم الجديده": {
+  "title": "مركبات ناسا المتنقلة على المريخ تختتم عامًا من الأرقام القياسية والعلوم الجديدة",
+  "field": "science",
+  "points": []
+ },
+ "الاقمار الصناعيه الامريكيه تلتقط صورا للداخليه الخاصه بالطائره الفضائيه الصينيه الغامضه شينلونغ صور": {
+  "title": "الأقمار الصناعية الأمريكية تلتقط صورًا للداخلية الخاصة بالطائرة الفضائية الصينية الغامضة \"شينلونغ\" (صور)",
+  "field": "science",
+  "points": []
+ },
+ "أدوات الذكاء الاصطناعي للإنتاجية تحسين تجربة الموظف": {
+  "title": "أدوات الذكاء الاصطناعي للإنتاجية: تحسين تجربة الموظف",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 43.2,
+    "velocity": 46.6,
+    "volume": 0.0,
+    "rank": 4
+   }
+  ]
+ },
+ "ربط التدريب بالممارسة يكتسب طلاب العلوم البيئية خبرة في وظائف متنوعة": {
+  "title": "ربط التدريب بالممارسة: يكتسب طلاب العلوم البيئية خبرة في وظائف متنوعة.",
+  "field": "business",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 42.7,
+    "velocity": null,
+    "volume": 0.0,
+    "rank": 8
+   }
+  ]
+ },
+ "أفضل 5 بدائل مجانية لأدوات الذكاء الاصطناعي المدفوعة في 2026": {
+  "title": "أفضل 5 بدائل مجانية لأدوات الذكاء الاصطناعي المدفوعة في 2026",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 39.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 17
+   }
+  ]
+ },
+ "nasa spacecraft says final farewell to earth as it makes 2030 date with jupiter s moon europa": {
+  "title": "NASA spacecraft says final farewell to Earth as it makes 2030 date with Jupiter's moon Europa",
+  "field": "science",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 39.7,
+    "velocity": 56.3,
+    "volume": 10.5,
+    "rank": 20
+   }
+  ]
+ },
+ "apod 2026 december 9 gaia discovers thousands of potential exoplanets": {
+  "title": "APOD: 2026 December 9 – Gaia Discovers Thousands of Potential Exoplanets",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 38.7,
+    "velocity": 55.0,
+    "volume": 10.6,
+    "rank": 26
+   }
+  ]
+ },
+ "إليك 7 خطوات عملية لتلخيص الكتب والمستندات بالذكاء الاصطناعي": {
+  "title": "إليك 7 خطوات عملية لتلخيص الكتب والمستندات بالذكاء الاصطناعي",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 38.5,
+    "velocity": null,
+    "volume": null,
+    "rank": 27
+   }
+  ]
+ },
+ "تقرير أبل تسعى لإطلاق نسخة روبوتية من جهاز هوم فيو": {
+  "title": "تقرير: أبل تسعى لإطلاق نسخة روبوتية من جهاز هوم فيو",
+  "field": "ai",
+  "points": [
+   {
+    "date": "2026-12-09",
+    "ts": "2026-12-09T08:47:19Z",
+    "score": 37.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 32
    }
   ]
  }

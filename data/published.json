@@ -1,7 +1,116 @@
 {
- "updated_at": "2026-12-09T08:21:38Z",
- "count": 18,
+ "updated_at": "2026-12-09T08:47:16Z",
+ "count": 21,
  "taken": [
+  {
+   "topic": "اختراق بيانات عملاء «دور داش» باستخدام أدوات الذكاء الاصطناعي",
+   "score": 48.2,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+   "story_words": [
+    "اختراق",
+    "باستخدام",
+    "بيانات",
+    "عملاء"
+   ],
+   "lang": "ar",
+   "post": "كانفا: كيف توقف الذكاء الاصطناعي التوليدي في حسابك، وماذا يتوقف فعلًا",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+   "published": "2026-12-08T16:14:14.966-08:00",
+   "age_days": 0.35,
+   "matched_on": [
+    "باستخدام",
+    "بيانات"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "باستخدام",
+     "بيانات"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.35 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T08:39:06Z"
+  },
+  {
+   "topic": "العلوم الصحية: إعادة تكليف الحاصلين على البكالوريوس ضمن حركة يناير 2027",
+   "score": 44.9,
+   "blog": "ulum-basita-science",
+   "story_id": "https://ulum-basita-science.blogspot.com/2026/12/blog-post_993.html",
+   "story_words": [
+    "اعادة",
+    "البكالوريوس",
+    "الحاصلين",
+    "الصحية",
+    "تكليف",
+    "حركة",
+    "يناير"
+   ],
+   "lang": "ar",
+   "post": "ماذا يحدث لجسمك وعقلك أثناء النوم؟",
+   "url": "https://ulum-basita-science.blogspot.com/2026/12/blog-post_993.html",
+   "published": "2026-12-03T01:41:48.422-08:00",
+   "age_days": 5.96,
+   "matched_on": [
+    "اعادة",
+    "الصحية",
+    "حركة"
+   ],
+   "coverage": 0.33,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "اعادة",
+     "الصحية",
+     "حركة"
+    ]
+   },
+   "reason": "published on ulum-basita-science 5.96 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T08:39:06Z"
+  },
+  {
+   "topic": "\"GatGPT\".. أداة ذكاء اصطناعي لتصميم أسلحة بالطباعة ثلاثية الأبعاد تثير مخاوف عالمية",
+   "score": 42.9,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/gatgpt.html",
+   "story_words": [
+    "gatgpt",
+    "اسلحة",
+    "اصطناعي",
+    "الابعاد",
+    "بالطباعة",
+    "تثير",
+    "ثلاثية",
+    "ذكاء"
+   ],
+   "lang": "ar",
+   "post": "«GatGPT»: أداة ذكاء اصطناعي تصمم أسلحة للطباعة ثلاثية الأبعاد، ومسدسها الأول أطلق طلقتين من ثلاث",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/gatgpt.html",
+   "published": "2026-12-08T03:07:39.881-08:00",
+   "age_days": 0.9,
+   "matched_on": [
+    "gatgpt",
+    "اسلحة",
+    "اصطناعي",
+    "الابعاد",
+    "ثلاثية"
+   ],
+   "coverage": 0.55,
+   "evidence": {
+    "shared_phrases": [
+     "gatgpt اداة",
+     "اداة ذكاء"
+    ],
+    "distinctive_words": [
+     "gatgpt",
+     "اسلحة",
+     "اصطناعي"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.9 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T08:39:06Z"
+  },
   {
    "topic": "اختراق DoorDash: أدوات الذكاء الاصطناعي، و274 مليونًا غير موثّق",
    "score": 36.3,
@@ -648,9 +757,9 @@
  ],
  "skipped": [
   {
-   "at": "2026-12-09T08:21:40Z",
+   "at": "2026-12-09T08:47:23Z",
    "topic": "تلسكوب نانسي غريس رومان الفضائي التابع لناسا",
-   "score": 50.1,
+   "score": 54.0,
    "story_id": "nasa-nancy-grace-roman-space-telescope",
    "lang": "en",
    "blocked_by": {
@@ -658,7 +767,7 @@
     "url": null,
     "blog": "oneworld-explained",
     "published": null,
-    "age_days": 0.03,
+    "age_days": 0.05,
     "source": "picks",
     "matched_words": [
      "التابع",
@@ -668,6 +777,197 @@
     ]
    },
    "reason": "same story already published in en on oneworld-explained"
+  },
+  {
+   "at": "2026-12-09T08:47:23Z",
+   "topic": "\"أب آند أتوم!\": سارة أدلمان \"مضحكة للغاية\"، وينبغي أن يكون التواصل العلمي كذلك أيضًا",
+   "score": 43.4,
+   "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
+   "blocked_by": {
+    "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
+    "url": null,
+    "blog": "oneworld-explained",
+    "published": null,
+    "age_days": 0.12,
+    "source": "picks"
+   },
+   "reason": "already in the ledger inside the 30-day window"
+  },
+  {
+   "at": "2026-12-09T08:47:23Z",
+   "topic": "شاهد رائد فضاء من ناسا يدير لعبة دريدل في حالة انعدام الوزن",
+   "score": 42.9,
+   "story_id": "watch-this-nasa-astronaut-spin-a-dreidel-in-zero-gravity",
+   "blocked_by": {
+    "story_id": "watch-this-nasa-astronaut-spin-a-dreidel-in-zero-gravity",
+    "url": null,
+    "blog": "oneworld-explained",
+    "published": null,
+    "age_days": 0.01,
+    "source": "picks"
+   },
+   "reason": "already in the ledger inside the 30-day window"
+  },
+  {
+   "at": "2026-12-09T08:47:23Z",
+   "topic": "الأقمار الصناعية الأمريكية تلتقط صورًا للداخلية الخاصة بالطائرة الفضائية الصينية الغامضة \"شينلونغ\" (صور)",
+   "score": 40.1,
+   "story_id": "american-satellites-capture-interior-of-china-s-mysterious-s",
+   "blocked_by": {
+    "story_id": "american-satellites-capture-interior-of-china-s-mysterious-s",
+    "url": null,
+    "blog": "hekayat-alnojoom",
+    "published": null,
+    "age_days": 0.03,
+    "source": "picks"
+   },
+   "reason": "already in the ledger inside the 30-day window"
+  },
+  {
+   "at": "2026-12-09T08:39:12Z",
+   "topic": "العقود المستقبلية لـ\"ناسداك\" تتراجع بفعل مخاوف الذكاء الاصطناعي والسندات تصعد",
+   "score": 48.3,
+   "story_id": "العقود-المستقبلية-ل-ناسداك-تتراجع-بفعل-مخاوف-الذكاء-الاصطناع",
+   "lang": "ar",
+   "entity": "العقود",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_42.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_42.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T09:16:57.525-08:00",
+    "age_hours": 15.4,
+    "source": "taken"
+   },
+   "reason": "same subject 'العقود' already published in ar on mostaqbal-alalam, 15.4 hours ago"
+  },
+  {
+   "at": "2026-12-09T08:39:12Z",
+   "topic": "كوريا الجنوبية تحقق في تسريب بيانات جواز سفر الرئيس على الإنترنت",
+   "score": 43.9,
+   "story_id": "كوريا-الجنوبية-تحقق-في-تسريب-بيانات-جواز-سفر-الرئيس-على-الإن",
+   "lang": "ar",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/doordash.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T06:35:44.014-08:00",
+    "age_days": 0.25,
+    "source": "taken",
+    "matched_words": [
+     "بيانات",
+     "تسريب"
+    ]
+   },
+   "reason": "same story already published in ar on mostaqbal-alalam"
+  },
+  {
+   "topic": "اختراق بيانات عملاء «دور داش» باستخدام أدوات الذكاء الاصطناعي",
+   "score": 48.2,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+   "story_words": [
+    "اختراق",
+    "باستخدام",
+    "بيانات",
+    "عملاء"
+   ],
+   "lang": "ar",
+   "post": "كانفا: كيف توقف الذكاء الاصطناعي التوليدي في حسابك، وماذا يتوقف فعلًا",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+   "published": "2026-12-08T16:14:14.966-08:00",
+   "age_days": 0.35,
+   "matched_on": [
+    "باستخدام",
+    "بيانات"
+   ],
+   "coverage": 0.5,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "باستخدام",
+     "بيانات"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.35 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T08:39:06Z"
+  },
+  {
+   "topic": "العلوم الصحية: إعادة تكليف الحاصلين على البكالوريوس ضمن حركة يناير 2027",
+   "score": 44.9,
+   "blog": "ulum-basita-science",
+   "story_id": "https://ulum-basita-science.blogspot.com/2026/12/blog-post_993.html",
+   "story_words": [
+    "اعادة",
+    "البكالوريوس",
+    "الحاصلين",
+    "الصحية",
+    "تكليف",
+    "حركة",
+    "يناير"
+   ],
+   "lang": "ar",
+   "post": "ماذا يحدث لجسمك وعقلك أثناء النوم؟",
+   "url": "https://ulum-basita-science.blogspot.com/2026/12/blog-post_993.html",
+   "published": "2026-12-03T01:41:48.422-08:00",
+   "age_days": 5.96,
+   "matched_on": [
+    "اعادة",
+    "الصحية",
+    "حركة"
+   ],
+   "coverage": 0.33,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "اعادة",
+     "الصحية",
+     "حركة"
+    ]
+   },
+   "reason": "published on ulum-basita-science 5.96 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T08:39:06Z"
+  },
+  {
+   "topic": "\"GatGPT\".. أداة ذكاء اصطناعي لتصميم أسلحة بالطباعة ثلاثية الأبعاد تثير مخاوف عالمية",
+   "score": 42.9,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/gatgpt.html",
+   "story_words": [
+    "gatgpt",
+    "اسلحة",
+    "اصطناعي",
+    "الابعاد",
+    "بالطباعة",
+    "تثير",
+    "ثلاثية",
+    "ذكاء"
+   ],
+   "lang": "ar",
+   "post": "«GatGPT»: أداة ذكاء اصطناعي تصمم أسلحة للطباعة ثلاثية الأبعاد، ومسدسها الأول أطلق طلقتين من ثلاث",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/gatgpt.html",
+   "published": "2026-12-08T03:07:39.881-08:00",
+   "age_days": 0.9,
+   "matched_on": [
+    "gatgpt",
+    "اسلحة",
+    "اصطناعي",
+    "الابعاد",
+    "ثلاثية"
+   ],
+   "coverage": 0.55,
+   "evidence": {
+    "shared_phrases": [
+     "gatgpt اداة",
+     "اداة ذكاء"
+    ],
+    "distinctive_words": [
+     "gatgpt",
+     "اسلحة",
+     "اصطناعي"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 0.9 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-09T08:39:06Z"
   },
   {
    "at": "2026-12-09T08:21:40Z",
@@ -685,21 +985,6 @@
     "source": "taken"
    },
    "reason": "same subject 'المستخدمين' already published in ar on mostaqbal-alalam, 17.8 hours ago"
-  },
-  {
-   "at": "2026-12-09T08:21:40Z",
-   "topic": "\"أب آند أتوم!\": سارة أدلمان \"مضحكة للغاية\"، وينبغي أن يكون التواصل العلمي كذلك أيضًا",
-   "score": 43.6,
-   "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
-   "blocked_by": {
-    "story_id": "up-and-atom-sarah-adelman-is-seriously-funny-and-science-com",
-    "url": null,
-    "blog": "oneworld-explained",
-    "published": null,
-    "age_days": 0.1,
-    "source": "picks"
-   },
-   "reason": "already in the ledger inside the 30-day window"
   },
   {
    "at": "2026-12-09T08:21:40Z",
@@ -1584,6 +1869,54 @@
   }
  ],
  "picks": [
+  {
+   "at": "2026-12-09T08:47:23Z",
+   "deadline": "2026-12-09T10:47:23Z",
+   "topic": "أدوات الذكاء الاصطناعي للإنتاجية: تحسين تجربة الموظف",
+   "score": 43.2,
+   "route_to": "mostaqbal-alalam",
+   "blog": "mostaqbal-alalam",
+   "story_id": "أدوات-الذكاء-الاصطناعي-للإنتاجية-تحسين-تجربة-الموظف",
+   "beat": {
+    "topic": "إسلام عفيفي: 82 عامًا من «أخبار اليوم».. تاريخ من الريادة الصحفية",
+    "score": 42.8
+   },
+   "considered": 14,
+   "lang": "ar",
+   "angle": "cover it as howto, compare: no fetched headline does",
+   "story_words": [
+    "الموظف",
+    "تجربة",
+    "تحسين",
+    "للانتاجية"
+   ]
+  },
+  {
+   "at": "2026-12-09T08:39:12Z",
+   "deadline": "2026-12-09T10:39:12Z",
+   "topic": "شاهد رائد فضاء من ناسا يدير لعبة دريدل في حالة انعدام الوزن",
+   "score": 42.9,
+   "route_to": "oneworld-explained",
+   "blog": "oneworld-explained",
+   "story_id": "watch-this-nasa-astronaut-spin-a-dreidel-in-zero-gravity",
+   "beat": {
+    "topic": "إسلام عفيفي: 82 عامًا من «أخبار اليوم».. تاريخ من الريادة الصحفية",
+    "score": 42.7
+   },
+   "considered": 11,
+   "lang": "en",
+   "angle": "cover it as why, howto: no fetched headline does",
+   "story_words": [
+    "الوزن",
+    "انعدام",
+    "حالة",
+    "دريدل",
+    "رائد",
+    "شاهد",
+    "فضاء",
+    "لعبة"
+   ]
+  },
   {
    "at": "2026-12-09T08:21:40Z",
    "deadline": "2026-12-09T10:21:40Z",
