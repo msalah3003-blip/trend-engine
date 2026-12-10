@@ -4479,6 +4479,39 @@ def _generic_stems():
     return _GENERIC_STEMS
 
 
+QUESTION_FORMS = ("ليه", "إزاي", "هل")  # why, how, is: the three shapes a standing question takes
+
+
+def question_demand(cache, counters, seed, field=None, hl="ar", gl="EG"):
+    """The Arabic demand for the standing question this subject raises.
+
+    A trending story gives an hour of readers; a question people type every day gives a page that
+    keeps answering. The completions of «ليه …», «إزاي …» and «هل …» on the subject are read from the
+    same endpoint as the other Arabic numbers, and each form carries its own phrase, count and time,
+    so the number can be checked against the wording it was read on.
+    """
+    out = {"seed": seed, "field": field, "forms": [], "value": 0, "unit": "suggest_completions",
+           "endpoint": (SUGGEST_WEB % (hl, gl, "")).split("&q=")[0], "fetched_at": now_iso(),
+           "note": ("completions Google offers for the subject written as a standing question: how many "
+                    "ways people already ask it, per form, with the phrase each count was read on")}
+    if not seed:
+        out["note"] = "no subject word to write a question on"
+        return out
+    total = 0
+    for form in QUESTION_FORMS:
+        phrase = "%s %s" % (form, seed)
+        r = suggest_probe(cache, phrase, hl, gl)
+        counters["suggest"] += 1
+        counters["errors"] += 1 if r.get("error") else 0
+        out["forms"].append({"form": form, "phrase": phrase, "count": r.get("count"),
+                             "completions": (r.get("items") or [])[:4],
+                             "endpoint": r.get("endpoint"), "fetched_at": r.get("fetched_at"),
+                             "error": r.get("error")})
+        total += r.get("count") or 0
+    out["value"] = total
+    return out
+
+
 def story_words_in_titles(titles, title):
     """The words that name this story, found in the videos' own titles.
 
@@ -4502,7 +4535,9 @@ def story_words_in_titles(titles, title):
         for w in wanted:
             if w in vw:
                 counts[w] = counts.get(w, 0) + 1
-    return [w for w in wanted if w in counts], counts
+    # one video carrying the word is a mention, not a subject: two is the bar, so a descriptive word
+    # that happens to appear once does not make a phrase's number look like the story's
+    return [w for w in wanted if counts.get(w, 0) >= 2], counts
 
 
 def _phrase_candidates(title):
@@ -5979,6 +6014,8 @@ def demand_list(built, items, log):
         st = (b or {}).get("standing") or {}
         r["standing_ok"] = st.get("ok")
         r["standing_basis"] = st.get("basis")
+        r["question_demand"] = question_demand(cache, counters,
+                                               (r.get("search") or {}).get("seed"), r.get("field"))
         r["axes"] = {
             "rank": {"axis": "youtube_views_7d_median" if median is not None else "suggest_completions",
                      "phrase": ph,
@@ -6109,9 +6146,18 @@ def demand_list(built, items, log):
     def _axis(r):
         m = (r.get("yt_recent") or {}).get("views_median_7d")
         eligible = ((r.get("story_match") or {}).get("eligible"))
+        asked = ((r.get("question_demand") or {}).get("value") or 0) > 0
         standing = 0 if r.get("standing_ok") else 1
-        tier = (0 if eligible else 1) if m is not None else 2
-        return (tier, standing, -(float(m) if m is not None else 0.0),
+        if m is None:
+            tier = 3
+        elif eligible and asked:
+            tier = 0
+        elif eligible:
+            tier = 1
+        else:
+            tier = 2
+        q = (r.get("question_demand") or {}).get("value") or 0
+        return (tier, standing, -q, -(float(m) if m is not None else 0.0),
                 -(r["opportunity"] if r["opportunity"] is not None else -1.0))
 
     kept.sort(key=_axis)
@@ -6125,6 +6171,10 @@ def demand_list(built, items, log):
         axis_rows[a] = axis_rows.get(a, 0) + 1
         sc = ax.get("scope") or "unmeasured"
         scope_rows[sc] = scope_rows.get(sc, 0) + 1
+    asked_rows = len([1 for r in kept if ((r.get("question_demand") or {}).get("value") or 0) > 0])
+    both_rows = len([1 for r in kept
+                     if ((r.get("story_match") or {}).get("eligible"))
+                     and ((r.get("question_demand") or {}).get("value") or 0) > 0])
     # Trends is not used. One request is made so the ledger says what it answered today instead of
     # repeating an old status, and its result never enters the order.
     probe_seed = (((kept[0].get("search") or {}).get("phrase") if kept else None)
@@ -6148,6 +6198,11 @@ def demand_list(built, items, log):
                  % (counters["errors"], counters["suggest"] + counters["youtube"] + counters["gnews"]))
     return {"note": note, "count": len(strong), "kept_total": len(kept),
             "axes": {"rows": axis_rows, "scope": scope_rows,
+                     "question_demand": {"rows_with_demand": asked_rows,
+                                         "story_and_question": both_rows,
+                                         "note": "the standing-question axis: completions for «ليه …», "
+                                                 "«إزاي …» and «هل …» on the row's subject, summed, "
+                                                 "each form with its own phrase and time"},
                      "scope_note": ("story: the videos behind the number name the story and the row can "
                                     "rank on it. query: they do not, so the row stays in the list with its "
                                     "reason and does not rank."),
