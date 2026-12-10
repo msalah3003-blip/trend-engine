@@ -4597,7 +4597,8 @@ def _generic_stems():
     return _GENERIC_STEMS
 
 
-QUESTION_FORMS = ("ليه", "إزاي", "هل")  # why, how, is: the three shapes a standing question takes
+# the shapes a standing question takes in Arabic: why, how, is, when, where, how much, who
+QUESTION_FORMS = ("ليه", "إزاي", "هل", "امتى", "فين", "كام", "مين")
 SUGGEST_CAP = 10  # the suggest endpoint returns at most ten completions: ten is a ceiling, not a count
 
 
@@ -4605,9 +4606,11 @@ def question_demand(cache, counters, seed, field=None, hl="ar", gl="EG"):
     """The Arabic demand for the standing question this subject raises.
 
     A trending story gives an hour of readers; a question people type every day gives a page that
-    keeps answering. The completions of «ليه …», «إزاي …» and «هل …» on the subject are read from the
+    keeps answering. The completions of every form in QUESTION_FORMS on the subject are read from the
     same endpoint as the other Arabic numbers, and each form carries its own phrase, count and time,
-    so the number can be checked against the wording it was read on.
+    so the number can be checked against the wording it was read on. raw is the sum over the forms,
+    so it grows with the number of forms: forms_used and raw_per_form travel with it so a reading
+    taken over seven forms can be compared with one taken over three.
     """
     out = {"seed": seed, "field": field, "forms": [], "value": 0, "raw": 0, "floor": 0,
            "capped_forms": 0, "saturated": False, "has_demand": False, "unit": "suggest_completions",
@@ -4634,6 +4637,8 @@ def question_demand(cache, counters, seed, field=None, hl="ar", gl="EG"):
         total += r.get("count") or 0
     capped = len([f for f in out["forms"] if (f.get("count") or 0) >= SUGGEST_CAP])
     out["raw"] = total
+    out["forms_used"] = len(QUESTION_FORMS)
+    out["raw_per_form"] = round(total / float(len(QUESTION_FORMS)), 2) if QUESTION_FORMS else 0.0
     out["capped_forms"] = capped
     out["floor"] = SUGGEST_CAP * capped
     out["value"] = total - out["floor"]
@@ -4641,8 +4646,8 @@ def question_demand(cache, counters, seed, field=None, hl="ar", gl="EG"):
     # A subject whose every form comes back full is the strongest case this endpoint can show and the
     # one it cannot measure past: netting the ceiling to zero would read it as no demand at all.
     out["has_demand"] = out["value"] > 0 or out["saturated"]
-    out["formula"] = ("raw %d - %d x %d capped forms = %d%s"
-                      % (total, SUGGEST_CAP, capped, out["value"],
+    out["formula"] = ("raw %d over %d forms (%.2f each) - %d x %d capped forms = %d%s"
+                      % (total, len(QUESTION_FORMS), out["raw_per_form"], SUGGEST_CAP, capped, out["value"],
                          " (saturated: at or above the ceiling on every form)" if out["saturated"] else ""))
     if not out["has_demand"]:
         out["note"] = ("no standing-question demand: raw %d completions are the floor of %d capped forms, "
