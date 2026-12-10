@@ -2631,7 +2631,8 @@ def classify(title, context=""):
                 points += 2
                 matched.append(w2)
             elif in_ctx:
-                points += 1
+                # context can reinforce a field the title already names, never create one
+                points += 0
                 matched.append(w2 + "*")
         if points:
             hits.append({"field": field, "points": points, "hits": matched[:6], "n": len(matched)})
