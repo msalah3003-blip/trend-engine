@@ -4480,6 +4480,7 @@ def _generic_stems():
 
 
 QUESTION_FORMS = ("ليه", "إزاي", "هل")  # why, how, is: the three shapes a standing question takes
+SUGGEST_CAP = 10  # the suggest endpoint returns at most ten completions: ten is a ceiling, not a count
 
 
 def question_demand(cache, counters, seed, field=None, hl="ar", gl="EG"):
@@ -4490,10 +4491,15 @@ def question_demand(cache, counters, seed, field=None, hl="ar", gl="EG"):
     same endpoint as the other Arabic numbers, and each form carries its own phrase, count and time,
     so the number can be checked against the wording it was read on.
     """
-    out = {"seed": seed, "field": field, "forms": [], "value": 0, "unit": "suggest_completions",
+    out = {"seed": seed, "field": field, "forms": [], "value": 0, "raw": 0, "floor": 0,
+           "capped_forms": 0, "saturated": False, "has_demand": False, "unit": "suggest_completions",
            "endpoint": (SUGGEST_WEB % (hl, gl, "")).split("&q=")[0], "fetched_at": now_iso(),
            "note": ("completions Google offers for the subject written as a standing question: how many "
-                    "ways people already ask it, per form, with the phrase each count was read on")}
+                    "ways people already ask it, per form, with the phrase each count was read on. The "
+                    "endpoint returns at most ten completions, so a form that returns ten is a ceiling, "
+                    "not a measurement: raw is the sum, floor is ten for each capped form, and value is "
+                    "the excess over the floor. A saturated subject shows the ceiling on every form, so "
+                    "its excess is zero while its demand is at least the ceiling; saturated is that state.")}
     if not seed:
         out["note"] = "no subject word to write a question on"
         return out
@@ -4508,7 +4514,21 @@ def question_demand(cache, counters, seed, field=None, hl="ar", gl="EG"):
                              "endpoint": r.get("endpoint"), "fetched_at": r.get("fetched_at"),
                              "error": r.get("error")})
         total += r.get("count") or 0
-    out["value"] = total
+    capped = len([f for f in out["forms"] if (f.get("count") or 0) >= SUGGEST_CAP])
+    out["raw"] = total
+    out["capped_forms"] = capped
+    out["floor"] = SUGGEST_CAP * capped
+    out["value"] = total - out["floor"]
+    out["saturated"] = capped == len(QUESTION_FORMS)
+    # A subject whose every form comes back full is the strongest case this endpoint can show and the
+    # one it cannot measure past: netting the ceiling to zero would read it as no demand at all.
+    out["has_demand"] = out["value"] > 0 or out["saturated"]
+    out["formula"] = ("raw %d - %d x %d capped forms = %d%s"
+                      % (total, SUGGEST_CAP, capped, out["value"],
+                         " (saturated: at or above the ceiling on every form)" if out["saturated"] else ""))
+    if not out["has_demand"]:
+        out["note"] = ("no standing-question demand: raw %d completions are the floor of %d capped forms, "
+                       "so the subject raises no question people already ask" % (total, capped))
     return out
 
 
@@ -6146,7 +6166,8 @@ def demand_list(built, items, log):
     def _axis(r):
         m = (r.get("yt_recent") or {}).get("views_median_7d")
         eligible = ((r.get("story_match") or {}).get("eligible"))
-        asked = ((r.get("question_demand") or {}).get("value") or 0) > 0
+        qd = r.get("question_demand") or {}
+        asked = bool(qd.get("has_demand"))
         standing = 0 if r.get("standing_ok") else 1
         if m is None:
             tier = 3
@@ -6156,8 +6177,9 @@ def demand_list(built, items, log):
             tier = 1
         else:
             tier = 2
-        q = (r.get("question_demand") or {}).get("value") or 0
-        return (tier, standing, -q, -(float(m) if m is not None else 0.0),
+        q = qd.get("value") or 0
+        sat = 0 if qd.get("saturated") else 1
+        return (tier, standing, sat, -q, -(float(m) if m is not None else 0.0),
                 -(r["opportunity"] if r["opportunity"] is not None else -1.0))
 
     kept.sort(key=_axis)
@@ -6171,10 +6193,11 @@ def demand_list(built, items, log):
         axis_rows[a] = axis_rows.get(a, 0) + 1
         sc = ax.get("scope") or "unmeasured"
         scope_rows[sc] = scope_rows.get(sc, 0) + 1
-    asked_rows = len([1 for r in kept if ((r.get("question_demand") or {}).get("value") or 0) > 0])
+    asked_rows = len([1 for r in kept if (r.get("question_demand") or {}).get("has_demand")])
     both_rows = len([1 for r in kept
                      if ((r.get("story_match") or {}).get("eligible"))
-                     and ((r.get("question_demand") or {}).get("value") or 0) > 0])
+                     and (r.get("question_demand") or {}).get("has_demand")])
+    saturated_rows = len([1 for r in kept if (r.get("question_demand") or {}).get("saturated")])
     # Trends is not used. One request is made so the ledger says what it answered today instead of
     # repeating an old status, and its result never enters the order.
     probe_seed = (((kept[0].get("search") or {}).get("phrase") if kept else None)
@@ -6200,6 +6223,7 @@ def demand_list(built, items, log):
             "axes": {"rows": axis_rows, "scope": scope_rows,
                      "question_demand": {"rows_with_demand": asked_rows,
                                          "story_and_question": both_rows,
+                                         "saturated_rows": saturated_rows,
                                          "note": "the standing-question axis: completions for «ليه …», "
                                                  "«إزاي …» and «هل …» on the row's subject, summed, "
                                                  "each form with its own phrase and time"},
