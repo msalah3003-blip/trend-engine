@@ -4735,6 +4735,47 @@ def _arabic_rows():
     return _ARABIC_INDEX["rows"]
 
 
+def _fit_block(fitr, channel, field):
+    """Does the property this row names actually cover this subject?
+
+    Three things have to line up: the niche pass has to name a property at all, it has to be the same
+    property the row names, and where that property declares which fields it covers, the row's field
+    has to be one of them. A property that declares no fields can only be judged by the niche pass.
+    The verdict is written on the row so a reader can see why it is or is not a suggestion, and the
+    row stays in the list either way.
+    """
+    prop = fitr.get("property")
+    declared = []
+    p = PROPERTIES.get(channel) or {}
+    if p:
+        declared = list(p.get("fields") or [])
+    if not declared:
+        for row in _arabic_rows():
+            if row.get("slug") == channel:
+                declared = list(row.get("fields") or [])
+                break
+    field_declared = (field in declared) if (declared and field) else None
+    if not prop:
+        verdict, why = "no_property", "the niche pass names no property for this subject"
+    elif prop != channel:
+        verdict, why = "wrong_property", "the niche pass names %s, not %s" % (prop, channel)
+    elif field_declared is False:
+        verdict, why = "field_not_covered", ("%s declares %s and this row's field is %s"
+                                             % (channel, "/".join(declared), field))
+    else:
+        verdict, why = "covered", ("%s carries this field" % channel if field_declared
+                                   else "%s declares no fields; the niche pass names it" % channel)
+    return {"route_to": fitr.get("route_to"), "confidence": fitr.get("confidence"),
+            "score": fitr.get("score"), "basis": fitr.get("basis"),
+            "matched_terms": fitr.get("matched_terms") or [],
+            "is_property": bool(prop), "agrees_with_channel": bool(prop) and prop == channel,
+            "declared_fields": declared, "field": field, "field_declared": field_declared,
+            "verdict": verdict, "verdict_basis": why,
+            "note": "the niche verdict for this topic: a property name means the estate covers the "
+                    "subject, 'needs a new property' means nobody publishes it, and verdict says "
+                    "whether this row may be suggested for the property it names"}
+
+
 def arabic_channel_for(title, title_ar, field):
     """The Arabic property that publishes this topic, by name, or nothing.
 
@@ -5372,6 +5413,10 @@ def _demand_row(b, traffic_map, cache, counters):
     # the channel that publishes this is an Arabic property: a row aimed at a language blog or at a
     # property that does not exist yet is not a row production can act on
     channel, channel_basis = arabic_channel_for(b.get("title"), b.get("title_ar"), b.get("field"))
+    # the fit verdict travels with the row: the channel above answers "which Arabic property could
+    # carry this", and the niche pass answers "does the estate actually cover this subject". A row
+    # whose niche is another property, or no property at all, is not a suggestion for this channel.
+    fitr = fit_for(b.get("title") or b.get("title_ar") or "", b.get("title_ar"), b.get("field"))
     if not channel:
         return None
     # the Arabic pageview count is read for every row: it is the one number on the Arabic surface
@@ -5520,6 +5565,7 @@ def _demand_row(b, traffic_map, cache, counters):
         "field": b.get("field"),
         "score": b.get("score"), "rank": b.get("rank"),
         "route_to": channel, "target_blog": channel,
+        "fit": _fit_block(fitr, channel, b.get("field")),
         "channel": {"slug": channel, "language": "ar", "basis": channel_basis,
                     "note": "the Arabic property in the estate that carries this topic; never a "
                             "language channel and never a property that does not exist yet"},
