@@ -6034,8 +6034,10 @@ def demand_list(built, items, log):
         st = (b or {}).get("standing") or {}
         r["standing_ok"] = st.get("ok")
         r["standing_basis"] = st.get("basis")
-        r["question_demand"] = question_demand(cache, counters,
-                                               (r.get("search") or {}).get("seed"), r.get("field"))
+        # the question is asked about the same wording the row's number was measured on, not about the
+        # row's longest word: a seed of «القاهرة» asks about the city while the story is the university
+        r["question_demand"] = question_demand(cache, counters, ph,
+                                               r.get("field"))
         r["axes"] = {
             "rank": {"axis": "youtube_views_7d_median" if median is not None else "suggest_completions",
                      "phrase": ph,
