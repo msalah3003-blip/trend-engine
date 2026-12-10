@@ -3765,6 +3765,59 @@ def _age_hours(stamp):
     return (datetime.now(timezone.utc) - then).total_seconds() / 3600.0
 
 
+# Google News hands out a redirect, not an article address, and following it lands back on Google: the
+# final URL is news.google.com itself and the canonical link points at itself. The publisher URL is
+# still recoverable from the article page's own signature: the page carries data-n-a-sg and data-n-a-ts,
+# and the internal endpoint that resolves the wrapper answers with the real address. Everything that
+# cannot be resolved this way is named unresolvable_google_news rather than reported as a network fault.
+GNEWS_RESOLVED = {}
+GNEWS_RESOLVE_BUDGET = [60]
+
+
+def is_gnews(link):
+    return "news.google.com" in (urllib.parse.urlsplit(link or "").netloc or "")
+
+
+def resolve_gnews(link, budget=None):
+    """The publisher URL behind a Google News article link, or None when it will not resolve."""
+    if not is_gnews(link):
+        return link
+    if link in GNEWS_RESOLVED:
+        return GNEWS_RESOLVED[link]
+    budget = GNEWS_RESOLVE_BUDGET if budget is None else budget
+    if budget[0] <= 0:
+        return None
+    budget[0] -= 1
+    ua = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                        "Chrome/120 Safari/537.36"}
+    try:
+        req = urllib.request.Request(link, headers=ua)
+        # the signature sits past the first 400 KB of the page, so the whole body is read
+        page = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
+        sg = re.search(r'data-n-a-sg="([^"]+)"', page)
+        ts = re.search(r'data-n-a-ts="([^"]+)"', page)
+        if not (sg and ts):
+            GNEWS_RESOLVED[link] = None
+            return None
+        aid = link.split("/articles/")[1].split("?")[0]
+        inner = json.dumps(["garturlreq", [["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1,
+                                            None, None, None, None, None, 0, 1], "X", "X", 1, [1, 1, 1],
+                                            1, 1, None, 0, 0, None, 0], aid, ts.group(1), sg.group(1)])
+        payload = json.dumps([[["Fbv4je", inner]]])
+        body = urllib.parse.urlencode({"f.req": payload}).encode()
+        req2 = urllib.request.Request("https://news.google.com/_/DotsSplashUi/data/batchexecute",
+                                      data=body, headers=dict(ua, **{
+                                          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"}))
+        out = urllib.request.urlopen(req2, timeout=20).read().decode("utf-8", "replace")
+        found = re.findall(r'https?://(?!news\.google)[^"\\ ]+', out)
+        url = found[0] if found else None
+        GNEWS_RESOLVED[link] = url
+        return url
+    except Exception:  # noqa: BLE001
+        GNEWS_RESOLVED[link] = None
+        return None
+
+
 def lead_links(g):
     """Article URLs behind a candidate, best first.
 
@@ -3776,7 +3829,11 @@ def lead_links(g):
     out = []
     for d in g.get("discovery") or []:
         sig = d.get("signal") or {}
-        if sig.get("kind") in LEAD_SIGNAL_KINDS and _usable_link(sig.get("link")):
+        if sig.get("kind") in LEAD_SIGNAL_KINDS and is_gnews(sig.get("link")):
+            out.append({"kind": "google_news_redirect", "outlet": sig.get("outlet") or d.get("source"),
+                        "link": sig.get("link"), "needs_resolve": True,
+                        "endpoint": d.get("endpoint"), "fetched_at": d.get("fetched_at")})
+        elif sig.get("kind") in LEAD_SIGNAL_KINDS and _usable_link(sig.get("link")):
             out.append({"kind": sig.get("kind"), "outlet": sig.get("outlet") or d.get("source"),
                         "link": sig.get("link"), "endpoint": d.get("endpoint"),
                         "fetched_at": d.get("fetched_at")})
@@ -3804,7 +3861,9 @@ def link_state(g):
                 redirects += 1
     if page:
         return "page link"
-    return "redirect only" if redirects else "no link"
+    if redirects:
+        return "google news redirect"
+    return "no link"
 
 
 def source_url(g):
@@ -3912,7 +3971,13 @@ def lead_pass(log, built, cap=LEAD_CAP, workers=6):
             todo.append((b, links[0]))
 
     def job(b, src):
-        lead, err, status = fetch_lead(src["link"], _title_variants(b))
+        link = src["link"]
+        if src.get("needs_resolve") or is_gnews(link):
+            link = resolve_gnews(link)
+            if not link:
+                return b["title"], None, "unresolvable_google_news", src, None
+            src = dict(src, link=link, kind="google_news_resolved")
+        lead, err, status = fetch_lead(link, _title_variants(b))
         return b["title"], lead, err, src, status
 
     got = {}
