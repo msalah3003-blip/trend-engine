@@ -3964,6 +3964,10 @@ def lead_pass(log, built, cap=LEAD_CAP, workers=6):
     A candidate whose page did not come back is lead_missing, not clear: the guard reports what it
     could not read instead of calling it a duplicate on a headline alone.
     """
+    # A publisher that answers 401 once in a pass answers it for every candidate it carries, so the
+    # host is remembered for the rest of the pass and its other links are not fetched. The count of
+    # attempts this saves is reported rather than estimated.
+    walled, walled_lock, saved = {}, threading.Lock(), [0]
     todo = []
     for b in built[:cap]:
         links = lead_links(b)
@@ -3985,11 +3989,21 @@ def lead_pass(log, built, cap=LEAD_CAP, workers=6):
                     tried.append("unresolvable_google_news")
                     continue
                 c = dict(c, link=link, kind="google_news_resolved")
+            host = urllib.parse.urlsplit(link).netloc or "?"
+            with walled_lock:
+                known = walled.get(host)
+                if known:
+                    saved[0] += 1
+            if known:
+                tried.append("not retried: %s answered %s earlier in this pass" % (host, known))
+                continue
             lead, err, status = fetch_lead(link, _title_variants(b))
             if lead:
                 return b["title"], lead, None, c, status
             if status in (401, 403):
-                tried.append("paywalled (%s) at %s" % (status, (urllib.parse.urlsplit(link).netloc or "?")))
+                with walled_lock:
+                    walled[host] = status
+                tried.append("paywalled (%s) at %s" % (status, host))
                 continue
             tried.append(err or "no lead")
             break
@@ -4028,6 +4042,7 @@ def lead_pass(log, built, cap=LEAD_CAP, workers=6):
                     missing[0]["error"]))
     return {"cap": cap, "candidates": len(built), "attempted": len(todo),
             "with_lead": len(rows) - len(missing), "lead_missing": len(missing),
+            "paywall_skipped": saved[0],
             "no_link": sum(1 for r in rows if r["link_state"] == "no link"),
             "redirect_only": sum(1 for r in rows if r["link_state"] == "redirect only"),
             "rows": rows}
@@ -4767,6 +4782,7 @@ def suggest_probe(cache, phrase, hl, gl, surface="web"):
         _note_failure(surface, url, err)
     elif not isinstance(data, list) or len(data) < 2:
         out["error"] = "unexpected body from the suggest endpoint"
+        _note_failure(surface, url, out["error"])
     else:
         items = [strip_tags(str(x)) for x in (data[1] or []) if x]
         out["count"] = len(items)
@@ -5284,11 +5300,13 @@ def youtube_recent(cache, counters, phrase, hl="ar", gl="EG"):
     if err or status != 200:
         out["error"] = err or ("HTTP %s" % status)
         counters["errors"] = counters.get("errors", 0) + 1
+        _note_failure("youtube_search", url, out["error"])
         return out
     data = _yt_initial(raw)
     if not data:
         out["error"] = "no ytInitialData on the page"
         counters["errors"] = counters.get("errors", 0) + 1
+        _note_failure("youtube_search", url, out["error"])
         return out
     vids = []
     try:
@@ -5354,6 +5372,7 @@ def youtube_recent(cache, counters, phrase, hl="ar", gl="EG"):
     except Exception as e:  # noqa: BLE001
         out["error"] = "parse: %s" % e
         counters["errors"] = counters.get("errors", 0) + 1
+        _note_failure("youtube_search", url, out["error"])
     return out
 
 def trends_compare(cache, counters, terms, geo="EG", hl="ar"):
