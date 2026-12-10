@@ -4639,6 +4639,18 @@ def _cached(entry):
     return ok
 
 
+# Why a probe failed matters: a 429 is the endpoint asking us to slow down, a 403 is the endpoint
+# refusing us, and a 5xx is the endpoint having a bad day. The demand list carries the tally so the
+# answer to "why are these calls failing" is evidence, not a guess.
+PROBE_FAILURES = {}
+
+
+def _note_failure(surface, url, err):
+    host = urllib.parse.urlsplit(url).netloc or url[:40]
+    key = "%s | %s | %s" % (surface, host, str(err)[:40])
+    PROBE_FAILURES[key] = PROBE_FAILURES.get(key, 0) + 1
+
+
 def suggest_probe(cache, phrase, hl, gl, surface="web"):
     """What Google completes a phrase to, in one language and country.
 
@@ -4656,6 +4668,7 @@ def suggest_probe(cache, phrase, hl, gl, surface="web"):
     status, data, err = fetch_json(url)
     if err:
         out["error"] = err
+        _note_failure(surface, url, err)
     elif not isinstance(data, list) or len(data) < 2:
         out["error"] = "unexpected body from the suggest endpoint"
     else:
@@ -4681,8 +4694,11 @@ def news_answers_probe(cache, phrase, hl="ar", gl="EG"):
     status, text, err = fetch_text(url)
     if err:
         out["error"] = err
+        _note_failure("gnews_answer", url, err)
     else:
         out["count"] = text.count("<item>")
+        names = {m.strip() for m in re.findall(r"<source[^>]*>([^<]+)</source>", text)}
+        out["outlets"] = sorted(n for n in names if n)
     cache[key] = out
     return dict(out, cached=False)
 
@@ -5931,6 +5947,7 @@ def _seed_row(q, r, cache, counters, log):
     counters["gnews"] += 1
     counters["errors"] += 1 if ans.get("error") else 0
     loose = ans.get("count")
+    seed_outlets = ans.get("outlets")
     competition = min(100, 2 * loose) if loose is not None else None
     saturation = (None if loose is None else "saturated" if loose >= 25
                   else "some coverage" if loose >= 8 else "thin")
@@ -5987,7 +6004,9 @@ def _seed_row(q, r, cache, counters, log):
                       "sustained": None, "trend_rank": r.get("trend_rank"),
                       "basis": "Google Trends daily list for this geography, not our own run history",
                       "endpoint": r.get("endpoint"), "fetched_at": r.get("fetched_at")},
-        "competition": {"outlets_covering": None, "saturation": saturation, "score": competition,
+        "competition": {"outlets_covering": (len(seed_outlets) if seed_outlets is not None else None),
+                        "saturation": saturation, "score": competition,
+                        "outlets": seed_outlets,
                         "news_results_for_phrase": loose, "news_results_cap": 100,
                         "news_results_note": "a loose phrase match from the news search in the query's "
                                              "own language; the page holds at most 100 items",
@@ -6003,7 +6022,7 @@ def _seed_row(q, r, cache, counters, log):
         "source_url": r.get("endpoint"), "source_url_kind": "feed",
         "match": "strong",
         "match_basis": "the trending query itself is the demand; the traffic figure is read on it",
-    }
+    }, None
 
 
 def demand_seed(items, traffic_map, cache, counters, log):
@@ -6022,7 +6041,13 @@ def demand_seed(items, traffic_map, cache, counters, log):
         if len(rows) >= DEMAND_SEED_CAP:
             break
         try:
-            row, skip = _seed_row(q, r, cache, counters, log)
+            res = _seed_row(q, r, cache, counters, log)
+            # the seed row's own return shape is a pair, but a bare dict is still a row: unpacking a
+            # dict raised ValueError on every successful seed and threw the whole trending layer away
+            if isinstance(res, tuple) and len(res) == 2:
+                row, skip = res
+            else:
+                row, skip = res, None
         except Exception as e:  # noqa: BLE001
             log.fail("demand_seed", "trending query", q[:40], e)
             continue
@@ -6136,6 +6161,7 @@ def demand_list(built, items, log):
         cache = {}
     traffic_map = trends_traffic(items)
     counters = {"suggest": 0, "youtube": 0, "gnews": 0, "errors": 0, "pageviews": 0}
+    PROBE_FAILURES.clear()
     seed_rows, unmatched = demand_seed(items, traffic_map, cache, counters, log)
     rows, no_channel, kept, excluded, no_arabic = [], [], [], [], []
     tried = 0
@@ -6356,6 +6382,7 @@ def demand_list(built, items, log):
                  "suggestqueries.google.com", "%d of %d demand probes failed"
                  % (counters["errors"], counters["suggest"] + counters["youtube"] + counters["gnews"]))
     return {"note": note, "count": len(strong), "kept_total": len(kept),
+            "failed_by": dict(sorted(PROBE_FAILURES.items(), key=lambda kv: -kv[1])[:12]),
             "axes": {"rows": axis_rows, "scope": scope_rows,
                      "question_demand": {"gate_not_ruler": ("this axis is a gate, not a ruler: the "
                                                             "endpoint returns at most ten completions per "
