@@ -5942,6 +5942,10 @@ def _seed_row(q, r, cache, counters, log):
     field = classify(title)["field"]
     home, _cb = arabic_channel_for(title, None, field)
     route = home
+    # a seed row is judged the same way a listed row is: without this the app cannot tell whether the
+    # property it names covers the subject, and a trending query in another language lands on an
+    # Arabic blog with nothing checking it
+    fitr = fit_for(title, None, field)
     if not home:
         return None, {"query": title, "geo": geo, "traffic": r.get("traffic"), "field": field,
                       "reason": "no Arabic property in the estate carries this trending query"}
@@ -5985,6 +5989,7 @@ def _seed_row(q, r, cache, counters, log):
         "source": "demand_seed",
         "topic": title, "title_ar": None, "field": field, "score": None, "rank": None,
         "route_to": route, "target_blog": home,
+        "fit": _fit_block(fitr, home, field),
         "search": {"phrase": title, "seed": title, "needle": None, "phrase_probes": [],
                    "note": "the query is a Google Trends item, not a headline we scored"},
         "volume": {"value": r.get("text") or r.get("traffic"), "number": r.get("traffic"),
@@ -6040,6 +6045,9 @@ def demand_seed(items, traffic_map, cache, counters, log):
     it to, whether one of our properties can carry it, and what already competes with it. A trending
     query that fits no property is counted and listed, not dressed up as a row.
     """
+    # both counters exist on every pass, so a zero is a reading and not a missing key
+    counters.setdefault("demand_seed_ok", 0)
+    counters.setdefault("demand_seed_failed", 0)
     cands = [(q, r) for q, r in traffic_map.items() if r.get("geo") in DEMAND_SEED_GEOS]
     cands.sort(key=lambda x: -(x[1].get("traffic") or 0))
     rows, unmatched = [], []
