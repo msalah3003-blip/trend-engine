@@ -2620,7 +2620,12 @@ def classify(title, context=""):
             w2 = w.strip()
             if not w2:
                 continue
-            in_title = (" %s " % w2) in t_low or (w2 in t_low)
+            # Arabic writes the article onto the word, and a headline drops it as often as not:
+            # "دوري أبطال أوروبا" has to reach the term "الدوري", or a cup tie is filed as general
+            # and then lands on whichever blog shares a context word.
+            bare = w2[2:] if (w2.startswith("\u0627\u0644") and len(w2) > 4) else None
+            in_title = ((" %s " % w2) in t_low or (w2 in t_low)
+                        or (bare is not None and (" %s " % bare) in t_low))
             in_ctx = bool(c_low) and ((" %s " % w2) in c_low or (len(w2) > 4 and w2 in c_low))
             if in_title:
                 points += 2
