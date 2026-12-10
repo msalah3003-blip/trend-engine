@@ -5307,8 +5307,10 @@ def _demand_row(b, traffic_map, cache, counters):
     if not volume:
         if arabic_volume["value"]:
             volume = {"value": arabic_volume["value"], "number": arabic_volume["value"],
+                      # the type names the unit, not the engine: "youtube" in the old name read as video
+                      # views when the number was search completions, and every reader took it that way
                       "type": ("wikipedia_pageviews_7d_ar" if arabic_volume["unit"] == "wikipedia_pageviews_7d"
-                               else "google_youtube_suggest_ar_eg"), "locale": "ar-EG",
+                               else "suggest_completions_ar_eg"), "locale": "ar-EG",
                       "endpoint": arabic_volume["google_suggest_ar_eg"]["endpoint"]
                                   or arabic_volume["youtube_suggest_ar_eg"]["endpoint"],
                       "fetched_at": arabic_volume["google_suggest_ar_eg"]["fetched_at"]
