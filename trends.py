@@ -6177,9 +6177,9 @@ def demand_list(built, items, log):
             tier = 1
         else:
             tier = 2
-        q = qd.get("value") or 0
-        sat = 0 if qd.get("saturated") else 1
-        return (tier, standing, sat, -q, -(float(m) if m is not None else 0.0),
+        # the question axis decides the tier and nothing else: ten completions is a ceiling per form,
+        # so every saturated row is equal on it and ordering by the number would rank the ceiling
+        return (tier, standing, -(float(m) if m is not None else 0.0),
                 -(r["opportunity"] if r["opportunity"] is not None else -1.0))
 
     kept.sort(key=_axis)
@@ -6221,7 +6221,15 @@ def demand_list(built, items, log):
                  % (counters["errors"], counters["suggest"] + counters["youtube"] + counters["gnews"]))
     return {"note": note, "count": len(strong), "kept_total": len(kept),
             "axes": {"rows": axis_rows, "scope": scope_rows,
-                     "question_demand": {"rows_with_demand": asked_rows,
+                     "question_demand": {"gate_not_ruler": ("this axis is a gate, not a ruler: the "
+                                                            "endpoint returns at most ten completions per "
+                                                            "form, so a saturated row is at or above the "
+                                                            "ceiling and every saturated row is equal on "
+                                                            "it. Rows are ordered by the video story match, "
+                                                            "the standing test and the trending number, "
+                                                            "never by this number. A zero here means no "
+                                                            "question people ask, not a weak one."),
+                                         "rows_with_demand": asked_rows,
                                          "story_and_question": both_rows,
                                          "saturated_rows": saturated_rows,
                                          "note": "the standing-question axis: completions for «ليه …», "
