@@ -4432,6 +4432,79 @@ DEMAND_QUESTION_FRAMES = (("كيف", "how"), ("لماذا", "why"), ("هل", "is
                           ("متى", "when"), ("ليه", "why"), ("إزاي", "how"))
 
 
+# Words a headline uses to frame a story rather than to name it.
+_HEADLINE_FRAME_RAW = (
+    "تحت عنوان خلال بالصور بالفيديو فيديو حصريا حصريه شاهد تعرف اعرف بالتفاصيل التفاصيل "
+    "بالارقام الارقام بالاسم كامله كامل بيان توضيح رد تعليق")
+_HEADLINE_FRAME = None
+_FIELD_WORD_SET = None
+_GENERIC_STEMS = None
+
+
+def _headline_frame():
+    global _HEADLINE_FRAME
+    if _HEADLINE_FRAME is None:
+        _HEADLINE_FRAME = frozenset(_norm_words(_HEADLINE_FRAME_RAW))
+    return _HEADLINE_FRAME
+
+
+def _field_word_set():
+    """Every word the field lexicons carry: the vocabulary of a subject, not of a story."""
+    global _FIELD_WORD_SET
+    if _FIELD_WORD_SET is None:
+        words = set()
+        for d in FIELDS.values():
+            for w in (d.get("ar") or []) + (d.get("en") or []):
+                words.update(_norm_words(w))
+        _FIELD_WORD_SET = words
+    return _FIELD_WORD_SET
+
+
+def _generic_stems():
+    """Three-letter stems of the words the engine already knows as subject, frame or filler.
+
+    Exact matching fails on Arabic shapes: the lexicon carries «علم» and the headline says «العلوم».
+    The first three letters are the root the two share.
+    """
+    global _GENERIC_STEMS
+    if _GENERIC_STEMS is None:
+        words = set(_field_word_set()) | set(GENERIC_WORDS) | set(SIGNAL_STOP)
+        words |= set(DESCRIPTIVE_WORDS) | set(GENERIC_ENTITIES) | set(_headline_frame())
+        stems = set()
+        for w in words:
+            for part in _norm_words(w):
+                if len(part) >= 3:
+                    stems.add(part[:3])
+        _GENERIC_STEMS = stems
+    return _GENERIC_STEMS
+
+
+def story_words_in_titles(titles, title):
+    """The words that name this story, found in the videos' own titles.
+
+    A number is the story's demand only when the videos behind it are about the story. The test is the
+    videos themselves: a word of the headline that names something, carried by at least one returned
+    video title. A phrase that only shares a subject word with the headline ("العلوم") brings back
+    videos that name nothing in this story, and the number stays the phrase's.
+    """
+    stems = _generic_stems()
+    wanted = []
+    for w in _norm_words(title or ""):
+        # a word that can name this story has to be long enough to be a name rather than a common
+        # news word, and unknown to the vocabularies the engine already carries
+        if len(w) >= 5 and w[:3] not in stems and w not in wanted:
+            wanted.append(w)
+    if not wanted:
+        return []
+    counts = {}
+    for vt in titles or []:
+        vw = set(_norm_words(vt))
+        for w in wanted:
+            if w in vw:
+                counts[w] = counts.get(w, 0) + 1
+    return [w for w in wanted if w in counts], counts
+
+
 def _phrase_candidates(title):
     """Two-word phrasings of the subject, in the order they appear in the headline."""
     words = []
@@ -4954,6 +5027,9 @@ def youtube_recent(cache, counters, phrase, hl="ar", gl="EG"):
                          (((vr.get("ownerText") or {}).get("runs")) or [])).strip()
             rows.append((age, v, _yt_title(vr), ch))
         out["videos_7d"] = len(rows)
+        # the titles travel with the number: a median without the videos it came from cannot be judged
+        # again later, and the judgement this row needs is whether those videos are about the story
+        out["titles"] = [r[2] for r in rows]
         out["views_median_7d"] = _median([r[1] for r in rows])
         out["views_sum_7d"] = sum(r[1] for r in rows) if rows else None
         out["newest_age_hours"] = min(r[0] for r in rows) if rows else None
@@ -5886,14 +5962,32 @@ def demand_list(built, items, log):
         r["yt_recent"] = yr
         vol = r.get("volume") or {}
         median = (yr or {}).get("views_median_7d")
+        titles = (yr or {}).get("titles") or []
+        matched, matched_counts = story_words_in_titles(
+            titles, r.get("topic") or r.get("title_ar") or "")
+        r["story_match"] = {
+            "eligible": bool(matched),
+            "matched_words": matched,
+            "matched_in_videos": matched_counts,
+            "videos_read": len(titles),
+            "basis": (("the videos for this phrase carry a word that names this story: %s"
+                       % ", ".join("%s (%d of %d videos)" % (w, matched_counts.get(w, 0), len(titles))
+                                   for w in matched[:3]))
+                      if matched else
+                      ("none of the %d video titles carries a word that names this story: the number is "
+                       "the search phrase's, not the story's" % len(titles)))}
+        st = (b or {}).get("standing") or {}
+        r["standing_ok"] = st.get("ok")
+        r["standing_basis"] = st.get("basis")
         r["axes"] = {
             "rank": {"axis": "youtube_views_7d_median" if median is not None else "suggest_completions",
                      "phrase": ph,
-                     "scope": "search_phrase",
+                     "scope": "story" if matched else "query",
+                     "scope_basis": r["story_match"]["basis"],
                      "scope_note": ("the number is the median views of the YouTube results for the search "
-                                    "phrase «%s». It measures that phrase; it is this story's demand only "
-                                    "when that phrase names this story, which the row does not assert."
-                                    % (ph or "")),
+                                    "phrase «%s», and the videos behind it %s."
+                                    % (ph or "", "name this story" if matched else
+                                       "never name this story: it is the phrase's number, not the story's")),
                      "value": median if median is not None else vol.get("number"),
                      "unit": "views" if median is not None else (vol.get("type") or "completions"),
                      "endpoint": (yr or {}).get("endpoint") if median is not None else vol.get("endpoint"),
@@ -6014,17 +6108,23 @@ def demand_list(built, items, log):
 
     def _axis(r):
         m = (r.get("yt_recent") or {}).get("views_median_7d")
-        if m is not None:
-            return (0, -float(m), -(r["opportunity"] if r["opportunity"] is not None else -1.0))
-        return (1, 0.0, -(r["opportunity"] if r["opportunity"] is not None else -1.0))
+        eligible = ((r.get("story_match") or {}).get("eligible"))
+        standing = 0 if r.get("standing_ok") else 1
+        tier = (0 if eligible else 1) if m is not None else 2
+        return (tier, standing, -(float(m) if m is not None else 0.0),
+                -(r["opportunity"] if r["opportunity"] is not None else -1.0))
 
     kept.sort(key=_axis)
     kept = _merge_same_event(kept)
     strong = kept[:DEMAND_ROWS]
     axis_rows = {}
+    scope_rows = {}
     for r in kept:
-        a = ((r.get("axes") or {}).get("rank") or {}).get("axis") or "unmeasured"
+        ax = (r.get("axes") or {}).get("rank") or {}
+        a = ax.get("axis") or "unmeasured"
         axis_rows[a] = axis_rows.get(a, 0) + 1
+        sc = ax.get("scope") or "unmeasured"
+        scope_rows[sc] = scope_rows.get(sc, 0) + 1
     # Trends is not used. One request is made so the ledger says what it answered today instead of
     # repeating an old status, and its result never enters the order.
     probe_seed = (((kept[0].get("search") or {}).get("phrase") if kept else None)
@@ -6047,7 +6147,10 @@ def demand_list(built, items, log):
                  "suggestqueries.google.com", "%d of %d demand probes failed"
                  % (counters["errors"], counters["suggest"] + counters["youtube"] + counters["gnews"]))
     return {"note": note, "count": len(strong), "kept_total": len(kept),
-            "axes": {"rows": axis_rows,
+            "axes": {"rows": axis_rows, "scope": scope_rows,
+                     "scope_note": ("story: the videos behind the number name the story and the row can "
+                                    "rank on it. query: they do not, so the row stays in the list with its "
+                                    "reason and does not rank."),
                      "youtube_probe_failed": len([1 for r in rows
                                                   if (r.get("yt_recent") or {}).get("error")]),
                      "note": "every row carries axes.rank (the axis and the number that set its place) and "
