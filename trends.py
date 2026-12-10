@@ -4692,7 +4692,7 @@ def question_demand(cache, counters, seed, field=None, hl="ar", gl="EG"):
         phrase = "%s %s" % (form, seed)
         r = suggest_probe(cache, phrase, hl, gl)
         counters["suggest"] += 1
-        counters["errors"] += 1 if r.get("error") else 0
+        _count_error(counters, "question_demand", r.get("endpoint"), r.get("error"))
         out["forms"].append({"form": form, "phrase": phrase, "count": r.get("count"),
                              "completions": (r.get("items") or [])[:4],
                              "endpoint": r.get("endpoint"), "fetched_at": r.get("fetched_at"),
@@ -4779,7 +4779,7 @@ def _pick_phrase(cache, counters, cands):
     for p in cands:
         r = suggest_probe(cache, p, "ar", "EG")
         counters["suggest"] += 1
-        counters["errors"] += 1 if r.get("error") else 0
+        _count_error(counters, "pick_phrase", r.get("endpoint"), r.get("error"))
         probes.append({"phrase": p, "count": r["count"], "endpoint": r["endpoint"],
                        "fetched_at": r["fetched_at"], "error": r.get("error")})
         if (r["count"] or 0) > best_n:
@@ -4806,6 +4806,21 @@ def _note_failure(surface, url, err):
     PROBE_FAILURES[key] = PROBE_FAILURES.get(key, 0) + 1
 
 
+def _count_error(counters, surface, url, err):
+    """Count a failed probe and record why, at the one place a failure is counted.
+
+    A counter that reads 84 while the reason list reads empty is worse than no counter: every later
+    diagnosis looks clean when it is not. Each counted failure goes through here, and the probe
+    functions no longer note failures on their own, so the counter and the reason list describe the
+    same failures by construction.
+    """
+    if not err:
+        return False
+    counters["errors"] = counters.get("errors", 0) + 1
+    _note_failure(surface, url, err)
+    return True
+
+
 def suggest_probe(cache, phrase, hl, gl, surface="web"):
     """What Google completes a phrase to, in one language and country.
 
@@ -4820,17 +4835,15 @@ def suggest_probe(cache, phrase, hl, gl, surface="web"):
         # a cached failure is still a failure this pass counts, so it belongs in the tally too:
         # otherwise sixty-six failed probes can show an empty reason list
         if hit.get("error"):
-            _note_failure(surface, hit.get("endpoint") or url, hit["error"])
+            pass  # counted by _count_error where the failure is counted
         return dict(hit, cached=True)
     out = {"surface": surface, "locale": "%s-%s" % (hl, gl), "phrase": phrase, "endpoint": url,
            "fetched_at": now_iso(), "count": 0, "items": [], "top": None, "error": None}
     status, data, err = fetch_json(url)
     if err:
         out["error"] = err
-        _note_failure(surface, url, err)
     elif not isinstance(data, list) or len(data) < 2:
         out["error"] = "unexpected body from the suggest endpoint"
-        _note_failure(surface, url, out["error"])
     else:
         items = [strip_tags(str(x)) for x in (data[1] or []) if x]
         out["count"] = len(items)
@@ -4850,13 +4863,12 @@ def news_answers_probe(cache, phrase, hl="ar", gl="EG"):
     hit = cache.get(key)
     if _cached(hit):
         if hit.get("error"):
-            _note_failure("gnews_answer", hit.get("endpoint") or url, hit["error"])
+            pass  # counted by _count_error where the failure is counted
         return dict(hit, cached=True)
     out = {"endpoint": url, "fetched_at": now_iso(), "count": None, "error": None}
     status, text, err = fetch_text(url)
     if err:
         out["error"] = err
-        _note_failure("gnews_answer", url, err)
     else:
         out["count"] = text.count("<item>")
         names = {m.strip() for m in re.findall(r"<source[^>]*>([^<]+)</source>", text)}
@@ -4919,7 +4931,7 @@ def suggest_match(cache, counters, seed, needle, hl, gl, surface="web"):
     """Where the topic appears in what Google completes the seed to, in one language and country."""
     r = suggest_probe(cache, seed, hl, gl, surface)
     counters["suggest" if surface == "web" else "youtube"] += 1
-    counters["errors"] += 1 if r.get("error") else 0
+    _count_error(counters, "suggest_match", r.get("endpoint"), r.get("error"))
     rank, matched_on = None, None
     for i, sug in enumerate(r.get("items") or [], 1):
         if needle and needle in norm_title(sug):
@@ -5470,7 +5482,6 @@ def wikidata_entity(cache, name, lang="ar", want_kind=False):
     status, data, err = fetch_json(surl)
     if err:
         out["error"] = err
-        _note_failure("wikidata", out.get("endpoint") or "wikidata", err)
         cache[key] = dict(out)
         return out
     hits = (data or {}).get("search") or []
@@ -5595,12 +5606,12 @@ def verified_pageviews(cache, counters, title, lang="ar"):
     for cand in headline_entities(title):
         ent = wikidata_entity(cache, cand, lang)
         counters["wikidata"] = counters.get("wikidata", 0) + 1
-        counters["errors"] += 1 if ent.get("error") and "no Arabic encyclopedia" not in (ent.get("error") or "") else 0
+        _count_error(counters, "wikidata", ent.get("endpoint") or "wikidata", (ent.get("error") if "no Arabic encyclopedia" not in (ent.get("error") or "") else None))
         if not ent.get("article"):
             continue
         pv = pageviews_for_article(cache, ent["article"], lang)
         counters["pageviews"] += 1
-        counters["errors"] += 1 if pv.get("error") else 0
+        _count_error(counters, "pageviews", pv.get("endpoint"), pv.get("error"))
         rec = dict(pv)
         rec.update({"entity": {"name": cand, "qid": ent.get("qid"), "label": ent.get("label"),
                                "label_match": ent.get("label_match"),
@@ -5661,7 +5672,7 @@ def _demand_row(b, traffic_map, cache, counters):
             for surface in ("web", "yt"):
                 qp = suggest_probe(cache, "%s %s" % (prefix, target), "ar", "EG", surface)
                 counters["youtube" if surface == "yt" else "suggest"] += 1
-                counters["errors"] += 1 if qp.get("error") else 0
+                _count_error(counters, "question_demand", qp.get("endpoint"), qp.get("error"))
                 for sug in (qp.get("items") or [])[:4]:
                     s = (sug or "").strip()
                     if not s.startswith(prefix) or s in seen_q:
@@ -5695,7 +5706,7 @@ def _demand_row(b, traffic_map, cache, counters):
     answer_for = (questions[0]["query"] if questions else phrase)
     ans = news_answers_probe(cache, answer_for)
     counters["gnews"] += 1
-    counters["errors"] += 1 if ans.get("error") else 0
+    _count_error(counters, "gnews_answer", ans.get("endpoint"), ans.get("error"))
 
     outlets = b.get("outlet_count") or 0
     loose = ans.get("count")
@@ -6007,7 +6018,7 @@ def pageviews_probe(cache, query, lang, days=14, article=None):
     hit = cache.get(key)
     if _cached(hit):
         if hit.get("error"):
-            _note_failure("pageviews", hit.get("endpoint") or "wikipedia pageviews", hit["error"])
+            pass  # counted by _count_error where the failure is counted
         return dict(hit, cached=True)
     out = {"article": None, "views": None, "days": days, "lang": lang,
            "endpoint": None, "search_endpoint": None,
@@ -6038,7 +6049,6 @@ def pageviews_probe(cache, query, lang, days=14, article=None):
         status, data, err2 = fetch_json(url)
         if err2:
             out["error"] = err2
-            _note_failure("pageviews", url, err2)
         else:
             items = (data or {}).get("items") or []
             series = [(i.get("timestamp") or "")[:8] for i in items]
@@ -6084,7 +6094,7 @@ def attention_for_topic(cache, counters, title, phrase, lang, article=None):
     for cand in tries:
         pv = pageviews_probe(cache, cand, lang, article=article)
         counters["pageviews"] += 1
-        counters["errors"] += 1 if pv.get("error") else 0
+        _count_error(counters, "pageviews", pv.get("endpoint"), pv.get("error"))
         pv["probed"] = cand
         if pv.get("views") is not None and pv.get("match") == "strong":
             return pv
@@ -6114,11 +6124,11 @@ def _seed_row(q, r, cache, counters, log):
                       "reason": "no Arabic property in the estate carries this trending query"}
     ex = suggest_probe(cache, title, lang, geo)
     counters["suggest"] += 1
-    counters["errors"] += 1 if ex.get("error") else 0
+    _count_error(counters, "web", ex.get("endpoint"), ex.get("error"))
     questions = [s for s in (ex.get("items") or [])][:5]
     ans = news_answers_probe(cache, title, lang, geo)
     counters["gnews"] += 1
-    counters["errors"] += 1 if ans.get("error") else 0
+    _count_error(counters, "gnews_answer", ans.get("endpoint"), ans.get("error"))
     loose = ans.get("count")
     seed_outlets = ans.get("outlets")
     competition = min(100, 2 * loose) if loose is not None else None
@@ -6128,7 +6138,7 @@ def _seed_row(q, r, cache, counters, log):
     if not questions:
         pv = pageviews_probe(cache, title, lang)
         counters["pageviews"] += 1
-        counters["errors"] += 1 if pv.get("error") else 0
+        _count_error(counters, "pageviews", pv.get("endpoint"), pv.get("error"))
     demand_points = _traffic_points(r.get("traffic"))
     opportunity = (round(100.0 * demand_points / (100 + competition), 1)
                    if (demand_points and competition is not None) else None)
@@ -6884,7 +6894,7 @@ def _audience_row(field, platforms, cache, counters):
             for seed in seeds:
                 ex = suggest_probe(cache, seed, hl, gl)
                 counters["suggest"] += 1
-                counters["errors"] += 1 if ex.get("error") else 0
+                _count_error(counters, "web", ex.get("endpoint"), ex.get("error"))
                 for q in (ex.get("items") or [])[:5]:
                     got.append({"query": q, "seed": seed, "endpoint": ex.get("endpoint"),
                                 "fetched_at": ex.get("fetched_at")})
@@ -6919,7 +6929,7 @@ def _audience_row(field, platforms, cache, counters):
         for k in queries:
             ans = news_answers_probe(cache, k["query"], top_query["locale"][:2], top_query["locale"][3:])
             counters["gnews"] += 1
-            counters["errors"] += 1 if ans.get("error") else 0
+            _count_error(counters, "gnews_answer", ans.get("endpoint"), ans.get("error"))
             probes_comp.append({"query": k["query"], "news_results": ans.get("count"),
                                 "endpoint": ans.get("endpoint"), "fetched_at": ans.get("fetched_at"),
                                 "error": ans.get("error")})
@@ -7443,6 +7453,9 @@ def main():
         # the probe failures were tallied and then dropped by this writer, so the answer to "why are
         # these calls failing" never reached the file anyone reads
         "failed_by": demand.get("failed_by"),
+        # a row handed downstream on an earlier pass stays in the list while its evidence is still
+        # news; the writer dropped that block, so the file the app reads never showed it
+        "carried": demand.get("carried"),
         "cache": demand.get("cache"),
         "rows": demand.get("rows") or [],
     })
