@@ -2553,6 +2553,29 @@ def _pol_norm(text):
     return " %s " % " ".join(_norm_words(text or ""))
 
 
+# Local politics reads the same way national politics does: a governance actor plus a civic demand, or a
+# public body answering a viral claim. The channels are not for either, whatever the field says.
+GOVERNANCE_ACTORS = ("رئيس", "محافظ", "المحافظة", "مديرية", "مجلس المدينة", "مجلس محلي", "عمدة",
+                     "وزارة", "وزير", "هيئة", "نقابة", "مجلس النواب")
+CIVIC_DEMANDS = ("مطالب", "المواطنين", "شكاوى", "استجابة", "خدمات", "قرار", "توجيهات")
+PUBLIC_BODIES = ("جامعة", "وزارة", "مديرية", "محافظة", "هيئة", "نقابة", "مجلس")
+RUMOUR_FRAMES = ("المتداول", "متداول", "حقيقة", "تنفي", "نفي", "شائعة", "تحقيق")
+
+
+def governance_subject(title):
+    """Whether the subject is local governance or a public body answering a rumour, and on what words."""
+    t = _pol_norm(title)
+    def hit(words):
+        return [w for w in words if w and _word_hit(w, t)]
+    actors, demands = hit(GOVERNANCE_ACTORS), hit(CIVIC_DEMANDS)
+    if actors and demands:
+        return True, "local governance: %s + %s" % (", ".join(actors[:2]), ", ".join(demands[:2]))
+    bodies, frames = hit(PUBLIC_BODIES), hit(RUMOUR_FRAMES)
+    if bodies and frames:
+        return True, "public body answering a claim: %s + %s" % (", ".join(bodies[:2]), ", ".join(frames[:2]))
+    return False, None
+
+
 def political_subject(title, field=None):
     """Whether a subject belongs to politics, armed conflict or religion, and on what evidence."""
     t = _pol_norm(title)
@@ -2564,7 +2587,7 @@ def political_subject(title, field=None):
     hits = [w for w in POLITICAL_TERMS if w and _word_hit(w, t)]
     if hits:
         return True, "words: %s" % ", ".join(sorted(set(hits))[:4])
-    return False, None
+    return governance_subject(title)
 
 
 def classify(title, context=""):
