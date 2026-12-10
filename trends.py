@@ -7012,6 +7012,10 @@ def main():
         "note": demand.get("note"),
         "count": demand.get("count"),
         "topics_probed": demand.get("topics_probed"),
+        "kept_total": demand.get("kept_total"),
+        # the axis and question summaries were computed and then dropped by this writer: the file the
+        # app reads is the one people see, so what the pass measured has to be in it
+        "axes": demand.get("axes"),
         "locales": demand.get("locales"),
         "calls": demand.get("calls"),
         "cache": demand.get("cache"),
