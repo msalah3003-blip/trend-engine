@@ -5888,6 +5888,12 @@ def demand_list(built, items, log):
         median = (yr or {}).get("views_median_7d")
         r["axes"] = {
             "rank": {"axis": "youtube_views_7d_median" if median is not None else "suggest_completions",
+                     "phrase": ph,
+                     "scope": "search_phrase",
+                     "scope_note": ("the number is the median views of the YouTube results for the search "
+                                    "phrase «%s». It measures that phrase; it is this story's demand only "
+                                    "when that phrase names this story, which the row does not assert."
+                                    % (ph or "")),
                      "value": median if median is not None else vol.get("number"),
                      "unit": "views" if median is not None else (vol.get("type") or "completions"),
                      "endpoint": (yr or {}).get("endpoint") if median is not None else vol.get("endpoint"),
