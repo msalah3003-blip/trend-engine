@@ -7200,6 +7200,9 @@ def main():
         "axes": demand.get("axes"),
         "locales": demand.get("locales"),
         "calls": demand.get("calls"),
+        # the probe failures were tallied and then dropped by this writer, so the answer to "why are
+        # these calls failing" never reached the file anyone reads
+        "failed_by": demand.get("failed_by"),
         "cache": demand.get("cache"),
         "rows": demand.get("rows") or [],
     })
