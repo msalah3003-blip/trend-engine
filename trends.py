@@ -4445,9 +4445,12 @@ def _publishing_line(built, ledger, index_path="data/properties.json"):
 # ==================== demand: what people search for, and what is left unanswered
 DEMAND_LOCALES = [("ar", "EG"), ("ar", "SA"), ("en", "US"), ("es", "ES"),
                   ("de", "DE"), ("tr", "TR"), ("fr", "FR"), ("pt", "BR")]
-DEMAND_TOPICS = 12
-DEMAND_BACKFILL = 24  # extra topics built only when rows are excluded, so the list still fills
-DEMAND_ROWS = 11
+DEMAND_TOPICS = 24
+DEMAND_BACKFILL = 48  # extra topics built only when rows are excluded, so the list still fills
+# nineteen properties at five pieces a day is ninety-five rows a day: one row an hour cannot feed
+# that, and repeating a row for a second hour is worth nothing. The list keeps enough rows for a
+# pass to hand every property its own row instead of one row for the whole estate.
+DEMAND_ROWS = 30
 DEMAND_CACHE_PATH = os.path.join(DATA, "cache", "demand.json")
 DEMAND_CACHE_HOURS = 20
 SUGGEST_WEB = "https://suggestqueries.google.com/complete/search?client=firefox&hl=%s&gl=%s&q=%s"
