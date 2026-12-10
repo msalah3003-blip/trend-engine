@@ -4713,14 +4713,8 @@ YT_SEARCH = "https://www.youtube.com/results?search_query=%s&hl=%s&gl=%s"
 _YT_NUM = (("K", 1e3), ("M", 1e6), ("B", 1e9), ("ألف", 1e3), ("مليون", 1e6), ("مليار", 1e9))
 
 
-def _yt_initial(raw):
-    """The JSON the search page carries, found by brace matching instead of a regex over the script."""
-    text = raw.decode("utf-8", "replace")
-    key = "ytInitialData"
-    i = text.find(key)
-    if i < 0:
-        return None
-    i = text.find("{", i)
+def _brace_json(text, i):
+    """The JSON object that starts at i, by brace matching, or None."""
     if i < 0:
         return None
     depth, instr, esc = 0, False, False
@@ -4745,6 +4739,34 @@ def _yt_initial(raw):
                     return json.loads(text[i:j + 1])
                 except Exception:  # noqa: BLE001
                     return None
+    return None
+
+
+def _yt_initial(raw):
+    """The JSON the search page carries, in whichever of its two shapes this page arrived in.
+
+    Most pages put the object in a script as `var ytInitialData = {...}`. Some arrive with the same
+    object inside a `<script type="application/json">` element that the page parses itself; there the
+    only mention of ytInitialData is the line that reads that element, so brace matching from the name
+    landed on an empty object and the seed was written down as "no ytInitialData on the page" while the
+    data was on the page. The element is read when the assignment is missing or empty.
+    """
+    text = raw.decode("utf-8", "replace")
+    i = text.find("var ytInitialData")
+    if i < 0:
+        i = text.find("ytInitialData = ")
+    if i >= 0:
+        data = _brace_json(text, text.find("{", i))
+        if isinstance(data, dict) and data:
+            return data
+    for m in re.finditer(r'<script[^>]*type="application/json"[^>]*>(.*?)</script>', text, re.S):
+        try:
+            cand = json.loads(m.group(1))
+        except Exception:  # noqa: BLE001
+            continue
+        if isinstance(cand, dict) and cand and (
+                "responseContext" in cand or "contents" in cand or "estimatedResults" in cand):
+            return cand
     return None
 
 
@@ -5860,7 +5882,20 @@ def demand_list(built, items, log):
         ph = (r.get("search") or {}).get("phrase") or r.get("topic")
         yr = youtube_recent(cache, counters, ph) if ph else None
         r["yt_recent"] = yr
-        r["demand_axis"] = "yt_recent"
+        vol = r.get("volume") or {}
+        median = (yr or {}).get("views_median_7d")
+        r["axes"] = {
+            "rank": {"axis": "youtube_views_7d_median" if median is not None else "suggest_completions",
+                     "value": median if median is not None else vol.get("number"),
+                     "unit": "views" if median is not None else (vol.get("type") or "completions"),
+                     "endpoint": (yr or {}).get("endpoint") if median is not None else vol.get("endpoint"),
+                     "fetched_at": (yr or {}).get("fetched_at") if median is not None else vol.get("fetched_at"),
+                     "error": (yr or {}).get("error")},
+            "volume": {"axis": vol.get("type"), "value": vol.get("number"),
+                       "endpoint": vol.get("endpoint"), "fetched_at": vol.get("fetched_at"),
+                       "note": "the Arabic demand number shown beside the row; it does not set the order"},
+        }
+        r["demand_axis"] = r["axes"]["rank"]["axis"]
         ent = wikidata_entity(cache, ph, "ar", want_kind=True) if ph else {}
         counters["wikidata"] = counters.get("wikidata", 0) + 1
         kind = _entity_kind(ent)
@@ -5978,6 +6013,10 @@ def demand_list(built, items, log):
     kept.sort(key=_axis)
     kept = _merge_same_event(kept)
     strong = kept[:DEMAND_ROWS]
+    axis_rows = {}
+    for r in kept:
+        a = ((r.get("axes") or {}).get("rank") or {}).get("axis") or "unmeasured"
+        axis_rows[a] = axis_rows.get(a, 0) + 1
     # Trends is not used. One request is made so the ledger says what it answered today instead of
     # repeating an old status, and its result never enters the order.
     probe_seed = (((kept[0].get("search") or {}).get("phrase") if kept else None)
@@ -6000,6 +6039,11 @@ def demand_list(built, items, log):
                  "suggestqueries.google.com", "%d of %d demand probes failed"
                  % (counters["errors"], counters["suggest"] + counters["youtube"] + counters["gnews"]))
     return {"note": note, "count": len(strong), "kept_total": len(kept),
+            "axes": {"rows": axis_rows,
+                     "youtube_probe_failed": len([1 for r in rows
+                                                  if (r.get("yt_recent") or {}).get("error")]),
+                     "note": "every row carries axes.rank (the axis and the number that set its place) and "
+                             "axes.volume (the suggest count shown beside it, which never sets the order)"},
             "topics_probed": tried,
             "demand_axis": {"axis": "yt_recent",
                             "primary": "median views of Arabic YouTube videos from the last seven days",
