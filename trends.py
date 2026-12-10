@@ -5382,6 +5382,7 @@ def wikidata_entity(cache, name, lang="ar", want_kind=False):
     status, data, err = fetch_json(surl)
     if err:
         out["error"] = err
+        _note_failure("wikidata", out.get("endpoint") or "wikidata", err)
         cache[key] = dict(out)
         return out
     hits = (data or {}).get("search") or []
@@ -5917,6 +5918,8 @@ def pageviews_probe(cache, query, lang, days=14, article=None):
            "pv|%s|%s|%s|pin:%s" % (lang, query, days, article))
     hit = cache.get(key)
     if _cached(hit):
+        if hit.get("error"):
+            _note_failure("pageviews", hit.get("endpoint") or "wikipedia pageviews", hit["error"])
         return dict(hit, cached=True)
     out = {"article": None, "views": None, "days": days, "lang": lang,
            "endpoint": None, "search_endpoint": None,
@@ -5947,6 +5950,7 @@ def pageviews_probe(cache, query, lang, days=14, article=None):
         status, data, err2 = fetch_json(url)
         if err2:
             out["error"] = err2
+            _note_failure("pageviews", url, err2)
         else:
             items = (data or {}).get("items") or []
             series = [(i.get("timestamp") or "")[:8] for i in items]
