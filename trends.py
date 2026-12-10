@@ -3971,14 +3971,29 @@ def lead_pass(log, built, cap=LEAD_CAP, workers=6):
             todo.append((b, links[0]))
 
     def job(b, src):
-        link = src["link"]
-        if src.get("needs_resolve") or is_gnews(link):
-            link = resolve_gnews(link)
-            if not link:
-                return b["title"], None, "unresolvable_google_news", src, None
-            src = dict(src, link=link, kind="google_news_resolved")
-        lead, err, status = fetch_lead(link, _title_variants(b))
-        return b["title"], lead, err, src, status
+        # A publisher that answers 401 or 403 has the story behind a wall, not missing: the same
+        # story is usually carried by another outlet, so the next link is tried before the candidate
+        # is called leadless. Any other failure ends the attempt, because another outlet will not fix
+        # a timeout or a page that is not this story.
+        tried = []
+        cands = [src] + [x for x in lead_links(b) if x is not src]
+        for c in cands[:3]:
+            link = c["link"]
+            if c.get("needs_resolve") or is_gnews(link):
+                link = resolve_gnews(link)
+                if not link:
+                    tried.append("unresolvable_google_news")
+                    continue
+                c = dict(c, link=link, kind="google_news_resolved")
+            lead, err, status = fetch_lead(link, _title_variants(b))
+            if lead:
+                return b["title"], lead, None, c, status
+            if status in (401, 403):
+                tried.append("paywalled (%s) at %s" % (status, (urllib.parse.urlsplit(link).netloc or "?")))
+                continue
+            tried.append(err or "no lead")
+            break
+        return b["title"], None, "; ".join(tried) or "no lead", src, None
 
     got = {}
     with ThreadPoolExecutor(max_workers=workers) as ex:
@@ -4517,14 +4532,15 @@ def _publishing_line(built, ledger, index_path="data/properties.json"):
 
 
 # ==================== demand: what people search for, and what is left unanswered
-DEMAND_LOCALES = [("ar", "EG"), ("ar", "SA"), ("en", "US"), ("es", "ES"),
+DEMAND_LOCALES = [("ar", "EG"), ("ar", "SA"), ("ar", "AE"), ("ar", "MA"), ("ar", "JO"),
+                  ("en", "US"), ("en", "GB"), ("en", "IN"), ("es", "ES"),
                   ("de", "DE"), ("tr", "TR"), ("fr", "FR"), ("pt", "BR")]
-DEMAND_TOPICS = 24
+DEMAND_TOPICS = 30
 DEMAND_BACKFILL = 48  # extra topics built only when rows are excluded, so the list still fills
 # nineteen properties at five pieces a day is ninety-five rows a day: one row an hour cannot feed
 # that, and repeating a row for a second hour is worth nothing. The list keeps enough rows for a
 # pass to hand every property its own row instead of one row for the whole estate.
-DEMAND_ROWS = 30
+DEMAND_ROWS = 36
 DEMAND_CACHE_PATH = os.path.join(DATA, "cache", "demand.json")
 DEMAND_CACHE_HOURS = 20
 SUGGEST_WEB = "https://suggestqueries.google.com/complete/search?client=firefox&hl=%s&gl=%s&q=%s"
