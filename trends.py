@@ -4567,7 +4567,8 @@ def story_words_in_titles(titles, title):
         if len(w) >= 5 and w[:3] not in stems and w not in wanted:
             wanted.append(w)
     if not wanted:
-        return []
+        # the caller unpacks a pair: a headline whose words are all short or generic names nothing
+        return [], {}
     counts = {}
     for vt in titles or []:
         vw = set(_norm_words(vt))
