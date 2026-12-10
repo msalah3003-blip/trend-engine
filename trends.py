@@ -347,7 +347,7 @@ FIELDS = {
         "en": ["match", "vs", "league", "cup", "goal", "football", "soccer", "barcelona", "real madrid",
                "liverpool", "arsenal", "chelsea", "messi", "ronaldo", "salah", "nba", "nfl", "f1",
                "olympic", "world cup", "afcon", "tennis", "boxing", "ufc", "coach", "transfer"],
-        "ar": ["مباراة", "الدوري", "كأس", "هدف", "كرة القدم", "برشلونة", "ريال مدريد", "ليفربول",
+        "ar": ["مباراة", "الدوري", "كأس", "هدف", "كرة القدم", "برشلونة", "ريال مدريد", "ناد", "لاعب", "لاعبين", "فريق", "منتخب", "مدرب", "ملعب", "مهاجم", "حارس", "انتقال اللاعب", "ليفربول",
                "الأهلي", "الزمالك", "منتخب", "صلاح", "ميسي", "رونالدو", "أولمبياد", "مدرب", "انتقال"],
         "owned": None, "new_site": "sport-ar", "angle_gap": "the tactical or number-based read, not the recap",
     },
@@ -859,6 +859,7 @@ def _build_niches(index_path):
             seeds = [t.strip() for t in seeds.split(";") if t.strip()]
         out.append({"slug": row.get("slug"), "name": row.get("name"), "url": row.get("url"),
                     "lang": (row.get("lang_code") or "ar").lower()[:2], "subject": subject,
+                    "fields": list(row.get("fields") or []),
                     "words": words, "seeds": seeds,
                     "not_for": (row.get("not_for") or ""), "order": order})
     return out
@@ -984,15 +985,33 @@ def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properti
         lex_hits = [t for t in lex_all if norm(t) not in WEAK][:4]
         weak_hits = weak_hits + [t for t in lex_all if norm(t) in WEAK]
         subj_hits = sorted(w for w in n["words"] if w in words_q and w not in GENERIC)[:3]
-        field_hit = bool(field_w) and field_w in n["words"]
+        # the field counts when the property's own subject line carries it, or when the fields read
+        # off its published posts do: the second is what tells a shares blog from a language blog
+        field_hit = bool(field_w) and (field_w in n["words"] or field_w in (n.get("fields") or []))
         # A fit needs the story's own subject, not a coincidence of vocabulary. One seed word is
         # how "estrella emergente" (a rising political star) reached a science blog and how a UN
         # quote mentioning "clima" reached another. Two seeds, or one seed beside a lexicon word,
         # a subject word or the field, is a fit. One bare seed word is not: that is a coincidence.
-        seed_support = bool(lex_hits or subj_hits or field_hit)
+        # support has to be a second word, not the seed again under another label. The line's own
+        # field words count too: a property that covers money is supported by a headline carrying
+        # the word for the stock exchange, whatever the row's field label says.
+        seed_norm = {norm(t) for t in seed_hits}
+        line_field_hit = False
+        for pf in (n.get("fields") or []):
+            cfg = FIELDS.get(pf) or {}
+            if any(hit(w) for w in (cfg.get("ar") or []) + (cfg.get("en") or []) if w):
+                line_field_hit = True
+                break
+        seed_support = bool([t for t in lex_hits if norm(t) not in seed_norm]
+                            or [w for w in subj_hits if norm(w) not in seed_norm]
+                            or field_hit or line_field_hit)
         seed_words = sum(len(t.split()) for t in seed_hits)
         specific = [t for t in seed_hits if norm(t) not in BROAD and len(t.split()) == 1]
-        if seed_hits and not specific and seed_words < 2 and not seed_support:
+        # One word in a headline is never a fit, however specific it looks. A football story about
+        # an English club carries the word "English", and that one word was enough to send it to the
+        # English-learning blog. The line has to carry the subject: a phrase seed, a second seed, a
+        # lexicon word, a subject word or the field.
+        if seed_hits and seed_words < 2 and not seed_support:
             broad_only = True
             continue
         # A phrase carries its subject; a single word often carries none. That is the whole reason
@@ -4746,14 +4765,13 @@ def _fit_block(fitr, channel, field):
     """
     prop = fitr.get("property")
     declared = []
-    p = PROPERTIES.get(channel) or {}
-    if p:
-        declared = list(p.get("fields") or [])
+    for row in _arabic_rows():
+        if row.get("slug") == channel:
+            declared = list(row.get("fields") or [])
+            break
     if not declared:
-        for row in _arabic_rows():
-            if row.get("slug") == channel:
-                declared = list(row.get("fields") or [])
-                break
+        p = PROPERTIES.get(channel) or {}
+        declared = list(p.get("fields") or [])
     field_declared = (field in declared) if (declared and field) else None
     if not prop:
         verdict, why = "no_property", "the niche pass names no property for this subject"

@@ -45,7 +45,12 @@
     "سعر الدولار",
     "calculator",
     "unit converter"
-   ]
+   ],
+   "fields": [
+    "tech"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: calculators and converters (age, hijri date, zakat, BMI, tax, currency)"
   },
   {
    "slug": "mozakra",
@@ -64,7 +69,12 @@
     "ابتدائي",
     "اعدادي",
     "ثانوي"
-   ]
+   ],
+   "fields": [
+    "education"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: short school lessons with a quiz at the end"
   },
   {
    "slug": "thikaa",
@@ -82,7 +92,12 @@
     "ai tools arabic"
    ],
    "floor": 32,
-   "floor_until_posts": 10
+   "floor_until_posts": 10,
+   "fields": [
+    "ai"
+   ],
+   "fields_source": "index",
+   "fields_basis": "index page: ten AI tool pages (ChatGPT, Claude, ...) with Arabic notes"
   },
   {
    "slug": "awraq",
@@ -100,7 +115,10 @@
     "شهادة ميلاد",
     "الأوراق المطلوبة",
     "رسوم"
-   ]
+   ],
+   "fields": [],
+   "fields_source": "posts",
+   "fields_basis": "posts: Egyptian official papers and where to get them: no field in the vocabulary covers it"
   },
   {
    "slug": "laab",
@@ -119,7 +137,12 @@
     "نيم",
     "ألعاب لوحية",
     "backgammon"
-   ]
+   ],
+   "fields": [
+    "entertainment"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: board and traditional games, playable in the page"
   },
   {
    "slug": "akhbar",
@@ -134,7 +157,13 @@
     "أخبار اليوم",
     "آخر الأخبار",
     "خبر عاجل"
-   ]
+   ],
+   "fields": [
+    "politics",
+    "money"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: five-line news on the Gulf, Yemen, economy, dollar, rates"
   },
   {
    "slug": "simple-explainers",
@@ -150,7 +179,13 @@
     "إزاي بيشتغل",
     "خطوات",
     "ما هو"
-   ]
+   ],
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: why is the sea salty, why is the sky blue, lightning before thunder"
   },
   {
    "slug": "oneworld-explained",
@@ -166,7 +201,13 @@
     "explained",
     "why does",
     "guide"
-   ]
+   ],
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "English edition of the explainers"
   },
   {
    "slug": "preipo",
@@ -184,7 +225,13 @@
     "spacex stock",
     "private markets",
     "ipo"
-   ]
+   ],
+   "fields": [
+    "money",
+    "business"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: pre-IPO companies and the money around them"
   },
   {
    "slug": "ashum",
@@ -201,7 +248,12 @@
     "تداول الأسهم",
     "كيف أشتري سهم",
     "عمولة التداول"
-   ]
+   ],
+   "fields": [
+    "money"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: buying a first share, costs, index fund vs one stock, licensed broker"
   },
   {
    "slug": "ulum-basita-science",
@@ -219,7 +271,16 @@
     "كيف يعمل",
     "طاقة شمسية",
     "دوران الأرض"
-   ]
+   ],
+   "fields": [
+    "science",
+    "space",
+    "health",
+    "kids",
+    "weather"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: why-questions on sea salt, NASA, weather models, genome summit, child health"
   },
   {
    "slug": "little-hearts-world-tv",
@@ -236,7 +297,12 @@
     "نوم الطفل",
     "وقت الشاشة",
     "حركة الطفل"
-   ]
+   ],
+   "fields": [
+    "kids"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: a child first phone, big animals, teaching patience, cats and dogs stories"
   },
   {
    "slug": "mostaqbal-alalam",
@@ -271,7 +337,15 @@
     "الطائرات المسيّرة",
     "انقطاع الكهرباء",
     "الروبوتات"
-   ]
+   ],
+   "fields": [
+    "ai",
+    "money",
+    "space",
+    "entertainment"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: AI, EGX/Nasdaq/markets, space, cinema and sci-fi"
   },
   {
    "slug": "ghumood-wa-alghaz",
@@ -287,7 +361,13 @@
     "ألغاز",
     "قضية غامضة",
     "ظواهر غريبة"
-   ]
+   ],
+   "fields": [
+    "mystery",
+    "space"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: Dyatlov pass, Voynich manuscript, Roman telescope, moving stones"
   },
   {
    "slug": "english-bel-arabiyy",
@@ -303,7 +383,12 @@
     "قواعد الإنجليزية",
     "few a few",
     "تعلم الانجليزية"
-   ]
+   ],
+   "fields": [
+    "education"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: grammar pairs (wish/hope, past simple/present perfect), vocabulary, pronunciation"
   },
   {
    "slug": "tarikh-hadarat",
@@ -319,7 +404,12 @@
     "حضارة",
     "مسلة حمورابي",
     "الحضارات القديمة"
-   ]
+   ],
+   "fields": [
+    "history"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: Assyrian library, hieroglyphs, historical match records"
   },
   {
    "slug": "architecture-engineer",
@@ -336,7 +426,13 @@
     "إنشاءات",
     "أبراج",
     "كيف يقف المبنى"
-   ]
+   ],
+   "fields": [
+    "home",
+    "science"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: buildings, bridges, clay houses, Roman concrete: architecture and the engineering in it"
   },
   {
    "slug": "arabic-animal-world-ar",
@@ -352,7 +448,12 @@
     "عالم الحيوان",
     "ذئب",
     "حقائق عن الحيوانات"
-   ]
+   ],
+   "fields": [
+    "science"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: jellyfish, bats, mantis shrimp, whales, octopus: animals and how they work"
   },
   {
    "slug": "simple-science-explained",
@@ -367,7 +468,12 @@
     "لماذا",
     "لماذا السماء زرقاء",
     "البرق والرعد"
-   ]
+   ],
+   "fields": [
+    "science"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: moon in daylight, contrails, why we forget"
   },
   {
    "slug": "cairoontheline",
@@ -384,7 +490,12 @@
     "عربات السيدات",
     "شكاوى",
     "التنقل في القاهرة"
-   ]
+   ],
+   "fields": [
+    "travel"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: Cairo metro lines 1-4, monorail, light rail, fares"
   },
   {
    "slug": "9amazon",
@@ -400,7 +511,12 @@
     "إرجاع المنتج",
     "الشراء أونلاين",
     "سياسة الإرجاع"
-   ]
+   ],
+   "fields": [
+    "business"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: Amazon Egypt tracking, cancelling, Prime, gift cards, payment methods"
   },
   {
    "slug": "sharh-bebasata",
@@ -417,7 +533,13 @@
     "طبخ",
     "المكرونة",
     "لماذا يستوي"
-   ]
+   ],
+   "fields": [
+    "tech",
+    "science"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: turning off AI in Canva, screen recording, why we yawn"
   },
   {
    "slug": "hekayat-alnojoom",
@@ -433,7 +555,13 @@
     "الثريا",
     "فلك",
     "قصص النجوم"
-   ]
+   ],
+   "fields": [
+    "space",
+    "science"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: stars, nebulae, meteor showers, telescope images"
   },
   {
    "slug": "ummundoexplicado",
@@ -481,7 +609,13 @@
     "lua",
     "água",
     "calor"
-   ]
+   ],
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "Portuguese edition of the explainers"
   },
   {
    "slug": "unmundoexplicado",
@@ -529,7 +663,13 @@
     "luna",
     "agua",
     "calor"
-   ]
+   ],
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "Spanish edition of the explainers"
   },
   {
    "slug": "lemondeexplique",
@@ -577,7 +717,13 @@
     "lune",
     "eau",
     "chaleur"
-   ]
+   ],
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "French edition of the explainers"
   },
   {
    "slug": "simple-science-video",
@@ -594,7 +740,13 @@
     "تجارب",
     "شرح علمي",
     "فيديو"
-   ]
+   ],
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "fields_source": "mirror",
+   "fields_basis": "video channel of simple-science: posts: cloud seeding, lightning, ice floating, snow, earthquakes, radon"
   },
   {
    "slug": "little-hearts-world-video",
@@ -610,7 +762,12 @@
     "تربية",
     "نوم الطفل",
     "فيديو"
-   ]
+   ],
+   "fields": [
+    "kids"
+   ],
+   "fields_source": "mirror",
+   "fields_basis": "video channel of little-hearts-world-tv: posts: a child first phone, big animals, teaching patience, cats and dogs stories"
   },
   {
    "slug": "star-stories-video",
@@ -626,7 +783,13 @@
     "حكايات",
     "الثريا",
     "فيديو"
-   ]
+   ],
+   "fields": [
+    "space",
+    "science"
+   ],
+   "fields_source": "mirror",
+   "fields_basis": "video channel of hekayat-alnojoom: posts: stars, nebulae, meteor showers, telescope images"
   },
   {
    "slug": "arabic-animal-world-video",
@@ -641,7 +804,12 @@
     "حيوانات",
     "عالم الحيوان",
     "فيديو"
-   ]
+   ],
+   "fields": [
+    "science"
+   ],
+   "fields_source": "mirror",
+   "fields_basis": "video channel of arabic-animal-world-ar: posts: jellyfish, bats, mantis shrimp, whales, octopus: animals and how they work"
   },
   {
    "slug": "architecture-engineer-video",
@@ -657,7 +825,13 @@
     "عمارة",
     "أبراج",
     "فيديو"
-   ]
+   ],
+   "fields": [
+    "home",
+    "science"
+   ],
+   "fields_source": "mirror",
+   "fields_basis": "video channel of architecture-engineer: posts: buildings, bridges, clay houses, Roman concrete: architecture and the engineering in it"
   },
   {
    "slug": "sharh-bebasata-video",
@@ -672,7 +846,13 @@
     "شرح",
     "ازاي",
     "فيديو"
-   ]
+   ],
+   "fields": [
+    "tech",
+    "science"
+   ],
+   "fields_source": "mirror",
+   "fields_basis": "video channel of sharh-bebasata: posts: turning off AI in Canva, screen recording, why we yawn"
   },
   {
    "slug": "history-civilizations-video",
@@ -687,7 +867,12 @@
     "تاريخ",
     "حضارات",
     "فيديو"
-   ]
+   ],
+   "fields": [
+    "history"
+   ],
+   "fields_source": "mirror",
+   "fields_basis": "video channel of tarikh-hadarat: posts: Assyrian library, hieroglyphs, historical match records"
   },
   {
    "slug": "english-bel-arabiyy-video",
@@ -702,7 +887,12 @@
     "إنجليزي",
     "قواعد الإنجليزية",
     "فيديو"
-   ]
+   ],
+   "fields": [
+    "education"
+   ],
+   "fields_source": "mirror",
+   "fields_basis": "video channel of english-bel-arabiyy: posts: grammar pairs (wish/hope, past simple/present perfect), vocabulary, pronunciation"
   },
   {
    "slug": "mystery-puzzles-video",
@@ -717,7 +907,13 @@
     "غموض",
     "ألغاز",
     "فيديو"
-   ]
+   ],
+   "fields": [
+    "mystery",
+    "space"
+   ],
+   "fields_source": "mirror",
+   "fields_basis": "video channel of ghumood-wa-alghaz: posts: Dyatlov pass, Voynich manuscript, Roman telescope, moving stones"
   },
   {
    "slug": "future-world-video",
@@ -733,7 +929,15 @@
     "ذكاء اصطناعي",
     "مستقبل",
     "فيديو"
-   ]
+   ],
+   "fields": [
+    "ai",
+    "money",
+    "space",
+    "entertainment"
+   ],
+   "fields_source": "mirror",
+   "fields_basis": "video channel of mostaqbal-alalam: posts: AI, EGX/Nasdaq/markets, space, cinema and sci-fi"
   },
   {
    "slug": "thughrat",
@@ -768,7 +972,12 @@
     "برمجيات خبيثة",
     "تصيد احتيالي",
     "استهداف سيبراني"
-   ]
+   ],
+   "fields": [
+    "ai"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: AI security incidents (FBI advisory, DoorDash breach, China-linked hackers)"
   },
   {
    "slug": "namazij",
@@ -786,7 +995,10 @@
     "شكوى",
     "استقالة",
     "إقرار استلام"
-   ]
+   ],
+   "fields": [],
+   "fields_source": "posts",
+   "fields_basis": "posts: Arabic document templates (complaint, leave request, appeal): no field in the vocabulary covers it"
   },
   {
    "slug": "ai-sehha",
@@ -804,7 +1016,13 @@
     "دراسة سريرية",
     "صحة رقمية",
     "التصوير الطبي"
-   ]
+   ],
+   "fields": [
+    "ai",
+    "health"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: AI tools in medicine (Oxford, Microsoft, Mayo Clinic)"
   },
   {
    "slug": "dunya-aciklandi",
@@ -854,7 +1072,13 @@
     "su",
     "ısı",
     "deprem"
-   ]
+   ],
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "Turkish edition of the explainers"
   },
   {
    "slug": "die-welt-erklaert",
@@ -905,7 +1129,13 @@
     "mond",
     "wasser",
     "wärme"
-   ]
+   ],
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "German edition of the explainers"
   },
   {
    "slug": "il-mondo-spiegato",
@@ -954,7 +1184,13 @@
     "luna",
     "acqua",
     "calore"
-   ]
+   ],
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "Italian edition of the explainers"
   },
   {
    "slug": "simple-science",
@@ -964,7 +1200,13 @@
    "language": "العربية",
    "lang_code": "ar",
    "subject": "Science explained in plain Arabic: one question per page, the numbers behind it, and the source read in full.",
-   "not_for": "news, deals, or opinion"
+   "not_for": "news, deals, or opinion",
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: cloud seeding, lightning, ice floating, snow, earthquakes, radon"
   },
   {
    "slug": "shop",
@@ -974,7 +1216,10 @@
    "language": "العربية",
    "lang_code": "ar",
    "subject": "Reviewed tools, software and hardware: what each one actually is, a marked buy link, and a price only when it was read on the seller's page.",
-   "not_for": "news, or anything without a readable seller page"
+   "not_for": "news, or anything without a readable seller page",
+   "fields": [],
+   "fields_source": "posts",
+   "fields_basis": "no posts read: a shop page, not a blog"
   },
   {
    "slug": "portfolio",
@@ -984,7 +1229,11 @@
    "language": "العربية",
    "lang_code": "ar",
    "subject": "The estate itself: every property, what it covers and where it lives.",
-   "not_for": "reader-facing topics; it is an index page"
+   "not_for": "reader-facing topics; it is an index page",
+   "fields": [],
+   "fields_source": "posts",
+   "fields_basis": "no posts read: a portfolio page, not a blog"
   }
- ]
+ ],
+ "fields_note": "fields are derived from what each property publishes (data/property_fields.json), not declared"
 }

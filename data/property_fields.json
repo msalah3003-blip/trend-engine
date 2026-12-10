@@ -1,0 +1,390 @@
+{
+ "generated_at": "2026-12-10T07:09:00Z",
+ "method": "fields read off the titles each property publishes now: 20 latest posts from its feed, or the page titles and section links of its index page when it has no feed. Nothing declared was trusted; the old fields were replaced.",
+ "audited": 45,
+ "properties": {
+  "adawatik": {
+   "fields": [
+    "tech"
+   ],
+   "basis": "posts: calculators and converters (age, hijri date, zakat, BMI, tax, currency)",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "mozakra": {
+   "fields": [
+    "education"
+   ],
+   "basis": "posts: short school lessons with a quiz at the end",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "thikaa": {
+   "fields": [
+    "ai"
+   ],
+   "basis": "index page: ten AI tool pages (ChatGPT, Claude, ...) with Arabic notes",
+   "source": "index",
+   "titles_read": 22
+  },
+  "awraq": {
+   "fields": [],
+   "basis": "posts: Egyptian official papers and where to get them: no field in the vocabulary covers it",
+   "source": "posts",
+   "titles_read": 20
+  },
+  "laab": {
+   "fields": [
+    "entertainment"
+   ],
+   "basis": "posts: board and traditional games, playable in the page",
+   "source": "posts",
+   "titles_read": 21
+  },
+  "akhbar": {
+   "fields": [
+    "politics",
+    "money"
+   ],
+   "basis": "posts: five-line news on the Gulf, Yemen, economy, dollar, rates",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "simple-explainers": {
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "basis": "posts: why is the sea salty, why is the sky blue, lightning before thunder",
+   "source": "posts",
+   "titles_read": 14
+  },
+  "oneworld-explained": {
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "basis": "English edition of the explainers",
+   "source": "posts",
+   "titles_read": 18
+  },
+  "preipo": {
+   "fields": [
+    "money",
+    "business"
+   ],
+   "basis": "posts: pre-IPO companies and the money around them",
+   "source": "posts",
+   "titles_read": 11
+  },
+  "ashum": {
+   "fields": [
+    "money"
+   ],
+   "basis": "posts: buying a first share, costs, index fund vs one stock, licensed broker",
+   "source": "posts",
+   "titles_read": 9
+  },
+  "ulum-basita-science": {
+   "fields": [
+    "science",
+    "space",
+    "health",
+    "kids",
+    "weather"
+   ],
+   "basis": "posts: why-questions on sea salt, NASA, weather models, genome summit, child health",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "little-hearts-world-tv": {
+   "fields": [
+    "kids"
+   ],
+   "basis": "posts: a child first phone, big animals, teaching patience, cats and dogs stories",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "mostaqbal-alalam": {
+   "fields": [
+    "ai",
+    "money",
+    "space",
+    "entertainment"
+   ],
+   "basis": "posts: AI, EGX/Nasdaq/markets, space, cinema and sci-fi",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "ghumood-wa-alghaz": {
+   "fields": [
+    "mystery",
+    "space"
+   ],
+   "basis": "posts: Dyatlov pass, Voynich manuscript, Roman telescope, moving stones",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "english-bel-arabiyy": {
+   "fields": [
+    "education"
+   ],
+   "basis": "posts: grammar pairs (wish/hope, past simple/present perfect), vocabulary, pronunciation",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "tarikh-hadarat": {
+   "fields": [
+    "history"
+   ],
+   "basis": "posts: Assyrian library, hieroglyphs, historical match records",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "architecture-engineer": {
+   "fields": [
+    "home",
+    "science"
+   ],
+   "basis": "posts: buildings, bridges, clay houses, Roman concrete: architecture and the engineering in it",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "arabic-animal-world-ar": {
+   "fields": [
+    "science"
+   ],
+   "basis": "posts: jellyfish, bats, mantis shrimp, whales, octopus: animals and how they work",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "simple-science-explained": {
+   "fields": [
+    "science"
+   ],
+   "basis": "posts: moon in daylight, contrails, why we forget",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "cairoontheline": {
+   "fields": [
+    "travel"
+   ],
+   "basis": "posts: Cairo metro lines 1-4, monorail, light rail, fares",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "9amazon": {
+   "fields": [
+    "business"
+   ],
+   "basis": "posts: Amazon Egypt tracking, cancelling, Prime, gift cards, payment methods",
+   "source": "posts",
+   "titles_read": 17
+  },
+  "sharh-bebasata": {
+   "fields": [
+    "tech",
+    "science"
+   ],
+   "basis": "posts: turning off AI in Canva, screen recording, why we yawn",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "hekayat-alnojoom": {
+   "fields": [
+    "space",
+    "science"
+   ],
+   "basis": "posts: stars, nebulae, meteor showers, telescope images",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "ummundoexplicado": {
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "basis": "Portuguese edition of the explainers",
+   "source": "posts",
+   "titles_read": 14
+  },
+  "unmundoexplicado": {
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "basis": "Spanish edition of the explainers",
+   "source": "posts",
+   "titles_read": 17
+  },
+  "lemondeexplique": {
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "basis": "French edition of the explainers",
+   "source": "posts",
+   "titles_read": 17
+  },
+  "simple-science-video": {
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "basis": "video channel of simple-science: posts: cloud seeding, lightning, ice floating, snow, earthquakes, radon",
+   "source": "mirror",
+   "titles_read": 22
+  },
+  "little-hearts-world-video": {
+   "fields": [
+    "kids"
+   ],
+   "basis": "video channel of little-hearts-world-tv: posts: a child first phone, big animals, teaching patience, cats and dogs stories",
+   "source": "mirror",
+   "titles_read": 22
+  },
+  "star-stories-video": {
+   "fields": [
+    "space",
+    "science"
+   ],
+   "basis": "video channel of hekayat-alnojoom: posts: stars, nebulae, meteor showers, telescope images",
+   "source": "mirror",
+   "titles_read": 22
+  },
+  "arabic-animal-world-video": {
+   "fields": [
+    "science"
+   ],
+   "basis": "video channel of arabic-animal-world-ar: posts: jellyfish, bats, mantis shrimp, whales, octopus: animals and how they work",
+   "source": "mirror",
+   "titles_read": 22
+  },
+  "architecture-engineer-video": {
+   "fields": [
+    "home",
+    "science"
+   ],
+   "basis": "video channel of architecture-engineer: posts: buildings, bridges, clay houses, Roman concrete: architecture and the engineering in it",
+   "source": "mirror",
+   "titles_read": 22
+  },
+  "sharh-bebasata-video": {
+   "fields": [
+    "tech",
+    "science"
+   ],
+   "basis": "video channel of sharh-bebasata: posts: turning off AI in Canva, screen recording, why we yawn",
+   "source": "mirror",
+   "titles_read": 15
+  },
+  "history-civilizations-video": {
+   "fields": [
+    "history"
+   ],
+   "basis": "video channel of tarikh-hadarat: posts: Assyrian library, hieroglyphs, historical match records",
+   "source": "mirror",
+   "titles_read": 22
+  },
+  "english-bel-arabiyy-video": {
+   "fields": [
+    "education"
+   ],
+   "basis": "video channel of english-bel-arabiyy: posts: grammar pairs (wish/hope, past simple/present perfect), vocabulary, pronunciation",
+   "source": "mirror",
+   "titles_read": 22
+  },
+  "mystery-puzzles-video": {
+   "fields": [
+    "mystery",
+    "space"
+   ],
+   "basis": "video channel of ghumood-wa-alghaz: posts: Dyatlov pass, Voynich manuscript, Roman telescope, moving stones",
+   "source": "mirror",
+   "titles_read": 22
+  },
+  "future-world-video": {
+   "fields": [
+    "ai",
+    "money",
+    "space",
+    "entertainment"
+   ],
+   "basis": "video channel of mostaqbal-alalam: posts: AI, EGX/Nasdaq/markets, space, cinema and sci-fi",
+   "source": "mirror",
+   "titles_read": 22
+  },
+  "thughrat": {
+   "fields": [
+    "ai"
+   ],
+   "basis": "posts: AI security incidents (FBI advisory, DoorDash breach, China-linked hackers)",
+   "source": "posts",
+   "titles_read": 12
+  },
+  "namazij": {
+   "fields": [],
+   "basis": "posts: Arabic document templates (complaint, leave request, appeal): no field in the vocabulary covers it",
+   "source": "posts",
+   "titles_read": 19
+  },
+  "ai-sehha": {
+   "fields": [
+    "ai",
+    "health"
+   ],
+   "basis": "posts: AI tools in medicine (Oxford, Microsoft, Mayo Clinic)",
+   "source": "posts",
+   "titles_read": 16
+  },
+  "dunya-aciklandi": {
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "basis": "Turkish edition of the explainers",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "die-welt-erklaert": {
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "basis": "German edition of the explainers",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "il-mondo-spiegato": {
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "basis": "Italian edition of the explainers",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "simple-science": {
+   "fields": [
+    "science",
+    "weather"
+   ],
+   "basis": "posts: cloud seeding, lightning, ice floating, snow, earthquakes, radon",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "shop": {
+   "fields": [],
+   "basis": "no posts read: a shop page, not a blog",
+   "source": "posts",
+   "titles_read": 22
+  },
+  "portfolio": {
+   "fields": [],
+   "basis": "no posts read: a portfolio page, not a blog",
+   "source": "posts",
+   "titles_read": 22
+  }
+ }
+}
