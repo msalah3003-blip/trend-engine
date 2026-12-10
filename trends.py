@@ -2636,7 +2636,10 @@ def classify(title, context=""):
                 matched.append(w2 + "*")
         if points:
             hits.append({"field": field, "points": points, "hits": matched[:6], "n": len(matched)})
-    hits.sort(key=lambda h: (-h["points"], h["field"]))
+    # A tie is not a coin toss between a competition and a figure of speech: "enters Champions
+    # League history" is a football story that uses the word history, not a history story. When a
+    # sport word is in the line and something else ties with it, the sport word is the subject.
+    hits.sort(key=lambda h: (-h["points"], 0 if h["field"] == "sport" else 1, h["field"]))
     if not hits:
         return {"field": "general", "fields": [], "basis": "no field keyword matched", "confidence": 0.0,
                 "all": []}
