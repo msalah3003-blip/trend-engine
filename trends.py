@@ -4569,6 +4569,42 @@ DEMAND_BACKFILL = 48  # extra topics built only when rows are excluded, so the l
 # pass to hand every property its own row instead of one row for the whole estate.
 DEMAND_ROWS = 36
 DEMAND_CACHE_PATH = os.path.join(DATA, "cache", "demand.json")
+# A row handed downstream is remembered with the time it was delivered and the age of its own
+# evidence, so the next pass can keep it in the list instead of withdrawing it because its headline
+# left the feed. The evidence age wins over the delivery: a row whose story has aged past the news
+# window does not come back, however recently it was delivered.
+DELIVERED_PATH = os.path.join(DATA, "cache", "delivered.json")
+CARRY_MAX_AGE_HOURS = 168
+CARRY_MAX_ROWS = 6
+DELIVERED_KEEP_HOURS = 336
+
+
+def _load_delivered():
+    try:
+        d = load_json(DELIVERED_PATH, {})
+    except Exception:  # noqa: BLE001
+        d = {}
+    return d if isinstance(d, dict) else {}
+
+
+def _save_delivered(d):
+    try:
+        if os.path.dirname(DELIVERED_PATH) and not os.path.isdir(os.path.dirname(DELIVERED_PATH)):
+            os.makedirs(os.path.dirname(DELIVERED_PATH))
+        write_json(DELIVERED_PATH, d)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def _carried_age_hours(rec):
+    """The story's age now: its age when delivered plus the time since that delivery."""
+    age = rec.get("event_age_hours")
+    if age is None:
+        return None
+    since = _age_hours(rec.get("last_delivered_at"))
+    if since is None:
+        return None
+    return float(age) + float(since)
 DEMAND_CACHE_HOURS = 20
 SUGGEST_WEB = "https://suggestqueries.google.com/complete/search?client=firefox&hl=%s&gl=%s&q=%s"
 SUGGEST_YT = "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=%s&gl=%s&q=%s"
@@ -6492,6 +6528,64 @@ def demand_list(built, items, log):
     kept.sort(key=_axis)
     kept = _merge_same_event(kept)
     strong = kept[:DEMAND_ROWS]
+
+    # A row that has been handed downstream is not withdrawn the next hour because its headline left
+    # the feed: production spent a cycle on it. It comes back only while its own evidence is still
+    # current, and the age wins over the delivery. Every row that does not come back leaves a reason.
+    delivered = _load_delivered()
+    delivered_now = now_iso()
+    in_list = {(r.get("topic") or "").strip() for r in strong}
+    carried, carried_out = [], []
+    for topic, rec in list(delivered.items()):
+        if topic in in_list:
+            continue
+        hours = _carried_age_hours(rec)
+        if hours is None:
+            reason = ("no evidence age was stored with this row, so it is not carried back: a delivery "
+                      "alone is not evidence that the story is still news")
+        elif hours > CARRY_MAX_AGE_HOURS:
+            reason = ("the story is %.0f hours old, past the %.0f-hour news window, so it leaves: being "
+                      "delivered earlier is not evidence that it is still news"
+                      % (hours, CARRY_MAX_AGE_HOURS))
+        elif len(carried) >= CARRY_MAX_ROWS:
+            reason = ("%d rows are already carried this pass; this one keeps its record and waits"
+                      % CARRY_MAX_ROWS)
+        else:
+            row = dict(rec.get("row") or {})
+            if not row:
+                delivered.pop(topic, None)
+                continue
+            row["carried"] = {"first_delivered_at": rec.get("first_delivered_at"),
+                              "last_delivered_at": rec.get("last_delivered_at"),
+                              "delivered_n": rec.get("delivered_n", 1),
+                              "evidence_age_hours": round(hours, 1),
+                              "why": ("delivered on %s and still inside the %.0f-hour news window at %.0f "
+                                      "hours old; its headline left this pass's feed, so it stays until it "
+                                      "is taken or ages out"
+                                      % (rec.get("first_delivered_at"), CARRY_MAX_AGE_HOURS, hours))}
+            row["event_age_hours"] = round(hours, 1)
+            carried.append(row)
+            in_list.add(topic)
+            continue
+        carried_out.append({"topic": topic, "reason": reason})
+        rec["dropped_reason"] = reason
+        if hours is None or hours > CARRY_MAX_AGE_HOURS:
+            delivered.pop(topic, None)
+    strong = strong + carried
+    for r in strong:
+        t = (r.get("topic") or "").strip()
+        rec = delivered.get(t) or {"first_delivered_at": delivered_now, "delivered_n": 0}
+        rec.setdefault("first_delivered_at", delivered_now)
+        rec["row"] = r
+        rec["event_age_hours"] = r.get("event_age_hours")
+        rec["delivered_n"] = rec.get("delivered_n", 0) + 1
+        rec["last_delivered_at"] = delivered_now
+        rec.pop("dropped_reason", None)
+        delivered[t] = rec
+    for t in [t for t, rec in delivered.items()
+              if (_age_hours(rec.get("last_delivered_at")) or 0) > DELIVERED_KEEP_HOURS]:
+        delivered.pop(t, None)
+    _save_delivered(delivered)
     axis_rows = {}
     scope_rows = {}
     for r in kept:
@@ -6575,6 +6669,17 @@ def demand_list(built, items, log):
                                     "made this week, their median views, the newest video's age in hours, "
                                     "and the share of the biggest one"},
             "source_ledger": source_ledger,
+            "carried": {"count": len(carried),
+                        "note": "rows handed downstream on an earlier pass whose headline left this "
+                                "pass's feed: they stay while their own evidence is inside the news "
+                                "window, and the evidence age wins over the delivery time. Each row "
+                                "carries a 'carried' block saying when it was first delivered and how "
+                                "old its story is now.",
+                        "rows": [{"topic": (r.get("topic") or "")[:90],
+                                  "evidence_age_hours": (r.get("carried") or {}).get("evidence_age_hours"),
+                                  "first_delivered_at": (r.get("carried") or {}).get("first_delivered_at")}
+                                 for r in carried],
+                        "left": carried_out},
             "excluded": {"count": len(excluded),
                          "note": "rows that are a name or one hit video rather than a topic: listed with "
                                  "their reason so the research is not lost, and no video is taken from them",
