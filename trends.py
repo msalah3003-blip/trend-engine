@@ -6050,6 +6050,7 @@ def demand_seed(items, traffic_map, cache, counters, log):
                 row, skip = res, None
         except Exception as e:  # noqa: BLE001
             log.fail("demand_seed", "trending query", q[:40], e)
+            counters["demand_seed_failed"] = counters.get("demand_seed_failed", 0) + 1
             continue
         if row:
             pol, why_pol = political_subject(row.get("topic"), row.get("field"))
@@ -6059,6 +6060,9 @@ def demand_seed(items, traffic_map, cache, counters, log):
             rows.append(row)
         elif skip:
             unmatched.append(skip)
+    # the seed layer threw every row away for weeks and the failure read as a network error, so the
+    # pass counts what it produced as well as what it lost
+    counters["demand_seed_ok"] = counters.get("demand_seed_ok", 0) + len(rows)
     return rows, unmatched
 
 
@@ -6459,6 +6463,8 @@ def demand_list(built, items, log):
                       "wikipedia_pageviews": counters["pageviews"],
                       "wikidata_lookups": counters.get("wikidata", 0),
                       "google_trends_requests": counters.get("trends", 0),
+                      "demand_seed_ok": counters.get("demand_seed_ok", 0),
+                      "demand_seed_failed": counters.get("demand_seed_failed", 0),
                       "failed": counters["errors"]},
             "cache": {"hits": len(CACHE_HITS),
                       "oldest_age_seconds": int(max(CACHE_HITS)) if CACHE_HITS else 0,
@@ -7160,6 +7166,13 @@ def main():
                                                 "extra_budget": NEWS_EXTRA_BUDGET,
                                                 "news_set_size": len(news_set)}
 
+    _calls = ((payload.get("handoff") or {}).get("demand_list") or {}).get("calls") or {}
+    payload["calls"] = _calls
+    if _calls.get("demand_seed_ok") == 0 and (prev.get("calls") or {}).get("demand_seed_ok") == 0:
+        log.fail("demand_seed", "the demand-first layer", "Google Trends",
+                 "no seed row for two passes running: demand_seed_ok is 0 this pass and was 0 in the "
+                 "previous one (%d failed this pass)"
+                 % _calls.get("demand_seed_failed", 0))
     write_json(os.path.join(DATA, "latest.json"), payload)
     try:
         write_json(AUDIENCE_PATH, aud)
