@@ -3690,7 +3690,7 @@ def property_rows(built):
 # and that one omission is why every row in the estate carried the search feed as its address and no
 # article at all: the Arabic desks were fetched, their links were known, and they were thrown away.
 LEAD_SIGNAL_KINDS = ("world_feed", "property_news", "gnews_edition", "niche_feed")
-LEAD_CAP = 45
+LEAD_CAP = 60
 LEAD_MAX_CHARS = 700
 LEAD_UA = {"User-Agent": "trend-engine/1.0 (+https://msalah3003-blip.github.io/)"}
 ESTATE_CACHE_PATH = os.path.join(DATA, "cache", "estate.json")
@@ -3771,20 +3771,36 @@ def _age_hours(stamp):
 # and the internal endpoint that resolves the wrapper answers with the real address. Everything that
 # cannot be resolved this way is named unresolvable_google_news rather than reported as a network fault.
 GNEWS_RESOLVED = {}
-GNEWS_RESOLVE_BUDGET = [60]
+GNEWS_RESOLVE_BUDGET = [100]
 
 
 def is_gnews(link):
     return "news.google.com" in (urllib.parse.urlsplit(link or "").netloc or "")
 
 
-def resolve_gnews(link, budget=None):
-    """The publisher URL behind a Google News article link, or None when it will not resolve."""
+def resolve_gnews(link, budget=None, attempts=2):
+    """The publisher URL behind a Google News article link, or None when it will not resolve.
+
+    A resolution that fails is retried once before the link is called unresolvable, and a failure is
+    never cached: the same link answered with a publisher URL a second later in the same pass, so a
+    failure says nothing about the link, only about that attempt. Only an answer is remembered.
+    """
     if not is_gnews(link):
         return link
     if link in GNEWS_RESOLVED:
         return GNEWS_RESOLVED[link]
     budget = GNEWS_RESOLVE_BUDGET if budget is None else budget
+    for attempt in range(max(1, attempts)):
+        url = _resolve_gnews_once(link, budget)
+        if url:
+            GNEWS_RESOLVED[link] = url
+            return url
+        if budget[0] <= 0:
+            break
+    return None
+
+
+def _resolve_gnews_once(link, budget):
     if budget[0] <= 0:
         return None
     budget[0] -= 1
@@ -3797,7 +3813,6 @@ def resolve_gnews(link, budget=None):
         sg = re.search(r'data-n-a-sg="([^"]+)"', page)
         ts = re.search(r'data-n-a-ts="([^"]+)"', page)
         if not (sg and ts):
-            GNEWS_RESOLVED[link] = None
             return None
         aid = link.split("/articles/")[1].split("?")[0]
         inner = json.dumps(["garturlreq", [["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1,
@@ -3810,11 +3825,8 @@ def resolve_gnews(link, budget=None):
                                           "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"}))
         out = urllib.request.urlopen(req2, timeout=20).read().decode("utf-8", "replace")
         found = re.findall(r'https?://(?!news\.google)[^"\\ ]+', out)
-        url = found[0] if found else None
-        GNEWS_RESOLVED[link] = url
-        return url
+        return found[0] if found else None
     except Exception:  # noqa: BLE001
-        GNEWS_RESOLVED[link] = None
         return None
 
 
