@@ -1,1239 +1,1237 @@
 {
- "generated": "2026-12-08",
- "verified": "Every URL opened and its own title and subject read on 8 Dec 2026.",
- "human_view": "https://files.instinct.com/4mgb5p11vjim-where-each-new-topic-belongs",
- "fields": {
-  "slug": "stable key for the property",
-  "kind": "site | blog | video",
-  "lang_code": "ar | en | pt | es | fr",
-  "subject": "what the property actually covers, one line",
-  "not_for": "what it must not be used for",
-  "match_terms": "words a matcher can look for in a trend query, in the property own language"
- },
- "matching_rule": [
-  "Write the topic as one reader question, and name the language and the market it will be read in.",
-  "Match the question, not shared words. A zakat question fits adawatik because it wants a calculator, not ashum because it does not want a share.",
-  "The narrower subject wins. Then, in order: the property in the topic own language, the one with an existing section or article on it, the older one.",
-  "Never a second property for one topic. Two languages means two pieces written for their own reader, linked with hreflang, never a translation.",
-  "A fit that needs the subject stretched is not a fit.",
-  "Record the decision: topic, property, date. The same topic is not filed twice."
- ],
- "no_fit": [
-  "Measure demand first: rising queries with a date, and absolute volume from a real source, in at least two of US, UK, Germany, India, or Egypt when the subject is Egyptian. No demand, no property.",
-  "Try widening. A subject that stays narrow becomes a section of a wider property, not a property of its own.",
-  "New site when the subject needs its own sections and archive: free hosting, own repo, one CSS file, at least 8 articles read in full before launch. Nothing launches empty.",
-  "New blog when it is Arabic long tail that needs posting rather than building: free Blogger, one blog per subject.",
-  "Accounts in order: GitHub for a site, Blogger for a blog, sitemap and robots at the repo root, then Search Console and Bing when a Google session exists, then analytics, then an ad network with real category control. Ad code only after the page exists and the slots are named.",
-  "Hub card the same day, and the property into this index before its first post."
- ],
- "properties": [
-  {
-   "slug": "adawatik",
-   "name": "أدواتك (adawatik)",
-   "url": "https://msalah3003-blip.github.io/adawatik/",
-   "kind": "site",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "Calculators and converters that run in the browser: age, zakat, units, tax, currency.",
-   "not_for": "news, explainers, or anything that needs a sign-in or a saved result.",
-   "match_terms": [
-    "حاسبة",
-    "حساب العمر",
-    "حاسبة الزكاة",
-    "تحويل وحدات",
-    "حاسبة الضريبة",
-    "سعر الدولار",
-    "calculator",
-    "unit converter"
-   ],
-   "fields": [
-    "tech"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: calculators and converters (age, hijri date, zakat, BMI, tax, currency)"
+  "generated": "2026-12-08",
+  "verified": "Every URL opened and its own title and subject read on 8 Dec 2026.",
+  "human_view": "https://files.instinct.com/4mgb5p11vjim-where-each-new-topic-belongs",
+  "fields": {
+    "slug": "stable key for the property",
+    "kind": "site | blog | video",
+    "lang_code": "ar | en | pt | es | fr",
+    "subject": "what the property actually covers, one line",
+    "not_for": "what it must not be used for",
+    "match_terms": "words a matcher can look for in a trend query, in the property own language"
   },
-  {
-   "slug": "mozakra",
-   "name": "مذاكرة (mozakra)",
-   "url": "https://msalah3003-blip.github.io/mozakra/",
-   "kind": "site",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "Short school lessons in maths and science, each ending in a five-question quiz with worked answers.",
-   "not_for": "university material, language learning, or school news and policy.",
-   "match_terms": [
-    "شرح رياضيات",
-    "درس علوم",
-    "مراجعة",
-    "اختبار قصير",
-    "ابتدائي",
-    "اعدادي",
-    "ثانوي"
-   ],
-   "fields": [
-    "education"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: short school lessons with a quiz at the end"
-  },
-  {
-   "slug": "thikaa",
-   "name": "ذكاء (thikaa)",
-   "url": "https://msalah3003-blip.github.io/thikaa/",
-   "kind": "site",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "An Arabic directory of AI tools: what the free tier gives you, one worked example, the date it was last checked.",
-   "not_for": "AI news, model research, prompt collections, AI company finances; اختراق; أسلحة; قيد التطوير; تطور أداة",
-   "match_terms": [
-    "أداة ذكاء اصطناعي",
-    "أدوات AI مجانية",
-    "شات جي بي تي",
-    "ai tools arabic"
-   ],
-   "floor": 32,
-   "floor_until_posts": 10,
-   "fields": [
-    "ai"
-   ],
-   "fields_source": "index",
-   "fields_basis": "index page: ten AI tool pages (ChatGPT, Claude, ...) with Arabic notes"
-  },
-  {
-   "slug": "awraq",
-   "name": "دليل الأوراق الرسمية (awraq)",
-   "url": "https://msalah3003-blip.github.io/awraq/",
-   "kind": "site",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "Egyptian official paperwork: passport, criminal record, national ID, civil records, with the papers, the office, the wait and the fee.",
-   "not_for": "other countries' paperwork, visa advice, legal opinion, or any figure that is not on an official page.",
-   "match_terms": [
-    "جواز سفر",
-    "فيش جنائي",
-    "بطاقة الرقم القومي",
-    "شهادة ميلاد",
-    "الأوراق المطلوبة",
-    "رسوم"
-   ],
-   "fields": [],
-   "fields_source": "posts",
-   "fields_basis": "posts: Egyptian official papers and where to get them: no field in the vocabulary covers it"
-  },
-  {
-   "slug": "laab",
-   "name": "لعب (laab)",
-   "url": "https://msalah3003-blip.github.io/laab/",
-   "kind": "site",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "Arabic board games in the browser against the computer or a friend: backgammon, senet, dama, mancala, neem, fifteen.",
-   "not_for": "card games, anything played for money, accounts or leaderboards.",
-   "match_terms": [
-    "طاولة",
-    "سينيت",
-    "ضامة",
-    "منقلة",
-    "نيم",
-    "ألعاب لوحية",
-    "backgammon"
-   ],
-   "fields": [
-    "entertainment"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: board and traditional games, playable in the page"
-  },
-  {
-   "slug": "akhbar",
-   "name": "أخبار بخمسة أسطر (akhbar)",
-   "url": "https://msalah3003-blip.github.io/akhbar/",
-   "kind": "site",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "The day's news in five lines a story: what happened, the numbers, who said it, the source and its date.",
-   "not_for": "analysis, opinion, evergreen explainers, or news from outside the feeds it reads.",
-   "match_terms": [
-    "أخبار اليوم",
-    "آخر الأخبار",
-    "خبر عاجل"
-   ],
-   "fields": [
-    "politics",
-    "money"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: five-line news on the Gulf, Yemen, economy, dollar, rates"
-  },
-  {
-   "slug": "simple-explainers",
-   "name": "شروحات ببساطة (simple-explainers)",
-   "url": "https://msalah3003-blip.github.io/simple-explainers/",
-   "kind": "site",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "Any idea explained in a few minutes, with steps, numbers and a source at the end of each piece.",
-   "not_for": "news, single-question why posts, or product buying advice.",
-   "match_terms": [
-    "شرح",
-    "إزاي بيشتغل",
-    "خطوات",
-    "ما هو"
-   ],
-   "fields": [
-    "science",
-    "weather"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: why is the sea salty, why is the sky blue, lightning before thunder"
-  },
-  {
-   "slug": "oneworld-explained",
-   "name": "One World (oneworld-explained)",
-   "url": "https://msalah3003-blip.github.io/oneworld-explained/",
-   "kind": "site",
-   "language": "English",
-   "lang_code": "en",
-   "subject": "One useful thing at a time, in English, with the source at the end.",
-   "not_for": "Arabic readers, news, or anything that would only exist as a translation of an Arabic piece.",
-   "match_terms": [
-    "how does",
-    "explained",
-    "why does",
-    "guide"
-   ],
-   "fields": [
-    "science",
-    "weather"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "English edition of the explainers"
-  },
-  {
-   "slug": "preipo",
-   "name": "Pre-IPO Desk (preipo)",
-   "url": "https://msalah3003-blip.github.io/preipo/",
-   "kind": "site",
-   "language": "English",
-   "lang_code": "en",
-   "subject": "Private markets before and after the listing: Anthropic, OpenAI, SpaceX, access routes, funds, and what changes on listing day.",
-   "not_for": "public stock picking, price predictions, or Arabic readers, who have دليل الأسهم.",
-   "match_terms": [
-    "pre-ipo",
-    "anthropic stock",
-    "openai stock",
-    "spacex stock",
-    "private markets",
-    "ipo"
-   ],
-   "fields": [
-    "money",
-    "business"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: pre-IPO companies and the money around them"
-  },
-  {
-   "slug": "ashum",
-   "name": "دليل الأسهم (ashum)",
-   "url": "https://msalah3003-blip.github.io/ashum/",
-   "kind": "site",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "Buying shares step by step: the basics, how to analyse a company, what it costs, and keeping the account safe.",
-   "not_for": "private companies before a listing (that is Pre-IPO Desk), crypto trading, or tips and signals.",
-   "match_terms": [
-    "شراء أسهم",
-    "البورصة",
-    "تداول الأسهم",
-    "كيف أشتري سهم",
-    "عمولة التداول"
-   ],
-   "fields": [
-    "money"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: buying a first share, costs, index fund vs one stock, licensed broker"
-  },
-  {
-   "slug": "ulum-basita-science",
-   "name": "علوم بسيطة (ulum-basita-science)",
-   "url": "https://ulum-basita-science.blogspot.com/",
-   "kind": "blog",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "How the everyday world works: from the ground turning under us to how a solar cell makes current.",
-   "not_for": "a single why question, cooking, or history.",
-   "match_terms": [
-    "علوم",
-    "فيزياء",
-    "كيمياء",
-    "كيف يعمل",
-    "طاقة شمسية",
-    "دوران الأرض"
-   ],
-   "fields": [
-    "science",
-    "space",
-    "health",
-    "kids",
-    "weather"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: why-questions on sea salt, NASA, weather models, genome summit, child health"
-  },
-  {
-   "slug": "little-hearts-world-tv",
-   "name": "عالم القلوب الصغيرة (little-hearts-world-tv)",
-   "url": "https://little-hearts-world-tv.blogspot.com/",
-   "kind": "blog",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "Children and family life: sleep, movement, screen time, and what a child actually needs in a day.",
-   "not_for": "school curricula, medical diagnosis, or toys and shopping.",
-   "match_terms": [
-    "الأطفال",
-    "تربية",
-    "نوم الطفل",
-    "وقت الشاشة",
-    "حركة الطفل"
-   ],
-   "fields": [
-    "kids"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: a child first phone, big animals, teaching patience, cats and dogs stories"
-  },
-  {
-   "slug": "mostaqbal-alalam",
-   "name": "مستقبل العالم (mostaqbal-alalam)",
-   "url": "https://mostaqbal-alalam.blogspot.com/",
-   "kind": "blog",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "Technology and where it is taking daily life: energy, AI, and the machines around us.",
-   "not_for": "an AI tool directory (that is ذكاء), AI company money (that is Pre-IPO Desk), or news.",
-   "match_terms": [
-    "مستقبل",
-    "تقنية",
-    "ذكاء اصطناعي",
-    "طاقة",
-    "روبوت",
-    "أتمتة الوظائف",
-    "الطاقة المتجددة",
-    "مراكز البيانات",
-    "الرقائق",
-    "السيارات الكهربائية",
-    "الطائرات المسيّرة",
-    "انقطاع الكهرباء",
-    "الروبوتات"
-   ],
-   "match_terms_news": [
-    "أتمتة الوظائف",
-    "الطاقة المتجددة",
-    "مراكز البيانات",
-    "الرقائق",
-    "السيارات الكهربائية",
-    "الطائرات المسيّرة",
-    "انقطاع الكهرباء",
-    "الروبوتات"
-   ],
-   "fields": [
-    "ai",
-    "money",
-    "space",
-    "entertainment"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: AI, EGX/Nasdaq/markets, space, cinema and sci-fi"
-  },
-  {
-   "slug": "ghumood-wa-alghaz",
-   "name": "غموض وألغاز (ghumood-wa-alghaz)",
-   "url": "https://ghumood-wa-alghaz.blogspot.com/",
-   "kind": "blog",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "Mysteries and unexplained cases, told as a story, with what was actually solved kept apart from what was not.",
-   "not_for": "conspiracy claims, crime news, or anything without a source.",
-   "match_terms": [
-    "غموض",
-    "ألغاز",
-    "قضية غامضة",
-    "ظواهر غريبة"
-   ],
-   "fields": [
-    "mystery",
-    "space"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: Dyatlov pass, Voynich manuscript, Roman telescope, moving stones"
-  },
-  {
-   "slug": "english-bel-arabiyy",
-   "name": "إنجليزي بالعربي (english-bel-arabiyy)",
-   "url": "https://english-bel-arabiyy.blogspot.com/",
-   "kind": "blog",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "English for Arabic speakers, one grammar point at a time, explained in Arabic with examples.",
-   "not_for": "translation services, preparation for a named certificate, or English content for English readers.",
-   "match_terms": [
-    "إنجليزي",
-    "قواعد الإنجليزية",
-    "few a few",
-    "تعلم الانجليزية"
-   ],
-   "fields": [
-    "education"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: grammar pairs (wish/hope, past simple/present perfect), vocabulary, pronunciation"
-  },
-  {
-   "slug": "tarikh-hadarat",
-   "name": "تاريخ وحضارات (tarikh-hadarat)",
-   "url": "https://tarikh-hadarat.blogspot.com/",
-   "kind": "blog",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "History and civilizations: one artifact, law or event at a time, and what the evidence actually says about it.",
-   "not_for": "current politics, religion, or pyramid-mystery content.",
-   "match_terms": [
-    "تاريخ",
-    "حضارة",
-    "مسلة حمورابي",
-    "الحضارات القديمة"
-   ],
-   "fields": [
-    "history"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: Assyrian library, hieroglyphs, historical match records"
-  },
-  {
-   "slug": "architecture-engineer",
-   "name": "هندسة وعمارة (architecture-engineer)",
-   "url": "https://architecture-engineer.blogspot.com/",
-   "kind": "blog",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "How buildings stand up: structure, materials, and the engineering inside famous towers.",
-   "not_for": "home renovation, interior design, or construction prices.",
-   "match_terms": [
-    "هندسة",
-    "عمارة",
-    "إنشاءات",
-    "أبراج",
-    "كيف يقف المبنى"
-   ],
-   "fields": [
-    "home",
-    "science"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: buildings, bridges, clay houses, Roman concrete: architecture and the engineering in it"
-  },
-  {
-   "slug": "arabic-animal-world-ar",
-   "name": "عالم الحيوان بالعربي (arabic-animal-world-ar)",
-   "url": "https://arabic-animal-world-ar.blogspot.com/",
-   "kind": "blog",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "Animals and nature: one animal or one behaviour at a time, with facts that hold up.",
-   "not_for": "pet care and vet advice, or zoo and travel content.",
-   "match_terms": [
-    "حيوانات",
-    "عالم الحيوان",
-    "ذئب",
-    "حقائق عن الحيوانات"
-   ],
-   "fields": [
-    "science"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: jellyfish, bats, mantis shrimp, whales, octopus: animals and how they work"
-  },
-  {
-   "slug": "simple-science-explained",
-   "name": "لماذا؟ (simple-science-explained)",
-   "url": "https://simple-science-explained.blogspot.com/",
-   "kind": "blog",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "One everyday question answered with a why: why lightning comes before thunder, why the sky is blue.",
-   "not_for": "longer science topics (that is علوم بسيطة), kitchen how-to (that is شروحات ببساطة), or news.",
-   "match_terms": [
-    "لماذا",
-    "لماذا السماء زرقاء",
-    "البرق والرعد"
-   ],
-   "fields": [
-    "science"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: moon in daylight, contrails, why we forget"
-  },
-  {
-   "slug": "cairoontheline",
-   "name": "القاهرة على الخط (cairoontheline)",
-   "url": "https://cairoontheline.blogspot.com/",
-   "kind": "blog",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "Getting around Cairo in practice: metro rules, the women carriages, inspections, complaint numbers, routes.",
-   "not_for": "official paperwork (that is دليل الأوراق الرسمية), tourism guides, or national politics.",
-   "match_terms": [
-    "مترو القاهرة",
-    "مواصلات",
-    "عربات السيدات",
-    "شكاوى",
-    "التنقل في القاهرة"
-   ],
-   "fields": [
-    "travel"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: Cairo metro lines 1-4, monorail, light rail, fares"
-  },
-  {
-   "slug": "9amazon",
-   "name": "أمازون بالعربي (9amazon)",
-   "url": "https://9amazon.blogspot.com/",
-   "kind": "blog",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "Buying from Amazon Egypt: return windows, what never comes back, and how the rules work in practice.",
-   "not_for": "any ad network, which is a standing rule for this blog, deal roundups, or other shops policies.",
-   "match_terms": [
-    "أمازون مصر",
-    "إرجاع المنتج",
-    "الشراء أونلاين",
-    "سياسة الإرجاع"
-   ],
-   "fields": [
-    "business"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: Amazon Egypt tracking, cancelling, Prime, gift cards, payment methods"
-  },
-  {
-   "slug": "sharh-bebasata",
-   "name": "شروحات ببساطة (sharh-bebasata)",
-   "url": "https://sharh-bebasata.blogspot.com/",
-   "kind": "blog",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "How things work, kitchen included: why pasta cooks faster, why bread rises, with the number that explains it.",
-   "not_for": "news, buying advice, or single-question why posts (that is لماذا؟).",
-   "match_terms": [
-    "ازاي",
-    "شرح",
-    "طبخ",
-    "المكرونة",
-    "لماذا يستوي"
-   ],
-   "fields": [
-    "tech",
-    "science"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: turning off AI in Canva, screen recording, why we yawn"
-  },
-  {
-   "slug": "hekayat-alnojoom",
-   "name": "حكايات النجوم (hekayat-alnojoom)",
-   "url": "https://hekayat-alnojoom.blogspot.com/",
-   "kind": "blog",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "Stars and the sky as stories: the Pleiades, what Arabs named and saw, and the astronomy behind it.",
-   "not_for": "horoscopes and astrology, or space mission news.",
-   "match_terms": [
-    "نجوم",
-    "الثريا",
-    "فلك",
-    "قصص النجوم"
-   ],
-   "fields": [
-    "space",
-    "science"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: stars, nebulae, meteor showers, telescope images"
-  },
-  {
-   "slug": "ummundoexplicado",
-   "name": "O Mundo Explicado",
-   "url": "https://ummundoexplicado.blogspot.com/",
-   "kind": "blog",
-   "language": "Português",
-   "lang_code": "pt",
-   "subject": "Everyday science in Portuguese, one question at a time.",
-   "not_for": "news, or a piece that would only exist as a translation of an Arabic post.",
-   "match_terms": [
-    "ciência",
-    "por que",
-    "como funciona",
-    "céu azul",
-    "céu",
-    "espaço",
-    "planeta",
-    "estrela",
-    "oceano",
-    "clima",
-    "energia",
-    "nuclear",
-    "cor",
-    "luz",
-    "azul",
-    "sol",
-    "lua",
-    "água",
-    "calor"
-   ],
-   "match_terms_subject": [
-    "céu",
-    "espaço",
-    "planeta",
-    "estrela",
-    "oceano",
-    "clima",
-    "energia",
-    "nuclear",
-    "cor",
-    "luz",
-    "azul",
-    "sol",
-    "lua",
-    "água",
-    "calor"
-   ],
-   "fields": [
-    "science",
-    "weather"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "Portuguese edition of the explainers"
-  },
-  {
-   "slug": "unmundoexplicado",
-   "name": "El Mundo Explicado",
-   "url": "https://unmundoexplicado.blogspot.com/",
-   "kind": "blog",
-   "language": "Español",
-   "lang_code": "es",
-   "subject": "Everyday science in Spanish, one question at a time.",
-   "not_for": "news, or a piece that would only exist as a translation of an Arabic post.",
-   "match_terms": [
-    "ciencia",
-    "por qué",
-    "cómo funciona",
-    "cielo azul",
-    "cielo",
-    "espacio",
-    "planeta",
-    "estrella",
-    "océano",
-    "clima",
-    "energía",
-    "nuclear",
-    "color",
-    "luz",
-    "azul",
-    "sol",
-    "luna",
-    "agua",
-    "calor"
-   ],
-   "match_terms_subject": [
-    "cielo",
-    "espacio",
-    "planeta",
-    "estrella",
-    "océano",
-    "clima",
-    "energía",
-    "nuclear",
-    "color",
-    "luz",
-    "azul",
-    "sol",
-    "luna",
-    "agua",
-    "calor"
-   ],
-   "fields": [
-    "science",
-    "weather"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "Spanish edition of the explainers"
-  },
-  {
-   "slug": "lemondeexplique",
-   "name": "Le Monde Expliqué",
-   "url": "https://lemondeexplique.blogspot.com/",
-   "kind": "blog",
-   "language": "Français",
-   "lang_code": "fr",
-   "subject": "Everyday science in French, one question at a time.",
-   "not_for": "news, or a piece that would only exist as a translation of an Arabic post.",
-   "match_terms": [
-    "science",
-    "pourquoi",
-    "comment",
-    "ciel bleu",
-    "ciel",
-    "espace",
-    "planète",
-    "étoile",
-    "océan",
-    "climat",
-    "énergie",
-    "noyau",
-    "couleur",
-    "lumière",
-    "bleu",
-    "soleil",
-    "lune",
-    "eau",
-    "chaleur"
-   ],
-   "match_terms_subject": [
-    "ciel",
-    "espace",
-    "planète",
-    "étoile",
-    "océan",
-    "climat",
-    "énergie",
-    "noyau",
-    "couleur",
-    "lumière",
-    "bleu",
-    "soleil",
-    "lune",
-    "eau",
-    "chaleur"
-   ],
-   "fields": [
-    "science",
-    "weather"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "French edition of the explainers"
-  },
-  {
-   "slug": "simple-science-video",
-   "name": "علوم بسيطة (channel)",
-   "url": "https://msalah3003-blip.github.io/simple-science/",
-   "kind": "video",
-   "language": "video · العربية",
-   "lang_code": "ar",
-   "subject": "The science explainers as short video.",
-   "not_for": "written articles, or a subject that needs a long source list.",
-   "match_terms": [
-    "علوم",
-    "فيزياء",
-    "تجارب",
-    "شرح علمي",
-    "فيديو"
-   ],
-   "fields": [
-    "science",
-    "weather"
-   ],
-   "fields_source": "mirror",
-   "fields_basis": "video channel of simple-science: posts: cloud seeding, lightning, ice floating, snow, earthquakes, radon"
-  },
-  {
-   "slug": "little-hearts-world-video",
-   "name": "عالم القلوب الصغيرة (channel)",
-   "url": "https://msalah3003-blip.github.io/little-hearts-world/",
-   "kind": "video",
-   "language": "video · العربية",
-   "lang_code": "ar",
-   "subject": "Children and family life as short video.",
-   "not_for": "written articles, or medical diagnosis.",
-   "match_terms": [
-    "الأطفال",
-    "تربية",
-    "نوم الطفل",
-    "فيديو"
-   ],
-   "fields": [
-    "kids"
-   ],
-   "fields_source": "mirror",
-   "fields_basis": "video channel of little-hearts-world-tv: posts: a child first phone, big animals, teaching patience, cats and dogs stories"
-  },
-  {
-   "slug": "star-stories-video",
-   "name": "حكايات النجوم (channel)",
-   "url": "https://msalah3003-blip.github.io/star-stories/",
-   "kind": "video",
-   "language": "video · العربية",
-   "lang_code": "ar",
-   "subject": "Quiet star stories in a warm voice.",
-   "not_for": "astrology, or written articles.",
-   "match_terms": [
-    "نجوم",
-    "حكايات",
-    "الثريا",
-    "فيديو"
-   ],
-   "fields": [
-    "space",
-    "science"
-   ],
-   "fields_source": "mirror",
-   "fields_basis": "video channel of hekayat-alnojoom: posts: stars, nebulae, meteor showers, telescope images"
-  },
-  {
-   "slug": "arabic-animal-world-video",
-   "name": "عالم الحيوان بالعربي (channel)",
-   "url": "https://msalah3003-blip.github.io/arabic-animal-world/",
-   "kind": "video",
-   "language": "video · العربية",
-   "lang_code": "ar",
-   "subject": "Animal and nature facts as video.",
-   "not_for": "written articles, or pet care advice.",
-   "match_terms": [
-    "حيوانات",
-    "عالم الحيوان",
-    "فيديو"
-   ],
-   "fields": [
-    "science"
-   ],
-   "fields_source": "mirror",
-   "fields_basis": "video channel of arabic-animal-world-ar: posts: jellyfish, bats, mantis shrimp, whales, octopus: animals and how they work"
-  },
-  {
-   "slug": "architecture-engineer-video",
-   "name": "هندسة وعمارة (channel)",
-   "url": "https://msalah3003-blip.github.io/architecture-engineer/",
-   "kind": "video",
-   "language": "video · العربية",
-   "lang_code": "ar",
-   "subject": "How buildings stand up, as video.",
-   "not_for": "written articles, or build prices.",
-   "match_terms": [
-    "هندسة",
-    "عمارة",
-    "أبراج",
-    "فيديو"
-   ],
-   "fields": [
-    "home",
-    "science"
-   ],
-   "fields_source": "mirror",
-   "fields_basis": "video channel of architecture-engineer: posts: buildings, bridges, clay houses, Roman concrete: architecture and the engineering in it"
-  },
-  {
-   "slug": "sharh-bebasata-video",
-   "name": "شروحات ببساطة (channel)",
-   "url": "https://msalah3003-blip.github.io/sharh-bebasata/",
-   "kind": "video",
-   "language": "video · العربية",
-   "lang_code": "ar",
-   "subject": "Any idea in a few minutes, as video.",
-   "not_for": "written articles, or a subject that needs numbers and sources.",
-   "match_terms": [
-    "شرح",
-    "ازاي",
-    "فيديو"
-   ],
-   "fields": [
-    "tech",
-    "science"
-   ],
-   "fields_source": "mirror",
-   "fields_basis": "video channel of sharh-bebasata: posts: turning off AI in Canva, screen recording, why we yawn"
-  },
-  {
-   "slug": "history-civilizations-video",
-   "name": "تاريخ وحضارات (channel)",
-   "url": "https://msalah3003-blip.github.io/history-civilizations/",
-   "kind": "video",
-   "language": "video · العربية",
-   "lang_code": "ar",
-   "subject": "Nations and civilizations as video stories.",
-   "not_for": "written articles, or current politics.",
-   "match_terms": [
-    "تاريخ",
-    "حضارات",
-    "فيديو"
-   ],
-   "fields": [
-    "history"
-   ],
-   "fields_source": "mirror",
-   "fields_basis": "video channel of tarikh-hadarat: posts: Assyrian library, hieroglyphs, historical match records"
-  },
-  {
-   "slug": "english-bel-arabiyy-video",
-   "name": "إنجليزي بالعربي (channel)",
-   "url": "https://msalah3003-blip.github.io/english-bel-arabiyy/",
-   "kind": "video",
-   "language": "video · العربية",
-   "lang_code": "ar",
-   "subject": "English step by step with Arabic explanation, as video.",
-   "not_for": "written articles, or certificate prep.",
-   "match_terms": [
-    "إنجليزي",
-    "قواعد الإنجليزية",
-    "فيديو"
-   ],
-   "fields": [
-    "education"
-   ],
-   "fields_source": "mirror",
-   "fields_basis": "video channel of english-bel-arabiyy: posts: grammar pairs (wish/hope, past simple/present perfect), vocabulary, pronunciation"
-  },
-  {
-   "slug": "mystery-puzzles-video",
-   "name": "غموض وألغاز (channel)",
-   "url": "https://msalah3003-blip.github.io/mystery-puzzles/",
-   "kind": "video",
-   "language": "video · العربية",
-   "lang_code": "ar",
-   "subject": "Mysteries and unsolved cases as video.",
-   "not_for": "written articles, or conspiracy claims.",
-   "match_terms": [
-    "غموض",
-    "ألغاز",
-    "فيديو"
-   ],
-   "fields": [
-    "mystery",
-    "space"
-   ],
-   "fields_source": "mirror",
-   "fields_basis": "video channel of ghumood-wa-alghaz: posts: Dyatlov pass, Voynich manuscript, Roman telescope, moving stones"
-  },
-  {
-   "slug": "future-world-video",
-   "name": "مستقبل العالم (channel)",
-   "url": "https://msalah3003-blip.github.io/future-world/",
-   "kind": "video",
-   "language": "video · العربية",
-   "lang_code": "ar",
-   "subject": "Technology and AI as video.",
-   "not_for": "written articles, or a tool directory.",
-   "match_terms": [
-    "تقنية",
-    "ذكاء اصطناعي",
-    "مستقبل",
-    "فيديو"
-   ],
-   "fields": [
-    "ai",
-    "money",
-    "space",
-    "entertainment"
-   ],
-   "fields_source": "mirror",
-   "fields_basis": "video channel of mostaqbal-alalam: posts: AI, EGX/Nasdaq/markets, space, cinema and sci-fi"
-  },
-  {
-   "slug": "thughrat",
-   "name": "ثغرات (thughrat)",
-   "url": "https://msalah3003-blip.github.io/thughrat/",
-   "kind": "site",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "AI-enabled attacks and the breaches they produce: what happened, the numbers, who said it, and what defends against it, in five lines a story.",
-   "not_for": "general AI product news, tool reviews, opinion, or security advice not taken from the body that issued it.",
-   "match_terms": [
-    "أمن الذكاء الاصطناعي",
-    "هجوم إلكتروني",
-    "اختراق بيانات",
-    "ثغرة أمنية",
-    "قراصنة",
-    "هجمات سيبرانية",
-    "تصيد",
-    "اختراق",
-    "تسريب بيانات",
-    "هجوم سيبراني",
-    "فدية",
-    "برمجيات خبيثة",
-    "تصيد احتيالي",
-    "استهداف سيبراني"
-   ],
-   "match_terms_news": [
-    "اختراق",
-    "تسريب بيانات",
-    "هجوم سيبراني",
-    "فدية",
-    "برمجيات خبيثة",
-    "تصيد احتيالي",
-    "استهداف سيبراني"
-   ],
-   "fields": [
-    "ai"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: AI security incidents (FBI advisory, DoorDash breach, China-linked hackers)"
-  },
-  {
-   "slug": "namazij",
-   "name": "نماذج ووثائق (namazij)",
-   "url": "https://msalah3003-blip.github.io/namazij/",
-   "kind": "site",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "Ten Arabic documents a person actually needs: a complaint, a leave request, an appeal, a receipt, a salary certificate, a transfer, a service complaint, a refund, an instalment request, a resignation.",
-   "not_for": "legal advice, official fees or deadlines, or documents that require a lawyer to draft.",
-   "match_terms": [
-    "نموذج خطاب",
-    "طلب إجازة",
-    "تظلم",
-    "شكوى",
-    "استقالة",
-    "إقرار استلام"
-   ],
-   "fields": [],
-   "fields_source": "posts",
-   "fields_basis": "posts: Arabic document templates (complaint, leave request, appeal): no field in the vocabulary covers it"
-  },
-  {
-   "slug": "ai-sehha",
-   "name": "الذكاء والصحة (ai-sehha)",
-   "url": "https://msalah3003-blip.github.io/ai-sehha/",
-   "kind": "site",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "AI tools in medicine, explained with the source: what the tool claims, who tested it, what the study says, and what was never tested. An English mirror lives at /en/.",
-   "not_for": "general health advice, diagnosis, drug prices, or a story that only repeats a press release about a model.",
-   "match_terms": [
-    "الذكاء الاصطناعي في الطب",
-    "تشخيص بالذكاء الاصطناعي",
-    "أداة طبية",
-    "دراسة سريرية",
-    "صحة رقمية",
-    "التصوير الطبي"
-   ],
-   "fields": [
-    "ai",
-    "health"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: AI tools in medicine (Oxford, Microsoft, Mayo Clinic)"
-  },
-  {
-   "slug": "dunya-aciklandi",
-   "name": "Dünya Açıklandı",
-   "url": "https://dunyaaciklandi.blogspot.com/",
-   "kind": "blog",
-   "language": "Türkçe",
-   "lang_code": "tr",
-   "subject": "Everyday science in Turkish, one question at a time.",
-   "not_for": "haber, ya da yalnızca Arapça bir yazının çevirisi olacak bir parça",
-   "match_terms": [
-    "neden",
-    "nasıl",
-    "bilim",
-    "gökyüzü",
-    "uzay",
-    "evren",
-    "nükleer",
-    "gezegen",
-    "yıldız",
-    "iklim",
-    "enerji",
-    "okyanus",
-    "reaktör",
-    "renk",
-    "ışık",
-    "mavi",
-    "güneş",
-    "su",
-    "ısı",
-    "deprem"
-   ],
-   "verified_at": "2026-12-09T02:52:00Z",
-   "verified_note": "live: blogspot feed returns 4 posts, newest 2026-12-08T01:17:59-08:00; page title Dünya Açıklandı | ONE WORLD",
-   "match_terms_subject": [
-    "nükleer",
-    "gezegen",
-    "yıldız",
-    "iklim",
-    "enerji",
-    "okyanus",
-    "reaktör",
-    "renk",
-    "ışık",
-    "mavi",
-    "güneş",
-    "su",
-    "ısı",
-    "deprem"
-   ],
-   "fields": [
-    "science",
-    "weather"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "Turkish edition of the explainers"
-  },
-  {
-   "slug": "die-welt-erklaert",
-   "name": "Die Welt Erklärt",
-   "url": "https://diewelterklaert.blogspot.com/",
-   "kind": "blog",
-   "language": "Deutsch",
-   "lang_code": "de",
-   "subject": "Everyday science in German, one question at a time.",
-   "not_for": "Nachrichten, oder ein Stück, das nur eine Übersetzung eines arabischen Beitrags wäre",
-   "match_terms": [
-    "warum",
-    "wie funktioniert",
-    "wissenschaft",
-    "himmel",
-    "weltall",
-    "kernreaktor",
-    "kernenergie",
-    "nuklear",
-    "stern",
-    "planet",
-    "klima",
-    "energie",
-    "ozean",
-    "farbe",
-    "licht",
-    "blau",
-    "sonne",
-    "mond",
-    "wasser",
-    "wärme"
-   ],
-   "verified_at": "2026-12-09T02:52:00Z",
-   "verified_note": "live: blogspot feed returns 4 posts, newest 2026-12-08T01:17:21-08:00; page title Die Welt Erklärt | ONE WORLD",
-   "match_terms_subject": [
-    "kernreaktor",
-    "kernenergie",
-    "nuklear",
-    "stern",
-    "planet",
-    "klima",
-    "energie",
-    "ozean",
-    "farbe",
-    "licht",
-    "blau",
-    "sonne",
-    "mond",
-    "wasser",
-    "wärme"
-   ],
-   "fields": [
-    "science",
-    "weather"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "German edition of the explainers"
-  },
-  {
-   "slug": "il-mondo-spiegato",
-   "name": "Il Mondo Spiegato",
-   "url": "https://ilmondospiegato.blogspot.com/",
-   "kind": "blog",
-   "language": "Italiano",
-   "lang_code": "it",
-   "subject": "Everyday science in Italian, one question at a time.",
-   "not_for": "notizie, o un pezzo che sarebbe solo la traduzione di un articolo arabo",
-   "match_terms": [
-    "perché",
-    "come funziona",
-    "scienza",
-    "cielo",
-    "spazio",
-    "nucleare",
-    "pianeta",
-    "stella",
-    "clima",
-    "energia",
-    "oceano",
-    "reattore",
-    "colore",
-    "luce",
-    "blu",
-    "sole",
-    "luna",
-    "acqua",
-    "calore"
-   ],
-   "verified_at": "2026-12-09T02:52:00Z",
-   "verified_note": "live: blogspot feed returns 4 posts, newest 2026-12-08T01:16:18-08:00",
-   "match_terms_subject": [
-    "nucleare",
-    "pianeta",
-    "stella",
-    "clima",
-    "energia",
-    "oceano",
-    "reattore",
-    "colore",
-    "luce",
-    "blu",
-    "sole",
-    "luna",
-    "acqua",
-    "calore"
-   ],
-   "fields": [
-    "science",
-    "weather"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "Italian edition of the explainers"
-  },
-  {
-   "slug": "simple-science",
-   "name": "علوم بسيطة (simple-science)",
-   "url": "https://msalah3003-blip.github.io/simple-science/",
-   "kind": "site",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "Science explained in plain Arabic: one question per page, the numbers behind it, and the source read in full.",
-   "not_for": "news, deals, or opinion",
-   "fields": [
-    "science",
-    "weather"
-   ],
-   "fields_source": "posts",
-   "fields_basis": "posts: cloud seeding, lightning, ice floating, snow, earthquakes, radon"
-  },
-  {
-   "slug": "shop",
-   "name": "أوبن شيلف (Open Shelf)",
-   "url": "https://msalah3003-blip.github.io/shop/",
-   "kind": "site",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "Reviewed tools, software and hardware: what each one actually is, a marked buy link, and a price only when it was read on the seller's page.",
-   "not_for": "news, or anything without a readable seller page",
-   "fields": [],
-   "fields_source": "posts",
-   "fields_basis": "no posts read: a shop page, not a blog"
-  },
-  {
-   "slug": "portfolio",
-   "name": "بورتفوليو (portfolio)",
-   "url": "https://msalah3003-blip.github.io/portfolio/",
-   "kind": "site",
-   "language": "العربية",
-   "lang_code": "ar",
-   "subject": "The estate itself: every property, what it covers and where it lives.",
-   "not_for": "reader-facing topics; it is an index page",
-   "fields": [],
-   "fields_source": "posts",
-   "fields_basis": "no posts read: a portfolio page, not a blog"
-  }
- ],
- "fields_note": "fields are derived from what each property publishes (data/property_fields.json), not declared"
+  "matching_rule": [
+    "Write the topic as one reader question, and name the language and the market it will be read in.",
+    "Match the question, not shared words. A zakat question fits adawatik because it wants a calculator, not ashum because it does not want a share.",
+    "The narrower subject wins. Then, in order: the property in the topic own language, the one with an existing section or article on it, the older one.",
+    "Never a second property for one topic. Two languages means two pieces written for their own reader, linked with hreflang, never a translation.",
+    "A fit that needs the subject stretched is not a fit.",
+    "Record the decision: topic, property, date. The same topic is not filed twice."
+  ],
+  "no_fit": [
+    "Measure demand first: rising queries with a date, and absolute volume from a real source, in at least two of US, UK, Germany, India, or Egypt when the subject is Egyptian. No demand, no property.",
+    "Try widening. A subject that stays narrow becomes a section of a wider property, not a property of its own.",
+    "New site when the subject needs its own sections and archive: free hosting, own repo, one CSS file, at least 8 articles read in full before launch. Nothing launches empty.",
+    "New blog when it is Arabic long tail that needs posting rather than building: free Blogger, one blog per subject.",
+    "Accounts in order: GitHub for a site, Blogger for a blog, sitemap and robots at the repo root, then Search Console and Bing when a Google session exists, then analytics, then an ad network with real category control. Ad code only after the page exists and the slots are named.",
+    "Hub card the same day, and the property into this index before its first post."
+  ],
+  "properties": [
+    {
+      "slug": "adawatik",
+      "name": "أدواتك (adawatik)",
+      "url": "https://msalah3003-blip.github.io/adawatik/",
+      "kind": "site",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "Calculators and converters that run in the browser: age, zakat, units, tax, currency.",
+      "not_for": "news, explainers, or anything that needs a sign-in or a saved result.",
+      "match_terms": [
+        "حاسبة",
+        "حساب العمر",
+        "حاسبة الزكاة",
+        "تحويل وحدات",
+        "حاسبة الضريبة",
+        "سعر الدولار",
+        "calculator",
+        "unit converter"
+      ],
+      "fields": [
+        "tech"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: calculators and converters (age, hijri date, zakat, BMI, tax, currency)"
+    },
+    {
+      "slug": "mozakra",
+      "name": "مذاكرة (mozakra)",
+      "url": "https://msalah3003-blip.github.io/mozakra/",
+      "kind": "site",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "Short school lessons in maths and science, each ending in a five-question quiz with worked answers.",
+      "not_for": "university material, language learning, or school news and policy.",
+      "match_terms": [
+        "شرح رياضيات",
+        "درس علوم",
+        "مراجعة",
+        "اختبار قصير",
+        "ابتدائي",
+        "اعدادي",
+        "ثانوي"
+      ],
+      "fields": [
+        "education"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: short school lessons with a quiz at the end"
+    },
+    {
+      "slug": "thikaa",
+      "name": "ذكاء (thikaa)",
+      "url": "https://msalah3003-blip.github.io/thikaa/",
+      "kind": "site",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "An Arabic directory of AI tools: what the free tier gives you, one worked example, the date it was last checked.",
+      "not_for": "AI news, model research, prompt collections, AI company finances; اختراق; أسلحة; قيد التطوير; تطور أداة",
+      "match_terms": [
+        "أداة ذكاء اصطناعي",
+        "أدوات AI مجانية",
+        "شات جي بي تي",
+        "ai tools arabic"
+      ],
+      "floor": 32,
+      "floor_until_posts": 10,
+      "fields": [
+        "ai"
+      ],
+      "fields_source": "index",
+      "fields_basis": "index page: ten AI tool pages (ChatGPT, Claude, ...) with Arabic notes"
+    },
+    {
+      "slug": "awraq",
+      "name": "دليل الأوراق الرسمية (awraq)",
+      "url": "https://msalah3003-blip.github.io/awraq/",
+      "kind": "site",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "Egyptian official paperwork: passport, criminal record, national ID, civil records, with the papers, the office, the wait and the fee.",
+      "not_for": "other countries' paperwork, visa advice, legal opinion, or any figure that is not on an official page.",
+      "match_terms": [
+        "جواز سفر",
+        "فيش جنائي",
+        "بطاقة الرقم القومي",
+        "شهادة ميلاد",
+        "الأوراق المطلوبة",
+        "رسوم"
+      ],
+      "fields": [],
+      "fields_source": "posts",
+      "fields_basis": "posts: Egyptian official papers and where to get them: no field in the vocabulary covers it"
+    },
+    {
+      "slug": "laab",
+      "name": "لعب (laab)",
+      "url": "https://msalah3003-blip.github.io/laab/",
+      "kind": "site",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "Arabic board games in the browser against the computer or a friend: backgammon, senet, dama, mancala, neem, fifteen.",
+      "not_for": "card games, anything played for money, accounts or leaderboards.",
+      "match_terms": [
+        "طاولة",
+        "سينيت",
+        "ضامة",
+        "منقلة",
+        "نيم",
+        "ألعاب لوحية",
+        "backgammon"
+      ],
+      "fields": [
+        "entertainment"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: board and traditional games, playable in the page"
+    },
+    {
+      "slug": "akhbar",
+      "name": "أخبار بخمسة أسطر (akhbar)",
+      "url": "https://msalah3003-blip.github.io/akhbar/",
+      "kind": "site",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "The day's news in five lines a story: what happened, the numbers, who said it, the source and its date.",
+      "not_for": "analysis, opinion, evergreen explainers, or news from outside the feeds it reads.",
+      "match_terms": [
+        "أخبار اليوم",
+        "آخر الأخبار",
+        "خبر عاجل"
+      ],
+      "fields": [
+        "politics",
+        "money"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: five-line news on the Gulf, Yemen, economy, dollar, rates"
+    },
+    {
+      "slug": "simple-explainers",
+      "name": "شروحات ببساطة (simple-explainers)",
+      "url": "https://msalah3003-blip.github.io/simple-explainers/",
+      "kind": "site",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "Any idea explained in a few minutes, with steps, numbers and a source at the end of each piece.",
+      "not_for": "news, single-question why posts, or product buying advice.",
+      "match_terms": [
+        "شرح",
+        "إزاي بيشتغل",
+        "خطوات",
+        "ما هو"
+      ],
+      "fields": [
+        "science",
+        "weather"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: why is the sea salty, why is the sky blue, lightning before thunder"
+    },
+    {
+      "slug": "oneworld-explained",
+      "name": "One World (oneworld-explained)",
+      "url": "https://msalah3003-blip.github.io/oneworld-explained/",
+      "kind": "site",
+      "language": "English",
+      "lang_code": "en",
+      "subject": "One useful thing at a time, in English, with the source at the end.",
+      "not_for": "Arabic readers, news, or anything that would only exist as a translation of an Arabic piece.",
+      "match_terms": [
+        "how does",
+        "explained",
+        "why does",
+        "guide"
+      ],
+      "fields": [
+        "science",
+        "weather"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "English edition of the explainers"
+    },
+    {
+      "slug": "preipo",
+      "name": "Pre-IPO Desk (preipo)",
+      "url": "https://msalah3003-blip.github.io/preipo/",
+      "kind": "site",
+      "language": "English",
+      "lang_code": "en",
+      "subject": "Private markets before and after the listing: Anthropic, OpenAI, SpaceX, access routes, funds, and what changes on listing day.",
+      "not_for": "public stock picking, price predictions, or Arabic readers, who have دليل الأسهم.",
+      "match_terms": [
+        "pre-ipo",
+        "anthropic stock",
+        "openai stock",
+        "spacex stock",
+        "private markets",
+        "ipo"
+      ],
+      "fields": [
+        "money",
+        "business"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: pre-IPO companies and the money around them"
+    },
+    {
+      "slug": "ashum",
+      "name": "دليل الأسهم (ashum)",
+      "url": "https://msalah3003-blip.github.io/ashum/",
+      "kind": "site",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "Buying shares step by step: the basics, how to analyse a company, what it costs, and keeping the account safe.",
+      "not_for": "private companies before a listing (that is Pre-IPO Desk), crypto trading, or tips and signals.",
+      "match_terms": [
+        "شراء أسهم",
+        "البورصة",
+        "تداول الأسهم",
+        "كيف أشتري سهم",
+        "عمولة التداول"
+      ],
+      "fields": [
+        "money"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: buying a first share, costs, index fund vs one stock, licensed broker"
+    },
+    {
+      "slug": "ulum-basita-science",
+      "name": "علوم بسيطة (ulum-basita-science)",
+      "url": "https://ulum-basita-science.blogspot.com/",
+      "kind": "blog",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "How the everyday world works: from the ground turning under us to how a solar cell makes current.",
+      "not_for": "a single why question, cooking, or history.",
+      "match_terms": [
+        "علوم",
+        "فيزياء",
+        "كيمياء",
+        "كيف يعمل",
+        "طاقة شمسية",
+        "دوران الأرض"
+      ],
+      "fields": [
+        "science",
+        "space",
+        "weather"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: why-questions on sea salt, NASA, weather models, genome summit, child health"
+    },
+    {
+      "slug": "little-hearts-world-tv",
+      "name": "عالم القلوب الصغيرة (little-hearts-world-tv)",
+      "url": "https://little-hearts-world-tv.blogspot.com/",
+      "kind": "blog",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "Children and family life: sleep, movement, screen time, and what a child actually needs in a day.",
+      "not_for": "school curricula, medical diagnosis, or toys and shopping.",
+      "match_terms": [
+        "الأطفال",
+        "تربية",
+        "نوم الطفل",
+        "وقت الشاشة",
+        "حركة الطفل"
+      ],
+      "fields": [
+        "kids"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: a child first phone, big animals, teaching patience, cats and dogs stories"
+    },
+    {
+      "slug": "mostaqbal-alalam",
+      "name": "مستقبل العالم (mostaqbal-alalam)",
+      "url": "https://mostaqbal-alalam.blogspot.com/",
+      "kind": "blog",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "Technology and where it is taking daily life: energy, AI, and the machines around us.",
+      "not_for": "an AI tool directory (that is ذكاء), AI company money (that is Pre-IPO Desk), or news.",
+      "match_terms": [
+        "مستقبل",
+        "تقنية",
+        "ذكاء اصطناعي",
+        "طاقة",
+        "روبوت",
+        "أتمتة الوظائف",
+        "الطاقة المتجددة",
+        "مراكز البيانات",
+        "الرقائق",
+        "السيارات الكهربائية",
+        "الطائرات المسيّرة",
+        "انقطاع الكهرباء",
+        "الروبوتات"
+      ],
+      "match_terms_news": [
+        "أتمتة الوظائف",
+        "الطاقة المتجددة",
+        "مراكز البيانات",
+        "الرقائق",
+        "السيارات الكهربائية",
+        "الطائرات المسيّرة",
+        "انقطاع الكهرباء",
+        "الروبوتات"
+      ],
+      "fields": [
+        "ai",
+        "money",
+        "space",
+        "entertainment"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: AI, EGX/Nasdaq/markets, space, cinema and sci-fi"
+    },
+    {
+      "slug": "ghumood-wa-alghaz",
+      "name": "غموض وألغاز (ghumood-wa-alghaz)",
+      "url": "https://ghumood-wa-alghaz.blogspot.com/",
+      "kind": "blog",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "Mysteries and unexplained cases, told as a story, with what was actually solved kept apart from what was not.",
+      "not_for": "conspiracy claims, crime news, or anything without a source.",
+      "match_terms": [
+        "غموض",
+        "ألغاز",
+        "قضية غامضة",
+        "ظواهر غريبة"
+      ],
+      "fields": [
+        "mystery",
+        "space"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: Dyatlov pass, Voynich manuscript, Roman telescope, moving stones"
+    },
+    {
+      "slug": "english-bel-arabiyy",
+      "name": "إنجليزي بالعربي (english-bel-arabiyy)",
+      "url": "https://english-bel-arabiyy.blogspot.com/",
+      "kind": "blog",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "English for Arabic speakers, one grammar point at a time, explained in Arabic with examples.",
+      "not_for": "translation services, preparation for a named certificate, or English content for English readers.",
+      "match_terms": [
+        "إنجليزي",
+        "قواعد الإنجليزية",
+        "few a few",
+        "تعلم الانجليزية"
+      ],
+      "fields": [
+        "education"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: grammar pairs (wish/hope, past simple/present perfect), vocabulary, pronunciation"
+    },
+    {
+      "slug": "tarikh-hadarat",
+      "name": "تاريخ وحضارات (tarikh-hadarat)",
+      "url": "https://tarikh-hadarat.blogspot.com/",
+      "kind": "blog",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "History and civilizations: one artifact, law or event at a time, and what the evidence actually says about it.",
+      "not_for": "current politics, religion, or pyramid-mystery content.",
+      "match_terms": [
+        "تاريخ",
+        "حضارة",
+        "مسلة حمورابي",
+        "الحضارات القديمة"
+      ],
+      "fields": [
+        "history"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: Assyrian library, hieroglyphs, historical match records"
+    },
+    {
+      "slug": "architecture-engineer",
+      "name": "هندسة وعمارة (architecture-engineer)",
+      "url": "https://architecture-engineer.blogspot.com/",
+      "kind": "blog",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "How buildings stand up: structure, materials, and the engineering inside famous towers.",
+      "not_for": "home renovation, interior design, or construction prices.",
+      "match_terms": [
+        "هندسة",
+        "عمارة",
+        "إنشاءات",
+        "أبراج",
+        "كيف يقف المبنى"
+      ],
+      "fields": [
+        "home",
+        "science"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: buildings, bridges, clay houses, Roman concrete: architecture and the engineering in it"
+    },
+    {
+      "slug": "arabic-animal-world-ar",
+      "name": "عالم الحيوان بالعربي (arabic-animal-world-ar)",
+      "url": "https://arabic-animal-world-ar.blogspot.com/",
+      "kind": "blog",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "Animals and nature: one animal or one behaviour at a time, with facts that hold up.",
+      "not_for": "pet care and vet advice, or zoo and travel content.",
+      "match_terms": [
+        "حيوانات",
+        "عالم الحيوان",
+        "ذئب",
+        "حقائق عن الحيوانات"
+      ],
+      "fields": [
+        "science"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: jellyfish, bats, mantis shrimp, whales, octopus: animals and how they work"
+    },
+    {
+      "slug": "simple-science-explained",
+      "name": "لماذا؟ (simple-science-explained)",
+      "url": "https://simple-science-explained.blogspot.com/",
+      "kind": "blog",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "One everyday question answered with a why: why lightning comes before thunder, why the sky is blue.",
+      "not_for": "longer science topics (that is علوم بسيطة), kitchen how-to (that is شروحات ببساطة), or news.",
+      "match_terms": [
+        "لماذا",
+        "لماذا السماء زرقاء",
+        "البرق والرعد"
+      ],
+      "fields": [
+        "science"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: moon in daylight, contrails, why we forget"
+    },
+    {
+      "slug": "cairoontheline",
+      "name": "القاهرة على الخط (cairoontheline)",
+      "url": "https://cairoontheline.blogspot.com/",
+      "kind": "blog",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "Getting around Cairo in practice: metro rules, the women carriages, inspections, complaint numbers, routes.",
+      "not_for": "official paperwork (that is دليل الأوراق الرسمية), tourism guides, or national politics.",
+      "match_terms": [
+        "مترو القاهرة",
+        "مواصلات",
+        "عربات السيدات",
+        "شكاوى",
+        "التنقل في القاهرة"
+      ],
+      "fields": [
+        "travel"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: Cairo metro lines 1-4, monorail, light rail, fares"
+    },
+    {
+      "slug": "9amazon",
+      "name": "أمازون بالعربي (9amazon)",
+      "url": "https://9amazon.blogspot.com/",
+      "kind": "blog",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "Buying from Amazon Egypt: return windows, what never comes back, and how the rules work in practice.",
+      "not_for": "any ad network, which is a standing rule for this blog, deal roundups, or other shops policies.",
+      "match_terms": [
+        "أمازون مصر",
+        "إرجاع المنتج",
+        "الشراء أونلاين",
+        "سياسة الإرجاع"
+      ],
+      "fields": [
+        "business"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: Amazon Egypt tracking, cancelling, Prime, gift cards, payment methods"
+    },
+    {
+      "slug": "sharh-bebasata",
+      "name": "شروحات ببساطة (sharh-bebasata)",
+      "url": "https://sharh-bebasata.blogspot.com/",
+      "kind": "blog",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "How things work, kitchen included: why pasta cooks faster, why bread rises, with the number that explains it.",
+      "not_for": "news, buying advice, or single-question why posts (that is لماذا؟).",
+      "match_terms": [
+        "ازاي",
+        "شرح",
+        "طبخ",
+        "المكرونة",
+        "لماذا يستوي"
+      ],
+      "fields": [
+        "tech",
+        "science"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: turning off AI in Canva, screen recording, why we yawn"
+    },
+    {
+      "slug": "hekayat-alnojoom",
+      "name": "حكايات النجوم (hekayat-alnojoom)",
+      "url": "https://hekayat-alnojoom.blogspot.com/",
+      "kind": "blog",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "Stars and the sky as stories: the Pleiades, what Arabs named and saw, and the astronomy behind it.",
+      "not_for": "horoscopes and astrology, or space mission news.",
+      "match_terms": [
+        "نجوم",
+        "الثريا",
+        "فلك",
+        "قصص النجوم"
+      ],
+      "fields": [
+        "space",
+        "science"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: stars, nebulae, meteor showers, telescope images"
+    },
+    {
+      "slug": "ummundoexplicado",
+      "name": "O Mundo Explicado",
+      "url": "https://ummundoexplicado.blogspot.com/",
+      "kind": "blog",
+      "language": "Português",
+      "lang_code": "pt",
+      "subject": "Everyday science in Portuguese, one question at a time.",
+      "not_for": "news, or a piece that would only exist as a translation of an Arabic post.",
+      "match_terms": [
+        "ciência",
+        "por que",
+        "como funciona",
+        "céu azul",
+        "céu",
+        "espaço",
+        "planeta",
+        "estrela",
+        "oceano",
+        "clima",
+        "energia",
+        "nuclear",
+        "cor",
+        "luz",
+        "azul",
+        "sol",
+        "lua",
+        "água",
+        "calor"
+      ],
+      "match_terms_subject": [
+        "céu",
+        "espaço",
+        "planeta",
+        "estrela",
+        "oceano",
+        "clima",
+        "energia",
+        "nuclear",
+        "cor",
+        "luz",
+        "azul",
+        "sol",
+        "lua",
+        "água",
+        "calor"
+      ],
+      "fields": [
+        "science",
+        "weather"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "Portuguese edition of the explainers"
+    },
+    {
+      "slug": "unmundoexplicado",
+      "name": "El Mundo Explicado",
+      "url": "https://unmundoexplicado.blogspot.com/",
+      "kind": "blog",
+      "language": "Español",
+      "lang_code": "es",
+      "subject": "Everyday science in Spanish, one question at a time.",
+      "not_for": "news, or a piece that would only exist as a translation of an Arabic post.",
+      "match_terms": [
+        "ciencia",
+        "por qué",
+        "cómo funciona",
+        "cielo azul",
+        "cielo",
+        "espacio",
+        "planeta",
+        "estrella",
+        "océano",
+        "clima",
+        "energía",
+        "nuclear",
+        "color",
+        "luz",
+        "azul",
+        "sol",
+        "luna",
+        "agua",
+        "calor"
+      ],
+      "match_terms_subject": [
+        "cielo",
+        "espacio",
+        "planeta",
+        "estrella",
+        "océano",
+        "clima",
+        "energía",
+        "nuclear",
+        "color",
+        "luz",
+        "azul",
+        "sol",
+        "luna",
+        "agua",
+        "calor"
+      ],
+      "fields": [
+        "science",
+        "weather"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "Spanish edition of the explainers"
+    },
+    {
+      "slug": "lemondeexplique",
+      "name": "Le Monde Expliqué",
+      "url": "https://lemondeexplique.blogspot.com/",
+      "kind": "blog",
+      "language": "Français",
+      "lang_code": "fr",
+      "subject": "Everyday science in French, one question at a time.",
+      "not_for": "news, or a piece that would only exist as a translation of an Arabic post.",
+      "match_terms": [
+        "science",
+        "pourquoi",
+        "comment",
+        "ciel bleu",
+        "ciel",
+        "espace",
+        "planète",
+        "étoile",
+        "océan",
+        "climat",
+        "énergie",
+        "noyau",
+        "couleur",
+        "lumière",
+        "bleu",
+        "soleil",
+        "lune",
+        "eau",
+        "chaleur"
+      ],
+      "match_terms_subject": [
+        "ciel",
+        "espace",
+        "planète",
+        "étoile",
+        "océan",
+        "climat",
+        "énergie",
+        "noyau",
+        "couleur",
+        "lumière",
+        "bleu",
+        "soleil",
+        "lune",
+        "eau",
+        "chaleur"
+      ],
+      "fields": [
+        "science",
+        "weather"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "French edition of the explainers"
+    },
+    {
+      "slug": "simple-science-video",
+      "name": "علوم بسيطة (channel)",
+      "url": "https://msalah3003-blip.github.io/simple-science/",
+      "kind": "video",
+      "language": "video · العربية",
+      "lang_code": "ar",
+      "subject": "The science explainers as short video.",
+      "not_for": "written articles, or a subject that needs a long source list.",
+      "match_terms": [
+        "علوم",
+        "فيزياء",
+        "تجارب",
+        "شرح علمي",
+        "فيديو"
+      ],
+      "fields": [
+        "science",
+        "weather"
+      ],
+      "fields_source": "mirror",
+      "fields_basis": "video channel of simple-science: posts: cloud seeding, lightning, ice floating, snow, earthquakes, radon"
+    },
+    {
+      "slug": "little-hearts-world-video",
+      "name": "عالم القلوب الصغيرة (channel)",
+      "url": "https://msalah3003-blip.github.io/little-hearts-world/",
+      "kind": "video",
+      "language": "video · العربية",
+      "lang_code": "ar",
+      "subject": "Children and family life as short video.",
+      "not_for": "written articles, or medical diagnosis.",
+      "match_terms": [
+        "الأطفال",
+        "تربية",
+        "نوم الطفل",
+        "فيديو"
+      ],
+      "fields": [
+        "kids"
+      ],
+      "fields_source": "mirror",
+      "fields_basis": "video channel of little-hearts-world-tv: posts: a child first phone, big animals, teaching patience, cats and dogs stories"
+    },
+    {
+      "slug": "star-stories-video",
+      "name": "حكايات النجوم (channel)",
+      "url": "https://msalah3003-blip.github.io/star-stories/",
+      "kind": "video",
+      "language": "video · العربية",
+      "lang_code": "ar",
+      "subject": "Quiet star stories in a warm voice.",
+      "not_for": "astrology, or written articles.",
+      "match_terms": [
+        "نجوم",
+        "حكايات",
+        "الثريا",
+        "فيديو"
+      ],
+      "fields": [
+        "space",
+        "science"
+      ],
+      "fields_source": "mirror",
+      "fields_basis": "video channel of hekayat-alnojoom: posts: stars, nebulae, meteor showers, telescope images"
+    },
+    {
+      "slug": "arabic-animal-world-video",
+      "name": "عالم الحيوان بالعربي (channel)",
+      "url": "https://msalah3003-blip.github.io/arabic-animal-world/",
+      "kind": "video",
+      "language": "video · العربية",
+      "lang_code": "ar",
+      "subject": "Animal and nature facts as video.",
+      "not_for": "written articles, or pet care advice.",
+      "match_terms": [
+        "حيوانات",
+        "عالم الحيوان",
+        "فيديو"
+      ],
+      "fields": [
+        "science"
+      ],
+      "fields_source": "mirror",
+      "fields_basis": "video channel of arabic-animal-world-ar: posts: jellyfish, bats, mantis shrimp, whales, octopus: animals and how they work"
+    },
+    {
+      "slug": "architecture-engineer-video",
+      "name": "هندسة وعمارة (channel)",
+      "url": "https://msalah3003-blip.github.io/architecture-engineer/",
+      "kind": "video",
+      "language": "video · العربية",
+      "lang_code": "ar",
+      "subject": "How buildings stand up, as video.",
+      "not_for": "written articles, or build prices.",
+      "match_terms": [
+        "هندسة",
+        "عمارة",
+        "أبراج",
+        "فيديو"
+      ],
+      "fields": [
+        "home",
+        "science"
+      ],
+      "fields_source": "mirror",
+      "fields_basis": "video channel of architecture-engineer: posts: buildings, bridges, clay houses, Roman concrete: architecture and the engineering in it"
+    },
+    {
+      "slug": "sharh-bebasata-video",
+      "name": "شروحات ببساطة (channel)",
+      "url": "https://msalah3003-blip.github.io/sharh-bebasata/",
+      "kind": "video",
+      "language": "video · العربية",
+      "lang_code": "ar",
+      "subject": "Any idea in a few minutes, as video.",
+      "not_for": "written articles, or a subject that needs numbers and sources.",
+      "match_terms": [
+        "شرح",
+        "ازاي",
+        "فيديو"
+      ],
+      "fields": [
+        "tech",
+        "science"
+      ],
+      "fields_source": "mirror",
+      "fields_basis": "video channel of sharh-bebasata: posts: turning off AI in Canva, screen recording, why we yawn"
+    },
+    {
+      "slug": "history-civilizations-video",
+      "name": "تاريخ وحضارات (channel)",
+      "url": "https://msalah3003-blip.github.io/history-civilizations/",
+      "kind": "video",
+      "language": "video · العربية",
+      "lang_code": "ar",
+      "subject": "Nations and civilizations as video stories.",
+      "not_for": "written articles, or current politics.",
+      "match_terms": [
+        "تاريخ",
+        "حضارات",
+        "فيديو"
+      ],
+      "fields": [
+        "history"
+      ],
+      "fields_source": "mirror",
+      "fields_basis": "video channel of tarikh-hadarat: posts: Assyrian library, hieroglyphs, historical match records"
+    },
+    {
+      "slug": "english-bel-arabiyy-video",
+      "name": "إنجليزي بالعربي (channel)",
+      "url": "https://msalah3003-blip.github.io/english-bel-arabiyy/",
+      "kind": "video",
+      "language": "video · العربية",
+      "lang_code": "ar",
+      "subject": "English step by step with Arabic explanation, as video.",
+      "not_for": "written articles, or certificate prep.",
+      "match_terms": [
+        "إنجليزي",
+        "قواعد الإنجليزية",
+        "فيديو"
+      ],
+      "fields": [
+        "education"
+      ],
+      "fields_source": "mirror",
+      "fields_basis": "video channel of english-bel-arabiyy: posts: grammar pairs (wish/hope, past simple/present perfect), vocabulary, pronunciation"
+    },
+    {
+      "slug": "mystery-puzzles-video",
+      "name": "غموض وألغاز (channel)",
+      "url": "https://msalah3003-blip.github.io/mystery-puzzles/",
+      "kind": "video",
+      "language": "video · العربية",
+      "lang_code": "ar",
+      "subject": "Mysteries and unsolved cases as video.",
+      "not_for": "written articles, or conspiracy claims.",
+      "match_terms": [
+        "غموض",
+        "ألغاز",
+        "فيديو"
+      ],
+      "fields": [
+        "mystery",
+        "space"
+      ],
+      "fields_source": "mirror",
+      "fields_basis": "video channel of ghumood-wa-alghaz: posts: Dyatlov pass, Voynich manuscript, Roman telescope, moving stones"
+    },
+    {
+      "slug": "future-world-video",
+      "name": "مستقبل العالم (channel)",
+      "url": "https://msalah3003-blip.github.io/future-world/",
+      "kind": "video",
+      "language": "video · العربية",
+      "lang_code": "ar",
+      "subject": "Technology and AI as video.",
+      "not_for": "written articles, or a tool directory.",
+      "match_terms": [
+        "تقنية",
+        "ذكاء اصطناعي",
+        "مستقبل",
+        "فيديو"
+      ],
+      "fields": [
+        "ai",
+        "money",
+        "space",
+        "entertainment"
+      ],
+      "fields_source": "mirror",
+      "fields_basis": "video channel of mostaqbal-alalam: posts: AI, EGX/Nasdaq/markets, space, cinema and sci-fi"
+    },
+    {
+      "slug": "thughrat",
+      "name": "ثغرات (thughrat)",
+      "url": "https://msalah3003-blip.github.io/thughrat/",
+      "kind": "site",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "AI-enabled attacks and the breaches they produce: what happened, the numbers, who said it, and what defends against it, in five lines a story.",
+      "not_for": "general AI product news, tool reviews, opinion, or security advice not taken from the body that issued it.",
+      "match_terms": [
+        "أمن الذكاء الاصطناعي",
+        "هجوم إلكتروني",
+        "اختراق بيانات",
+        "ثغرة أمنية",
+        "قراصنة",
+        "هجمات سيبرانية",
+        "تصيد",
+        "اختراق",
+        "تسريب بيانات",
+        "هجوم سيبراني",
+        "فدية",
+        "برمجيات خبيثة",
+        "تصيد احتيالي",
+        "استهداف سيبراني"
+      ],
+      "match_terms_news": [
+        "اختراق",
+        "تسريب بيانات",
+        "هجوم سيبراني",
+        "فدية",
+        "برمجيات خبيثة",
+        "تصيد احتيالي",
+        "استهداف سيبراني"
+      ],
+      "fields": [
+        "ai"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: AI security incidents (FBI advisory, DoorDash breach, China-linked hackers)"
+    },
+    {
+      "slug": "namazij",
+      "name": "نماذج ووثائق (namazij)",
+      "url": "https://msalah3003-blip.github.io/namazij/",
+      "kind": "site",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "Ten Arabic documents a person actually needs: a complaint, a leave request, an appeal, a receipt, a salary certificate, a transfer, a service complaint, a refund, an instalment request, a resignation.",
+      "not_for": "legal advice, official fees or deadlines, or documents that require a lawyer to draft.",
+      "match_terms": [
+        "نموذج خطاب",
+        "طلب إجازة",
+        "تظلم",
+        "شكوى",
+        "استقالة",
+        "إقرار استلام"
+      ],
+      "fields": [],
+      "fields_source": "posts",
+      "fields_basis": "posts: Arabic document templates (complaint, leave request, appeal): no field in the vocabulary covers it"
+    },
+    {
+      "slug": "ai-sehha",
+      "name": "الذكاء والصحة (ai-sehha)",
+      "url": "https://msalah3003-blip.github.io/ai-sehha/",
+      "kind": "site",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "AI tools in medicine, explained with the source: what the tool claims, who tested it, what the study says, and what was never tested. An English mirror lives at /en/.",
+      "not_for": "general health advice, diagnosis, drug prices, or a story that only repeats a press release about a model.",
+      "match_terms": [
+        "الذكاء الاصطناعي في الطب",
+        "تشخيص بالذكاء الاصطناعي",
+        "أداة طبية",
+        "دراسة سريرية",
+        "صحة رقمية",
+        "التصوير الطبي"
+      ],
+      "fields": [
+        "ai",
+        "health"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: AI tools in medicine (Oxford, Microsoft, Mayo Clinic)"
+    },
+    {
+      "slug": "dunya-aciklandi",
+      "name": "Dünya Açıklandı",
+      "url": "https://dunyaaciklandi.blogspot.com/",
+      "kind": "blog",
+      "language": "Türkçe",
+      "lang_code": "tr",
+      "subject": "Everyday science in Turkish, one question at a time.",
+      "not_for": "haber, ya da yalnızca Arapça bir yazının çevirisi olacak bir parça",
+      "match_terms": [
+        "neden",
+        "nasıl",
+        "bilim",
+        "gökyüzü",
+        "uzay",
+        "evren",
+        "nükleer",
+        "gezegen",
+        "yıldız",
+        "iklim",
+        "enerji",
+        "okyanus",
+        "reaktör",
+        "renk",
+        "ışık",
+        "mavi",
+        "güneş",
+        "su",
+        "ısı",
+        "deprem"
+      ],
+      "verified_at": "2026-12-09T02:52:00Z",
+      "verified_note": "live: blogspot feed returns 4 posts, newest 2026-12-08T01:17:59-08:00; page title Dünya Açıklandı | ONE WORLD",
+      "match_terms_subject": [
+        "nükleer",
+        "gezegen",
+        "yıldız",
+        "iklim",
+        "enerji",
+        "okyanus",
+        "reaktör",
+        "renk",
+        "ışık",
+        "mavi",
+        "güneş",
+        "su",
+        "ısı",
+        "deprem"
+      ],
+      "fields": [
+        "science",
+        "weather"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "Turkish edition of the explainers"
+    },
+    {
+      "slug": "die-welt-erklaert",
+      "name": "Die Welt Erklärt",
+      "url": "https://diewelterklaert.blogspot.com/",
+      "kind": "blog",
+      "language": "Deutsch",
+      "lang_code": "de",
+      "subject": "Everyday science in German, one question at a time.",
+      "not_for": "Nachrichten, oder ein Stück, das nur eine Übersetzung eines arabischen Beitrags wäre",
+      "match_terms": [
+        "warum",
+        "wie funktioniert",
+        "wissenschaft",
+        "himmel",
+        "weltall",
+        "kernreaktor",
+        "kernenergie",
+        "nuklear",
+        "stern",
+        "planet",
+        "klima",
+        "energie",
+        "ozean",
+        "farbe",
+        "licht",
+        "blau",
+        "sonne",
+        "mond",
+        "wasser",
+        "wärme"
+      ],
+      "verified_at": "2026-12-09T02:52:00Z",
+      "verified_note": "live: blogspot feed returns 4 posts, newest 2026-12-08T01:17:21-08:00; page title Die Welt Erklärt | ONE WORLD",
+      "match_terms_subject": [
+        "kernreaktor",
+        "kernenergie",
+        "nuklear",
+        "stern",
+        "planet",
+        "klima",
+        "energie",
+        "ozean",
+        "farbe",
+        "licht",
+        "blau",
+        "sonne",
+        "mond",
+        "wasser",
+        "wärme"
+      ],
+      "fields": [
+        "science",
+        "weather"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "German edition of the explainers"
+    },
+    {
+      "slug": "il-mondo-spiegato",
+      "name": "Il Mondo Spiegato",
+      "url": "https://ilmondospiegato.blogspot.com/",
+      "kind": "blog",
+      "language": "Italiano",
+      "lang_code": "it",
+      "subject": "Everyday science in Italian, one question at a time.",
+      "not_for": "notizie, o un pezzo che sarebbe solo la traduzione di un articolo arabo",
+      "match_terms": [
+        "perché",
+        "come funziona",
+        "scienza",
+        "cielo",
+        "spazio",
+        "nucleare",
+        "pianeta",
+        "stella",
+        "clima",
+        "energia",
+        "oceano",
+        "reattore",
+        "colore",
+        "luce",
+        "blu",
+        "sole",
+        "luna",
+        "acqua",
+        "calore"
+      ],
+      "verified_at": "2026-12-09T02:52:00Z",
+      "verified_note": "live: blogspot feed returns 4 posts, newest 2026-12-08T01:16:18-08:00",
+      "match_terms_subject": [
+        "nucleare",
+        "pianeta",
+        "stella",
+        "clima",
+        "energia",
+        "oceano",
+        "reattore",
+        "colore",
+        "luce",
+        "blu",
+        "sole",
+        "luna",
+        "acqua",
+        "calore"
+      ],
+      "fields": [
+        "science",
+        "weather"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "Italian edition of the explainers"
+    },
+    {
+      "slug": "simple-science",
+      "name": "علوم بسيطة (simple-science)",
+      "url": "https://msalah3003-blip.github.io/simple-science/",
+      "kind": "site",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "Science explained in plain Arabic: one question per page, the numbers behind it, and the source read in full.",
+      "not_for": "news, deals, or opinion",
+      "fields": [
+        "science",
+        "weather"
+      ],
+      "fields_source": "posts",
+      "fields_basis": "posts: cloud seeding, lightning, ice floating, snow, earthquakes, radon"
+    },
+    {
+      "slug": "shop",
+      "name": "أوبن شيلف (Open Shelf)",
+      "url": "https://msalah3003-blip.github.io/shop/",
+      "kind": "site",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "Reviewed tools, software and hardware: what each one actually is, a marked buy link, and a price only when it was read on the seller's page.",
+      "not_for": "news, or anything without a readable seller page",
+      "fields": [],
+      "fields_source": "posts",
+      "fields_basis": "no posts read: a shop page, not a blog"
+    },
+    {
+      "slug": "portfolio",
+      "name": "بورتفوليو (portfolio)",
+      "url": "https://msalah3003-blip.github.io/portfolio/",
+      "kind": "site",
+      "language": "العربية",
+      "lang_code": "ar",
+      "subject": "The estate itself: every property, what it covers and where it lives.",
+      "not_for": "reader-facing topics; it is an index page",
+      "fields": [],
+      "fields_source": "posts",
+      "fields_basis": "no posts read: a portfolio page, not a blog"
+    }
+  ],
+  "fields_note": "fields are derived from what each property publishes (data/property_fields.json), not declared"
 }
