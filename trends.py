@@ -3686,7 +3686,10 @@ def property_rows(built):
 # opening paragraph as well as the headline, so three posts on one NASA release share no words and
 # are still one topic. It runs once per pass; the snapshot it compares against is cached with the
 # time it was fetched.
-LEAD_SIGNAL_KINDS = ("world_feed", "property_news", "gnews_edition")
+# A desk feed's item link is the publisher's own article page, so it belongs here. It was missing,
+# and that one omission is why every row in the estate carried the search feed as its address and no
+# article at all: the Arabic desks were fetched, their links were known, and they were thrown away.
+LEAD_SIGNAL_KINDS = ("world_feed", "property_news", "gnews_edition", "niche_feed")
 LEAD_CAP = 45
 LEAD_MAX_CHARS = 700
 LEAD_UA = {"User-Agent": "trend-engine/1.0 (+https://msalah3003-blip.github.io/)"}
@@ -3813,12 +3816,15 @@ def source_url(g):
     article link exists, the endpoint of the feed that produced the headline is the honest answer,
     and source_url_kind says "feed" so a feed address is never read as an article page.
     """
-    lead = (g.get("lead_source") or {}).get("link")
-    if _usable_link(lead):
-        return {"source_url": lead, "source_url_kind": "article"}
+    lead = g.get("lead_source") or {}
+    read = bool((g.get("lead") or "").strip()) and not lead.get("error")
+    if read and _usable_link(lead.get("link")):
+        return {"source_url": lead["link"], "source_url_kind": "article"}
     links = lead_links(g)
     if links:
-        return {"source_url": links[0]["link"], "source_url_kind": "article"}
+        # a publisher link we never read a paragraph from is a candidate address, not an article:
+        # calling it an article would put an unchecked page in front of a reader
+        return {"source_url": links[0]["link"], "source_url_kind": "article_unverified"}
     for d in g.get("discovery") or []:
         if d.get("endpoint"):
             return {"source_url": d["endpoint"], "source_url_kind": "feed"}
