@@ -4804,6 +4804,62 @@ def _fit_block(fitr, channel, field):
                     "whether this row may be suggested for the property it names"}
 
 
+# One story is not one property's story. The same news is a forecast on one site, a precedent on
+# another and a mechanism on a third, and that is how nineteen properties get fed by twenty or
+# thirty rows a day. Each property keeps its own angle; the list hands the topic to every property
+# whose own subject covers it, with the angle that property would take.
+SITE_ANGLE = {
+    "mostaqbal-alalam": "\u0625\u064a\u0647 \u0627\u0644\u0644\u064a \u0647\u064a\u062d\u0635\u0644 \u0628\u0639\u062f \u0643\u062f\u0647: \u0627\u0644\u0623\u062b\u0631 \u0648\u0627\u0644\u062a\u0648\u0642\u0639",
+    "tarikh-hadarat": "\u062d\u0627\u062c\u0629 \u0632\u064a \u062f\u064a \u062d\u0635\u0644\u062a \u0642\u0628\u0644 \u0643\u062f\u0647 \u0627\u0645\u062a\u0649: \u0627\u0644\u0633\u064a\u0627\u0642 \u0627\u0644\u062a\u0627\u0631\u064a\u062e\u064a",
+    "ulum-basita-science": "\u0625\u0632\u0627\u064a \u062f\u0647 \u0628\u064a\u0634\u062a\u063a\u0644 \u0623\u0635\u0644\u064b\u0627: \u0627\u0644\u062a\u0641\u0633\u064a\u0631",
+    "simple-explainers": "\u0625\u0632\u0627\u064a \u062f\u0647 \u0628\u064a\u0634\u062a\u063a\u0644\u060c \u0628\u0634\u0631\u062d \u0648\u0627\u062d\u062f \u0642\u0635\u064a\u0631",
+    "thikaa": "\u0627\u0644\u0623\u062f\u0627\u0629 \u0646\u0641\u0633\u0647\u0627: \u0628\u062a\u0639\u0645\u0644 \u0625\u064a\u0647 \u0648\u0625\u0632\u0627\u064a \u062a\u0633\u062a\u062e\u062f\u0645\u0647\u0627 \u0628\u0627\u0644\u0639\u0631\u0628\u064a",
+    "ghumood-wa-alghaz": "\u0627\u0644\u0644\u063a\u0632 \u0646\u0641\u0633\u0647: \u0625\u064a\u0647 \u0627\u0644\u0644\u064a \u0644\u0633\u0647 \u0645\u0634 \u0645\u0639\u0631\u0648\u0641",
+    "hekayat-alnojoom": "\u0627\u0644\u062d\u0643\u0627\u064a\u0629: \u0627\u0644\u0642\u0635\u0629 \u0627\u0644\u0644\u064a \u0648\u0631\u0627 \u0627\u0644\u0631\u0642\u0645",
+    "little-hearts-world-tv": "\u0625\u064a\u0647 \u0627\u0644\u0644\u064a \u0627\u0644\u0637\u0641\u0644 \u0645\u062d\u062a\u0627\u062c\u0647: \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0627\u0644\u0639\u0645\u0644\u064a \u0644\u0644\u0623\u0633\u0631\u0629",
+    "ashum": "\u0627\u0644\u0642\u0631\u0627\u0631 \u0627\u0644\u0645\u0627\u0644\u064a: \u0625\u064a\u0647 \u0627\u0644\u0644\u064a \u064a\u062a\u0639\u0645\u0644 \u0628\u0627\u0644\u0641\u0644\u0648\u0633",
+    "english-bel-arabiyy": "\u0625\u064a\u0647 \u0627\u0644\u0644\u064a \u062f\u0647 \u0628\u064a\u0639\u0644\u0645\u0647 \u0641\u064a \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u060c \u0628\u0645\u062b\u0627\u0644 \u0639\u0631\u0628\u064a",
+    "architecture-engineer": "\u0625\u0632\u0627\u064a \u062f\u0647 \u0627\u062a\u0628\u0646\u0649: \u0627\u0644\u0647\u0646\u062f\u0633\u0629 \u0627\u0644\u0644\u064a \u0648\u0631\u0627\u0647",
+    "arabic-animal-world-ar": "\u0627\u0644\u062d\u064a\u0648\u0627\u0646 \u0646\u0641\u0633\u0647: \u0625\u0632\u0627\u064a \u0628\u064a\u0639\u0645\u0644 \u0643\u062f\u0647",
+    "cairoontheline": "\u0625\u0632\u0627\u064a \u062a\u062a\u062d\u0631\u0643 \u0641\u064a \u0627\u0644\u0642\u0627\u0647\u0631\u0629: \u0627\u0644\u062e\u0637 \u0648\u0627\u0644\u0645\u0648\u0639\u062f",
+    "ai-sehha": "\u0627\u0644\u0623\u062f\u0627\u0629 \u0627\u0644\u0637\u0628\u064a\u0629: \u0628\u062a\u0642\u0631\u0627 \u0625\u064a\u0647 \u0648\u0628\u062a\u0641\u064a\u062f \u0645\u064a\u0646",
+    "thughrat": "\u0627\u0644\u062b\u063a\u0631\u0629: \u0625\u064a\u0647 \u0627\u0644\u0644\u064a \u0627\u062a\u0643\u0634\u0641 \u0648\u0625\u064a\u0647 \u0627\u0644\u0644\u064a \u064a\u062a\u0639\u0645\u0644",
+    "9amazon": "\u0627\u0644\u0637\u0644\u0628: \u0625\u0632\u0627\u064a \u062a\u062f\u0628\u0651\u0631\u0647 \u0645\u0646 \u0623\u0645\u0627\u0632\u0648\u0646",
+    "akhbar": "\u0627\u0644\u062e\u0628\u0631 \u0641\u064a \u062e\u0645\u0633\u0629 \u0633\u0637\u0648\u0631",
+    "adawatik": "\u0627\u0644\u062d\u0627\u0633\u0628\u0629: \u0627\u062d\u0633\u0628\u0647\u0627 \u0628\u0646\u0641\u0633\u0643",
+    "mozakra": "\u0627\u0644\u062f\u0631\u0633: \u0627\u0644\u0641\u0643\u0631\u0629 \u0641\u064a \u0635\u0641\u062d\u0629",
+    "laab": "\u0627\u0644\u0644\u0639\u0628\u0629: \u0625\u0632\u0627\u064a \u062a\u062a\u0644\u0639\u0628",
+    "namazij": "\u0627\u0644\u0646\u0645\u0648\u0630\u062c: \u0627\u0646\u0633\u062e\u0647 \u0648\u0627\u0633\u062a\u062e\u062f\u0645\u0647",
+    "awraq": "\u0627\u0644\u0648\u0631\u0642\u0629: \u0625\u064a\u0647 \u0627\u0644\u0645\u0637\u0644\u0648\u0628 \u0648\u0641\u064a\u0646",
+}
+# at most three properties per story: a forecast, a precedent, a mechanism is the shape the owner
+# asked for, and a topic offered to fifteen blogs at once is not three angles, it is one text
+SITE_CAP = 3
+
+
+def site_fits(title, title_ar=None, field=None, cap=SITE_CAP):
+    """Every property whose own subject covers this topic, with the angle it would take.
+
+    The field is the story's subject as the classifier read it; a property is offered the story when
+    that field is among the fields read off the property's own posts. The row still names the one
+    property it was built for, and this list is what lets the same story feed two or three of them.
+    """
+    if not field:
+        return []
+    out = []
+    cands = [n for n in blog_niches()
+             if n.get("lang") == "ar" and field in (n.get("fields") or [])]
+    # a property with its own angle written for it comes before one that would take the generic line
+    cands.sort(key=lambda n: (0 if n["slug"] in SITE_ANGLE else 1, n.get("order") or 0))
+    for n in cands:
+        out.append({"slug": n["slug"], "name": n.get("name"), "field": field,
+                    "angle": SITE_ANGLE.get(n["slug"]) or
+                             ("the property's own angle: %s" % (n.get("subject") or "")[:80])})
+        if len(out) >= cap:
+            break
+    return out
+
+
 def arabic_channel_for(title, title_ar, field):
     """The Arabic property that publishes this topic, by name, or nothing.
 
@@ -5594,6 +5650,7 @@ def _demand_row(b, traffic_map, cache, counters):
         "score": b.get("score"), "rank": b.get("rank"),
         "route_to": channel, "target_blog": channel,
         "fit": _fit_block(fitr, channel, b.get("field")),
+        "sites": site_fits(b.get("title"), b.get("title_ar"), b.get("field")),
         "channel": {"slug": channel, "language": "ar", "basis": channel_basis,
                     "note": "the Arabic property in the estate that carries this topic; never a "
                             "language channel and never a property that does not exist yet"},
