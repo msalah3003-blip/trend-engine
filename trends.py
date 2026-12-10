@@ -4668,6 +4668,10 @@ def suggest_probe(cache, phrase, hl, gl, surface="web"):
     key = "%s|%s|%s|%s" % (surface, hl, gl, phrase)
     hit = cache.get(key)
     if _cached(hit):
+        # a cached failure is still a failure this pass counts, so it belongs in the tally too:
+        # otherwise sixty-six failed probes can show an empty reason list
+        if hit.get("error"):
+            _note_failure(surface, hit.get("endpoint") or url, hit["error"])
         return dict(hit, cached=True)
     out = {"surface": surface, "locale": "%s-%s" % (hl, gl), "phrase": phrase, "endpoint": url,
            "fetched_at": now_iso(), "count": 0, "items": [], "top": None, "error": None}
@@ -4695,6 +4699,8 @@ def news_answers_probe(cache, phrase, hl="ar", gl="EG"):
     key = "gnews|%s|%s|%s" % (hl, gl, phrase)
     hit = cache.get(key)
     if _cached(hit):
+        if hit.get("error"):
+            _note_failure("gnews_answer", hit.get("endpoint") or url, hit["error"])
         return dict(hit, cached=True)
     out = {"endpoint": url, "fetched_at": now_iso(), "count": None, "error": None}
     status, text, err = fetch_text(url)
