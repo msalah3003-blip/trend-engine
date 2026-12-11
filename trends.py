@@ -4920,6 +4920,7 @@ def wiki_demand(items):
                 out[k] = {"title": it.get("title"), "traffic": sig.get("views"),
                           "text": str(sig.get("views")),
                           "geo": "AR", "lang": "ar", "trend_rank": sig.get("rank"),
+                          "article": sig.get("article"),
                           "endpoint": d.get("endpoint"), "fetched_at": d.get("fetched_at"),
                           "seed_source": "wiki_top"}
     return out
@@ -6250,7 +6251,12 @@ def _seed_row(q, r, cache, counters, log):
                             "fetched_at": ex.get("fetched_at")} for s in questions],
         "why_it_can_rank": why,
         "unavailable": unavailable,
-        "source_url": r.get("endpoint"), "source_url_kind": "feed",
+        # the page a reader can open: for a top-read article it is the article itself, not the
+        # Wikimedia API address that listed it. Without this every wiki row failed the article gate
+        # by construction and the new layer could never reach a pick.
+        "source_url": (("https://ar.wikipedia.org/wiki/%s" % r.get("article"))
+                       if (src == "wiki_top" and r.get("article")) else r.get("endpoint")),
+        "source_url_kind": ("article" if (src == "wiki_top" and r.get("article")) else "feed"),
         "match": "strong",
         "match_basis": "the trending query itself is the demand; the traffic figure is read on it",
     }, None
