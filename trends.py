@@ -5745,6 +5745,11 @@ def youtube_recent(cache, counters, phrase, hl="ar", gl="EG"):
         # the titles travel with the number: a median without the videos it came from cannot be judged
         # again later, and the judgement this row needs is whether those videos are about the story
         out["titles"] = [r[2] for r in rows]
+        # the owner asked on 2026-12-11 what a big median actually is: the top three videos travel with
+        # their channel and their views, so a number made by two large channels can be told apart from
+        # demand spread across many.
+        out["top_videos"] = [{"title": r[2], "views": r[1], "channel": r[3] if len(r) > 3 else ""}
+                             for r in sorted(rows, key=lambda r: -r[1])[:3]]
         out["views_median_7d"] = _median([r[1] for r in rows])
         out["views_sum_7d"] = sum(r[1] for r in rows) if rows else None
         out["newest_age_hours"] = min(r[0] for r in rows) if rows else None
@@ -7184,6 +7189,53 @@ ARTICLE_CACHE_PATH = os.path.join(DATA, "cache", "articles.json")
 # the same floor the app uses for a pick: a subject below it is not demand worth acting on
 ARTICLE_DEMAND_FLOOR = 1000
 
+# Words that describe rather than name. The owner's finding on 2026-12-11: a video about a tarantula
+# hunt carries «عملاقة», so «الحيوانات العملاقة» matched an article about a cat the size of a house and
+# reported 152,214 views of somebody else's subject. A match has to be on the name, and a name is at
+# least two distinctive words.
+GENERIC_DESCRIPTIVE = {"عملاقة", "عملاق", "ضخم", "ضخمة", "كبيرة", "كبير", "روتين", "جديد", "جديدة",
+                       "أفضل", "احسن", "أحسن", "غريب", "غريبة", "عجيبة", "عجيب", "مذهل", "مذهلة",
+                       "غامض", "غامضة", "يومي", "يومية", "سري", "سريعة", "حقيقي", "حقيقية",
+                       "الاول", "الأول", "الاولى", "الأولى", "أغلى", "أقوى", "أشهر", "أكبر",
+                       "أصغر", "الكبير", "الصغير", "شاهد", "بالفيديو", "صور"}
+
+
+def distinctive_match(titles, subject, lang="ar"):
+    """Two of the subject's distinctive words in one video title, in the article's own language.
+
+    The rule the owner set on 2026-12-11, after a tarantula hunt and a Lao channel were behind a 152,214
+    figure for an article about a cat the size of a house:
+      1. take the subject (the name, as the article path already does);
+      2. drop the words that describe rather than name;
+      3. require two of the remaining words in one video title, not one;
+      4. only count video titles in the article's own language;
+      5. and the sample still has to reach ten after those filters.
+    """
+    generic = {g for x in GENERIC_DESCRIPTIVE for g in _norm_words(x)}
+    words = [w for w in _norm_words(subject or "") if len(w) >= 3 and w not in generic]
+    if len(words) < 2:
+        return {"eligible": False, "words": words, "matched_titles": 0,
+                "basis": "the subject has fewer than two distinctive words, so a match would be a "
+                         "description rather than a name"}
+    hits = []
+    for t in titles or []:
+        arabic = bool(re.search(r"[\u0600-\u06ff]", t or ""))
+        want_ar = (lang or "ar")[:2] != "en"
+        if want_ar and not arabic:
+            continue
+        if not want_ar and arabic:
+            continue
+        vw = set(_norm_words(t))
+        got = [w for w in words if w in vw]
+        if len(got) >= 2:
+            hits.append((t, got))
+    return {"eligible": bool(hits), "words": words, "matched_titles": len(hits),
+            "example": (hits[0][0][:90] if hits else None),
+            "basis": (("%d video titles carry two of the subject's distinctive words (%s)"
+                       % (len(hits), ", ".join(hits[0][1][:3]))) if hits else
+                      "no video title in the article's language carries two of the subject's "
+                      "distinctive words")}
+
 
 def article_candidates(cap=150, workers=3):
     """Candidates generated from the estate's own published articles, then measured.
@@ -7251,6 +7303,7 @@ def article_candidates(cap=150, workers=3):
         # is absent, and a verdict on four videos is not a verdict. The full title is still matched
         # against the same video set, so the two numbers are comparable on one sample.
         subject = _subject(title) or title
+        _lang = topic_lang(title) or "ar"
         yr = youtube_recent(cache, counters, subject)
         titles = (yr or {}).get("titles") or []
         # A verb narrows the search as much as a question does: «الصابون بينضف» returned one video while
@@ -7276,6 +7329,7 @@ def article_candidates(cap=150, workers=3):
                 # the second measure sits beside the first and replaces nothing: a video about the
                 # subject is demand for the subject, whether or not it repeats the question's wording
                 "subject": subject, "shortened": shortened,
+                "distinctive": distinctive_match(titles, subject, _lang),
                 "subject_match": {"eligible": bool(s_matched), "matched_words": s_matched,
                                   "matched_in_videos": s_counts, "videos_read": len(titles)},
                 "measured_at": (yr or {}).get("fetched_at") or now_iso(),
@@ -7303,8 +7357,9 @@ def article_candidates(cap=150, workers=3):
         r["sample"] = "small"
     for r in large:
         r["sample"] = "ok"
-    eligible = [r for r in large if (r.get("story_match") or {}).get("eligible")]
+    eligible = [r for r in large if (r.get("distinctive") or {}).get("eligible")]
     eligible_subject = [r for r in large if (r.get("subject_match") or {}).get("eligible")]
+    eligible_old = [r for r in large if (r.get("story_match") or {}).get("eligible")]
     # the owner's rule: a subject match does not publish anything on its own. The subject has to clear
     # the same demand floor, and the decision to act on it is his, so both counts are reported and
     # neither is used to pick anything yet.
@@ -7313,6 +7368,7 @@ def article_candidates(cap=150, workers=3):
     return {"count": len(rows), "measured": len(measured), "eligible": len(eligible),
             "small_sample": len(small), "large_sample": len(large), "min_sample": MIN_SAMPLE,
             "eligible_subject": len(eligible_subject),
+            "eligible_old_single_word": len(eligible_old),
             "subject_with_demand": len(subject_with_demand),
             "demand_floor": ARTICLE_DEMAND_FLOOR,
             "eligible_subject_rows": [{"topic": r["topic"], "subject": r.get("subject"),
