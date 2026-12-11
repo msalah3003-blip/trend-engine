@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-08",
- "verified": "Every URL opened and its own title and subject read on 8 Dec 2026.",
+ "generated": "2026-12-11",
+ "verified": "Every URL opened and its own title and subject read on 8 Dec 2026. The two blogs added on 11 Dec 2026 (alamaq-albihar, sekainosetsumei) were opened the same day and their Blogger feeds read: 7 and 5 posts.",
  "human_view": "https://files.instinct.com/4mgb5p11vjim-where-each-new-topic-belongs",
  "fields": {
   "slug": "stable key for the property",
@@ -1217,6 +1217,65 @@
    "fields_basis": "Italian edition of the explainers"
   },
   {
+   "slug": "alamaq-albihar",
+   "name": "الأعماق (alamaq-albihar)",
+   "url": "https://alamaq-albihar.blogspot.com/",
+   "kind": "blog",
+   "language": "العربية",
+   "lang_code": "ar",
+   "subject": "الحياة في أعماق البحر: عدد المحيطات، وأعمق نقطة، والغواصات، وكائنات الأعماق.",
+   "not_for": "الفضاء، أو التاريخ، أو الأخبار اليومية.",
+   "match_terms": [
+    "محيط",
+    "محيطات",
+    "أعماق",
+    "أعمق نقطة",
+    "غواص",
+    "غواصة",
+    "حبار عملاق",
+    "سمكة المجداف",
+    "البحر المالح",
+    "كائنات بحرية",
+    "قاع البحر",
+    "خندق"
+   ],
+   "fields": [
+    "science",
+    "travel"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: how many oceans, deepest point 10,925 m, diving to the deepest point, giant squid, oarfish, why the sea is salty",
+   "match_terms_note": "الكلمات اللي موضوعات الأعماق بتتكتب بيها، من عناوين المقالات نفسها، اتضافت 2026-12-11"
+  },
+  {
+   "slug": "sekainosetsumei",
+   "name": "世界の説明 (sekainosetsumei)",
+   "url": "https://sekainosetsumei.blogspot.com/",
+   "kind": "blog",
+   "language": "日本語",
+   "lang_code": "ja",
+   "subject": "毎日の「なぜ」を説明する：空が青い理由、氷が浮く理由、パンが膨らむ理由。",
+   "not_for": "ニュース、歴史、買い物。",
+   "match_terms": [
+    "なぜ",
+    "空",
+    "青",
+    "氷",
+    "浮く",
+    "パン",
+    "海",
+    "塩辛い",
+    "睡眠",
+    "夜中"
+   ],
+   "fields": [
+    "science"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: why the sky is blue, why ice floats, why bread rises, why the sea is salty, why you wake at midnight",
+   "match_terms_note": "記事のタイトルから取った日本語の語、2026-12-11追加"
+  },
+  {
    "slug": "simple-science",
    "name": "علوم بسيطة (simple-science)",
    "url": "https://msalah3003-blip.github.io/simple-science/",
@@ -1440,5 +1499,5 @@
   }
  ],
  "fields_note": "fields are derived from what each property publishes (data/property_fields.json), not declared",
- "registry_note": "Six video properties written from data/channels.json on 2026-12-11: the eight channels with no property in the map were named in the app file, and six of them carry a handle and a name in the registry. tiktok-ar and ig-ar carry neither (session needed, handle not recorded) and are left out rather than invented. On the same day: the Instagram profile is written from its own bio, and the only TikTok account found (kids.video240) is written as its own English kids property. tiktok-ar stays out of the map: no account for it was found, and the one account that exists is not it."
+ "registry_note": "Six video properties written from data/channels.json on 2026-12-11: the eight channels with no property in the map were named in the app file, and six of them carry a handle and a name in the registry. tiktok-ar and ig-ar carry neither (session needed, handle not recorded) and are left out rather than invented. On the same day: the Instagram profile is written from its own bio, and the only TikTok account found (kids.video240) is written as its own English kids property. tiktok-ar stays out of the map: no account for it was found, and the one account that exists is not it. On 11 Dec 2026 two blogs that were missing from this map were added after checking their feeds: alamaq-albihar (Arabic, 7 posts) and sekainosetsumei (Japanese, 5 posts). The map now lists 21 blogs, not 19."
 }
