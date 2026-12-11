@@ -7099,10 +7099,12 @@ def outside_archive(items, cap=20):
 
     A headline whose entity cannot be resolved is not emitted: an unmeasured row is not a trend row.
     """
+    _t0 = time.time()
     cache = load_json(OUTSIDE_CACHE_PATH, {})
     if not isinstance(cache, dict):
         cache = {}
     counters = {"wikidata": 0, "pageviews": 0, "errors": 0, "wikidata_no_entity": 0}
+    cache_hits = [0]
     heads = []
     for it in items or []:
         for d in (it.get("discovery") or []):
@@ -7125,6 +7127,8 @@ def outside_archive(items, cap=20):
             continue
         tried += 1
         pv = verified_pageviews(cache, counters, title, (sig.get("lang") or "en")[:2])
+        if pv.get("cached"):
+            cache_hits[0] += 1
         if pv.get("views") is None:
             continue
         outlets = {sig.get("outlet")} if sig.get("outlet") else set()
@@ -7148,6 +7152,8 @@ def outside_archive(items, cap=20):
     except Exception:  # noqa: BLE001
         pass
     return {"count": len(rows), "headlines_seen": len(keyed), "tried": tried,
+            "attempt_cap": 40, "cap_hit": bool(tried >= 40 and len(rows) < cap),
+            "cache_hits": cache_hits[0], "elapsed_seconds": round(time.time() - _t0, 1),
             "no_entity": counters.get("wikidata_no_entity", 0),
             "note": ("rows measured on world-feed headlines only: the estate's own published titles and "
                      "its question lists are not in this path. A row is emitted only with a measured "
@@ -8325,6 +8331,10 @@ def main():
                                      "estimated.")
     try:
         payload["outside_archive"] = outside_archive(cands)
+        _oa = payload["outside_archive"]
+        print("outside archive: %s rows from %s attempts in %ss (cap hit: %s, cache hits: %s)"
+              % (_oa.get("count"), _oa.get("tried"), _oa.get("elapsed_seconds"),
+                 _oa.get("cap_hit"), _oa.get("cache_hits")))
     except Exception as _e:  # noqa: BLE001
         log.fail("outside_archive", "world-feed demand", "-", _e)
         payload["outside_archive"] = {"count": 0, "rows": [], "error": str(_e)[:200]}
