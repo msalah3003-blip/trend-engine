@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "verified": "Every URL opened and its own title and subject read on 8 Dec 2026. The two blogs added on 11 Dec 2026 (alamaq-albihar, sekainosetsumei) were opened the same day and their Blogger feeds read: 7 and 5 posts.",
+ "verified": "Every URL opened and its own title and subject read on 8 Dec 2026. The two blogs added on 11 Dec 2026 (alamaq-albihar, sekainosetsumei) were opened the same day and their Blogger feeds read: 7 and 5 posts. The five video channels added on 11 Dec 2026 were opened the same day and their YouTube RSS feeds read (titles and descriptions).",
  "human_view": "https://files.instinct.com/4mgb5p11vjim-where-each-new-topic-belongs",
  "fields": {
   "slug": "stable key for the property",
@@ -1496,8 +1496,134 @@
    "fields_source": "profile_bio",
    "fields_basis": "the account's own name and bio (kids video / kids & babies), read 2026-12-11: one post, zero followers. Written as its own property and not linked to little-hearts on YouTube: the name and the language do not match, and a link would put English baby clips on an Arabic family channel.",
    "language_verified": true
+  },
+  {
+   "slug": "cairo-online",
+   "name": "القاهرة على الخط (channel)",
+   "url": "https://www.youtube.com/channel/UCLhKW7lh5FMIum6b0m42J3g",
+   "kind": "video",
+   "language": "video · العربية",
+   "lang_code": "ar",
+   "subject": "المواصلات في القاهرة عمليًا: مترو القاهرة وخطوطه والتبديل بينها والتذاكر والأسعار.",
+   "not_for": "أخبار عامة، أو سياحة خارج القاهرة، أو شرح تقني.",
+   "match_terms": [
+    "مترو",
+    "مترو القاهرة",
+    "تذكرة",
+    "تذكرة المترو",
+    "الخط الرابع",
+    "محطة السادات",
+    "تبديل",
+    "مواصلات",
+    "محطة",
+    "اتجاه"
+   ],
+   "fields": [
+    "travel"
+   ],
+   "fields_source": "posts",
+   "fields_basis": "posts: Cairo metro fare by station count, the fourth line, Sadat interchange, Opera station directions, reading direction from the last station name"
+  },
+  {
+   "slug": "le-monde-du-futur",
+   "name": "Le Monde du Futur (channel)",
+   "url": "https://www.youtube.com/channel/UCKvRK5kjgwOeOmotrvCTLWg",
+   "kind": "video",
+   "language": "video · Français",
+   "lang_code": "fr",
+   "subject": "La technologie et l'IA en vidéo.",
+   "not_for": "des articles écrits, ou un annuaire d'outils.",
+   "match_terms": [
+    "technologie",
+    "intelligence artificielle",
+    "IA",
+    "avenir",
+    "futur",
+    "vidéo"
+   ],
+   "fields": [
+    "ai",
+    "money",
+    "space",
+    "entertainment"
+   ],
+   "fields_source": "mirror",
+   "fields_basis": "French video channel of mostaqbal-alalam (future-world-video): AI, markets, space, cinema"
+  },
+  {
+   "slug": "die-welt-der-zukunft",
+   "name": "Die Welt der Zukunft (channel)",
+   "url": "https://www.youtube.com/channel/UC8IczfO4iR8ExdMYZdBfz2A",
+   "kind": "video",
+   "language": "video · Deutsch",
+   "lang_code": "de",
+   "subject": "Technologie und KI als Video.",
+   "not_for": "geschriebene Artikel oder ein Werkzeugverzeichnis.",
+   "match_terms": [
+    "Technologie",
+    "KI",
+    "Zukunft",
+    "Video"
+   ],
+   "fields": [
+    "ai",
+    "money",
+    "space",
+    "entertainment"
+   ],
+   "fields_source": "mirror",
+   "fields_basis": "German video channel of mostaqbal-alalam (future-world-video): AI, markets, space, cinema"
+  },
+  {
+   "slug": "el-mundo-del-futuro",
+   "name": "El Mundo del Futuro (channel)",
+   "url": "https://www.youtube.com/channel/UCg4XKiWq6ejDjoOROp4GXEA",
+   "kind": "video",
+   "language": "video · Español",
+   "lang_code": "es",
+   "subject": "La tecnología y la IA en vídeo.",
+   "not_for": "artículos escritos, o un directorio de herramientas.",
+   "match_terms": [
+    "tecnología",
+    "inteligencia artificial",
+    "IA",
+    "futuro",
+    "vídeo"
+   ],
+   "fields": [
+    "ai",
+    "money",
+    "space",
+    "entertainment"
+   ],
+   "fields_source": "mirror",
+   "fields_basis": "Spanish video channel of mostaqbal-alalam (future-world-video): AI, markets, space, cinema"
+  },
+  {
+   "slug": "gelecegin-dunyasi",
+   "name": "Geleceğin Dünyası (channel)",
+   "url": "https://www.youtube.com/channel/UCho-X62KTMBjgv2keEHR2yg",
+   "kind": "video",
+   "language": "video · Türkçe",
+   "lang_code": "tr",
+   "subject": "Teknoloji ve yapay zekâ video olarak.",
+   "not_for": "yazılı makaleler veya araç dizini.",
+   "match_terms": [
+    "teknoloji",
+    "yapay zekâ",
+    "gelecek",
+    "video"
+   ],
+   "fields": [
+    "ai",
+    "money",
+    "space",
+    "entertainment"
+   ],
+   "fields_source": "mirror",
+   "fields_basis": "Turkish video channel of mostaqbal-alalam (future-world-video): AI, markets, space, cinema"
   }
  ],
  "fields_note": "fields are derived from what each property publishes (data/property_fields.json), not declared",
- "registry_note": "Six video properties written from data/channels.json on 2026-12-11: the eight channels with no property in the map were named in the app file, and six of them carry a handle and a name in the registry. tiktok-ar and ig-ar carry neither (session needed, handle not recorded) and are left out rather than invented. On the same day: the Instagram profile is written from its own bio, and the only TikTok account found (kids.video240) is written as its own English kids property. tiktok-ar stays out of the map: no account for it was found, and the one account that exists is not it. On 11 Dec 2026 two blogs that were missing from this map were added after checking their feeds: alamaq-albihar (Arabic, 7 posts) and sekainosetsumei (Japanese, 5 posts). The map now lists 21 blogs, not 19."
+ "registry_note": "Six video properties written from data/channels.json on 2026-12-11: the eight channels with no property in the map were named in the app file, and six of them carry a handle and a name in the registry. tiktok-ar and ig-ar carry neither (session needed, handle not recorded) and are left out rather than invented. On the same day: the Instagram profile is written from its own bio, and the only TikTok account found (kids.video240) is written as its own English kids property. tiktok-ar stays out of the map: no account for it was found, and the one account that exists is not it. On 11 Dec 2026 two blogs that were missing from this map were added after checking their feeds: alamaq-albihar (Arabic, 7 posts) and sekainosetsumei (Japanese, 5 posts). The map now lists 21 blogs, not 19. On 11 Dec 2026 five video channels that were in channel-stats.json but missing here were added after reading their RSS: cairo-online, le-monde-du-futur, die-welt-der-zukunft, el-mundo-del-futuro, gelecegin-dunyasi. The map now lists 23 video properties against 21 YouTube channels plus Instagram and TikTok."
 }
