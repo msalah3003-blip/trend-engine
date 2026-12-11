@@ -1,5 +1,9 @@
 # The field, as of 2026-12-11: stopped, and where to start again
 
+**FIRST JOB when the field comes back: decide which text is the story, before touching any
+vocabulary.** The engine classifies `title_original`; the row publishes `title`. Until that is settled
+and recorded per row, every word list is being tuned against a text nobody reads.
+
 The owner stopped the field rework on 2026-12-11 after the honest replay. This note is the starting
 point for tomorrow, so nothing has to be rediscovered.
 
