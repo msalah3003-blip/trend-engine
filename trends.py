@@ -362,8 +362,9 @@ FIELDS = {
     "kids": {
         "en": ["kids", "children", "toddler", "baby", "parenting", "school", "toy", "cartoon", "puzzle",
                "story for kids", "nursery", "breastfeeding", "diaper", "kindergarten", "teen"],
-        "ar": ["أطفال", "طفل", "رضيع", "تربية", "مدرسة", "لعبة أطفال", "كرتون", "حكاية", "حضانة",
-               "روضة", "مراهق"],
+        "ar": ["أطفال", "طفل", "رضيع", "تربية", "مدرسة", "مدارس", "طلاب", "تلاميذ", "لعبة أطفال",
+               "ألعاب", "كرتون", "حكاية", "حكايات", "قصص", "حضانة", "روضة", "مراهق", "مراهقين",
+               "تربوي", "طفولة", "رضّع", "أمهات", "آباء"],
         "owned": "little-hearts-world", "angle_gap": "a five-minute activity a parent can do today",
     },
     "home": {
@@ -2618,16 +2619,41 @@ def political_subject(title, field=None):
     return governance_subject(title)
 
 
+# "kids" is a direction, not a word. A story that mentions children is not a children's topic: on
+# 2026-12-11 «أطفال الحديدة.. حين يصبح البقاء معركة يومية» was filed as field kids because the
+# title carries «الأطفال», and a war story was routed to a kids channel. The bare subject words
+# therefore no longer create the field on their own, and a war, crisis or crime context vetoes it
+# outright. A children's topic still names children AND something children are raised with:
+# parenting, school, play, stories, health, growth.
+KIDS_SUBJECT_ONLY = {"أطفال", "الأطفال", "طفل", "الطفل", "أطفالنا", "الطفولة",
+                     "kids", "children", "child", "baby", "babies", "toddler"}
+CONFLICT_TERMS = ("حرب", "معركة", "قصف", "غارة", "غارات", "حصار", "قتال", "اشتباك", "اشتباكات",
+                  "ضحايا", "قتلى", "قتيل", "جرحى", "مجاعة", "نزوح", "نازحين", "تهجير", "تفجير",
+                  "هجوم", "إرهاب", "مقتل", "اغتيال", "جثة", "جثث", "اعتقال", "سجن",
+                  "war", "airstrike", "shelling", "siege", "famine", "massacre", "killed",
+                  "attack", "bombing", "displaced", "refugee")
+
+
+def _conflict_context(text):
+    n = norm_title(text or "")
+    return [w for w in CONFLICT_TERMS if w and norm_title(w) in n]
+
+
 def classify(title, context=""):
     """Field by keyword evidence. A hit in the topic's own title counts double a hit in a headline."""
     t_low = " %s " % norm_title(title)
     c_low = (" " + norm_title(context) + " ") if context else ""
     hits = []
+    _conflict = _conflict_context(title)
     for field, d in FIELDS.items():
+        if field == "kids" and _conflict:
+            continue
         matched, points = [], 0
         for w in d["en"] + d["ar"]:
             w2 = w.strip()
             if not w2:
+                continue
+            if field == "kids" and w2 in KIDS_SUBJECT_ONLY:
                 continue
             # Arabic writes the article onto the word, and a headline drops it as often as not:
             # "دوري أبطال أوروبا" has to reach the term "الدوري", or a cup tie is filed as general
@@ -5099,15 +5125,31 @@ def arabic_channel_for(title, title_ar, field):
     carries one of the field's own words. If none answers, the topic is not a row.
     """
     ar_slugs = {r.get("slug") for r in _arabic_rows()}
+    # A property that is aimed at children, pupils or families only takes topics filed in its own
+    # fields. Without this the word-match fallback below hands a general or politics topic to a kids
+    # blog whenever the blog's subject happens to share a word, which is how a war story about
+    # children kept landing on a children's channel after the field was fixed.
+    def _takes(row):
+        pf = [str(f).lower() for f in (row.get("fields") or [])]
+        if set(pf) & SENSITIVE_SAFE_FIELDS:
+            return str(field or "").lower() in pf
+        return True
+
     r = fit(title or "", title_ar, field, lang="ar")
     slug = (r.get("niche") or {}).get("slug")
     if slug and slug in ar_slugs:
-        return slug, "matched on the topic's own words: %s" % (r.get("basis") or "")
+        rows_by_slug = {x.get("slug"): x for x in _arabic_rows()}
+        if _takes(rows_by_slug.get(slug) or {}):
+            return slug, "matched on the topic's own words: %s" % (r.get("basis") or "")
     owned = FIELDS.get(field or "", {}).get("owned")
     if owned and owned in ar_slugs:
-        return owned, "the field's owned property in the estate"
+        rows_by_slug = {x.get("slug"): x for x in _arabic_rows()}
+        if _takes(rows_by_slug.get(owned) or {}):
+            return owned, "the field's owned property in the estate"
     words = [w for w in (FIELDS.get(field or "", {}).get("ar") or []) if len(w) > 3][:8]
     for row in _arabic_rows():
+        if not _takes(row):
+            continue
         blob = norm(" ".join([row.get("subject") or "", row.get("name") or "",
                               " ".join(row.get("match_terms") or [])]))
         for w in words:
