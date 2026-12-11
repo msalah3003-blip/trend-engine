@@ -2647,11 +2647,18 @@ def _term_hit(term, text):
     word - the article «ال» is allowed in front of it - while longer terms keep the substring test
     so a feminine ending still matches.
     """
+    term = term.strip()
     if not term:
         return False
-    if len(term) > 4 or not re.search(r"[\u0621-\u064A]", term):
-        return term in text
-    return re.search(r"(?:^|(?<![\u0621-\u064A]))(?:ال)?" + re.escape(term), text) is not None
+    arabic = bool(re.search(r"[\u0621-\u064A]", term))
+    if arabic and len(term) <= 4:
+        return re.search(r"(?:^|(?<![\u0621-\u064A]))(?:ال)?" + re.escape(term), text) is not None
+    if not arabic and len(term) <= 3:
+        # Latin three-letter terms match inside longer words far more than they name a subject: the
+        # cars term "ev" hit "review" and filed a phone review as a car story, and "car" sits inside
+        # "career". A short Latin term has to start a word.
+        return re.search(r"(?<![0-9a-z])" + re.escape(term), text) is not None
+    return term in text
 
 
 def _conflict_context(text):
