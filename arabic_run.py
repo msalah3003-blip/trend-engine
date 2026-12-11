@@ -709,6 +709,7 @@ def main():
     try:
         _payload = json.load(open(path))
         _payload.setdefault("run", {})["http_429"] = (trends.HTTP_429 or {}).get("count", 0)
+        _payload["run"]["http_429_by_host"] = (trends.HTTP_429 or {}).get("by_host", {})
         json.dump(_payload, open(path, "w"), ensure_ascii=False)
     except Exception:  # noqa: BLE001
         pass
