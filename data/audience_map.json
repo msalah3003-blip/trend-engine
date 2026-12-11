@@ -1,13 +1,50 @@
 {
- "generated_at": "2026-12-09T21:20:42Z",
+ "generated_at": "2026-12-11T03:41:30Z",
+ "generated_by": "trend-engine trends.py, audience_map(): the generator is the only writer of this file",
+ "source_note": "the generator is the only source of this file: a copy that was edited by hand does not verify against source_stamp and is rebuilt on the next pass instead of being reused",
  "note": "one row per field: the audiences that search it by language and country, the queries they actually type, the interest measured on the encyclopedia page over two weeks, the competition already answering the top query, the platforms in the estate that carry the field and the format each is written in. Every number carries its endpoint and the time it was read. Rebuilt weekly, not every pass.",
  "refresh_hours": 168,
- "count": 12,
+ "count": 19,
  "calls": {
-  "google_suggest": 72,
-  "google_news_searches": 12,
-  "wikipedia_pageviews": 12,
-  "failed": 0
+  "google_suggest": 86,
+  "google_news_searches": 19,
+  "wikipedia_pageviews": 19,
+  "failed": 0,
+  "probe_cache_hits": 0,
+  "probe_cache_misses": 142
+ },
+ "product_fields_added_at": "2026-12-09T21:25:09Z",
+ "product_fields_added": [
+  "kitchen",
+  "gifts",
+  "prayer",
+  "accessories",
+  "clothing",
+  "stationery",
+  "care"
+ ],
+ "product_fields_note_ar": "7 حقول منتجات اتضافت (مطبخ، هدايا، صلاة، إكسسوار، ملابس، ورقيات، عناية) عشان 13 منتج في products.json كانوا من غير حقل. كل رقم فيهم مقروء من نفس نقاط النهاية اللي الحقول الـ12 بتستخدمها، ومفيش حقل منهم ليه property في الاستيت (منتج/سوق مش بلوج).",
+ "fields_shape": {
+  "note_ar": "شكل كل صف في fields[] — نفس الشكل للحقول الـ12 القديمة والـ7 الجديدة، من غير أي فرق.",
+  "keys": {
+   "field": "معرّف إنجليزي قصير للحقل",
+   "field_ar": "اسم الحقل بالعربي (زودته للحقول الجديدة عشان محرك المنتجات يطابقه بالعربي)",
+   "seed_ar": "كلمة البذرة اللي قرينا بيها الاقتراحات",
+   "platforms[]": "{platform, property, url, language, format, basis} — كل property عندنا بتغطي الحقل؛ [] لو مفيش",
+   "best_platform": "أكتر منصة عندنا بتغطي الحقل، أو null",
+   "best_platform_basis": "سبب اختيار best_platform (عدد الخصائص في الاستيت، مش تفضيل مقاس)",
+   "audiences[]": "{locale, language, language_name, country, who, queries_seen, demand{type,value,locale,endpoint,fetched_at,note}}",
+   "audiences_count": "عدد صفوف الجمهور",
+   "keywords{locale:[{query,seed,endpoint,fetched_at}]}": "الاقتراحات اللي جوجل رجعها",
+   "languages[]": "لغات الجمهور",
+   "interest": "{measure, seed, article, views_7d, views_prev_7d, change_pct, endpoint, fetched_at, error} — مشاهدة صفحة الموسوعة العربية 14 يوم مقسومة نصين",
+   "direction": "up / down / flat من تغير المشاهدات (عتبة 10%)",
+   "competition": "{news_results_for_top_query, news_results_cap, probes[], note} — نتايج الأخبار اللي بتجاوب على أشهر كلمة",
+   "opportunity": "null للحقل كله (الحقل واسع أوي لرقم واحد)",
+   "opportunity_note": "سبب إن opportunity فاضي",
+   "unavailable[]": "{what, reason} — أي قراءة فشلت، عشان يبان الفراغ مش صفر"
+  },
+  "example_query_path": "fields[] -> keywords['ar-EG'][0].query"
  },
  "fields": [
   {
@@ -37,7 +74,7 @@
       "value": 30,
       "locale": "ar-EG",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:19Z",
+      "fetched_at": "2026-12-11T03:41:01Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     },
@@ -53,7 +90,7 @@
       "value": 30,
       "locale": "ar-SA",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:20Z",
+      "fetched_at": "2026-12-11T03:41:01Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     }
@@ -65,73 +102,73 @@
       "query": "ذكاء الاصطناعي",
       "seed": "ذكاء الاصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:19Z"
+      "fetched_at": "2026-12-11T03:41:01Z"
      },
      {
       "query": "ذكاء الاصطناعي للصور",
       "seed": "ذكاء الاصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:19Z"
+      "fetched_at": "2026-12-11T03:41:01Z"
      },
      {
       "query": "ذكاء الاصطناعي صور",
       "seed": "ذكاء الاصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:19Z"
+      "fetched_at": "2026-12-11T03:41:01Z"
      },
      {
       "query": "ذكاء الاصطناعي جوجل",
       "seed": "ذكاء الاصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:19Z"
+      "fetched_at": "2026-12-11T03:41:01Z"
      },
      {
       "query": "ذكاء الاصطناعي الذكاء الاصطناعي",
       "seed": "ذكاء الاصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:19Z"
+      "fetched_at": "2026-12-11T03:41:01Z"
      },
      {
       "query": "ذكاء اصطناعي",
       "seed": "ذكاء اصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:19Z"
+      "fetched_at": "2026-12-11T03:41:01Z"
      },
      {
       "query": "ذكاء اصطناعي للصور",
       "seed": "ذكاء اصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:19Z"
+      "fetched_at": "2026-12-11T03:41:01Z"
      },
      {
       "query": "ذكاء اصطناعي مجاني",
       "seed": "ذكاء اصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:19Z"
+      "fetched_at": "2026-12-11T03:41:01Z"
      },
      {
       "query": "ذكاء اصطناعي بدون قيود",
       "seed": "ذكاء اصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:19Z"
+      "fetched_at": "2026-12-11T03:41:01Z"
      },
      {
       "query": "ذكاء اصطناعي للصور مجانًا",
       "seed": "ذكاء اصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:19Z"
+      "fetched_at": "2026-12-11T03:41:01Z"
      },
      {
       "query": "شات جي بي تي",
       "seed": "شات جي بي تي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B4%D8%A7%D8%AA%20%D8%AC%D9%8A%20%D8%A8%D9%8A%20%D8%AA%D9%8A",
-      "fetched_at": "2026-12-09T21:20:19Z"
+      "fetched_at": "2026-12-11T03:41:01Z"
      },
      {
-      "query": "شات جي بي تي بدون تسجيل",
+      "query": "شات جي بي تي مجانا",
       "seed": "شات جي بي تي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B4%D8%A7%D8%AA%20%D8%AC%D9%8A%20%D8%A8%D9%8A%20%D8%AA%D9%8A",
-      "fetched_at": "2026-12-09T21:20:19Z"
+      "fetched_at": "2026-12-11T03:41:01Z"
      }
     ],
     "ar-SA": [
@@ -139,73 +176,73 @@
       "query": "ذكاء الاصطناعي",
       "seed": "ذكاء الاصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:20Z"
+      "fetched_at": "2026-12-11T03:41:01Z"
      },
      {
       "query": "ذكاء الاصطناعي قوقل",
       "seed": "ذكاء الاصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:20Z"
+      "fetched_at": "2026-12-11T03:41:01Z"
      },
      {
       "query": "ذكاء الاصطناعي للصور",
       "seed": "ذكاء الاصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:20Z"
+      "fetched_at": "2026-12-11T03:41:01Z"
      },
      {
       "query": "ذكاء الاصطناعي فيديو",
       "seed": "ذكاء الاصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:20Z"
+      "fetched_at": "2026-12-11T03:41:01Z"
      },
      {
       "query": "ذكاء الاصطناعية",
       "seed": "ذكاء الاصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:20Z"
+      "fetched_at": "2026-12-11T03:41:01Z"
      },
      {
       "query": "ذكاء اصطناعي",
       "seed": "ذكاء اصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:20Z"
+      "fetched_at": "2026-12-11T03:41:02Z"
      },
      {
       "query": "ذكاء اصطناعي قوقل",
       "seed": "ذكاء اصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:20Z"
+      "fetched_at": "2026-12-11T03:41:02Z"
      },
      {
       "query": "ذكاء اصطناعي للصور",
       "seed": "ذكاء اصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:20Z"
+      "fetched_at": "2026-12-11T03:41:02Z"
      },
      {
       "query": "ذكاء اصطناعي مجاني",
       "seed": "ذكاء اصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:20Z"
+      "fetched_at": "2026-12-11T03:41:02Z"
      },
      {
       "query": "ذكاء اصطناعي بدون قيود",
       "seed": "ذكاء اصطناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:20Z"
+      "fetched_at": "2026-12-11T03:41:02Z"
      },
      {
       "query": "شات جي بي تي",
       "seed": "شات جي بي تي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B4%D8%A7%D8%AA%20%D8%AC%D9%8A%20%D8%A8%D9%8A%20%D8%AA%D9%8A",
-      "fetched_at": "2026-12-09T21:20:20Z"
+      "fetched_at": "2026-12-11T03:41:02Z"
      },
      {
-      "query": "شات جي بي تي قوقل",
+      "query": "شات جي بي تي مجانا",
       "seed": "شات جي بي تي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B4%D8%A7%D8%AA%20%D8%AC%D9%8A%20%D8%A8%D9%8A%20%D8%AA%D9%8A",
-      "fetched_at": "2026-12-09T21:20:20Z"
+      "fetched_at": "2026-12-11T03:41:02Z"
      }
     ]
    },
@@ -217,23 +254,23 @@
     "measure": "wikipedia_pageviews",
     "seed": "ذكاء الاصطناعي",
     "article": "ذكاء اصطناعي",
-    "views_7d": 5231,
-    "views_prev_7d": 5251,
-    "change_pct": -0.4,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B0%D9%83%D8%A7%D8%A1_%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/daily/20261125/20261209",
-    "fetched_at": "2026-12-09T21:20:20Z",
+    "views_7d": 4535,
+    "views_prev_7d": 5516,
+    "change_pct": -17.8,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B0%D9%83%D8%A7%D8%A1_%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:02Z",
     "error": null
    },
-   "direction": "flat",
+   "direction": "falling",
    "competition": {
-    "news_results_for_top_query": 102,
+    "news_results_for_top_query": 105,
     "news_results_cap": 100,
     "probes": [
      {
       "query": "ذكاء الاصطناعي",
-      "news_results": 102,
+      "news_results": 105,
       "endpoint": "https://news.google.com/rss/search?q=%22%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%22&hl=ar&gl=EG&ceid=EG:ar",
-      "fetched_at": "2026-12-09T21:20:21Z",
+      "fetched_at": "2026-12-11T03:41:02Z",
       "error": null
      }
     ],
@@ -294,7 +331,7 @@
       "value": 30,
       "locale": "ar-EG",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%84%D9%85%D9%8A",
-      "fetched_at": "2026-12-09T21:20:21Z",
+      "fetched_at": "2026-12-11T03:41:03Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     },
@@ -310,7 +347,7 @@
       "value": 30,
       "locale": "ar-SA",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%84%D9%85%D9%8A",
-      "fetched_at": "2026-12-09T21:20:22Z",
+      "fetched_at": "2026-12-11T03:41:03Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     }
@@ -322,73 +359,73 @@
       "query": "بحث علمي",
       "seed": "بحث علمي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%84%D9%85%D9%8A",
-      "fetched_at": "2026-12-09T21:20:21Z"
+      "fetched_at": "2026-12-11T03:41:03Z"
      },
      {
       "query": "بحث علمي بالانجليزي",
       "seed": "بحث علمي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%84%D9%85%D9%8A",
-      "fetched_at": "2026-12-09T21:20:21Z"
+      "fetched_at": "2026-12-11T03:41:03Z"
      },
      {
       "query": "بحث علمي عن حرب 6 اكتوبر",
       "seed": "بحث علمي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%84%D9%85%D9%8A",
-      "fetched_at": "2026-12-09T21:20:21Z"
+      "fetched_at": "2026-12-11T03:41:03Z"
      },
      {
       "query": "بحث علمي جاهز عن التفكك الأسري",
       "seed": "بحث علمي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%84%D9%85%D9%8A",
-      "fetched_at": "2026-12-09T21:20:21Z"
+      "fetched_at": "2026-12-11T03:41:03Z"
      },
      {
       "query": "بحث علمي جاهز",
       "seed": "بحث علمي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%84%D9%85%D9%8A",
-      "fetched_at": "2026-12-09T21:20:21Z"
+      "fetched_at": "2026-12-11T03:41:03Z"
      },
      {
       "query": "الفضاء",
       "seed": "الفضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:21Z"
+      "fetched_at": "2026-12-11T03:41:03Z"
      },
      {
       "query": "الفضاء الخارجي",
       "seed": "الفضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:21Z"
+      "fetched_at": "2026-12-11T03:41:03Z"
      },
      {
       "query": "الفضاء والكواكب",
       "seed": "الفضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:21Z"
+      "fetched_at": "2026-12-11T03:41:03Z"
      },
      {
       "query": "الفضاء بالانجليزي",
       "seed": "الفضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:21Z"
+      "fetched_at": "2026-12-11T03:41:03Z"
      },
      {
       "query": "الفضاء السيبراني",
       "seed": "الفضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:21Z"
+      "fetched_at": "2026-12-11T03:41:03Z"
      },
      {
       "query": "المريخ",
       "seed": "المريخ",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D8%AE",
-      "fetched_at": "2026-12-09T21:20:22Z"
+      "fetched_at": "2026-12-11T03:41:03Z"
      },
      {
       "query": "المريخ السوداني",
       "seed": "المريخ",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D8%AE",
-      "fetched_at": "2026-12-09T21:20:22Z"
+      "fetched_at": "2026-12-11T03:41:03Z"
      }
     ],
     "ar-SA": [
@@ -396,73 +433,73 @@
       "query": "بحث علمي",
       "seed": "بحث علمي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%84%D9%85%D9%8A",
-      "fetched_at": "2026-12-09T21:20:22Z"
+      "fetched_at": "2026-12-11T03:41:03Z"
      },
      {
       "query": "بحث علمي pdf جاهز",
       "seed": "بحث علمي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%84%D9%85%D9%8A",
-      "fetched_at": "2026-12-09T21:20:22Z"
+      "fetched_at": "2026-12-11T03:41:03Z"
      },
      {
       "query": "بحث علمي جاهز",
       "seed": "بحث علمي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%84%D9%85%D9%8A",
-      "fetched_at": "2026-12-09T21:20:22Z"
+      "fetched_at": "2026-12-11T03:41:03Z"
      },
      {
       "query": "بحث علمي جاهز مع المراجع pdf",
       "seed": "بحث علمي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%84%D9%85%D9%8A",
-      "fetched_at": "2026-12-09T21:20:22Z"
+      "fetched_at": "2026-12-11T03:41:03Z"
      },
      {
       "query": "بحث علمي جاهز word",
       "seed": "بحث علمي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%84%D9%85%D9%8A",
-      "fetched_at": "2026-12-09T21:20:22Z"
+      "fetched_at": "2026-12-11T03:41:03Z"
      },
      {
       "query": "الفضاء",
       "seed": "الفضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:22Z"
+      "fetched_at": "2026-12-11T03:41:04Z"
      },
      {
       "query": "الفضاء والكواكب",
       "seed": "الفضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:22Z"
+      "fetched_at": "2026-12-11T03:41:04Z"
      },
      {
       "query": "الفضاء العالمي",
       "seed": "الفضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:22Z"
+      "fetched_at": "2026-12-11T03:41:04Z"
      },
      {
       "query": "الفضاء بالانجليزي",
       "seed": "الفضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:22Z"
+      "fetched_at": "2026-12-11T03:41:04Z"
      },
      {
       "query": "الفضاء للاطفال",
       "seed": "الفضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:22Z"
+      "fetched_at": "2026-12-11T03:41:04Z"
      },
      {
       "query": "المريخ",
       "seed": "المريخ",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D8%AE",
-      "fetched_at": "2026-12-09T21:20:22Z"
+      "fetched_at": "2026-12-11T03:41:04Z"
      },
      {
-      "query": "المريخ بالانجليزي",
+      "query": "المريخ السوداني",
       "seed": "المريخ",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D8%AE",
-      "fetched_at": "2026-12-09T21:20:22Z"
+      "fetched_at": "2026-12-11T03:41:04Z"
      }
     ]
    },
@@ -474,14 +511,14 @@
     "measure": "wikipedia_pageviews",
     "seed": "بحث علمي",
     "article": "بحث علمي",
-    "views_7d": 349,
-    "views_prev_7d": 296,
-    "change_pct": 17.9,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A8%D8%AD%D8%AB_%D8%B9%D9%84%D9%85%D9%8A/daily/20261125/20261209",
-    "fetched_at": "2026-12-09T21:20:22Z",
+    "views_7d": 306,
+    "views_prev_7d": 322,
+    "change_pct": -5.0,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A8%D8%AD%D8%AB_%D8%B9%D9%84%D9%85%D9%8A/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:04Z",
     "error": null
    },
-   "direction": "rising",
+   "direction": "flat",
    "competition": {
     "news_results_for_top_query": 100,
     "news_results_cap": 100,
@@ -490,7 +527,7 @@
       "query": "بحث علمي",
       "news_results": 100,
       "endpoint": "https://news.google.com/rss/search?q=%22%D8%A8%D8%AD%D8%AB%20%D8%B9%D9%84%D9%85%D9%8A%22&hl=ar&gl=EG&ceid=EG:ar",
-      "fetched_at": "2026-12-09T21:20:23Z",
+      "fetched_at": "2026-12-11T03:41:04Z",
       "error": null
      }
     ],
@@ -535,7 +572,7 @@
       "value": 30,
       "locale": "ar-EG",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D9%85%D8%B1%20%D8%B5%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:23Z",
+      "fetched_at": "2026-12-11T03:41:07Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     },
@@ -551,7 +588,7 @@
       "value": 30,
       "locale": "ar-SA",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%82%D9%85%D8%B1%20%D8%B5%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:24Z",
+      "fetched_at": "2026-12-11T03:41:07Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     }
@@ -563,73 +600,73 @@
       "query": "قمر صناعي",
       "seed": "قمر صناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D9%85%D8%B1%20%D8%B5%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:23Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "قمر صناعي خرائط",
       "seed": "قمر صناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D9%85%D8%B1%20%D8%B5%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:23Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "قمر صناعي مباشر",
       "seed": "قمر صناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D9%85%D8%B1%20%D8%B5%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:23Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "قمر صناعي مباشر للارض",
       "seed": "قمر صناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D9%85%D8%B1%20%D8%B5%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:23Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "قمر صناعي بالانجليزي",
       "seed": "قمر صناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D9%85%D8%B1%20%D8%B5%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:23Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "رائد فضاء",
       "seed": "رائد فضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B1%D8%A7%D8%A6%D8%AF%20%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:23Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "رائد فضاء بالانجليزي",
       "seed": "رائد فضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B1%D8%A7%D8%A6%D8%AF%20%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:23Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "رائد فضاء روسي",
       "seed": "رائد فضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B1%D8%A7%D8%A6%D8%AF%20%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:23Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "رائد فضاء كرتون",
       "seed": "رائد فضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B1%D8%A7%D8%A6%D8%AF%20%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:23Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "رائد فضاء مصري",
       "seed": "رائد فضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B1%D8%A7%D8%A6%D8%AF%20%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:23Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "سبيس إكس إيه آي",
       "seed": "سبيس إكس",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%A8%D9%8A%D8%B3%20%D8%A5%D9%83%D8%B3",
-      "fetched_at": "2026-12-09T21:20:24Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "سبيس إكس سهم",
       "seed": "سبيس إكس",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%A8%D9%8A%D8%B3%20%D8%A5%D9%83%D8%B3",
-      "fetched_at": "2026-12-09T21:20:24Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      }
     ],
     "ar-SA": [
@@ -637,73 +674,73 @@
       "query": "قمر صناعي نصف قطر مداره m k 10 4 × 4 . 3 وسرعته s / m 10 5 × 3 ويدور حول كوكب صغير كتلته تساوي",
       "seed": "قمر صناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%82%D9%85%D8%B1%20%D8%B5%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:24Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "قمر صناعي",
       "seed": "قمر صناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%82%D9%85%D8%B1%20%D8%B5%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:24Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "قمر صناعي مباشر",
       "seed": "قمر صناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%82%D9%85%D8%B1%20%D8%B5%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:24Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "قمر صناعي خرائط",
       "seed": "قمر صناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%82%D9%85%D8%B1%20%D8%B5%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:24Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "قمر صناعي نصف قطر مداره m k 10 4 × 4 . 3 وسرعته s / m 10 5 × 3 ويدور حول كوكب صغير كتلته تساو",
       "seed": "قمر صناعي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%82%D9%85%D8%B1%20%D8%B5%D9%86%D8%A7%D8%B9%D9%8A",
-      "fetched_at": "2026-12-09T21:20:24Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "رائد فضاء",
       "seed": "رائد فضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B1%D8%A7%D8%A6%D8%AF%20%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:24Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "رائد فضاء بالانجليزي",
       "seed": "رائد فضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B1%D8%A7%D8%A6%D8%AF%20%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:24Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "رائد فضاء سعودي",
       "seed": "رائد فضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B1%D8%A7%D8%A6%D8%AF%20%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:24Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "رائد فضاء للاطفال",
       "seed": "رائد فضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B1%D8%A7%D8%A6%D8%AF%20%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:24Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "رائد فضاء كرتون",
       "seed": "رائد فضاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B1%D8%A7%D8%A6%D8%AF%20%D9%81%D8%B6%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:24Z"
+      "fetched_at": "2026-12-11T03:41:07Z"
      },
      {
       "query": "سبيس إكس (spacex)",
       "seed": "سبيس إكس",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B3%D8%A8%D9%8A%D8%B3%20%D8%A5%D9%83%D8%B3",
-      "fetched_at": "2026-12-09T21:20:24Z"
+      "fetched_at": "2026-12-11T03:41:08Z"
      },
      {
       "query": "سبيس إكس سهم",
       "seed": "سبيس إكس",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B3%D8%A8%D9%8A%D8%B3%20%D8%A5%D9%83%D8%B3",
-      "fetched_at": "2026-12-09T21:20:24Z"
+      "fetched_at": "2026-12-11T03:41:08Z"
      }
     ]
    },
@@ -715,11 +752,11 @@
     "measure": "wikipedia_pageviews",
     "seed": "قمر صناعي",
     "article": "قمر اصطناعي",
-    "views_7d": 429,
-    "views_prev_7d": 481,
-    "change_pct": -10.8,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%82%D9%85%D8%B1_%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/daily/20261125/20261209",
-    "fetched_at": "2026-12-09T21:20:24Z",
+    "views_7d": 389,
+    "views_prev_7d": 509,
+    "change_pct": -23.6,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%82%D9%85%D8%B1_%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:08Z",
     "error": null
    },
    "direction": "falling",
@@ -731,7 +768,7 @@
       "query": "قمر صناعي",
       "news_results": 100,
       "endpoint": "https://news.google.com/rss/search?q=%22%D9%82%D9%85%D8%B1%20%D8%B5%D9%86%D8%A7%D8%B9%D9%8A%22&hl=ar&gl=EG&ceid=EG:ar",
-      "fetched_at": "2026-12-09T21:20:25Z",
+      "fetched_at": "2026-12-11T03:41:08Z",
       "error": null
      }
     ],
@@ -768,7 +805,7 @@
       "value": 30,
       "locale": "ar-EG",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%85%D9%84%D9%8A%D8%A9%20%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:25Z",
+      "fetched_at": "2026-12-11T03:41:09Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     },
@@ -784,7 +821,7 @@
       "value": 30,
       "locale": "ar-SA",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%85%D9%84%D9%8A%D8%A9%20%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:26Z",
+      "fetched_at": "2026-12-11T03:41:09Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     }
@@ -796,73 +833,73 @@
       "query": "عملية جراحية بالانجليزي",
       "seed": "عملية جراحية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%85%D9%84%D9%8A%D8%A9%20%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:25Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
       "query": "عملية جراحية",
       "seed": "عملية جراحية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%85%D9%84%D9%8A%D8%A9%20%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:25Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
       "query": "عملية جراحية في البطن",
       "seed": "عملية جراحية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%85%D9%84%D9%8A%D8%A9%20%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:25Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
       "query": "عملية جراحية في المنام",
       "seed": "عملية جراحية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%85%D9%84%D9%8A%D8%A9%20%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:25Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
       "query": "عملية جراحية في المخ",
       "seed": "عملية جراحية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%85%D9%84%D9%8A%D8%A9%20%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:25Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
       "query": "صحة نفسية",
       "seed": "صحة نفسية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B5%D8%AD%D8%A9%20%D9%86%D9%81%D8%B3%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:25Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
       "query": "صحة نفسية بالانجليزي",
       "seed": "صحة نفسية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B5%D8%AD%D8%A9%20%D9%86%D9%81%D8%B3%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:25Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
       "query": "صحة نفسية وارشاد نفسى",
       "seed": "صحة نفسية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B5%D8%AD%D8%A9%20%D9%86%D9%81%D8%B3%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:25Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
       "query": "صحة نفسية خالد بن حمد الجابر",
       "seed": "صحة نفسية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B5%D8%AD%D8%A9%20%D9%86%D9%81%D8%B3%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:25Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
       "query": "صحة نفسية pdf",
       "seed": "صحة نفسية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B5%D8%AD%D8%A9%20%D9%86%D9%81%D8%B3%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:25Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
-      "query": "إنفلونزا الطيور",
-      "seed": "إنفلونزا",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%86%D9%81%D9%84%D9%88%D9%86%D8%B2%D8%A7",
-      "fetched_at": "2026-12-09T21:20:25Z"
+      "query": "مستشفيات كليوباترا",
+      "seed": "مستشفيات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%8A%D8%A7%D8%AA",
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
-      "query": "إنفلونزا",
-      "seed": "إنفلونزا",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%86%D9%81%D9%84%D9%88%D9%86%D8%B2%D8%A7",
-      "fetched_at": "2026-12-09T21:20:25Z"
+      "query": "مستشفيات اندلسية",
+      "seed": "مستشفيات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%8A%D8%A7%D8%AA",
+      "fetched_at": "2026-12-11T03:41:09Z"
      }
     ],
     "ar-SA": [
@@ -870,73 +907,73 @@
       "query": "عملية جراحية بالانجليزي",
       "seed": "عملية جراحية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%85%D9%84%D9%8A%D8%A9%20%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:26Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
       "query": "عملية جراحية",
       "seed": "عملية جراحية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%85%D9%84%D9%8A%D8%A9%20%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:26Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
       "query": "عملية جراحية في البطن",
       "seed": "عملية جراحية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%85%D9%84%D9%8A%D8%A9%20%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:26Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
       "query": "عملية جراحية عن بعد",
       "seed": "عملية جراحية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%85%D9%84%D9%8A%D8%A9%20%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:26Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
       "query": "عملية جراحية في المنام",
       "seed": "عملية جراحية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%85%D9%84%D9%8A%D8%A9%20%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:26Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
       "query": "صحة نفسية",
       "seed": "صحة نفسية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B5%D8%AD%D8%A9%20%D9%86%D9%81%D8%B3%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:26Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
       "query": "صحة نفسية بالانجليزي",
       "seed": "صحة نفسية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B5%D8%AD%D8%A9%20%D9%86%D9%81%D8%B3%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:26Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
       "query": "صحة نفسية خالد بن حمد الجابر",
       "seed": "صحة نفسية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B5%D8%AD%D8%A9%20%D9%86%D9%81%D8%B3%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:26Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
       "query": "صحة نفسية pdf",
       "seed": "صحة نفسية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B5%D8%AD%D8%A9%20%D9%86%D9%81%D8%B3%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:26Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
       "query": "صحة نفسية وارشاد نفسى",
       "seed": "صحة نفسية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B5%D8%AD%D8%A9%20%D9%86%D9%81%D8%B3%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:26Z"
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
-      "query": "إنفلونزا الطيور",
-      "seed": "إنفلونزا",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A5%D9%86%D9%81%D9%84%D9%88%D9%86%D8%B2%D8%A7",
-      "fetched_at": "2026-12-09T21:20:26Z"
+      "query": "مستشفيات تأمين الجزيرة تكافل فئة c",
+      "seed": "مستشفيات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%8A%D8%A7%D8%AA",
+      "fetched_at": "2026-12-11T03:41:09Z"
      },
      {
-      "query": "إنفلونزا",
-      "seed": "إنفلونزا",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A5%D9%86%D9%81%D9%84%D9%88%D9%86%D8%B2%D8%A7",
-      "fetched_at": "2026-12-09T21:20:26Z"
+      "query": "مستشفيات شركة اتحاد الخليج للتامين التعاوني",
+      "seed": "مستشفيات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%8A%D8%A7%D8%AA",
+      "fetched_at": "2026-12-11T03:41:09Z"
      }
     ]
    },
@@ -951,8 +988,8 @@
     "views_7d": 1,
     "views_prev_7d": 0,
     "change_pct": null,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9_%D9%85%D8%A7_%D9%82%D8%A8%D9%84_%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%8A%D8%A7%D8%AA_%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9/daily/20261125/20261209",
-    "fetched_at": "2026-12-09T21:20:26Z",
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9_%D9%85%D8%A7_%D9%82%D8%A8%D9%84_%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%8A%D8%A7%D8%AA_%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:10Z",
     "error": null
    },
    "direction": null,
@@ -964,7 +1001,7 @@
       "query": "عملية جراحية بالانجليزي",
       "news_results": 0,
       "endpoint": "https://news.google.com/rss/search?q=%22%D8%B9%D9%85%D9%84%D9%8A%D8%A9%20%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%22&hl=ar&gl=EG&ceid=EG:ar",
-      "fetched_at": "2026-12-09T21:20:27Z",
+      "fetched_at": "2026-12-11T03:41:10Z",
       "error": null
      }
     ],
@@ -1001,7 +1038,7 @@
       "value": 30,
       "locale": "ar-EG",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%85%D9%84%D8%A9%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:27Z",
+      "fetched_at": "2026-12-11T03:41:10Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     },
@@ -1017,7 +1054,7 @@
       "value": 30,
       "locale": "ar-SA",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%85%D9%84%D8%A9%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:27Z",
+      "fetched_at": "2026-12-11T03:41:11Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     }
@@ -1029,73 +1066,73 @@
       "query": "عملة رقمية",
       "seed": "عملة رقمية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%85%D9%84%D8%A9%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:27Z"
+      "fetched_at": "2026-12-11T03:41:10Z"
      },
      {
       "query": "عملة رقمية مشفرة",
       "seed": "عملة رقمية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%85%D9%84%D8%A9%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:27Z"
+      "fetched_at": "2026-12-11T03:41:10Z"
      },
      {
       "query": "عملة رقمية مشهورة فطحل",
       "seed": "عملة رقمية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%85%D9%84%D8%A9%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:27Z"
+      "fetched_at": "2026-12-11T03:41:10Z"
      },
      {
       "query": "عملة رقمية جديدة",
       "seed": "عملة رقمية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%85%D9%84%D8%A9%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:27Z"
+      "fetched_at": "2026-12-11T03:41:10Z"
      },
      {
       "query": "عملة رقمية مشفرة تستند الى تقنية البلوكشين",
       "seed": "عملة رقمية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%85%D9%84%D8%A9%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:27Z"
+      "fetched_at": "2026-12-11T03:41:10Z"
      },
      {
       "query": "بيتكوين",
       "seed": "بيتكوين",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A8%D9%8A%D8%AA%D9%83%D9%88%D9%8A%D9%86",
-      "fetched_at": "2026-12-09T21:20:27Z"
+      "fetched_at": "2026-12-11T03:41:10Z"
      },
      {
-      "query": "بيتكوين دولار",
+      "query": "بيتكوين بالدولار",
       "seed": "بيتكوين",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A8%D9%8A%D8%AA%D9%83%D9%88%D9%8A%D9%86",
-      "fetched_at": "2026-12-09T21:20:27Z"
-     },
-     {
-      "query": "بيتكوين سعر",
-      "seed": "بيتكوين",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A8%D9%8A%D8%AA%D9%83%D9%88%D9%8A%D9%86",
-      "fetched_at": "2026-12-09T21:20:27Z"
+      "fetched_at": "2026-12-11T03:41:10Z"
      },
      {
       "query": "بيتكوين مقابل الجنيه",
       "seed": "بيتكوين",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A8%D9%8A%D8%AA%D9%83%D9%88%D9%8A%D9%86",
-      "fetched_at": "2026-12-09T21:20:27Z"
+      "fetched_at": "2026-12-11T03:41:10Z"
      },
      {
       "query": "بيتكوين مقابل دولار",
       "seed": "بيتكوين",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A8%D9%8A%D8%AA%D9%83%D9%88%D9%8A%D9%86",
-      "fetched_at": "2026-12-09T21:20:27Z"
+      "fetched_at": "2026-12-11T03:41:10Z"
+     },
+     {
+      "query": "بيتكوين بكام مصري",
+      "seed": "بيتكوين",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A8%D9%8A%D8%AA%D9%83%D9%88%D9%8A%D9%86",
+      "fetched_at": "2026-12-11T03:41:10Z"
      },
      {
       "query": "استثمار",
       "seed": "استثمار",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1",
-      "fetched_at": "2026-12-09T21:20:27Z"
+      "fetched_at": "2026-12-11T03:41:11Z"
      },
      {
       "query": "استثمار الذهب",
       "seed": "استثمار",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1",
-      "fetched_at": "2026-12-09T21:20:27Z"
+      "fetched_at": "2026-12-11T03:41:11Z"
      }
     ],
     "ar-SA": [
@@ -1103,73 +1140,73 @@
       "query": "عملة رقمية",
       "seed": "عملة رقمية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%85%D9%84%D8%A9%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:27Z"
+      "fetched_at": "2026-12-11T03:41:11Z"
      },
      {
       "query": "عملة رقمية سعودية",
       "seed": "عملة رقمية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%85%D9%84%D8%A9%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:27Z"
+      "fetched_at": "2026-12-11T03:41:11Z"
      },
      {
       "query": "عملة رقمية جديدة",
       "seed": "عملة رقمية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%85%D9%84%D8%A9%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:27Z"
+      "fetched_at": "2026-12-11T03:41:11Z"
      },
      {
       "query": "عملة رقمية صينية",
       "seed": "عملة رقمية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%85%D9%84%D8%A9%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:27Z"
+      "fetched_at": "2026-12-11T03:41:11Z"
      },
      {
       "query": "عملة رقمية qnt",
       "seed": "عملة رقمية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%85%D9%84%D8%A9%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:27Z"
+      "fetched_at": "2026-12-11T03:41:11Z"
      },
      {
       "query": "بيتكوين بينانس",
       "seed": "بيتكوين",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A8%D9%8A%D8%AA%D9%83%D9%88%D9%8A%D9%86",
-      "fetched_at": "2026-12-09T21:20:28Z"
+      "fetched_at": "2026-12-11T03:41:11Z"
      },
      {
       "query": "بيتكوين",
       "seed": "بيتكوين",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A8%D9%8A%D8%AA%D9%83%D9%88%D9%8A%D9%86",
-      "fetched_at": "2026-12-09T21:20:28Z"
+      "fetched_at": "2026-12-11T03:41:11Z"
      },
      {
-      "query": "بيتكوين دولار",
+      "query": "بيتكوين بالدولار",
       "seed": "بيتكوين",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A8%D9%8A%D8%AA%D9%83%D9%88%D9%8A%D9%86",
-      "fetched_at": "2026-12-09T21:20:28Z"
-     },
-     {
-      "query": "بيتكوين سعر",
-      "seed": "بيتكوين",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A8%D9%8A%D8%AA%D9%83%D9%88%D9%8A%D9%86",
-      "fetched_at": "2026-12-09T21:20:28Z"
+      "fetched_at": "2026-12-11T03:41:11Z"
      },
      {
       "query": "بيتكوين binance",
       "seed": "بيتكوين",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A8%D9%8A%D8%AA%D9%83%D9%88%D9%8A%D9%86",
-      "fetched_at": "2026-12-09T21:20:28Z"
+      "fetched_at": "2026-12-11T03:41:11Z"
+     },
+     {
+      "query": "بيتكوين اليوم",
+      "seed": "بيتكوين",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A8%D9%8A%D8%AA%D9%83%D9%88%D9%8A%D9%86",
+      "fetched_at": "2026-12-11T03:41:11Z"
      },
      {
       "query": "استثمار",
       "seed": "استثمار",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1",
-      "fetched_at": "2026-12-09T21:20:28Z"
+      "fetched_at": "2026-12-11T03:41:11Z"
      },
      {
       "query": "استثمار الذهب",
       "seed": "استثمار",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1",
-      "fetched_at": "2026-12-09T21:20:28Z"
+      "fetched_at": "2026-12-11T03:41:11Z"
      }
     ]
    },
@@ -1182,10 +1219,10 @@
     "seed": "عملة رقمية",
     "article": "عملة رقمية",
     "views_7d": 73,
-    "views_prev_7d": 62,
-    "change_pct": 17.7,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B9%D9%85%D9%84%D8%A9_%D8%B1%D9%82%D9%85%D9%8A%D8%A9/daily/20261125/20261209",
-    "fetched_at": "2026-12-09T21:20:28Z",
+    "views_prev_7d": 60,
+    "change_pct": 21.7,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B9%D9%85%D9%84%D8%A9_%D8%B1%D9%82%D9%85%D9%8A%D8%A9/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:11Z",
     "error": null
    },
    "direction": "rising",
@@ -1197,7 +1234,7 @@
       "query": "عملة رقمية",
       "news_results": 100,
       "endpoint": "https://news.google.com/rss/search?q=%22%D8%B9%D9%85%D9%84%D8%A9%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
-      "fetched_at": "2026-12-09T21:20:28Z",
+      "fetched_at": "2026-12-11T03:41:12Z",
       "error": null
      }
     ],
@@ -1250,7 +1287,7 @@
       "value": 30,
       "locale": "ar-EG",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:29Z",
+      "fetched_at": "2026-12-11T03:41:12Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     },
@@ -1266,7 +1303,7 @@
       "value": 30,
       "locale": "ar-SA",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:29Z",
+      "fetched_at": "2026-12-11T03:41:13Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     }
@@ -1278,73 +1315,73 @@
       "query": "علامة تجارية",
       "seed": "علامة تجارية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:29Z"
+      "fetched_at": "2026-12-11T03:41:12Z"
      },
      {
       "query": "علامة تجارية بالانجليزي",
       "seed": "علامة تجارية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:29Z"
+      "fetched_at": "2026-12-11T03:41:12Z"
      },
      {
       "query": "علامة تجارية لمنتجات عناية شخصية شامبو",
       "seed": "علامة تجارية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:29Z"
+      "fetched_at": "2026-12-11T03:41:12Z"
      },
      {
       "query": "علامة تجارية مسجلة",
       "seed": "علامة تجارية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:29Z"
+      "fetched_at": "2026-12-11T03:41:12Z"
      },
      {
       "query": "علامة تجارية جينيريك",
       "seed": "علامة تجارية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:29Z"
+      "fetched_at": "2026-12-11T03:41:12Z"
      },
      {
       "query": "رئيس تنفيذي علامة فاخره قدرات بالاشعه",
       "seed": "رئيس تنفيذي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B1%D8%A6%D9%8A%D8%B3%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A",
-      "fetched_at": "2026-12-09T21:20:29Z"
+      "fetched_at": "2026-12-11T03:41:12Z"
      },
      {
       "query": "رئيس تنفيذي بالانجليزي",
       "seed": "رئيس تنفيذي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B1%D8%A6%D9%8A%D8%B3%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A",
-      "fetched_at": "2026-12-09T21:20:29Z"
+      "fetched_at": "2026-12-11T03:41:12Z"
      },
      {
       "query": "رئيس تنفيذي",
       "seed": "رئيس تنفيذي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B1%D8%A6%D9%8A%D8%B3%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A",
-      "fetched_at": "2026-12-09T21:20:29Z"
+      "fetched_at": "2026-12-11T03:41:12Z"
      },
      {
       "query": "رئيس تنفيذي علامة فاخرة",
       "seed": "رئيس تنفيذي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B1%D8%A6%D9%8A%D8%B3%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A",
-      "fetched_at": "2026-12-09T21:20:29Z"
+      "fetched_at": "2026-12-11T03:41:12Z"
      },
      {
       "query": "رئيس تنفيذي لعلامة فاخرة. قدرات بالأشعة. دراما مدرسية",
       "seed": "رئيس تنفيذي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B1%D8%A6%D9%8A%D8%B3%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A",
-      "fetched_at": "2026-12-09T21:20:29Z"
+      "fetched_at": "2026-12-11T03:41:12Z"
      },
      {
       "query": "ستارت أب إيجيبت",
       "seed": "ستارت أب",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AA%D8%A7%D8%B1%D8%AA%20%D8%A3%D8%A8",
-      "fetched_at": "2026-12-09T21:20:29Z"
+      "fetched_at": "2026-12-11T03:41:13Z"
      },
      {
       "query": "ستارت اب السعودية",
       "seed": "ستارت أب",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AA%D8%A7%D8%B1%D8%AA%20%D8%A3%D8%A8",
-      "fetched_at": "2026-12-09T21:20:29Z"
+      "fetched_at": "2026-12-11T03:41:13Z"
      }
     ],
     "ar-SA": [
@@ -1352,73 +1389,73 @@
       "query": "علامة تجارية",
       "seed": "علامة تجارية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:29Z"
+      "fetched_at": "2026-12-11T03:41:13Z"
+     },
+     {
+      "query": "علامة تجارية تسجيل",
+      "seed": "علامة تجارية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9",
+      "fetched_at": "2026-12-11T03:41:13Z"
      },
      {
       "query": "علامة تجارية مسجلة",
       "seed": "علامة تجارية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:29Z"
+      "fetched_at": "2026-12-11T03:41:13Z"
      },
      {
       "query": "علامة تجارية بالانجليزي",
       "seed": "علامة تجارية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:29Z"
+      "fetched_at": "2026-12-11T03:41:13Z"
      },
      {
       "query": "علامة تجارية للبيع",
       "seed": "علامة تجارية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:29Z"
-     },
-     {
-      "query": "علامة تجارية تسجيل دخول",
-      "seed": "علامة تجارية",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:29Z"
+      "fetched_at": "2026-12-11T03:41:13Z"
      },
      {
       "query": "رئيس تنفيذي",
       "seed": "رئيس تنفيذي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B1%D8%A6%D9%8A%D8%B3%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A",
-      "fetched_at": "2026-12-09T21:20:30Z"
+      "fetched_at": "2026-12-11T03:41:13Z"
      },
      {
       "query": "رئيس تنفيذي بالانجليزي",
       "seed": "رئيس تنفيذي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B1%D8%A6%D9%8A%D8%B3%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A",
-      "fetched_at": "2026-12-09T21:20:30Z"
+      "fetched_at": "2026-12-11T03:41:13Z"
      },
      {
       "query": "رئيس تنفيذي ارامكو",
       "seed": "رئيس تنفيذي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B1%D8%A6%D9%8A%D8%B3%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A",
-      "fetched_at": "2026-12-09T21:20:30Z"
+      "fetched_at": "2026-12-11T03:41:13Z"
      },
      {
       "query": "رئيس تنفيذي انفيديا",
       "seed": "رئيس تنفيذي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B1%D8%A6%D9%8A%D8%B3%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A",
-      "fetched_at": "2026-12-09T21:20:30Z"
+      "fetched_at": "2026-12-11T03:41:13Z"
      },
      {
       "query": "رئيس تنفيذي علامة فاخره قدرات بالاشعه",
       "seed": "رئيس تنفيذي",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B1%D8%A6%D9%8A%D8%B3%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A",
-      "fetched_at": "2026-12-09T21:20:30Z"
+      "fetched_at": "2026-12-11T03:41:13Z"
      },
      {
       "query": "ستارت اب السعودية",
       "seed": "ستارت أب",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B3%D8%AA%D8%A7%D8%B1%D8%AA%20%D8%A3%D8%A8",
-      "fetched_at": "2026-12-09T21:20:30Z"
+      "fetched_at": "2026-12-11T03:41:13Z"
      },
      {
       "query": "ستارت أب إيجيبت",
       "seed": "ستارت أب",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B3%D8%AA%D8%A7%D8%B1%D8%AA%20%D8%A3%D8%A8",
-      "fetched_at": "2026-12-09T21:20:30Z"
+      "fetched_at": "2026-12-11T03:41:13Z"
      }
     ]
    },
@@ -1430,11 +1467,11 @@
     "measure": "wikipedia_pageviews",
     "seed": "علامة تجارية",
     "article": "علامة تجارية",
-    "views_7d": 114,
-    "views_prev_7d": 100,
-    "change_pct": 14.0,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B9%D9%84%D8%A7%D9%85%D8%A9_%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/daily/20261125/20261209",
-    "fetched_at": "2026-12-09T21:20:30Z",
+    "views_7d": 135,
+    "views_prev_7d": 97,
+    "change_pct": 39.2,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B9%D9%84%D8%A7%D9%85%D8%A9_%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:13Z",
     "error": null
    },
    "direction": "rising",
@@ -1446,7 +1483,7 @@
       "query": "علامة تجارية",
       "news_results": 100,
       "endpoint": "https://news.google.com/rss/search?q=%22%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
-      "fetched_at": "2026-12-09T21:20:31Z",
+      "fetched_at": "2026-12-11T03:41:14Z",
       "error": null
      }
     ],
@@ -1483,7 +1520,7 @@
       "value": 30,
       "locale": "ar-EG",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%86%D8%AA%D9%81%D9%84%D9%8A%D9%83%D8%B3",
-      "fetched_at": "2026-12-09T21:20:31Z",
+      "fetched_at": "2026-12-11T03:41:14Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     },
@@ -1499,7 +1536,7 @@
       "value": 30,
       "locale": "ar-SA",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%86%D8%AA%D9%81%D9%84%D9%8A%D9%83%D8%B3",
-      "fetched_at": "2026-12-09T21:20:31Z",
+      "fetched_at": "2026-12-11T03:41:15Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     }
@@ -1511,73 +1548,73 @@
       "query": "نتفليكس مجانا",
       "seed": "نتفليكس",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%86%D8%AA%D9%81%D9%84%D9%8A%D9%83%D8%B3",
-      "fetched_at": "2026-12-09T21:20:31Z"
+      "fetched_at": "2026-12-11T03:41:14Z"
      },
      {
       "query": "نتفليكس مصر",
       "seed": "نتفليكس",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%86%D8%AA%D9%81%D9%84%D9%8A%D9%83%D8%B3",
-      "fetched_at": "2026-12-09T21:20:31Z"
+      "fetched_at": "2026-12-11T03:41:14Z"
      },
      {
       "query": "نتفليكسي",
       "seed": "نتفليكس",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%86%D8%AA%D9%81%D9%84%D9%8A%D9%83%D8%B3",
-      "fetched_at": "2026-12-09T21:20:31Z"
+      "fetched_at": "2026-12-11T03:41:14Z"
      },
      {
       "query": "نتفليكس (netflix)",
       "seed": "نتفليكس",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%86%D8%AA%D9%81%D9%84%D9%8A%D9%83%D8%B3",
-      "fetched_at": "2026-12-09T21:20:31Z"
+      "fetched_at": "2026-12-11T03:41:14Z"
      },
      {
       "query": "نتفليكس نتفليكس",
       "seed": "نتفليكس",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%86%D8%AA%D9%81%D9%84%D9%8A%D9%83%D8%B3",
-      "fetched_at": "2026-12-09T21:20:31Z"
+      "fetched_at": "2026-12-11T03:41:14Z"
      },
      {
       "query": "تيك توك",
       "seed": "تيك توك",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83",
-      "fetched_at": "2026-12-09T21:20:31Z"
+      "fetched_at": "2026-12-11T03:41:14Z"
      },
      {
       "query": "تيك توك ويب",
       "seed": "تيك توك",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83",
-      "fetched_at": "2026-12-09T21:20:31Z"
+      "fetched_at": "2026-12-11T03:41:14Z"
      },
      {
       "query": "تيك توك تنزيل",
       "seed": "تيك توك",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83",
-      "fetched_at": "2026-12-09T21:20:31Z"
+      "fetched_at": "2026-12-11T03:41:14Z"
      },
      {
       "query": "تيك توك المشاهدة الآن",
       "seed": "تيك توك",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83",
-      "fetched_at": "2026-12-09T21:20:31Z"
+      "fetched_at": "2026-12-11T03:41:14Z"
      },
      {
       "query": "تيك توك لايت",
       "seed": "تيك توك",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83",
-      "fetched_at": "2026-12-09T21:20:31Z"
+      "fetched_at": "2026-12-11T03:41:14Z"
      },
      {
       "query": "بودكاست",
       "seed": "بودكاست",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A8%D9%88%D8%AF%D9%83%D8%A7%D8%B3%D8%AA",
-      "fetched_at": "2026-12-09T21:20:31Z"
+      "fetched_at": "2026-12-11T03:41:15Z"
      },
      {
       "query": "بودكاست وعي",
       "seed": "بودكاست",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A8%D9%88%D8%AF%D9%83%D8%A7%D8%B3%D8%AA",
-      "fetched_at": "2026-12-09T21:20:31Z"
+      "fetched_at": "2026-12-11T03:41:15Z"
      }
     ],
     "ar-SA": [
@@ -1585,73 +1622,73 @@
       "query": "نتفليكس نتفليكس",
       "seed": "نتفليكس",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%86%D8%AA%D9%81%D9%84%D9%8A%D9%83%D8%B3",
-      "fetched_at": "2026-12-09T21:20:31Z"
+      "fetched_at": "2026-12-11T03:41:15Z"
      },
      {
       "query": "نتفليكس دخول",
       "seed": "نتفليكس",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%86%D8%AA%D9%81%D9%84%D9%8A%D9%83%D8%B3",
-      "fetched_at": "2026-12-09T21:20:31Z"
+      "fetched_at": "2026-12-11T03:41:15Z"
      },
      {
       "query": "نتفليكس مجانا",
       "seed": "نتفليكس",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%86%D8%AA%D9%81%D9%84%D9%8A%D9%83%D8%B3",
-      "fetched_at": "2026-12-09T21:20:31Z"
+      "fetched_at": "2026-12-11T03:41:15Z"
      },
      {
       "query": "نتفليكسي",
       "seed": "نتفليكس",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%86%D8%AA%D9%81%D9%84%D9%8A%D9%83%D8%B3",
-      "fetched_at": "2026-12-09T21:20:31Z"
+      "fetched_at": "2026-12-11T03:41:15Z"
      },
      {
       "query": "نتفليكس الغاء الاشتراك",
       "seed": "نتفليكس",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%86%D8%AA%D9%81%D9%84%D9%8A%D9%83%D8%B3",
-      "fetched_at": "2026-12-09T21:20:31Z"
+      "fetched_at": "2026-12-11T03:41:15Z"
      },
      {
       "query": "تيك توك",
       "seed": "تيك توك",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83",
-      "fetched_at": "2026-12-09T21:20:32Z"
+      "fetched_at": "2026-12-11T03:41:15Z"
      },
      {
       "query": "تيك توك ويب",
       "seed": "تيك توك",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83",
-      "fetched_at": "2026-12-09T21:20:32Z"
+      "fetched_at": "2026-12-11T03:41:15Z"
      },
      {
       "query": "تيك توك تنزيل",
       "seed": "تيك توك",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83",
-      "fetched_at": "2026-12-09T21:20:32Z"
+      "fetched_at": "2026-12-11T03:41:15Z"
      },
      {
       "query": "تيك توك ادز",
       "seed": "تيك توك",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83",
-      "fetched_at": "2026-12-09T21:20:32Z"
+      "fetched_at": "2026-12-11T03:41:15Z"
      },
      {
       "query": "تيك توك شحن",
       "seed": "تيك توك",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83",
-      "fetched_at": "2026-12-09T21:20:32Z"
+      "fetched_at": "2026-12-11T03:41:15Z"
      },
      {
       "query": "بودكاست",
       "seed": "بودكاست",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A8%D9%88%D8%AF%D9%83%D8%A7%D8%B3%D8%AA",
-      "fetched_at": "2026-12-09T21:20:32Z"
+      "fetched_at": "2026-12-11T03:41:15Z"
      },
      {
       "query": "بودكاست ثمانية",
       "seed": "بودكاست",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A8%D9%88%D8%AF%D9%83%D8%A7%D8%B3%D8%AA",
-      "fetched_at": "2026-12-09T21:20:32Z"
+      "fetched_at": "2026-12-11T03:41:15Z"
      }
     ]
    },
@@ -1663,11 +1700,11 @@
     "measure": "wikipedia_pageviews",
     "seed": "نتفليكس",
     "article": "نتفليكس",
-    "views_7d": 417,
-    "views_prev_7d": 441,
-    "change_pct": -5.4,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%86%D8%AA%D9%81%D9%84%D9%8A%D9%83%D8%B3/daily/20261125/20261209",
-    "fetched_at": "2026-12-09T21:20:32Z",
+    "views_7d": 415,
+    "views_prev_7d": 421,
+    "change_pct": -1.4,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%86%D8%AA%D9%81%D9%84%D9%8A%D9%83%D8%B3/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:15Z",
     "error": null
    },
    "direction": "flat",
@@ -1679,7 +1716,7 @@
       "query": "نتفليكس مجانا",
       "news_results": 1,
       "endpoint": "https://news.google.com/rss/search?q=%22%D9%86%D8%AA%D9%81%D9%84%D9%8A%D9%83%D8%B3%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%22&hl=ar&gl=EG&ceid=EG:ar",
-      "fetched_at": "2026-12-09T21:20:32Z",
+      "fetched_at": "2026-12-11T03:41:16Z",
       "error": null
      }
     ],
@@ -1732,7 +1769,7 @@
       "value": 30,
       "locale": "ar-EG",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z",
+      "fetched_at": "2026-12-11T03:41:16Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     },
@@ -1748,7 +1785,7 @@
       "value": 30,
       "locale": "ar-SA",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z",
+      "fetched_at": "2026-12-11T03:41:16Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     }
@@ -1760,73 +1797,73 @@
       "query": "لعبة أطفال",
       "seed": "لعبة أطفال",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
       "query": "لعبة أطفال صغيرة",
       "seed": "لعبة أطفال",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
       "query": "لعبة أطفال بيبي",
       "seed": "لعبة أطفال",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
       "query": "لعبة أطفال 5 سنوات",
       "seed": "لعبة أطفال",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
       "query": "لعبة اطفال تعليمية",
       "seed": "لعبة أطفال",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
-      "query": "أطفال",
-      "seed": "أطفال",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "query": "مراهقين",
+      "seed": "مراهقين",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%B1%D8%A7%D9%87%D9%82%D9%8A%D9%86",
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
-      "query": "أطفال مسلسل كامل العدد",
-      "seed": "أطفال",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "query": "مراهقين #أفلام رومانسية نتفلكس",
+      "seed": "مراهقين",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%B1%D8%A7%D9%87%D9%82%D9%8A%D9%86",
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
-      "query": "أطفال مسلسل كامل العدد الجزء الثاني",
-      "seed": "أطفال",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "query": "مراهقين بالانجليزي",
+      "seed": "مراهقين",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%B1%D8%A7%D9%87%D9%82%D9%8A%D9%86",
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
-      "query": "أطفال بالانجليزي",
-      "seed": "أطفال",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "query": "مراهقين أفلام رومانسية",
+      "seed": "مراهقين",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%B1%D8%A7%D9%87%D9%82%D9%8A%D9%86",
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
-      "query": "أطفال فيلم العفاريت",
-      "seed": "أطفال",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "query": "مراهقين شباب",
+      "seed": "مراهقين",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%B1%D8%A7%D9%87%D9%82%D9%8A%D9%86",
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
-      "query": "تربية نوعية",
-      "seed": "تربية",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "query": "تلاميذ السيد المسيح",
+      "seed": "تلاميذ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D9%84%D8%A7%D9%85%D9%8A%D8%B0",
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
-      "query": "تربية طفولة مبكرة",
-      "seed": "تربية",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "query": "تلاميذ",
+      "seed": "تلاميذ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%AA%D9%84%D8%A7%D9%85%D9%8A%D8%B0",
+      "fetched_at": "2026-12-11T03:41:16Z"
      }
     ],
     "ar-SA": [
@@ -1834,73 +1871,73 @@
       "query": "لعبة أطفال",
       "seed": "لعبة أطفال",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
       "query": "لعبة أطفال 3 في 1 — زحليقة + مرجوحة + سلة كرة",
       "seed": "لعبة أطفال",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
       "query": "لعبة اطفال رضع",
       "seed": "لعبة أطفال",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
       "query": "لعبة اطفال بنات",
       "seed": "لعبة أطفال",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
       "query": "لعبة أطفال سيارة كهربائية",
       "seed": "لعبة أطفال",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
-      "query": "أطفال",
-      "seed": "أطفال",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "query": "مراهقين",
+      "seed": "مراهقين",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D8%B1%D8%A7%D9%87%D9%82%D9%8A%D9%86",
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
-      "query": "أطفال ومواهب",
-      "seed": "أطفال",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "query": "مراهقين بالانجليزي",
+      "seed": "مراهقين",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D8%B1%D8%A7%D9%87%D9%82%D9%8A%D9%86",
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
-      "query": "أطفال يلعبون في الحديقة",
-      "seed": "أطفال",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "query": "مراهقين #أفلام رومانسية نتفلكس",
+      "seed": "مراهقين",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D8%B1%D8%A7%D9%87%D9%82%D9%8A%D9%86",
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
-      "query": "أطفالي طفولتي",
-      "seed": "أطفال",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "query": "مراهقين أفلام رومانسية",
+      "seed": "مراهقين",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D8%B1%D8%A7%D9%87%D9%82%D9%8A%D9%86",
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
-      "query": "أطفال يلعبون",
-      "seed": "أطفال",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A3%D8%B7%D9%81%D8%A7%D9%84",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "query": "مراهقين امريكا",
+      "seed": "مراهقين",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D8%B1%D8%A7%D9%87%D9%82%D9%8A%D9%86",
+      "fetched_at": "2026-12-11T03:41:16Z"
      },
      {
-      "query": "تربية المواشي",
-      "seed": "تربية",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "query": "تلاميذ ابن تيمية",
+      "seed": "تلاميذ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%AA%D9%84%D8%A7%D9%85%D9%8A%D8%B0",
+      "fetched_at": "2026-12-11T03:41:17Z"
      },
      {
-      "query": "تربية الكلاب",
-      "seed": "تربية",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:33Z"
+      "query": "تلاميذ",
+      "seed": "تلاميذ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%AA%D9%84%D8%A7%D9%85%D9%8A%D8%B0",
+      "fetched_at": "2026-12-11T03:41:17Z"
      }
     ]
    },
@@ -1912,11 +1949,11 @@
     "measure": "wikipedia_pageviews",
     "seed": "لعبة أطفال",
     "article": "تشاكي (لعبة أطفال)",
-    "views_7d": 150,
-    "views_prev_7d": 139,
-    "change_pct": 7.9,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%AA%D8%B4%D8%A7%D9%83%D9%8A_%28%D9%84%D8%B9%D8%A8%D8%A9_%D8%A3%D8%B7%D9%81%D8%A7%D9%84%29/daily/20261125/20261209",
-    "fetched_at": "2026-12-09T21:20:34Z",
+    "views_7d": 141,
+    "views_prev_7d": 138,
+    "change_pct": 2.2,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%AA%D8%B4%D8%A7%D9%83%D9%8A_%28%D9%84%D8%B9%D8%A8%D8%A9_%D8%A3%D8%B7%D9%81%D8%A7%D9%84%29/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:17Z",
     "error": null
    },
    "direction": "flat",
@@ -1928,7 +1965,7 @@
       "query": "لعبة أطفال",
       "news_results": 100,
       "endpoint": "https://news.google.com/rss/search?q=%22%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84%22&hl=ar&gl=EG&ceid=EG:ar",
-      "fetched_at": "2026-12-09T21:20:34Z",
+      "fetched_at": "2026-12-11T03:41:17Z",
       "error": null
      }
     ],
@@ -1973,7 +2010,7 @@
       "value": 30,
       "locale": "ar-EG",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T21:20:35Z",
+      "fetched_at": "2026-12-11T03:41:18Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     },
@@ -1982,14 +2019,14 @@
      "language": "ar",
      "language_name": "Arabic",
      "country": "SA",
-     "who": "people searching in ar-SA, in Arabic; the thing they ask for most is «المنزل الانيق»",
+     "who": "people searching in ar-SA, in Arabic; the thing they ask for most is «المنزل»",
      "queries_seen": 15,
      "demand": {
       "type": "google_suggest_completions",
       "value": 30,
       "locale": "ar-SA",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T21:20:35Z",
+      "fetched_at": "2026-12-11T03:41:18Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     }
@@ -2001,147 +2038,147 @@
       "query": "المنزل",
       "seed": "المنزل",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
       "query": "المنزلة",
       "seed": "المنزل",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
       "query": "المنزله دي فين",
       "seed": "المنزل",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
       "query": "المنزل رقم ١٣",
       "seed": "المنزل",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
       "query": "المنزلة الدقهلية",
       "seed": "المنزل",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
       "query": "المطبخ",
       "seed": "المطبخ",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
       "query": "المطبخ الامريكي",
       "seed": "المطبخ",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
+     },
+     {
+      "query": "المطبخ الايطالي",
+      "seed": "المطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
       "query": "المطبخ المصري",
       "seed": "المطبخ",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
       "query": "المطبخ بالانجليزي",
       "seed": "المطبخ",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE",
-      "fetched_at": "2026-12-09T21:20:35Z"
-     },
-     {
-      "query": "المطبخ التركي",
-      "seed": "المطبخ",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
       "query": "صراصير",
       "seed": "صراصير",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B5%D8%B1%D8%A7%D8%B5%D9%8A%D8%B1",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
-      "query": "صراصير البحر",
+      "query": "صراصير في المنام",
       "seed": "صراصير",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B5%D8%B1%D8%A7%D8%B5%D9%8A%D8%B1",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
      }
     ],
     "ar-SA": [
      {
-      "query": "المنزل الانيق",
-      "seed": "المنزل",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T21:20:35Z"
-     },
-     {
       "query": "المنزل",
       "seed": "المنزل",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
+     },
+     {
+      "query": "المنزل الانيق",
+      "seed": "المنزل",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
       "query": "المنزل للاثاث",
       "seed": "المنزل",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
+     },
+     {
+      "query": "المنزل النادر للاثاث",
+      "seed": "المنزل",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
       "query": "المنزل الذكي",
       "seed": "المنزل",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T21:20:35Z"
-     },
-     {
-      "query": "المنزل المتكامل",
-      "seed": "المنزل",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
       "query": "المطبخ",
       "seed": "المطبخ",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
       "query": "المطبخ بالانجليزي",
       "seed": "المطبخ",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
       "query": "المطبخ المديني",
       "seed": "المطبخ",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
       "query": "المطبخ في المنام",
       "seed": "المطبخ",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
       "query": "المطبخ السعودي",
       "seed": "المطبخ",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
       "query": "صراصير",
       "seed": "صراصير",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B5%D8%B1%D8%A7%D8%B5%D9%8A%D8%B1",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
      },
      {
       "query": "صراصير الخشب",
       "seed": "صراصير",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B5%D8%B1%D8%A7%D8%B5%D9%8A%D8%B1",
-      "fetched_at": "2026-12-09T21:20:35Z"
+      "fetched_at": "2026-12-11T03:41:18Z"
      }
     ]
    },
@@ -2153,11 +2190,11 @@
     "measure": "wikipedia_pageviews",
     "seed": "المنزل",
     "article": "منزل",
-    "views_7d": 84,
-    "views_prev_7d": 51,
-    "change_pct": 64.7,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%85%D9%86%D8%B2%D9%84/daily/20261125/20261209",
-    "fetched_at": "2026-12-09T21:20:36Z",
+    "views_7d": 76,
+    "views_prev_7d": 58,
+    "change_pct": 31.0,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%85%D9%86%D8%B2%D9%84/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:19Z",
     "error": null
    },
    "direction": "rising",
@@ -2169,7 +2206,7 @@
       "query": "المنزل",
       "news_results": 100,
       "endpoint": "https://news.google.com/rss/search?q=%22%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%22&hl=ar&gl=EG&ceid=EG:ar",
-      "fetched_at": "2026-12-09T21:20:36Z",
+      "fetched_at": "2026-12-11T03:41:19Z",
       "error": null
      }
     ],
@@ -2206,7 +2243,7 @@
       "value": 30,
       "locale": "ar-EG",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9",
-      "fetched_at": "2026-12-09T21:20:37Z",
+      "fetched_at": "2026-12-11T03:41:19Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     },
@@ -2222,7 +2259,7 @@
       "value": 30,
       "locale": "ar-SA",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9",
-      "fetched_at": "2026-12-09T21:20:37Z",
+      "fetched_at": "2026-12-11T03:41:20Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     }
@@ -2234,73 +2271,73 @@
       "query": "شوكولاتة باتشي",
       "seed": "شوكولاتة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:19Z"
      },
      {
       "query": "شوكولاتة كورونا",
       "seed": "شوكولاتة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:19Z"
      },
      {
       "query": "شوكولاتة",
       "seed": "شوكولاتة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9",
-      "fetched_at": "2026-12-09T21:20:37Z"
-     },
-     {
-      "query": "شوكولاتة كورونا دارك",
-      "seed": "شوكولاتة",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:19Z"
      },
      {
       "query": "شوكولاتة كادبوري",
       "seed": "شوكولاتة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:19Z"
+     },
+     {
+      "query": "شوكولاتة كورونا دارك",
+      "seed": "شوكولاتة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9",
+      "fetched_at": "2026-12-11T03:41:19Z"
      },
      {
       "query": "رمضان ٢٠٢٧",
       "seed": "رمضان",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B1%D9%85%D8%B6%D8%A7%D9%86",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:19Z"
      },
      {
       "query": "رمضان 2026",
       "seed": "رمضان",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B1%D9%85%D8%B6%D8%A7%D9%86",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:19Z"
      },
      {
       "query": "رمضان",
       "seed": "رمضان",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B1%D9%85%D8%B6%D8%A7%D9%86",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:19Z"
      },
      {
       "query": "رمضان صبحي",
       "seed": "رمضان",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B1%D9%85%D8%B6%D8%A7%D9%86",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:19Z"
      },
      {
       "query": "رمضان امتي",
       "seed": "رمضان",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B1%D9%85%D8%B6%D8%A7%D9%86",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:19Z"
      },
      {
       "query": "إفطار",
       "seed": "إفطار",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%81%D8%B7%D8%A7%D8%B1",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:20Z"
      },
      {
       "query": "إفطار مريض النقرس",
       "seed": "إفطار",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%81%D8%B7%D8%A7%D8%B1",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:20Z"
      }
     ],
     "ar-SA": [
@@ -2308,73 +2345,73 @@
       "query": "شوكولاتة",
       "seed": "شوكولاتة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:20Z"
      },
      {
       "query": "شوكولاتة جوديفا",
       "seed": "شوكولاتة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:20Z"
      },
      {
       "query": "شوكولاتة مستر بيست",
       "seed": "شوكولاتة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:20Z"
      },
      {
       "query": "شوكولاتة كادبوري",
       "seed": "شوكولاتة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:20Z"
      },
      {
       "query": "شوكولاتة لواكر",
       "seed": "شوكولاتة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:20Z"
      },
      {
       "query": "رمضان ٢٠٢٧",
       "seed": "رمضان",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B1%D9%85%D8%B6%D8%A7%D9%86",
-      "fetched_at": "2026-12-09T21:20:37Z"
-     },
-     {
-      "query": "رمضان 2026",
-      "seed": "رمضان",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B1%D9%85%D8%B6%D8%A7%D9%86",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:20Z"
      },
      {
       "query": "رمضان",
       "seed": "رمضان",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B1%D9%85%D8%B6%D8%A7%D9%86",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:20Z"
      },
      {
-      "query": "رمضان قديروف",
+      "query": "رمضان 2026",
       "seed": "رمضان",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B1%D9%85%D8%B6%D8%A7%D9%86",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:20Z"
      },
      {
-      "query": "رمضان 2027 اي شهر",
+      "query": "رمضان شهر كم ميلادي",
       "seed": "رمضان",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B1%D9%85%D8%B6%D8%A7%D9%86",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:20Z"
+     },
+     {
+      "query": "رمضان كم باقي له",
+      "seed": "رمضان",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B1%D9%85%D8%B6%D8%A7%D9%86",
+      "fetched_at": "2026-12-11T03:41:20Z"
      },
      {
       "query": "إفطار",
       "seed": "إفطار",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A5%D9%81%D8%B7%D8%A7%D8%B1",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:20Z"
      },
      {
       "query": "إفطار مريض النقرس",
       "seed": "إفطار",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A5%D9%81%D8%B7%D8%A7%D8%B1",
-      "fetched_at": "2026-12-09T21:20:37Z"
+      "fetched_at": "2026-12-11T03:41:20Z"
      }
     ]
    },
@@ -2386,14 +2423,14 @@
     "measure": "wikipedia_pageviews",
     "seed": "شوكولاتة",
     "article": "شوكولاتة",
-    "views_7d": 217,
-    "views_prev_7d": 216,
-    "change_pct": 0.5,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9/daily/20261125/20261209",
-    "fetched_at": "2026-12-09T21:20:38Z",
+    "views_7d": 159,
+    "views_prev_7d": 213,
+    "change_pct": -25.4,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:20Z",
     "error": null
    },
-   "direction": "flat",
+   "direction": "falling",
    "competition": {
     "news_results_for_top_query": 6,
     "news_results_cap": 100,
@@ -2402,7 +2439,7 @@
       "query": "شوكولاتة باتشي",
       "news_results": 6,
       "endpoint": "https://news.google.com/rss/search?q=%22%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9%20%D8%A8%D8%A7%D8%AA%D8%B4%D9%8A%22&hl=ar&gl=EG&ceid=EG:ar",
-      "fetched_at": "2026-12-09T21:20:38Z",
+      "fetched_at": "2026-12-11T03:41:21Z",
       "error": null
      }
     ],
@@ -2439,7 +2476,7 @@
       "value": 30,
       "locale": "ar-EG",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B9%D8%B5%D9%88%D8%B1%20%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89",
-      "fetched_at": "2026-12-09T21:20:38Z",
+      "fetched_at": "2026-12-11T03:41:21Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     },
@@ -2455,7 +2492,7 @@
       "value": 30,
       "locale": "ar-SA",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D8%B9%D8%B5%D9%88%D8%B1%20%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89",
-      "fetched_at": "2026-12-09T21:20:39Z",
+      "fetched_at": "2026-12-11T03:41:21Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     }
@@ -2467,73 +2504,73 @@
       "query": "العصور الوسطى",
       "seed": "العصور الوسطى",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B9%D8%B5%D9%88%D8%B1%20%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89",
-      "fetched_at": "2026-12-09T21:20:38Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "العصور الوسطى بالانجليزي",
       "seed": "العصور الوسطى",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B9%D8%B5%D9%88%D8%B1%20%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89",
-      "fetched_at": "2026-12-09T21:20:38Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "العصور الوسطى عند المسلمين",
       "seed": "العصور الوسطى",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B9%D8%B5%D9%88%D8%B1%20%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89",
-      "fetched_at": "2026-12-09T21:20:38Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "العصور الوسطى في أوروبا",
       "seed": "العصور الوسطى",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B9%D8%B5%D9%88%D8%B1%20%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89",
-      "fetched_at": "2026-12-09T21:20:38Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "العصور الوسطى من سنه كام لكام",
       "seed": "العصور الوسطى",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D9%84%D8%B9%D8%B5%D9%88%D8%B1%20%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89",
-      "fetched_at": "2026-12-09T21:20:38Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "إمبراطورية ميم 2024",
       "seed": "إمبراطورية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%85%D8%A8%D8%B1%D8%A7%D8%B7%D9%88%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:38Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "امبراطورية ميم",
       "seed": "إمبراطورية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%85%D8%A8%D8%B1%D8%A7%D8%B7%D9%88%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:38Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "امبراطورية م",
       "seed": "إمبراطورية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%85%D8%A8%D8%B1%D8%A7%D8%B7%D9%88%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:38Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "امبراطورية الويبتون",
       "seed": "إمبراطورية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%85%D8%A8%D8%B1%D8%A7%D8%B7%D9%88%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:38Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "إمبراطورية ميم خالد النبوي",
       "seed": "إمبراطورية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%85%D8%A8%D8%B1%D8%A7%D8%B7%D9%88%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:38Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "عثماني",
       "seed": "عثماني",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D8%AB%D9%85%D8%A7%D9%86%D9%8A",
-      "fetched_at": "2026-12-09T21:20:38Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "عثمانية",
       "seed": "عثماني",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D8%AB%D9%85%D8%A7%D9%86%D9%8A",
-      "fetched_at": "2026-12-09T21:20:38Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      }
     ],
     "ar-SA": [
@@ -2541,73 +2578,73 @@
       "query": "العصور الوسطى",
       "seed": "العصور الوسطى",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D8%B9%D8%B5%D9%88%D8%B1%20%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89",
-      "fetched_at": "2026-12-09T21:20:39Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "العصور الوسطى بالانجليزي",
       "seed": "العصور الوسطى",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D8%B9%D8%B5%D9%88%D8%B1%20%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89",
-      "fetched_at": "2026-12-09T21:20:39Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "العصور الوسطى عند المسلمين",
       "seed": "العصور الوسطى",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D8%B9%D8%B5%D9%88%D8%B1%20%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89",
-      "fetched_at": "2026-12-09T21:20:39Z"
-     },
-     {
-      "query": "العصور الوسطى في أوروبا",
-      "seed": "العصور الوسطى",
-      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D8%B9%D8%B5%D9%88%D8%B1%20%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89",
-      "fetched_at": "2026-12-09T21:20:39Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "العصور الوسطى عند العرب",
       "seed": "العصور الوسطى",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D8%B9%D8%B5%D9%88%D8%B1%20%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89",
-      "fetched_at": "2026-12-09T21:20:39Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
+     },
+     {
+      "query": "العصور الوسطى متى",
+      "seed": "العصور الوسطى",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D9%84%D8%B9%D8%B5%D9%88%D8%B1%20%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89",
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "امبراطورية الويبتون",
       "seed": "إمبراطورية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A5%D9%85%D8%A8%D8%B1%D8%A7%D8%B7%D9%88%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:39Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "إمبراطورية ميم 2024",
       "seed": "إمبراطورية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A5%D9%85%D8%A8%D8%B1%D8%A7%D8%B7%D9%88%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:39Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "إمبراطورية اليابان",
       "seed": "إمبراطورية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A5%D9%85%D8%A8%D8%B1%D8%A7%D8%B7%D9%88%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:39Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "امبراطورية ميم",
       "seed": "إمبراطورية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A5%D9%85%D8%A8%D8%B1%D8%A7%D8%B7%D9%88%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:39Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "امبراطورية م",
       "seed": "إمبراطورية",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A5%D9%85%D8%A8%D8%B1%D8%A7%D8%B7%D9%88%D8%B1%D9%8A%D8%A9",
-      "fetched_at": "2026-12-09T21:20:39Z"
+      "fetched_at": "2026-12-11T03:41:21Z"
      },
      {
       "query": "عثمانية",
       "seed": "عثماني",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D8%AB%D9%85%D8%A7%D9%86%D9%8A",
-      "fetched_at": "2026-12-09T21:20:39Z"
+      "fetched_at": "2026-12-11T03:41:22Z"
      },
      {
       "query": "عثماني",
       "seed": "عثماني",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D8%AB%D9%85%D8%A7%D9%86%D9%8A",
-      "fetched_at": "2026-12-09T21:20:39Z"
+      "fetched_at": "2026-12-11T03:41:22Z"
      }
     ]
    },
@@ -2619,14 +2656,14 @@
     "measure": "wikipedia_pageviews",
     "seed": "العصور الوسطى",
     "article": "العصور الوسطى",
-    "views_7d": 490,
-    "views_prev_7d": 520,
-    "change_pct": -5.8,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A7%D9%84%D8%B9%D8%B5%D9%88%D8%B1_%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89/daily/20261125/20261209",
-    "fetched_at": "2026-12-09T21:20:39Z",
+    "views_7d": 470,
+    "views_prev_7d": 536,
+    "change_pct": -12.3,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A7%D9%84%D8%B9%D8%B5%D9%88%D8%B1_%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:22Z",
     "error": null
    },
-   "direction": "flat",
+   "direction": "falling",
    "competition": {
     "news_results_for_top_query": 100,
     "news_results_cap": 100,
@@ -2635,7 +2672,7 @@
       "query": "العصور الوسطى",
       "news_results": 100,
       "endpoint": "https://news.google.com/rss/search?q=%22%D8%A7%D9%84%D8%B9%D8%B5%D9%88%D8%B1%20%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89%22&hl=ar&gl=EG&ceid=EG:ar",
-      "fetched_at": "2026-12-09T21:20:40Z",
+      "fetched_at": "2026-12-11T03:41:22Z",
       "error": null
      }
     ],
@@ -2672,7 +2709,7 @@
       "value": 30,
       "locale": "ar-EG",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%A4%D8%A7%D9%85%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T21:20:40Z",
+      "fetched_at": "2026-12-11T03:41:23Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     },
@@ -2688,7 +2725,7 @@
       "value": 30,
       "locale": "ar-SA",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D8%A4%D8%A7%D9%85%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T21:20:41Z",
+      "fetched_at": "2026-12-11T03:41:23Z",
       "note": "completions Google returned for this field's seed words in this locale"
      }
     }
@@ -2700,73 +2737,73 @@
       "query": "مؤامرة بالانجليزي",
       "seed": "مؤامرة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%A4%D8%A7%D9%85%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T21:20:40Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "مؤامرة",
       "seed": "مؤامرة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%A4%D8%A7%D9%85%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T21:20:40Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "مؤامرة الحريم",
       "seed": "مؤامرة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%A4%D8%A7%D9%85%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T21:20:40Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "مؤامرة تدور على الشباب",
       "seed": "مؤامرة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%A4%D8%A7%D9%85%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T21:20:40Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
-      "query": "مؤامرة الحريم رمسيس الثالث",
+      "query": "مؤامرة تدور على الشباب كلمات",
       "seed": "مؤامرة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D8%A4%D8%A7%D9%85%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T21:20:40Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "اختفاء",
       "seed": "اختفاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:40Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "اختفاء الأعراض في اليوم الحادي عشر من الترجيع",
       "seed": "اختفاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:40Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "اختفاء الأشياء من المنزل ثم ظهورها",
       "seed": "اختفاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:40Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "اختفاء ألم الثدي أثناء الحمل في الشهر الأول",
       "seed": "اختفاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:40Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "اختفاء اعراض الحمل ف الشهر التاني",
       "seed": "اختفاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:40Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "أشباح المخابرات",
       "seed": "أشباح",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%B4%D8%A8%D8%A7%D8%AD",
-      "fetched_at": "2026-12-09T21:20:41Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "أشباح أوروبا",
       "seed": "أشباح",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%B4%D8%A8%D8%A7%D8%AD",
-      "fetched_at": "2026-12-09T21:20:41Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      }
     ],
     "ar-SA": [
@@ -2774,73 +2811,73 @@
       "query": "مؤامرة",
       "seed": "مؤامرة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D8%A4%D8%A7%D9%85%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T21:20:41Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "مؤامرة بالانجليزي",
       "seed": "مؤامرة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D8%A4%D8%A7%D9%85%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T21:20:41Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "مؤامرة تدور على الشباب",
       "seed": "مؤامرة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D8%A4%D8%A7%D9%85%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T21:20:41Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "مؤامرة معنى",
       "seed": "مؤامرة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D8%A4%D8%A7%D9%85%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T21:20:41Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "مؤامرة بولاريس",
       "seed": "مؤامرة",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D8%A4%D8%A7%D9%85%D8%B1%D8%A9",
-      "fetched_at": "2026-12-09T21:20:41Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "اختفاء",
       "seed": "اختفاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:41Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "اختفاء بالانجليزي",
       "seed": "اختفاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:41Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "اختفاء الأعراض في اليوم الحادي عشر من الترجيع",
       "seed": "اختفاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:41Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "اختفاء اعراض الحمل في الاسبوع السادس",
       "seed": "اختفاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:41Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "اختفاء الوحام في الشهر الثاني عالم حواء",
       "seed": "اختفاء",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A7%D8%AE%D8%AA%D9%81%D8%A7%D8%A1",
-      "fetched_at": "2026-12-09T21:20:41Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "أشباح",
       "seed": "أشباح",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A3%D8%B4%D8%A8%D8%A7%D8%AD",
-      "fetched_at": "2026-12-09T21:20:41Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      },
      {
       "query": "أشباح أوروبا",
       "seed": "أشباح",
       "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A3%D8%B4%D8%A8%D8%A7%D8%AD",
-      "fetched_at": "2026-12-09T21:20:41Z"
+      "fetched_at": "2026-12-11T03:41:23Z"
      }
     ]
    },
@@ -2852,14 +2889,14 @@
     "measure": "wikipedia_pageviews",
     "seed": "مؤامرة",
     "article": "مؤامرة",
-    "views_7d": 10,
-    "views_prev_7d": 14,
-    "change_pct": -28.6,
-    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%85%D8%A4%D8%A7%D9%85%D8%B1%D8%A9/daily/20261125/20261209",
-    "fetched_at": "2026-12-09T21:20:41Z",
+    "views_7d": 14,
+    "views_prev_7d": 7,
+    "change_pct": 100.0,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%85%D8%A4%D8%A7%D9%85%D8%B1%D8%A9/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:24Z",
     "error": null
    },
-   "direction": "falling",
+   "direction": "rising",
    "competition": {
     "news_results_for_top_query": 0,
     "news_results_cap": 100,
@@ -2868,7 +2905,7 @@
       "query": "مؤامرة بالانجليزي",
       "news_results": 0,
       "endpoint": "https://news.google.com/rss/search?q=%22%D9%85%D8%A4%D8%A7%D9%85%D8%B1%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%22&hl=ar&gl=EG&ceid=EG:ar",
-      "fetched_at": "2026-12-09T21:20:42Z",
+      "fetched_at": "2026-12-11T03:41:24Z",
       "error": null
      }
     ],
@@ -2877,6 +2914,1020 @@
    "opportunity": null,
    "opportunity_note": "not given per field: a whole field is too broad for one number. The opportunity to appear is measured per topic in handoff.demand_list, on the topic's own query and its own competition.",
    "unavailable": []
+  },
+  {
+   "field": "gifts",
+   "platforms": [],
+   "best_platform": null,
+   "best_platform_basis": "no property in our estate covers this field yet; it is a product/marketplace field, not a blog field",
+   "audiences": [
+    {
+     "locale": "ar-EG",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "EG",
+     "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «هدايا رجالي»",
+     "queries_seen": 5,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-EG",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-11T03:41:24Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    },
+    {
+     "locale": "ar-SA",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "SA",
+     "who": "people searching in ar-SA, in Arabic; the thing they ask for most is «هدايا»",
+     "queries_seen": 5,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-SA",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-11T03:41:24Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    }
+   ],
+   "audiences_count": 2,
+   "keywords": {
+    "ar-EG": [
+     {
+      "query": "هدايا رجالي",
+      "seed": "هدايا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-11T03:41:24Z"
+     },
+     {
+      "query": "هدايا",
+      "seed": "هدايا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-11T03:41:24Z"
+     },
+     {
+      "query": "هدايا عيد ميلاد",
+      "seed": "هدايا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-11T03:41:24Z"
+     },
+     {
+      "query": "هدايا عيد ميلاد للبنات",
+      "seed": "هدايا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-11T03:41:24Z"
+     },
+     {
+      "query": "هدايا فودافون",
+      "seed": "هدايا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-11T03:41:24Z"
+     }
+    ],
+    "ar-SA": [
+     {
+      "query": "هدايا",
+      "seed": "هدايا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-11T03:41:24Z"
+     },
+     {
+      "query": "هدايا رجاليه",
+      "seed": "هدايا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-11T03:41:24Z"
+     },
+     {
+      "query": "هدايا مواليد",
+      "seed": "هدايا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-11T03:41:24Z"
+     },
+     {
+      "query": "هدايا نسائية",
+      "seed": "هدايا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-11T03:41:24Z"
+     },
+     {
+      "query": "هدايا مواليد اولاد",
+      "seed": "هدايا",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7",
+      "fetched_at": "2026-12-11T03:41:24Z"
+     }
+    ]
+   },
+   "languages": [
+    "ar-EG",
+    "ar-SA"
+   ],
+   "interest": {
+    "measure": "wikipedia_pageviews",
+    "seed": "هدية",
+    "article": "هدية",
+    "views_7d": 19,
+    "views_prev_7d": 16,
+    "change_pct": 18.8,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%87%D8%AF%D9%8A%D8%A9/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:24Z",
+    "error": null
+   },
+   "direction": "rising",
+   "competition": {
+    "news_results_for_top_query": 3,
+    "news_results_cap": 100,
+    "probes": [
+     {
+      "query": "هدايا رجالي",
+      "news_results": 3,
+      "endpoint": "https://news.google.com/rss/search?q=%22%D9%87%D8%AF%D8%A7%D9%8A%D8%A7%20%D8%B1%D8%AC%D8%A7%D9%84%D9%8A%22&hl=ar&gl=EG&ceid=EG:ar",
+      "fetched_at": "2026-12-11T03:41:25Z",
+      "error": null
+     }
+    ],
+    "note": "the news results already answering the field's top query, in the language and country it is asked in"
+   },
+   "opportunity": null,
+   "opportunity_note": "not given per field: a whole field is too broad for one number. The opportunity to appear is measured per topic in handoff.demand_list, on the topic's own query and its own competition.",
+   "unavailable": [],
+   "field_ar": "هدايا",
+   "seed_ar": "هدايا",
+   "added_at": "2026-12-09T21:24:37Z",
+   "added_by": "audience engine (product fields)"
+  },
+  {
+   "field": "prayer",
+   "platforms": [],
+   "best_platform": null,
+   "best_platform_basis": "no property in our estate covers this field yet; it is a product/marketplace field, not a blog field",
+   "audiences": [
+    {
+     "locale": "ar-EG",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "EG",
+     "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «سجادة صلاة»",
+     "queries_seen": 5,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-EG",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-11T03:41:25Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    },
+    {
+     "locale": "ar-SA",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "SA",
+     "who": "people searching in ar-SA, in Arabic; the thing they ask for most is «سجادة صلاة»",
+     "queries_seen": 5,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-SA",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-11T03:41:25Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    }
+   ],
+   "audiences_count": 2,
+   "keywords": {
+    "ar-EG": [
+     {
+      "query": "سجادة صلاة",
+      "seed": "سجادة صلاة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-11T03:41:25Z"
+     },
+     {
+      "query": "سجادة صلاة مبطنة",
+      "seed": "سجادة صلاة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-11T03:41:25Z"
+     },
+     {
+      "query": "سجادة صلاة بمسند",
+      "seed": "سجادة صلاة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-11T03:41:25Z"
+     },
+     {
+      "query": "سجادة صلاة مبطنة طبية",
+      "seed": "سجادة صلاة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-11T03:41:25Z"
+     },
+     {
+      "query": "سجادة صلاة مبطنة اسفنج",
+      "seed": "سجادة صلاة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-11T03:41:25Z"
+     }
+    ],
+    "ar-SA": [
+     {
+      "query": "سجادة صلاة",
+      "seed": "سجادة صلاة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-11T03:41:25Z"
+     },
+     {
+      "query": "سجادة صلاة مبطنة",
+      "seed": "سجادة صلاة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-11T03:41:25Z"
+     },
+     {
+      "query": "سجادة صلاة ميموري فوم",
+      "seed": "سجادة صلاة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-11T03:41:25Z"
+     },
+     {
+      "query": "سجادة صلاة طبية",
+      "seed": "سجادة صلاة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-11T03:41:25Z"
+     },
+     {
+      "query": "سجادة صلاة للاطفال",
+      "seed": "سجادة صلاة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9",
+      "fetched_at": "2026-12-11T03:41:25Z"
+     }
+    ]
+   },
+   "languages": [
+    "ar-EG",
+    "ar-SA"
+   ],
+   "interest": {
+    "measure": "wikipedia_pageviews",
+    "seed": "صلاة",
+    "article": "صلاة",
+    "views_7d": 100,
+    "views_prev_7d": 150,
+    "change_pct": -33.3,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B5%D9%84%D8%A7%D8%A9/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:25Z",
+    "error": null
+   },
+   "direction": "falling",
+   "competition": {
+    "news_results_for_top_query": 94,
+    "news_results_cap": 100,
+    "probes": [
+     {
+      "query": "سجادة صلاة",
+      "news_results": 94,
+      "endpoint": "https://news.google.com/rss/search?q=%22%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9%20%D8%B5%D9%84%D8%A7%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
+      "fetched_at": "2026-12-11T03:41:25Z",
+      "error": null
+     }
+    ],
+    "note": "the news results already answering the field's top query, in the language and country it is asked in"
+   },
+   "opportunity": null,
+   "opportunity_note": "not given per field: a whole field is too broad for one number. The opportunity to appear is measured per topic in handoff.demand_list, on the topic's own query and its own competition.",
+   "unavailable": [],
+   "field_ar": "صلاة",
+   "seed_ar": "سجادة صلاة",
+   "added_at": "2026-12-09T21:24:41Z",
+   "added_by": "audience engine (product fields)"
+  },
+  {
+   "field": "kitchen",
+   "platforms": [],
+   "best_platform": null,
+   "best_platform_basis": "no property in our estate covers this field yet; it is a product/marketplace field, not a blog field",
+   "audiences": [
+    {
+     "locale": "ar-EG",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "EG",
+     "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «أدوات مطبخ»",
+     "queries_seen": 5,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-EG",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-11T03:41:26Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    },
+    {
+     "locale": "ar-SA",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "SA",
+     "who": "people searching in ar-SA, in Arabic; the thing they ask for most is «أدوات مطبخ رخيصة»",
+     "queries_seen": 5,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-SA",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-11T03:41:26Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    }
+   ],
+   "audiences_count": 2,
+   "keywords": {
+    "ar-EG": [
+     {
+      "query": "أدوات مطبخ",
+      "seed": "أدوات مطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-11T03:41:26Z"
+     },
+     {
+      "query": "أدوات مطبخ للاطفال",
+      "seed": "أدوات مطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-11T03:41:26Z"
+     },
+     {
+      "query": "ادوات مطبخ كهربائية",
+      "seed": "أدوات مطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-11T03:41:26Z"
+     },
+     {
+      "query": "أدوات مطبخ تركي",
+      "seed": "أدوات مطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-11T03:41:26Z"
+     },
+     {
+      "query": "أدوات مطبخ رخيصة",
+      "seed": "أدوات مطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-11T03:41:26Z"
+     }
+    ],
+    "ar-SA": [
+     {
+      "query": "أدوات مطبخ رخيصة",
+      "seed": "أدوات مطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-11T03:41:26Z"
+     },
+     {
+      "query": "أدوات مطبخ",
+      "seed": "أدوات مطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-11T03:41:26Z"
+     },
+     {
+      "query": "ادوات مطبخ كهربائية",
+      "seed": "أدوات مطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-11T03:41:26Z"
+     },
+     {
+      "query": "أدوات مطبخ للاطفال",
+      "seed": "أدوات مطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-11T03:41:26Z"
+     },
+     {
+      "query": "أدوات مطبخ بالانجليزي",
+      "seed": "أدوات مطبخ",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE",
+      "fetched_at": "2026-12-11T03:41:26Z"
+     }
+    ]
+   },
+   "languages": [
+    "ar-EG",
+    "ar-SA"
+   ],
+   "interest": {
+    "measure": "wikipedia_pageviews",
+    "seed": "مطبخ",
+    "article": "مطبخ",
+    "views_7d": 34,
+    "views_prev_7d": 36,
+    "change_pct": -5.6,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%85%D8%B7%D8%A8%D8%AE/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:26Z",
+    "error": null
+   },
+   "direction": "flat",
+   "competition": {
+    "news_results_for_top_query": 75,
+    "news_results_cap": 100,
+    "probes": [
+     {
+      "query": "أدوات مطبخ",
+      "news_results": 75,
+      "endpoint": "https://news.google.com/rss/search?q=%22%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D9%85%D8%B7%D8%A8%D8%AE%22&hl=ar&gl=EG&ceid=EG:ar",
+      "fetched_at": "2026-12-11T03:41:26Z",
+      "error": null
+     }
+    ],
+    "note": "the news results already answering the field's top query, in the language and country it is asked in"
+   },
+   "opportunity": null,
+   "opportunity_note": "not given per field: a whole field is too broad for one number. The opportunity to appear is measured per topic in handoff.demand_list, on the topic's own query and its own competition.",
+   "unavailable": [],
+   "field_ar": "مطبخ",
+   "seed_ar": "أدوات مطبخ",
+   "added_at": "2026-12-09T21:24:33Z",
+   "added_by": "audience engine (product fields)"
+  },
+  {
+   "field": "clothing",
+   "platforms": [],
+   "best_platform": null,
+   "best_platform_basis": "no property in our estate covers this field yet; it is a product/marketplace field, not a blog field",
+   "audiences": [
+    {
+     "locale": "ar-EG",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "EG",
+     "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «ملابس»",
+     "queries_seen": 5,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-EG",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-11T03:41:27Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    },
+    {
+     "locale": "ar-SA",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "SA",
+     "who": "people searching in ar-SA, in Arabic; the thing they ask for most is «ملابس»",
+     "queries_seen": 5,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-SA",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-11T03:41:27Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    }
+   ],
+   "audiences_count": 2,
+   "keywords": {
+    "ar-EG": [
+     {
+      "query": "ملابس",
+      "seed": "ملابس",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-11T03:41:27Z"
+     },
+     {
+      "query": "ملابس داخليه نسائيه",
+      "seed": "ملابس",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-11T03:41:27Z"
+     },
+     {
+      "query": "ملابس اطفال",
+      "seed": "ملابس",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-11T03:41:27Z"
+     },
+     {
+      "query": "ملابس شتوي رجالي 2026",
+      "seed": "ملابس",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-11T03:41:27Z"
+     },
+     {
+      "query": "ملابس رجالي",
+      "seed": "ملابس",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-11T03:41:27Z"
+     }
+    ],
+    "ar-SA": [
+     {
+      "query": "ملابس",
+      "seed": "ملابس",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-11T03:41:27Z"
+     },
+     {
+      "query": "ملابس داخلية رجالية",
+      "seed": "ملابس",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-11T03:41:27Z"
+     },
+     {
+      "query": "ملابس اطفال",
+      "seed": "ملابس",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-11T03:41:27Z"
+     },
+     {
+      "query": "ملابس داخليه نسائيه",
+      "seed": "ملابس",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-11T03:41:27Z"
+     },
+     {
+      "query": "ملابس شتويه",
+      "seed": "ملابس",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%85%D9%84%D8%A7%D8%A8%D8%B3",
+      "fetched_at": "2026-12-11T03:41:27Z"
+     }
+    ]
+   },
+   "languages": [
+    "ar-EG",
+    "ar-SA"
+   ],
+   "interest": {
+    "measure": "wikipedia_pageviews",
+    "seed": "ملابس",
+    "article": "ملابس",
+    "views_7d": 66,
+    "views_prev_7d": 59,
+    "change_pct": 11.9,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%85%D9%84%D8%A7%D8%A8%D8%B3/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:27Z",
+    "error": null
+   },
+   "direction": "rising",
+   "competition": {
+    "news_results_for_top_query": 100,
+    "news_results_cap": 100,
+    "probes": [
+     {
+      "query": "ملابس",
+      "news_results": 100,
+      "endpoint": "https://news.google.com/rss/search?q=%22%D9%85%D9%84%D8%A7%D8%A8%D8%B3%22&hl=ar&gl=EG&ceid=EG:ar",
+      "fetched_at": "2026-12-11T03:41:27Z",
+      "error": null
+     }
+    ],
+    "note": "the news results already answering the field's top query, in the language and country it is asked in"
+   },
+   "opportunity": null,
+   "opportunity_note": "not given per field: a whole field is too broad for one number. The opportunity to appear is measured per topic in handoff.demand_list, on the topic's own query and its own competition.",
+   "unavailable": [],
+   "field_ar": "ملابس",
+   "seed_ar": "ملابس",
+   "added_at": "2026-12-09T21:24:48Z",
+   "added_by": "audience engine (product fields)"
+  },
+  {
+   "field": "stationery",
+   "platforms": [],
+   "best_platform": null,
+   "best_platform_basis": "no property in our estate covers this field yet; it is a product/marketplace field, not a blog field",
+   "audiences": [
+    {
+     "locale": "ar-EG",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "EG",
+     "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «قرطاسية»",
+     "queries_seen": 5,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-EG",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-11T03:41:28Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    },
+    {
+     "locale": "ar-SA",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "SA",
+     "who": "people searching in ar-SA, in Arabic; the thing they ask for most is «قرطاسية»",
+     "queries_seen": 5,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-SA",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-11T03:41:28Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    }
+   ],
+   "audiences_count": 2,
+   "keywords": {
+    "ar-EG": [
+     {
+      "query": "قرطاسية",
+      "seed": "قرطاسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-11T03:41:28Z"
+     },
+     {
+      "query": "قرطاسية الفجالة",
+      "seed": "قرطاسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-11T03:41:28Z"
+     },
+     {
+      "query": "قرطاسية بالانجليزي",
+      "seed": "قرطاسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-11T03:41:28Z"
+     },
+     {
+      "query": "قرطاسية دوت كوم",
+      "seed": "قرطاسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-11T03:41:28Z"
+     },
+     {
+      "query": "قرطاسية المدرسة",
+      "seed": "قرطاسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-11T03:41:28Z"
+     }
+    ],
+    "ar-SA": [
+     {
+      "query": "قرطاسية",
+      "seed": "قرطاسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-11T03:41:28Z"
+     },
+     {
+      "query": "قرطاسية روان",
+      "seed": "قرطاسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-11T03:41:28Z"
+     },
+     {
+      "query": "قرطاسية قريبة مني",
+      "seed": "قرطاسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-11T03:41:28Z"
+     },
+     {
+      "query": "قرطاسية بلان",
+      "seed": "قرطاسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-11T03:41:28Z"
+     },
+     {
+      "query": "قرطاسية بالانجليزي",
+      "seed": "قرطاسية",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9",
+      "fetched_at": "2026-12-11T03:41:28Z"
+     }
+    ]
+   },
+   "languages": [
+    "ar-EG",
+    "ar-SA"
+   ],
+   "interest": {
+    "measure": "wikipedia_pageviews",
+    "seed": "قرطاسية",
+    "article": "قرطاسية",
+    "views_7d": 12,
+    "views_prev_7d": 17,
+    "change_pct": -29.4,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:28Z",
+    "error": null
+   },
+   "direction": "falling",
+   "competition": {
+    "news_results_for_top_query": 93,
+    "news_results_cap": 100,
+    "probes": [
+     {
+      "query": "قرطاسية",
+      "news_results": 93,
+      "endpoint": "https://news.google.com/rss/search?q=%22%D9%82%D8%B1%D8%B7%D8%A7%D8%B3%D9%8A%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
+      "fetched_at": "2026-12-11T03:41:28Z",
+      "error": null
+     }
+    ],
+    "note": "the news results already answering the field's top query, in the language and country it is asked in"
+   },
+   "opportunity": null,
+   "opportunity_note": "not given per field: a whole field is too broad for one number. The opportunity to appear is measured per topic in handoff.demand_list, on the topic's own query and its own competition.",
+   "unavailable": [],
+   "field_ar": "ورقيات",
+   "seed_ar": "قرطاسية",
+   "added_at": "2026-12-09T21:24:52Z",
+   "added_by": "audience engine (product fields)"
+  },
+  {
+   "field": "care",
+   "platforms": [],
+   "best_platform": null,
+   "best_platform_basis": "no property in our estate covers this field yet; it is a product/marketplace field, not a blog field",
+   "audiences": [
+    {
+     "locale": "ar-EG",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "EG",
+     "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «عناية بالبشرة»",
+     "queries_seen": 5,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-EG",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-11T03:41:28Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    },
+    {
+     "locale": "ar-SA",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "SA",
+     "who": "people searching in ar-SA, in Arabic; the thing they ask for most is «عناية بالبشرة»",
+     "queries_seen": 5,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-SA",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-11T03:41:29Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    }
+   ],
+   "audiences_count": 2,
+   "keywords": {
+    "ar-EG": [
+     {
+      "query": "عناية بالبشرة",
+      "seed": "عناية بالبشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-11T03:41:28Z"
+     },
+     {
+      "query": "عناية بالبشرة بالانجليزي",
+      "seed": "عناية بالبشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-11T03:41:28Z"
+     },
+     {
+      "query": "عناية بالبشرة الدهنية",
+      "seed": "عناية بالبشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-11T03:41:28Z"
+     },
+     {
+      "query": "عناية بالبشرة للرجال",
+      "seed": "عناية بالبشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-11T03:41:28Z"
+     },
+     {
+      "query": "عناية بالبشرة المختلطة",
+      "seed": "عناية بالبشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-11T03:41:28Z"
+     }
+    ],
+    "ar-SA": [
+     {
+      "query": "عناية بالبشرة",
+      "seed": "عناية بالبشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-11T03:41:29Z"
+     },
+     {
+      "query": "عناية بالبشرة بالانجليزي",
+      "seed": "عناية بالبشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-11T03:41:29Z"
+     },
+     {
+      "query": "عناية بالبشرة الدهنية",
+      "seed": "عناية بالبشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-11T03:41:29Z"
+     },
+     {
+      "query": "عناية بالبشرة للرجال",
+      "seed": "عناية بالبشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-11T03:41:29Z"
+     },
+     {
+      "query": "عناية بالبشرة المختلطة",
+      "seed": "عناية بالبشرة",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9",
+      "fetched_at": "2026-12-11T03:41:29Z"
+     }
+    ]
+   },
+   "languages": [
+    "ar-EG",
+    "ar-SA"
+   ],
+   "interest": {
+    "measure": "wikipedia_pageviews",
+    "seed": "بشرة",
+    "article": "بشرة",
+    "views_7d": 23,
+    "views_prev_7d": 42,
+    "change_pct": -45.2,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A8%D8%B4%D8%B1%D8%A9/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:29Z",
+    "error": null
+   },
+   "direction": "falling",
+   "competition": {
+    "news_results_for_top_query": 100,
+    "news_results_cap": 100,
+    "probes": [
+     {
+      "query": "عناية بالبشرة",
+      "news_results": 100,
+      "endpoint": "https://news.google.com/rss/search?q=%22%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D8%A9%22&hl=ar&gl=EG&ceid=EG:ar",
+      "fetched_at": "2026-12-11T03:41:29Z",
+      "error": null
+     }
+    ],
+    "note": "the news results already answering the field's top query, in the language and country it is asked in"
+   },
+   "opportunity": null,
+   "opportunity_note": "not given per field: a whole field is too broad for one number. The opportunity to appear is measured per topic in handoff.demand_list, on the topic's own query and its own competition.",
+   "unavailable": [],
+   "field_ar": "عناية",
+   "seed_ar": "عناية بالبشرة",
+   "added_at": "2026-12-09T21:24:56Z",
+   "added_by": "audience engine (product fields)"
+  },
+  {
+   "field": "accessories",
+   "platforms": [],
+   "best_platform": null,
+   "best_platform_basis": "no property in our estate covers this field yet; it is a product/marketplace field, not a blog field",
+   "audiences": [
+    {
+     "locale": "ar-EG",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "EG",
+     "who": "people searching in ar-EG, in Arabic; the thing they ask for most is «إكسسوارات»",
+     "queries_seen": 5,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-EG",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-11T03:41:30Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    },
+    {
+     "locale": "ar-SA",
+     "language": "ar",
+     "language_name": "Arabic",
+     "country": "SA",
+     "who": "people searching in ar-SA, in Arabic; the thing they ask for most is «إكسسوارات»",
+     "queries_seen": 5,
+     "demand": {
+      "type": "google_suggest_completions",
+      "value": 10,
+      "locale": "ar-SA",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-11T03:41:30Z",
+      "note": "completions Google returned for this field's seed words in this locale (كلمة بذرة واحدة: جوجل بترجع 10 اقتراحات كحد أقصى للبذرة)"
+     }
+    }
+   ],
+   "audiences_count": 2,
+   "keywords": {
+    "ar-EG": [
+     {
+      "query": "إكسسوارات",
+      "seed": "إكسسوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-11T03:41:30Z"
+     },
+     {
+      "query": "إكسسوارات بالانجليزي",
+      "seed": "إكسسوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-11T03:41:30Z"
+     },
+     {
+      "query": "إكسسوارات الحمامات الحديثة",
+      "seed": "إكسسوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-11T03:41:30Z"
+     },
+     {
+      "query": "إكسسوارات تجهيز محلات",
+      "seed": "إكسسوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-11T03:41:30Z"
+     },
+     {
+      "query": "إكسسوارات نحاس هاند ميد",
+      "seed": "إكسسوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=EG&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-11T03:41:30Z"
+     }
+    ],
+    "ar-SA": [
+     {
+      "query": "إكسسوارات",
+      "seed": "إكسسوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-11T03:41:30Z"
+     },
+     {
+      "query": "إكسسوارات حمام فخمه",
+      "seed": "إكسسوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-11T03:41:30Z"
+     },
+     {
+      "query": "إكسسوارات الحمامات والمغاسل",
+      "seed": "إكسسوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-11T03:41:30Z"
+     },
+     {
+      "query": "إكسسوارات بالانجليزي",
+      "seed": "إكسسوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-11T03:41:30Z"
+     },
+     {
+      "query": "إكسسوارات منزلية فخمة",
+      "seed": "إكسسوارات",
+      "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=SA&q=%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA",
+      "fetched_at": "2026-12-11T03:41:30Z"
+     }
+    ]
+   },
+   "languages": [
+    "ar-EG",
+    "ar-SA"
+   ],
+   "interest": {
+    "measure": "wikipedia_pageviews",
+    "seed": "حلي",
+    "article": "حلي",
+    "views_7d": 7,
+    "views_prev_7d": 24,
+    "change_pct": -70.8,
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%AD%D9%84%D9%8A/daily/20261127/20261211",
+    "fetched_at": "2026-12-11T03:41:30Z",
+    "error": null
+   },
+   "direction": "falling",
+   "competition": {
+    "news_results_for_top_query": 100,
+    "news_results_cap": 100,
+    "probes": [
+     {
+      "query": "إكسسوارات",
+      "news_results": 100,
+      "endpoint": "https://news.google.com/rss/search?q=%22%D8%A5%D9%83%D8%B3%D8%B3%D9%88%D8%A7%D8%B1%D8%A7%D8%AA%22&hl=ar&gl=EG&ceid=EG:ar",
+      "fetched_at": "2026-12-11T03:41:30Z",
+      "error": null
+     }
+    ],
+    "note": "the news results already answering the field's top query, in the language and country it is asked in"
+   },
+   "opportunity": null,
+   "opportunity_note": "not given per field: a whole field is too broad for one number. The opportunity to appear is measured per topic in handoff.demand_list, on the topic's own query and its own competition.",
+   "unavailable": [],
+   "field_ar": "إكسسوار",
+   "seed_ar": "إكسسوارات",
+   "added_at": "2026-12-09T21:24:45Z",
+   "added_by": "audience engine (product fields)"
   }
- ]
+ ],
+ "previous_file_note": "the copy on disk carried no valid source_stamp, so it was not produced by the generator: it was rebuilt rather than reused",
+ "source_stamp": {
+  "algo": "sha256",
+  "covers": "every key of this document except source_stamp, reused, reuse_note and previous_file_note",
+  "digest": "745dede8e797257823c7fcdfc8186d0b60859cfda298e74a320d9a31c8e66581"
+ }
 }

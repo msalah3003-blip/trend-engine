@@ -1,7 +1,114 @@
 {
- "updated_at": "2026-12-09T21:19:30Z",
- "count": 29,
+ "updated_at": "2026-12-11T03:39:53Z",
+ "count": 32,
  "taken": [
+  {
+   "topic": "الصين تستعرض روبوتًا عسكريًا بشري الهيئة في معرض الطيران والفضاء",
+   "score": 46.2,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_329.html",
+   "story_words": [
+    "الصين",
+    "الطيران",
+    "الهيئة",
+    "بشري",
+    "تستعرض",
+    "روبوتا",
+    "عسكريا",
+    "والفضاء"
+   ],
+   "lang": "ar",
+   "post": "ذئاب روبوتية وروبوت بشري ومقاتلات شبحية.. الصين تعرض ملامح حروب المستقبل في تشوهاي",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_329.html",
+   "published": "2026-12-09T14:13:42.000-08:00",
+   "age_days": 1.23,
+   "matched_on": [
+    "الصين",
+    "بشري",
+    "والفضاء"
+   ],
+   "coverage": 0.38,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "الصين",
+     "بشري",
+     "والفضاء"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 1.23 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-11T03:39:53Z"
+  },
+  {
+   "topic": "الذكاء الاصطناعي الوكيل يعيد رسم مستقبل اتصالات الأعمال",
+   "score": 45.5,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_08.html",
+   "story_words": [
+    "اتصالات",
+    "الاعمال",
+    "الوكيل",
+    "مستقبل"
+   ],
+   "lang": "ar",
+   "post": "البنوك الكبرى تمنع وكلاء الذكاء الاصطناعي من حسابات العملاء… والسبب «الوكيل المارق»",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_08.html",
+   "published": "2026-12-08T01:02:30.806-08:00",
+   "age_days": 2.78,
+   "matched_on": [
+    "الوكيل",
+    "مستقبل"
+   ],
+   "coverage": 0.4,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "الوكيل",
+     "مستقبل"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 2.78 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-11T03:39:53Z"
+  },
+  {
+   "topic": "تلسكوب رومان يختصر ملايين السنين من حياة النجوم في صورة واحدة",
+   "score": 43.3,
+   "blog": "hekayat-alnojoom",
+   "story_id": "https://hekayat-alnojoom.blogspot.com/2026/12/7-10_02114833695.html",
+   "story_words": [
+    "السنين",
+    "النجوم",
+    "تلسكوب",
+    "رومان",
+    "واحدة",
+    "يختصر"
+   ],
+   "lang": "ar",
+   "post": "تلسكوب رومان: أول 7 صور من الفضاء وأكبر واحدة 10 جيجابكسل",
+   "url": "https://hekayat-alnojoom.blogspot.com/2026/12/7-10_02114833695.html",
+   "published": "2026-12-09T06:37:29.369-08:00",
+   "age_days": 1.54,
+   "matched_on": [
+    "السنين",
+    "النجوم",
+    "تلسكوب",
+    "رومان",
+    "واحدة"
+   ],
+   "coverage": 0.83,
+   "evidence": {
+    "shared_phrases": [
+     "تلسكوب رومان"
+    ],
+    "distinctive_words": [
+     "السنين",
+     "النجوم",
+     "تلسكوب"
+    ]
+   },
+   "reason": "published on hekayat-alnojoom 1.54 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-11T03:39:53Z"
+  },
   {
    "topic": "مايكروسوفت: أنظمة الذكاء الاصطناعي بدأت بالتواصل بلغة خاصة",
    "score": 47.4,
@@ -1048,6 +1155,173 @@
   }
  ],
  "skipped": [
+  {
+   "at": "2026-12-11T03:41:30Z",
+   "topic": "أبوظبي تتيح أداة ذكاء اصطناعي مجانية لمحاكاة مرونة قطاع المياه عالمياً",
+   "score": 46.2,
+   "story_id": "أبوظبي-تتيح-أداة-ذكاء-اصطناعي-مجانية-لمحاكاة-مرونة-قطاع-المي",
+   "lang": "ar",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_992.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_992.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-09T13:13:56.429-08:00",
+    "age_days": 0.0,
+    "source": "taken",
+    "matched_words": [
+     "اصطناعي",
+     "ذكاء"
+    ]
+   },
+   "reason": "same story already published in ar on mostaqbal-alalam"
+  },
+  {
+   "at": "2026-12-11T03:41:30Z",
+   "topic": "واتساب يطور أداة ذكاء اصطناعي لمراجعة لقطات الشاشة وتوفير التخزين",
+   "score": 40.3,
+   "story_id": "واتساب-يطور-أداة-ذكاء-اصطناعي-لمراجعة-لقطات-الشاشة-وتوفير-ال",
+   "lang": "ar",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_992.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_992.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-09T13:13:56.429-08:00",
+    "age_days": 0.0,
+    "source": "taken",
+    "matched_words": [
+     "اصطناعي",
+     "ذكاء"
+    ]
+   },
+   "reason": "same story already published in ar on mostaqbal-alalam"
+  },
+  {
+   "at": "2026-12-11T03:41:30Z",
+   "topic": "يوتيوب يطلق أداة ذكاء اصطناعي لحماية المستخدمين من مقاطع \"التزييف العميق\"",
+   "score": 36.4,
+   "story_id": "يوتيوب-يطلق-أداة-ذكاء-اصطناعي-لحماية-المستخدمين-من-مقاطع-الت",
+   "lang": "ar",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_992.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_992.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-09T13:13:56.429-08:00",
+    "age_days": 0.0,
+    "source": "taken",
+    "matched_words": [
+     "اصطناعي",
+     "ذكاء"
+    ]
+   },
+   "reason": "same story already published in ar on mostaqbal-alalam"
+  },
+  {
+   "topic": "الصين تستعرض روبوتًا عسكريًا بشري الهيئة في معرض الطيران والفضاء",
+   "score": 46.2,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_329.html",
+   "story_words": [
+    "الصين",
+    "الطيران",
+    "الهيئة",
+    "بشري",
+    "تستعرض",
+    "روبوتا",
+    "عسكريا",
+    "والفضاء"
+   ],
+   "lang": "ar",
+   "post": "ذئاب روبوتية وروبوت بشري ومقاتلات شبحية.. الصين تعرض ملامح حروب المستقبل في تشوهاي",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_329.html",
+   "published": "2026-12-09T14:13:42.000-08:00",
+   "age_days": 1.23,
+   "matched_on": [
+    "الصين",
+    "بشري",
+    "والفضاء"
+   ],
+   "coverage": 0.38,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "الصين",
+     "بشري",
+     "والفضاء"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 1.23 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-11T03:39:53Z"
+  },
+  {
+   "topic": "الذكاء الاصطناعي الوكيل يعيد رسم مستقبل اتصالات الأعمال",
+   "score": 45.5,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_08.html",
+   "story_words": [
+    "اتصالات",
+    "الاعمال",
+    "الوكيل",
+    "مستقبل"
+   ],
+   "lang": "ar",
+   "post": "البنوك الكبرى تمنع وكلاء الذكاء الاصطناعي من حسابات العملاء… والسبب «الوكيل المارق»",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_08.html",
+   "published": "2026-12-08T01:02:30.806-08:00",
+   "age_days": 2.78,
+   "matched_on": [
+    "الوكيل",
+    "مستقبل"
+   ],
+   "coverage": 0.4,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "الوكيل",
+     "مستقبل"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 2.78 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-11T03:39:53Z"
+  },
+  {
+   "topic": "تلسكوب رومان يختصر ملايين السنين من حياة النجوم في صورة واحدة",
+   "score": 43.3,
+   "blog": "hekayat-alnojoom",
+   "story_id": "https://hekayat-alnojoom.blogspot.com/2026/12/7-10_02114833695.html",
+   "story_words": [
+    "السنين",
+    "النجوم",
+    "تلسكوب",
+    "رومان",
+    "واحدة",
+    "يختصر"
+   ],
+   "lang": "ar",
+   "post": "تلسكوب رومان: أول 7 صور من الفضاء وأكبر واحدة 10 جيجابكسل",
+   "url": "https://hekayat-alnojoom.blogspot.com/2026/12/7-10_02114833695.html",
+   "published": "2026-12-09T06:37:29.369-08:00",
+   "age_days": 1.54,
+   "matched_on": [
+    "السنين",
+    "النجوم",
+    "تلسكوب",
+    "رومان",
+    "واحدة"
+   ],
+   "coverage": 0.83,
+   "evidence": {
+    "shared_phrases": [
+     "تلسكوب رومان"
+    ],
+    "distinctive_words": [
+     "السنين",
+     "النجوم",
+     "تلسكوب"
+    ]
+   },
+   "reason": "published on hekayat-alnojoom 1.54 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-11T03:39:53Z"
+  },
   {
    "at": "2026-12-09T21:20:42Z",
    "topic": "AMD تستحوذ على Robotec.ai لإضافة أدوات لمحاكاة الروبوتات واختبارها",
@@ -2504,6 +2778,30 @@
   }
  ],
  "picks": [
+  {
+   "at": "2026-12-11T03:41:30Z",
+   "deadline": "2026-12-11T05:41:30Z",
+   "topic": "\"ثوب الانتقام\" للأميرة ديانا.. أغلى فستان في تاريخ المزادات",
+   "score": 48.3,
+   "route_to": "tarikh-hadarat",
+   "blog": "tarikh-hadarat",
+   "story_id": "ثوب-الانتقام-للأميرة-ديانا-أغلى-فستان-في-تاريخ-المزادات",
+   "beat": {
+    "topic": "وفد أكاديمي أفريقي يزور «علوم الإسكندرية» للاتفاق على إطلاق مشاريع بحثية مشتركة في الكيمياء والبيئة (صور)",
+    "score": 47.3
+   },
+   "considered": 14,
+   "lang": "ar",
+   "angle": "cover it as why: no fetched headline does",
+   "story_words": [
+    "اغلى",
+    "الانتقام",
+    "المزادات",
+    "ديانا",
+    "فستان",
+    "للاميرة"
+   ]
+  },
   {
    "at": "2026-12-09T21:20:42Z",
    "deadline": "2026-12-09T23:20:42Z",

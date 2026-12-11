@@ -6931,9 +6931,17 @@
     "velocity": 80.0,
     "volume": null,
     "rank": 7
+   },
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 43.5,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 24
    }
   ],
-  "last_seen": "2026-12-09T21:20:16Z"
+  "last_seen": "2026-12-11T03:41:00Z"
  },
  "كهرباء دبي توظف الذكاء الاصطناعي لتسريع خدمات الموردين": {
   "title": "«كهرباء دبي» توظف الذكاء الاصطناعي لتسريع خدمات الموردين",
@@ -8069,9 +8077,17 @@
     "velocity": null,
     "volume": null,
     "rank": 13
+   },
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 40.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 41
    }
   ],
-  "last_seen": "2026-12-09T08:47:19Z"
+  "last_seen": "2026-12-11T03:41:00Z"
  },
  "أستاذ علوم سياسية متابعة الرئيس لاختبارات المتقدمين للكليات العسكرية تعكس الاهتمام باختيار أفضل العناصر": {
   "title": "أستاذ علوم سياسية: متابعة الرئيس لاختبارات المتقدمين للكليات العسكرية تعكس الاهتمام باختيار أفضل العناصر",
@@ -10143,9 +10159,17 @@
     "velocity": 49.3,
     "volume": 10.7,
     "rank": 6
+   },
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 47.3,
+    "velocity": 45.8,
+    "volume": 8.9,
+    "rank": 7
    }
   ],
-  "last_seen": "2026-12-09T21:20:16Z"
+  "last_seen": "2026-12-11T03:41:00Z"
  },
  "مايكروسوفت أنظمة الذكاء الاصطناعي بدأت بالتواصل بلغة خاصة": {
   "title": "مايكروسوفت: أنظمة الذكاء الاصطناعي بدأت بالتواصل بلغة خاصة",
@@ -10767,9 +10791,17 @@
     "velocity": 42.4,
     "volume": 2.5,
     "rank": 59
+   },
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 35.9,
+    "velocity": 38.6,
+    "volume": 1.2,
+    "rank": 64
    }
   ],
-  "last_seen": "2026-12-09T21:20:16Z"
+  "last_seen": "2026-12-11T03:41:00Z"
  },
  "تجديد حبس أفراد عصابة استغلال الأطفال في التسول بالجيزة": {
   "title": "تجديد حبس أفراد عصابة استغلال الأطفال في التسول بالجيزة",
@@ -10851,6 +10883,780 @@
   "title": "غودزيلا الفضائي يضرب الأرض في المقطع الدعائي الأول المثير لفيلم \"غودزيلا × كونغ: سوبرنوفا\" (فيديو)",
   "field": "ai",
   "first_seen": "2026-12-09T21:20:42Z",
+  "points": []
+ },
+ "black sea transit deal not rocket science needs political will un says": {
+  "title": "Black Sea transit deal \"not rocket science\", needs political will, UN says",
+  "field": "space",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 50.9,
+    "velocity": 84.6,
+    "volume": null,
+    "rank": 1
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "attention anthropic stock fans ant s december 21 nasdaq 100 entry may spark 12 7 billion buying wave": {
+  "title": "Attention Anthropic Stock Fans: ANT’s December 21 Nasdaq-100 Entry May Spark $12.7 Billion Buying Wave",
+  "field": "ai",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 50.1,
+    "velocity": 89.2,
+    "volume": null,
+    "rank": 2
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "anthropic stock rises as rosenblatt initiates coverage with buy rating": {
+  "title": "Anthropic Stock Rises as Rosenblatt Initiates Coverage With Buy Rating",
+  "field": "ai",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 49.3,
+    "velocity": 90.8,
+    "volume": null,
+    "rank": 3
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "prediction anthropic stock will do this after the dec 15 lock up expiration according to history": {
+  "title": "Prediction: Anthropic Stock Will Do This After the Dec. 15 Lock-Up Expiration, According to History",
+  "field": "ai",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 48.5,
+    "velocity": 90.4,
+    "volume": null,
+    "rank": 4
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "ثوب الانتقام للأميرة ديانا أغلى فستان في تاريخ المزادات": {
+  "title": "\"ثوب الانتقام\" للأميرة ديانا.. أغلى فستان في تاريخ المزادات",
+  "field": "history",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 48.3,
+    "velocity": 55.4,
+    "volume": null,
+    "rank": 5
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "best tata group stock to buy ahead of tata sons ipo listing plan submission deadline on december 11 experts views": {
+  "title": "Best Tata Group stock to buy ahead of Tata Sons IPO listing plan submission deadline on December 11 | Experts' views",
+  "field": "money",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 47.3,
+    "velocity": 97.9,
+    "volume": null,
+    "rank": 6
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "12 عاما من الغموض استئناف البحث عن الطائرة الماليزية المفقودة": {
+  "title": "12 عاما من الغموض.. استئناف البحث عن الطائرة الماليزية المفقودة",
+  "field": "mystery",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 47.3,
+    "velocity": 58.3,
+    "volume": 3.5,
+    "rank": 8
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "رحلة ابنة سورية للبحث عن والدها وسط غموض مصير آلاف المفقودين": {
+  "title": "رحلة ابنة سورية للبحث عن والدها وسط غموض مصير آلاف المفقودين",
+  "field": "mystery",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 47.1,
+    "velocity": 53.4,
+    "volume": 10.6,
+    "rank": 9
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "جمعت dealercopilot تمويلا تأسيسيا بقيمة 5 ملايين دولار لتوسيع أدوات الذكاء الاصطناعي الخاصة بمسارات الخدمة في الوكالات": {
+  "title": "جمعت DealerCopilot تمويلًا تأسيسيًا بقيمة 5 ملايين دولار لتوسيع أدوات الذكاء الاصطناعي الخاصة بمسارات الخدمة في الوكالات",
+  "field": "ai",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 46.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 10
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "أبوظبي تتيح أداة ذكاء اصطناعي مجانية لمحاكاة مرونة قطاع المياه عالميا": {
+  "title": "أبوظبي تتيح أداة ذكاء اصطناعي مجانية لمحاكاة مرونة قطاع المياه عالمياً",
+  "field": "ai",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 46.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 11
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "الصين تستعرض روبوتا عسكريا بشري الهيئة في معرض الطيران والفضاء": {
+  "title": "الصين تستعرض روبوتًا عسكريًا بشري الهيئة في معرض الطيران والفضاء",
+  "field": "ai",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 46.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 12
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "nasa veröffentlicht erste aufnahmen des nancy grace roman weltraumteleskops": {
+  "title": "NASA veröffentlicht erste Aufnahmen des Nancy-Grace-Roman-Weltraumteleskops",
+  "field": "history",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 46.1,
+    "velocity": 75.8,
+    "volume": null,
+    "rank": 13
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "ب536 ألف تذكرة العيون الساهرة يحطم الرقم القياسي في تاريخ السينما السعودية": {
+  "title": "بـ536 ألف تذكرة.. «العيون الساهرة» يحطم الرقم القياسي في تاريخ السينما السعودية",
+  "field": "history",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 45.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 14
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "الذكاء الاصطناعي الوكيل يعيد رسم مستقبل اتصالات الأعمال": {
+  "title": "الذكاء الاصطناعي الوكيل يعيد رسم مستقبل اتصالات الأعمال",
+  "field": "ai",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 45.5,
+    "velocity": 58.0,
+    "volume": 27.9,
+    "rank": 15
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "zoomex lists ant usdt perpetual tracking anthropic stock": {
+  "title": "Zoomex Lists ANT/USDT Perpetual Tracking Anthropic Stock",
+  "field": "ai",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 45.2,
+    "velocity": 51.7,
+    "volume": null,
+    "rank": 16
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "اكتشاف أثري غامض يعيد فتح أحد أعظم ألغاز التاريخ": {
+  "title": "اكتشاف أثري غامض… يعيد فتح أحد أعظم ألغاز التاريخ",
+  "field": "history",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 45.2,
+    "velocity": 52.8,
+    "volume": 0.0,
+    "rank": 17
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "حرب السرديات في أفريقيا حين يعيد الذكاء الاصطناعي تشكيل الحقيقة": {
+  "title": "حرب السرديات في أفريقيا.. حين يعيد الذكاء الاصطناعي تشكيل الحقيقة",
+  "field": "ai",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 44.8,
+    "velocity": 69.3,
+    "volume": 0.0,
+    "rank": 18
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "مصطفى أبو عمارة مقدمات كتب العلماء مفاتيح العلوم والإسناد سلاح الدفاع عن السنة النبوية صور": {
+  "title": "مصطفى أبو عمارة: مقدمات كتب العلماء مفاتيح العلوم والإسناد سلاح الدفاع عن السنة النبوية| صور",
+  "field": "science",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 44.5,
+    "velocity": 46.6,
+    "volume": 0.0,
+    "rank": 19
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "حوار مدير quantus يشرح مخاطر تشفير الذكاء الاصطناعي وتهديدات الكم لبيتكوين": {
+  "title": "حوار: مدير Quantus يشرح مخاطر تشفير الذكاء الاصطناعي وتهديدات الكم لبيتكوين",
+  "field": "ai",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 44.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 20
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "spaceballs the new one 20 movie references and callbacks we spotted in the hilarious new trailer": {
+  "title": "'Spaceballs: The New One': 20 movie references and callbacks we spotted in the hilarious new trailer",
+  "field": "ai",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 43.9,
+    "velocity": 78.8,
+    "volume": null,
+    "rank": 21
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "anthropic stock holds 40 above ipo price as nasdaq 100 nod offsets ai selloff": {
+  "title": "Anthropic Stock Holds 40% Above IPO Price as Nasdaq-100 Nod Offsets AI Selloff",
+  "field": "ai",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 43.7,
+    "velocity": 78.3,
+    "volume": null,
+    "rank": 22
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "prediction these will be nvidia s and anthropic s stock prices by the end of 2027 hint only one is a buy": {
+  "title": "Prediction: These Will Be Nvidia's and Anthropic's Stock Prices by the End of 2027 (Hint: Only One Is a Buy)",
+  "field": "ai",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 43.6,
+    "velocity": 80.4,
+    "volume": null,
+    "rank": 23
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "لحج ورشة تدريبية بثانوية الزهراء حول هندسة أوامر الذكاء الاصطناعي وتطبيقاته التعليمية والإدارية": {
+  "title": "لحج.. ورشة تدريبية بثانوية الزهراء حول هندسة أوامر الذكاء الاصطناعي وتطبيقاته التعليمية والإدارية",
+  "field": "ai",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 43.5,
+    "velocity": 44.6,
+    "volume": null,
+    "rank": 25
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "بينهم توني بلير والأمير هاري تسريب بيانات جوازات سفر ملايين المسافرين حول العالم": {
+  "title": "بينهم توني بلير والأمير هاري..تسريب بيانات جوازات سفر ملايين المسافرين حول العالم",
+  "field": "travel",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 43.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 26
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "تلسكوب رومان يختصر ملايين السنين من حياة النجوم في صورة واحدة": {
+  "title": "تلسكوب رومان يختصر ملايين السنين من حياة النجوم في صورة واحدة",
+  "field": "history",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 43.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 27
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "موافقات أمريكية تمهد لاستثمارات لماسك ب74 مليار دولار في الذكاء الاصطناعي": {
+  "title": "موافقات أمريكية تمهّد لاستثمارات لماسك بـ74 مليار دولار في الذكاء الاصطناعي",
+  "field": "money",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 42.8,
+    "velocity": null,
+    "volume": null,
+    "rank": 29
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "في مؤتمر الأمم المتحدة للمياه 2026 طاولة مستديرة ل تريندز بالتعاون مع فورين بوليسي تناقش توظيف الذكاء الاصطناعي لتعزيز الأمن المائي تعاون بين تريندز جلوبال و فورين بوليسي": {
+  "title": "في مؤتمر الأمم المتحدة للمياه 2026 طاولة مستديرة ل «تريندز» بالتعاون مع «فورين بوليسي» ” تناقش توظيف الذكاء الاصطناعي لتعزيز الأمن المائي تعاون بين «تريندز جلوبال» و«فورين بوليسي»",
+  "field": "ai",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 42.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 30
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "replica spacesuit at embassy of italy": {
+  "title": "Replica Spacesuit at Embassy of Italy",
+  "field": "science",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 42.2,
+    "velocity": 48.5,
+    "volume": 35.6,
+    "rank": 31
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "أخبار البورصة اليوم الخميس 10 12 2026": {
+  "title": "أخبار البورصة اليوم الخميس 10-12-2026",
+  "field": "money",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 41.2,
+    "velocity": 67.9,
+    "volume": 0.0,
+    "rank": 37
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "آيزنكوت ينهي حكم نتانياهو ويصبح رئيس الوزراء الخامس عشر في تاريخ إسرائيل": {
+  "title": "آيزنكوت ينهي حكم نتانياهو ويصبح رئيس الوزراء الخامس عشر في تاريخ إسرائيل",
+  "field": "history",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 41.2,
+    "velocity": null,
+    "volume": null,
+    "rank": 39
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "اختراق مطار شانغي سرقة بيانات جوازات سفر نحو 1 7 مليون مسافر أراجيك": {
+  "title": "اختراق مطار شانغي: سرقة بيانات جوازات سفر نحو 1.7 مليون مسافر - أراجيك",
+  "field": "travel",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 40.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 42
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "james webb space telescope discovers some planets might flare like stars we re seeing a lot of things that we ve never seen before": {
+  "title": "James Webb Space Telescope discovers some planets might flare like stars: 'We're seeing a lot of things that we've never seen before'",
+  "field": "science",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 40.5,
+    "velocity": 76.2,
+    "volume": null,
+    "rank": 43
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "nasa mars rovers set exploration records uncover new clues to planet s watery past the daily guardian newspaper": {
+  "title": "NASA Mars rovers set exploration records, uncover new clues to planet's watery past | The Daily Guardian - newspaper",
+  "field": "science",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 40.3,
+    "velocity": 16.7,
+    "volume": null,
+    "rank": 44
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "واتساب يطور أداة ذكاء اصطناعي لمراجعة لقطات الشاشة وتوفير التخزين": {
+  "title": "واتساب يطور أداة ذكاء اصطناعي لمراجعة لقطات الشاشة وتوفير التخزين",
+  "field": "ai",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 40.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 45
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "1946 إنشاء منظمة اليونيسف العالمية لرعاية الأطفال": {
+  "title": "1946 إنشاء منظمة \"اليونيسف\" العالمية لرعاية الأطفال",
+  "field": "politics",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 40.3,
+    "velocity": 31.6,
+    "volume": 0.0,
+    "rank": 46
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "آيزنكوت يتعهد أمام الكنيست ببدء فصل جديد في تاريخ إسرائيل": {
+  "title": "آيزنكوت يتعهّد أمام الكنيست ببدء «فصل جديد في تاريخ إسرائيل»",
+  "field": "history",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 39.6,
+    "velocity": null,
+    "volume": null,
+    "rank": 49
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "amazon the game awards nominees sale up to 50 off more": {
+  "title": "Amazon: The Game Awards Nominees Sale up to 50% Off & More",
+  "field": "business",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 38.5,
+    "velocity": 86.6,
+    "volume": 33.8,
+    "rank": 51
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "طلاب هندسة قناة السويس يحصدون لقب الفائز المحلي في مسابقة nasa space apps": {
+  "title": "طلاب هندسة قناة السويس يحصدون لقب الفائز المحلي في مسابقة NASA Space Apps",
+  "field": "science",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 37.9,
+    "velocity": null,
+    "volume": null,
+    "rank": 54
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "كهرباء فرنسا تعطي الضوء الأخضر لبناء 6 مفاعلات نووية": {
+  "title": "كهرباء فرنسا تعطي الضوء الأخضر لبناء 6 مفاعلات نووية",
+  "field": "home",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 37.3,
+    "velocity": 21.2,
+    "volume": 0.0,
+    "rank": 56
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "uva computer science professor jack davidson named an hpcwire legend for open source impact": {
+  "title": "UVA Computer Science Professor Jack Davidson Named an HPCwire Legend for Open-Source Impact",
+  "field": "tech",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 37.2,
+    "velocity": 53.3,
+    "volume": null,
+    "rank": 60
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "مراسي مهدي منصور شاعر يمتهن الفيزياء وباحث دائم عن دهشة الحياة": {
+  "title": "مراسي - مهدي منصور... شاعرٌ يمتهن الفيزياء وباحثٌ دائم عن دهشة الحياة",
+  "field": "science",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 36.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 61
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "يوتيوب يطلق أداة ذكاء اصطناعي لحماية المستخدمين من مقاطع التزييف العميق": {
+  "title": "يوتيوب يطلق أداة ذكاء اصطناعي لحماية المستخدمين من مقاطع \"التزييف العميق\"",
+  "field": "ai",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 36.4,
+    "velocity": null,
+    "volume": null,
+    "rank": 62
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "اليونيسف تطلق نداءها العالمي لعام 2027 وتدعو المجتمع الدولي للوقوف إلى جانب الأطفال": {
+  "title": "اليونيسف تطلق نداءها العالمي لعام 2027 وتدعو المجتمع الدولي للوقوف إلى جانب الأطفال",
+  "field": "politics",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 36.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 63
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "أغلقت شركة ames english 17 مركزا على مستوى البلاد، تاركة الآباء عالقين بعشرات الملايين من الدونغ كرسوم دراسية": {
+  "title": "أغلقت شركة AMES English 17 مركزًا على مستوى البلاد، تاركة الآباء \"عالقين\" بعشرات الملايين من الدونغ كرسوم دراسية.",
+  "field": "business",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 35.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 65
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "من أمنحتب الأول إلى إخناتون مشروعات أثرية جديدة تعيد قراءة تاريخ معابد الكرنك صور": {
+  "title": "من أمنحتب الأول إلى إخناتون.. مشروعات أثرية جديدة تعيد قراءة تاريخ معابد الكرنك| صور",
+  "field": "history",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 35.7,
+    "velocity": null,
+    "volume": null,
+    "rank": 66
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "مؤشرات البورصة ترتفع بتعاملات الخميس رغم رفع أسعار الفائدة الأمريكية": {
+  "title": "مؤشرات البورصة ترتفع بتعاملات الخميس رغم رفع أسعار الفائدة الأمريكية",
+  "field": "money",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 35.3,
+    "velocity": null,
+    "volume": null,
+    "rank": 67
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "الفيزياء تثير شكاوى طلبة الثانوية وارتياح لسهولة التاريخ": {
+  "title": "الفيزياء تثير شكاوى طلبة الثانوية وارتياح لسهولة التاريخ",
+  "field": "education",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 35.0,
+    "velocity": null,
+    "volume": null,
+    "rank": 68
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "الصحة تكشف تاريخ حملات تطعيم الحصبة في مصر منذ 1977": {
+  "title": "الصحة تكشف تاريخ حملات تطعيم الحصبة في مصر منذ 1977",
+  "field": "health",
+  "first_seen": "2026-12-11T03:41:00Z",
+  "points": [
+   {
+    "date": "2026-12-11",
+    "ts": "2026-12-11T03:41:00Z",
+    "score": 33.5,
+    "velocity": 0.0,
+    "volume": null,
+    "rank": 70
+   }
+  ],
+  "last_seen": "2026-12-11T03:41:00Z"
+ },
+ "تدرج zoomex زوج ant usdt للعقود الدائمه لتتبع سهم anthropic": {
+  "title": "تدرج Zoomex زوج ANT/USDT للعقود الدائمة لتتبع سهم Anthropic",
+  "field": "ai",
+  "first_seen": "2026-12-11T03:41:30Z",
   "points": []
  }
 }
