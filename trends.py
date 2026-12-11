@@ -6544,6 +6544,66 @@ def english_seed(cache, counters, log):
     return rows, dropped
 
 
+EXPLAINER_CHANNELS = {"ulum-basita-science"}
+EXPLAINER_FIELDS = {"science", "space", "weather"}
+
+
+def explainer_seed(items, cache, counters, log):
+    """Science questions for the explainer channel, taken from what Arabic readers opened.
+
+    An explainer is not news: no outlets, no publication date, no story to match. Its seed is a
+    science subject people actually read on Arabic Wikipedia today, and its demand is the YouTube
+    number for the question about it. The page the subject came from is the source a reader can check
+    the row against, which is the one condition the explainer path asks for.
+    """
+    rows, dropped = [], []
+    seen = set()
+    for it in items:
+        for d in it.get("discovery") or []:
+            sig = d.get("signal") or {}
+            if sig.get("kind") != "wiki_top" or sig.get("lang") != "ar":
+                continue
+            title = it.get("title") or ""
+            if not title or title in seen:
+                continue
+            field = classify(title)["field"]
+            if field not in EXPLAINER_FIELDS:
+                continue
+            seen.add(title)
+            article = sig.get("article") or ""
+            if not article:
+                dropped.append({"topic": title, "reason": "the article page was not recorded"})
+                continue
+            r = {"geo": "AR", "lang": "ar", "title": title, "seed_source": "explainer_wiki",
+                 "traffic": sig.get("views"), "text": str(sig.get("views")),
+                 "trend_rank": sig.get("rank"), "endpoint": d.get("endpoint"),
+                 "fetched_at": d.get("fetched_at"), "article": article}
+            try:
+                res = _seed_row(title, r, cache, counters, log)
+            except Exception as e:  # noqa: BLE001
+                log.fail("explainer_seed", "science subject", title[:40], e)
+                counters["demand_seed_failed"] = counters.get("demand_seed_failed", 0) + 1
+                continue
+            row, skip = (res if isinstance(res, tuple) and len(res) == 2 else (res, None))
+            if not row:
+                dropped.append(skip or {"topic": title, "reason": "the seed row was empty"})
+                continue
+            row["route_to"] = "ulum-basita-science"
+            row["target_blog"] = "ulum-basita-science"
+            row["seed_source"] = "explainer_wiki"
+            row["channel"] = {"slug": "ulum-basita-science", "language": "ar",
+                              "basis": "the explainer channel for science subjects",
+                              "note": "an explainer row: a subject people read about, not an event"}
+            row["source_url"] = article
+            row["source_url_kind"] = "article"
+            row["fit"] = _fit_block(fit_for(title, None, field), "ulum-basita-science", field)
+            rows.append(row)
+    counters.setdefault("explainer_seed", {})["candidates"] = len(seen)
+    counters["explainer_seed"]["rows"] = len(rows)
+    counters["explainer_seed"]["dropped"] = len(dropped)
+    return rows, dropped
+
+
 def demand_seed(items, traffic_map, cache, counters, log, wiki_map=None):
     """Demand first: what people are searching today, carried to a topic instead of the other way.
 
@@ -6572,6 +6632,10 @@ def demand_seed(items, traffic_map, cache, counters, log, wiki_map=None):
     # the English seed is its own layer: it does not compete for the trending cap, because it is not a
     # trending query and the cap exists to divide trending queries between Trends and Wikipedia
     eng_rows, eng_dropped = english_seed(cache, counters, log)
+    exp_rows, exp_dropped = explainer_seed(items, cache, counters, log)
+    eng_rows.extend(exp_rows)
+    counters.setdefault("explainer_seed_dropped", []).extend(
+        [{"topic": d.get("topic"), "reason": d.get("reason")} for d in exp_dropped][:10])
     rows.extend(eng_rows)
     for d in eng_dropped:
         drop["english_no_property"] = drop.get("english_no_property", 0) + 1
