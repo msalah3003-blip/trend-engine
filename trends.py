@@ -309,9 +309,14 @@ FIELDS = {
     "science": {
         "en": ["study", "research", "scientist", "nasa", "space", "planet", "mars", "moon", "physics",
                "chemistry", "biology", "dna", "gene", "quantum", "telescope", "asteroid", "climate",
+               "astronomy", "medicine", "experiment", "researchers", "space agency", "vaccine",
+               "cell", "energy",
                "species", "fossil", "discovery", "experiment", "nobel"],
         "ar": ["دراسة", "بحث علمي", "علماء", "ناسا", "الفضاء", "المريخ", "القمر", "فيزياء", "كيمياء",
-               "أحياء", "جين", "كم", "تلسكوب", "مناخ", "حفرية", "اكتشاف"],
+               "أحياء", "جين", "كم", "تلسكوب", "مناخ", "حفرية", "اكتشاف",
+               # the words a science story is told with, named by the owner on 2026-12-11 after the
+               # science channel went 27 hours without a suggestion
+               "فلك", "طب", "تجارب", "باحثين", "وكالة الفضاء", "لقاح", "خلية", "طاقة"],
         "owned": "ulum-basita-science", "angle_gap": "the mechanism explained step by step with a diagram",
     },
     "space": {
@@ -6437,6 +6442,51 @@ def _family_refusal(title, home):
             % (", ".join(hit[:3]), "/".join(pf)))
 
 
+# The English-teaching property's content is not news, so Google Trends will never hand it a row:
+# nobody searches «كلمات إنجليزية» as an event. Its seed is the questions its audience actually asks,
+# and the demand is measured on YouTube for the phrase, which is the axis every row in the list carries.
+ENGLISH_SEED_QUERIES = ["تعلم الإنجليزية", "كلمات إنجليزية", "قواعد اللغة الإنجليزية",
+                        "نطق الإنجليزية", "جمل إنجليزية يومية"]
+ENGLISH_SEED_PROPERTY = "english-bel-arabiyy"
+ENGLISH_SEED_ENDPOINT = "https://www.youtube.com/results?search_query=%s&hl=ar&gl=EG&sp=EgIIAw%3D%3D"
+
+
+def english_seed(cache, counters, log):
+    """Educational demand for the English-teaching property, seeded from the questions people ask."""
+    rows, dropped = [], []
+    for q in ENGLISH_SEED_QUERIES:
+        r = {"geo": "EG", "lang": "ar", "title": q, "seed_source": "english_learning", "traffic": None,
+             "endpoint": ENGLISH_SEED_ENDPOINT % q.replace(" ", "%20"), "fetched_at": now_iso()}
+        try:
+            res = _seed_row(q, r, cache, counters, log)
+        except Exception as e:  # noqa: BLE001
+            log.fail("english_seed", "educational query", q[:40], e)
+            counters["demand_seed_failed"] = counters.get("demand_seed_failed", 0) + 1
+            continue
+        row, skip = (res if isinstance(res, tuple) and len(res) == 2 else (res, None))
+        if not row:
+            dropped.append(skip or {"query": q, "reason": "the seed row was empty"})
+            continue
+        # the query names what the property teaches, so the property is the home whatever the field
+        # classifier says about the words: education is a field many properties declare, and only one
+        # of them teaches English to Arabic speakers
+        row["route_to"] = ENGLISH_SEED_PROPERTY
+        row["target_blog"] = ENGLISH_SEED_PROPERTY
+        row["seed_source"] = "english_learning"
+        row["fit"] = _fit_block(fit_for(q, None, row.get("field")), ENGLISH_SEED_PROPERTY,
+                                row.get("field"))
+        row["search"]["note"] = ("an educational question this property's audience asks, not a news "
+                                 "headline; the demand is the YouTube number for this phrase")
+        row["volume"] = {"value": None, "number": None, "type": "youtube_median_views_7d",
+                         "locale": "EG", "endpoint": ENGLISH_SEED_ENDPOINT % q.replace(" ", "%20"),
+                         "fetched_at": now_iso(),
+                         "matched": "measured on the video list for this phrase, in the demand pass"}
+        row["why_seed"] = ("تعليمي: مش خبر. الطلب بيتقاس على يوتيوب مباشرة للعبارة نفسها، مش على "
+                           "قايمة الترندينج — محدش بيدوّر «%s» كخبر." % q)
+        rows.append(row)
+    return rows, dropped
+
+
 def demand_seed(items, traffic_map, cache, counters, log, wiki_map=None):
     """Demand first: what people are searching today, carried to a topic instead of the other way.
 
@@ -6462,6 +6512,12 @@ def demand_seed(items, traffic_map, cache, counters, log, wiki_map=None):
     wiki_cands.sort(key=lambda x: -(x[1].get("traffic") or 0))
     cands = wiki_cands + cands
     rows, unmatched = [], []
+    # the English seed is its own layer: it does not compete for the trending cap, because it is not a
+    # trending query and the cap exists to divide trending queries between Trends and Wikipedia
+    eng_rows, eng_dropped = english_seed(cache, counters, log)
+    rows.extend(eng_rows)
+    for d in eng_dropped:
+        drop["english_no_property"] = drop.get("english_no_property", 0) + 1
     for q, r in cands:
         if len(rows) >= DEMAND_SEED_CAP:
             drop["cap"] = 1
