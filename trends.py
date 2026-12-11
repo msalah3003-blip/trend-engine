@@ -6604,7 +6604,7 @@ def science_pageviews_seed(cache, counters, log):
                        "locale": "AR", "endpoint": pv.get("endpoint"), "fetched_at": pv.get("fetched_at"),
                        "matched": "reads of this article over the pageviews window"},
             "volume_note": None, "arabic_volume": None,
-            "match": "strong",
+            "match": "strong", "opportunity": None,
             "match_basis": "the subject is a named encyclopedia article, not a search query",
             "why_it_can_rank": ("الموضوع بيُقرأ: %s قراءة على ويكيبيديا العربية في %s يوم، والصفحة نفسها "
                                 "مرجع يتأكد منه الصف. مش خبر، فمفيش وسايل ولا تاريخ نشر."
