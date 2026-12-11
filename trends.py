@@ -5960,7 +5960,7 @@ def verified_pageviews(cache, counters, title, lang="ar"):
             # the candidate is not a name, so nothing was asked of the API and nothing failed: that
             # miss gets its own counter instead of being counted as a failed call
             counters["wikidata_no_entity"] = counters.get("wikidata_no_entity", 0) + 1
-            _ent_err = None
+            _ent_err = ""
         _count_error(counters, "wikidata", ent.get("endpoint") or "wikidata",
                      (_ent_err if "no Arabic encyclopedia" not in _ent_err else None))
         if not ent.get("article"):
