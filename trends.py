@@ -5082,9 +5082,16 @@ def _pick_phrase(cache, counters, cands):
     return best, probes
 
 
+TRANSIENT = re.compile(r"HTTP (?:429|5\d\d)|timed? ?out|timeout|URLError|Connection|reset by peer",
+                       re.I)
+
+
 def _cached(entry):
     age = _age_hours((entry or {}).get("fetched_at"))
     ok = entry is not None and age is not None and age < DEMAND_CACHE_HOURS
+    if ok and (entry or {}).get("error") and TRANSIENT.search(str(entry.get("error"))):
+        # an old entry written before this rule still carries its transient failure: read it as a miss
+        ok = False
     PROBE_CACHE["hits" if ok else "misses"] += 1
     return ok
 
@@ -5843,8 +5850,11 @@ def wikidata_entity(cache, name, lang="ar", want_kind=False):
     out["endpoint"] = surl
     status, data, err = fetch_json(surl)
     if err:
+        # A failed call is not an answer and must not be cached. A 429 cached here was read back as
+        # "this name has no entity" for the whole cache window: on 2026-12-11 that turned 39 of 60
+        # world-feed headlines into no_entity and the outside path collapsed from 18 rows to 1.
         out["error"] = err
-        cache[key] = dict(out)
+        out["transient"] = True
         return out
     hits = (data or {}).get("search") or []
     if not hits:
