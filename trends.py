@@ -7237,15 +7237,19 @@ def article_candidates(cap=150, workers=3):
         return t
 
     def _job(it):
-        phrase = (it.get("title") or "").strip()
-        if len(phrase) < 8:
+        title = (it.get("title") or "").strip()
+        if len(title) < 8:
             return None
-        yr = youtube_recent(cache, counters, phrase)
+        # The owner's decision on 2026-12-11: the measured phrase is the subject, not the question.
+        # A five-word question returns four videos because the search is narrow, not because the demand
+        # is absent, and a verdict on four videos is not a verdict. The full title is still matched
+        # against the same video set, so the two numbers are comparable on one sample.
+        subject = _subject(title) or title
+        yr = youtube_recent(cache, counters, subject)
         titles = (yr or {}).get("titles") or []
-        matched, counts = story_words_in_titles(titles, phrase)
-        subject = _subject(phrase)
+        matched, counts = story_words_in_titles(titles, title)
         s_matched, s_counts = story_words_in_titles(titles, subject) if subject else ([], {})
-        return {"topic": phrase, "phrase": phrase,
+        return {"topic": title, "phrase": subject,
                 "channel": hosts.get(urllib.parse.urlsplit(it.get("url") or "").netloc),
                 "channel_label": it.get("where"),
                 "article_url": it.get("url"),
@@ -7272,14 +7276,26 @@ def article_candidates(cap=150, workers=3):
     except Exception:  # noqa: BLE001
         pass
     measured = [r for r in rows if isinstance(r.get("views_median_7d"), (int, float))]
-    eligible = [r for r in measured if (r.get("story_match") or {}).get("eligible")]
-    eligible_subject = [r for r in measured if (r.get("subject_match") or {}).get("eligible")]
+    # THE SAMPLE RULE (owner's decision, 2026-12-11): a verdict needs at least ten videos. Below that
+    # the row is marked "small sample" and leaves both the numerator and the denominator - it is not
+    # counted as eligible and it is not counted as ineligible either, because it was never measured.
+    MIN_SAMPLE = 10
+    small = [r for r in measured if (r.get("videos_7d") or len((r.get("story_match") or {}).get("videos_read") or [])) is not None
+             and ((r.get("videos_7d") if isinstance(r.get("videos_7d"), int) else (r.get("story_match") or {}).get("videos_read")) or 0) < MIN_SAMPLE]
+    large = [r for r in measured if r not in small]
+    for r in small:
+        r["sample"] = "small"
+    for r in large:
+        r["sample"] = "ok"
+    eligible = [r for r in large if (r.get("story_match") or {}).get("eligible")]
+    eligible_subject = [r for r in large if (r.get("subject_match") or {}).get("eligible")]
     # the owner's rule: a subject match does not publish anything on its own. The subject has to clear
     # the same demand floor, and the decision to act on it is his, so both counts are reported and
     # neither is used to pick anything yet.
     subject_with_demand = [r for r in eligible_subject
                            if (r.get("views_median_7d") or 0) >= ARTICLE_DEMAND_FLOOR]
     return {"count": len(rows), "measured": len(measured), "eligible": len(eligible),
+            "small_sample": len(small), "large_sample": len(large), "min_sample": MIN_SAMPLE,
             "eligible_subject": len(eligible_subject),
             "subject_with_demand": len(subject_with_demand),
             "demand_floor": ARTICLE_DEMAND_FLOOR,
