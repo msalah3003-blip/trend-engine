@@ -1,0 +1,333 @@
+{
+ "schema": "empire.channel-backlog/1",
+ "generated_at": "2026-12-11T05:41:00Z",
+ "source": "a channel's own declared question list minus what it already published; no demand measurement, because the question it answers is «do we have a subject to work on?», not «is the market asking?»",
+ "published_titles_source": "hub data/trends/cache/estate.json.gz, read 2026-12-09",
+ "channels": {
+  "ulum-basita-science": {
+   "rows": [
+    {
+     "topic": "ليه السما زرقا؟",
+     "subject": "السماء",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بيحصل في الدماغ وقت النوم؟",
+     "subject": "النوم",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي البعوضة بتلاقي دمك؟",
+     "subject": "بعوض",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بيحصل جوه الثقب الأسود؟",
+     "subject": "ثقب أسود",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي انقرضت الديناصورات؟",
+     "subject": "انقراض الديناصورات",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بيحصل للأرض مع الاحتباس الحراري؟",
+     "subject": "احتباس حراري",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي جهاز المناعة بيدافع عن الجسم؟",
+     "subject": "الجهاز المناعي",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بيعمله الحمض النووي في جسمك؟",
+     "subject": "حمض نووي ريبوزي منقوص الأكسجين",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه فايدة الخلايا الجذعية؟",
+     "subject": "خلايا جذعية",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ليه بتحصل الزلازل؟",
+     "subject": "زلزال",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي بيحصل البركان؟",
+     "subject": "بركان",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "منين بتيجي المياه الجوفية؟",
+     "subject": "مياه جوفية",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بيحصل في طبقة الأوزون؟",
+     "subject": "أوزون",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه معنى النظرية النسبية؟",
+     "subject": "نظرية النسبية",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بتقوله ميكانيكا الكم؟",
+     "subject": "ميكانيكا الكم",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ليه الأرض بتجذب الأشياء؟",
+     "subject": "جاذبية",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي الضوء بيوصلنا من الشمس؟",
+     "subject": "ضوء",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي بنحوّل ضوء الشمس لكهرباء؟",
+     "subject": "طاقة شمسية",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي المفاعل النووي بيشتغل؟",
+     "subject": "طاقة نووية",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي بيبدأ السرطان في الجسم؟",
+     "subject": "سرطان",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه الفرق بين الفيروس والبكتيريا؟",
+     "subject": "فيروس",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي البكتيريا بتنفع أو بتضر؟",
+     "subject": "بكتيريا",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي موجود في مجرتنا؟",
+     "subject": "مجرة",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ليه بنبعت مركبات للمريخ؟",
+     "subject": "المريخ",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي الانتقاء الطبيعي بيشتغل؟",
+     "subject": "انتقاء طبيعي",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي بتتكوّن الحفرية؟",
+     "subject": "حفرية",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي النحل بيعمل العسل؟",
+     "subject": "نحل العسل",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي الدماغ بيخزّن الذاكرة؟",
+     "subject": "دماغ",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بتعمله الهرمونات؟",
+     "subject": "هرمون",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي الإنزيمات بتسرّع التفاعل؟",
+     "subject": "إنزيم",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بيحصل في الأيض؟",
+     "subject": "أيض",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بيعمله تلوث الهواء في الرئة؟",
+     "subject": "تلوث الهواء",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بيحصل في أعماق المحيط؟",
+     "subject": "محيط",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ليه الشعاب المرجانية بتموت؟",
+     "subject": "شعاب مرجانية",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي الجسم بيكتسب المناعة؟",
+     "subject": "مناعة",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بيتغير في مناخ الأرض؟",
+     "subject": "تغير المناخ",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بيحصل في التفاعل الكيميائي؟",
+     "subject": "كيمياء",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    }
+   ],
+   "published_titles_read": 22,
+   "dropped_as_published": [
+    "إزاي اللقاح بيشتغل؟",
+    "ليه الصوت بيسمع أسرع في الماء؟",
+    "ليه القمر بيغيّر شكله؟"
+   ]
+  },
+  "simple-science-explained": {
+   "rows": [
+    {
+     "topic": "ليه الصوت بيسمع أسرع في الماء؟",
+     "subject": "صوت",
+     "demand_measured": false,
+     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    }
+   ],
+   "published_titles_read": 19,
+   "dropped_as_published": [
+    "إيه اللي بيحصل جوه الثقب الأسود؟",
+    "إزاي اللقاح بيشتغل؟",
+    "ليه بتحصل الزلازل؟",
+    "إزاي الضوء بيوصلنا من الشمس؟",
+    "ليه القمر بيغيّر شكله؟",
+    "إيه اللي بيتغير في مناخ الأرض؟"
+   ],
+   "moved_elsewhere": [
+    "ليه السما زرقا؟",
+    "إيه اللي بيحصل في الدماغ وقت النوم؟",
+    "إزاي البعوضة بتلاقي دمك؟",
+    "إزاي انقرضت الديناصورات؟",
+    "إيه اللي بيحصل للأرض مع الاحتباس الحراري؟",
+    "إزاي جهاز المناعة بيدافع عن الجسم؟",
+    "إيه اللي بيعمله الحمض النووي في جسمك؟",
+    "إيه فايدة الخلايا الجذعية؟",
+    "إزاي بيحصل البركان؟",
+    "منين بتيجي المياه الجوفية؟",
+    "إيه اللي بيحصل في طبقة الأوزون؟",
+    "إيه معنى النظرية النسبية؟",
+    "إيه اللي بتقوله ميكانيكا الكم؟",
+    "ليه الأرض بتجذب الأشياء؟",
+    "إزاي بنحوّل ضوء الشمس لكهرباء؟",
+    "إزاي المفاعل النووي بيشتغل؟",
+    "إزاي بيبدأ السرطان في الجسم؟",
+    "إيه الفرق بين الفيروس والبكتيريا؟",
+    "إزاي البكتيريا بتنفع أو بتضر؟",
+    "إيه اللي موجود في مجرتنا؟",
+    "ليه بنبعت مركبات للمريخ؟",
+    "إزاي الانتقاء الطبيعي بيشتغل؟",
+    "إزاي بتتكوّن الحفرية؟",
+    "إزاي النحل بيعمل العسل؟",
+    "إزاي الدماغ بيخزّن الذاكرة؟",
+    "إيه اللي بتعمله الهرمونات؟",
+    "إزاي الإنزيمات بتسرّع التفاعل؟",
+    "إيه اللي بيحصل في الأيض؟",
+    "إيه اللي بيعمله تلوث الهواء في الرئة؟",
+    "إيه اللي بيحصل في أعماق المحيط؟",
+    "ليه الشعاب المرجانية بتموت؟",
+    "إزاي الجسم بيكتسب المناعة؟",
+    "إيه اللي بيحصل في التفاعل الكيميائي؟"
+   ]
+  }
+ },
+ "note": "the same question is listed once: two channels that both explain everyday science would otherwise publish the same subject twice, and a duplicate on the publisher's own estate is not two chances, it is one subject counted twice"
+}
