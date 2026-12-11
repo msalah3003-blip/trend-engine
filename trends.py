@@ -1089,8 +1089,11 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 HT = "{https://trends.google.com/trending/rss}"
 
-TREND_GEOS = ["US", "EG", "SA", "AE", "GB", "IN", "DE", "FR", "BR", "JP", "TR", "ID",
-              "NG", "ES", "MX", "KR", "IT", "CA", "AU", "PK"]
+# The trending geos are the seed geos and nothing else. A geo outside DEMAND_SEED_GEOS is fetched
+# and then refused by the seed layer, so its ten queries per pass cannot become a row, and no item
+# in the published feed carries a trends discovery at all (0 of 43 on the 02:22 pass): eleven geos
+# were 110 queries fetched and thrown away every two hours. Keep this equal to DEMAND_SEED_GEOS.
+TREND_GEOS = ["EG", "SA", "AE", "US", "ES", "DE", "TR", "FR", "BR"]
 
 # Google News editions: global wires and international outlets are reached through the
 # English and big-language editions, local outlets through the country edition.
