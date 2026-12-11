@@ -604,6 +604,60 @@ def main():
         payload.setdefault("failures", []).append({"source": "translation", "error": str(exc)[:120]})
     payload = enrich(payload)
     payload = merge_stories(payload)
+    # Retry, then drop. The owner's decision, 2026-12-11: a fragment is a translation failure, not a
+    # bad story, so the row is re-translated before it is removed. The glossary builder had been winning
+    # over the machine translator and handing back «جديد» for a NASA story: on the same twelve rows the
+    # retry produced a full headline on eleven.
+    _frag = [r for r in (payload.get("items") or [])
+             if r.get("title_original") and not trends.title_complete(r.get("title"))[0]]
+    if _frag:
+        try:
+            _pool = [{"title": r["title_original"], "languages": ["en"], "score": r.get("score") or 0}
+                     for r in _frag]
+            _c2, _r2 = translate.run(_pool, os.path.join(DATA, "translations.json"),
+                                     limit=len(_pool), is_arabic=arabic.is_arabic)
+            TRANSLATIONS.update(_c2)
+            payload.setdefault("run", {})["translation_retry"] = _r2
+            _fixed = 0
+            for r in _frag:
+                tr = (TRANSLATIONS.get(r.get("title_original")) or {}).get("ar")
+                if tr and trends.title_complete(tr)[0]:
+                    r["title_glossary_before_retry"] = r.get("title")
+                    r["title"] = tr
+                    r["title_ar"] = tr
+                    r["title_ar_source"] = "machine_translation:mymemory:retry"
+                    _fixed += 1
+            payload.setdefault("title_gate", {})["retried"] = len(_frag)
+            payload["title_gate"]["fixed_on_retry"] = _fixed
+        except Exception as exc:  # noqa: BLE001
+            payload.setdefault("failures", []).append({"source": "translation_retry",
+                                                       "error": str(exc)[:120]})
+    # A row that is still a fragment after the retry is not published: an empty headline takes the
+    # place of a row somebody could have read.
+    _keep, _dropped = [], []
+    for r in (payload.get("items") or []):
+        _ok, _n, _why = trends.title_complete(r.get("title"))
+        r["title_complete"] = _ok
+        r["title_content_words"] = _n
+        if _ok:
+            _keep.append(r)
+        else:
+            r["title_problem"] = _why
+            _dropped.append({"title": r.get("title"), "title_original": r.get("title_original"),
+                             "why": _why, "score": r.get("score")})
+    if _dropped:
+        payload["items"] = _keep
+        for _n, _r in enumerate(_keep, 1):
+            _r["rank"] = _n
+    payload["title_gate"] = {
+        "floor_content_words": trends.TITLE_MIN_CONTENT_WORDS,
+        "rows": len(_keep) + len(_dropped), "incomplete": len(_dropped),
+        "retried": (payload.get("title_gate") or {}).get("retried"),
+        "fixed_on_retry": (payload.get("title_gate") or {}).get("fixed_on_retry"),
+        "dropped": len(_dropped), "enforced": True,
+        "dropped_rows": _dropped[:12],
+        "note": "a translated headline keeps the name and what happened; a fragment is re-translated "
+                "once and, if it is still a fragment, not published"}
     payload = published_address(payload)
     payload = stamp_first_seen(payload)
     try:
