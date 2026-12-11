@@ -4922,11 +4922,13 @@ def _phrase_candidates(title):
         if w not in words:
             words.append(w)
     spans = []
-    for n in (2, 3):
+    # three words first: a name is longer than two words, and «مركز مستقبل» alone is a fragment that
+    # the videos answer without ever naming the thing
+    for n in (3, 2):
         for i in range(0, max(0, len(words) - n + 1)):
             spans.append(" ".join(words[i:i + n]))
     story = [sp for sp in spans if any(w not in FIELD_WORDS for w in sp.split())]
-    out = (story or spans)[:5]
+    out = (story or spans)[:6]
     if not out and words:
         out = [" ".join(words[:2])]
     return out
