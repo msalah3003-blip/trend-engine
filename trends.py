@@ -44,7 +44,7 @@ HOST_CONCURRENCY = {"wikimedia.org": 3, "wikipedia.org": 3, "news.google.com": 6
                     "suggestqueries.google.com": 4}
 _host_sems = {}
 _host_sems_lock = threading.Lock()
-HTTP_429 = {"count": 0}
+HTTP_429 = {"count": 0, "by_host": {}}
 
 
 def _host_semaphore(host):
@@ -221,6 +221,8 @@ def _fetch(url, timeout, retries, headers):
             last = (e.code, body)
             if e.code == 429:
                 HTTP_429["count"] = HTTP_429.get("count", 0) + 1
+                _h = urllib.parse.urlparse(url).netloc
+                HTTP_429.setdefault("by_host", {})[_h] = HTTP_429["by_host"].get(_h, 0) + 1
             if e.code in (429, 500, 502, 503, 504) and attempt < retries:
                 # A 429 from Wikipedia states how long to wait; obeying it beats a fixed backoff,
                 # which either retries too early or waits longer than the server asked.
