@@ -314,6 +314,25 @@ def feed_posts(host, limit=40, kind=None):
     return out, url, None
 
 
+_POST_TOKENS = {}
+
+
+def _post_tokens(post):
+    """A published post's tokens, computed once per run.
+
+    match() is called for every built item and walks every post, and each pass re-tokenised every
+    post's full body: the published-pass guard was the slowest thing in the run and on 2026-12-11 it
+    pushed a pass past its 900s limit with the traceback sitting in this loop. The body of a post does
+    not change inside one run, so it is tokenised once.
+    """
+    key = post.get("url") or (post.get("title") or "")
+    hit = _POST_TOKENS.get(key)
+    if hit is None:
+        hit = tokens(post["title"]) | tokens(post.get("body"))
+        _POST_TOKENS[key] = hit
+    return hit
+
+
 def match(topic_title, topic_ar, posts, rare=None):
     tt = tokens(topic_title) | tokens(topic_ar)
     core = tt - GENERIC
@@ -324,7 +343,7 @@ def match(topic_title, topic_ar, posts, rare=None):
     proper = proper_names(topic_title) | proper_names(topic_ar)
     best = None
     for p in posts:
-        pt = tokens(p["title"]) | tokens(p.get("body"))
+        pt = _post_tokens(p)
         shared = (tt & pt) - GENERIC
         if not shared:
             continue
