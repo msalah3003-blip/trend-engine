@@ -634,63 +634,11 @@ def _term_score(term):
     return len(words) + min(len(words) / 2.0, 2.0)
 
 
-def route(topic, title_ar=None, field=None, market=None, threshold=1.5, index_path="data/properties.json"):
-    rows, meta = load_index(index_path)
-    if not rows:
-        return {"route_to": "needs a new property", "confidence": "no_index",
-                "basis": "property index not present in the repo, so no routing was attempted",
-                "matched_terms": [], "score": None}
-    q = norm(" ".join([topic or "", title_ar or ""]))
-    v = veto(topic, title_ar, field)
-    if v:
-        return {"route_to": "excluded", "confidence": "excluded", "score": None,
-                "matched_terms": [], "basis": v}
-    scored, vetoed = [], []
-    for order, row in enumerate(rows):
-        terms = row.get("match_terms") or []
-        if isinstance(terms, str):
-            terms = [t.strip() for t in terms.split(";") if t.strip()]
-        hits = [t for t in terms if norm(t) and norm(t) in q]
-        if not hits:
-            continue
-        veto = [w for w in re.split(r"[;,]", row.get("not_for") or "") if w.strip()
-                and norm(w) in q and len(norm(w)) > 3]
-        score = sum(_term_score(t) for t in hits)
-        entry = {"slug": row.get("slug"), "score": round(score, 2), "hits": hits[:5],
-                 "lang": row.get("lang_code"), "order": order,
-                 "kind": row.get("kind"), "url": row.get("url")}
-        if veto:
-            entry["vetoed_by"] = veto[:3]
-            vetoed.append(entry)
-        else:
-            scored.append(entry)
-    if not scored:
-        widened = (field or "general")
-        return {"route_to": "needs a new property", "confidence": "no_match",
-                "score": 0.0, "matched_terms": [], "vetoed": vetoed[:5],
-                "widened_subject": widened, "market": market,
-                "basis": "no property cleared %.1f against its match terms%s"
-                         % (threshold, "; every candidate was vetoed by not_for" if vetoed else "")}
-    scored.sort(key=lambda e: (-e["score"], e["order"]))
-    best = scored[0]
-    if best["score"] < threshold:
-        return {"route_to": "needs a new property", "confidence": "below_threshold",
-                "score": best["score"], "matched_terms": best["hits"], "candidates": scored[:3],
-                "vetoed": vetoed[:3], "widened_subject": field or "general", "market": market,
-                "basis": "best match %s scored %.2f, under the %.1f threshold"
-                         % (best["slug"], best["score"], threshold)}
-    return {"route_to": best["slug"], "confidence": "seed_terms", "score": best["score"],
-            "matched_terms": best["hits"], "url": best["url"], "kind": best["kind"],
-            "candidates": scored[:3], "vetoed": vetoed[:3],
-            "basis": "matched match_terms from the sites line index; those terms are seeds written "
-                     "from each property's subject, not a demonstrated keyword set",
-            "rule_source": (meta or {}).get("generated")}
-
-# ==================== exclude.py ====================
-import re
+def _has(q, words):
+    """Whole-word or whole-phrase hit on already-normalised text."""
+    return any(w and (" " + norm(w) + " ") in q for w in words)
 
 
-# Clubs and competitions. Names are matched whole-word after normalisation.
 SPORT_CLUB = ("الأهلي", "الزمالك", "بيراميدز", "الإسماعيلي", "المصري البورسعيدي", "إنبي",
               "سموحة", "طلائع الجيش", "فيوتشر", "الجونة", "حرس الحدود", "الاتحاد السكندري",
               "ريال مدريد", "برشلونة", "ليفربول", "مانشستر", "تشيلسي", "يوفنتوس", "بايرن")
@@ -712,11 +660,6 @@ STUDY = ("يدرس", "يدرسون", "تدرس", "يدرسن", "طالب", "طل
          "مفتى", "ابتدائي", "ابتدائى", "الابتدائي", "الابتدائى", "اعدادي", "إعدادي",
          "الاعدادي", "الإعدادي", "ثانوي", "ثانوى", "الثانوي", "الثانوى", "مساجد", "المساجد",
          "منهج", "المنهج", "الازهر الشريف", "معهد", "المعهد", "شرعي", "شرعيه", "الشرعيه")
-
-
-def _has(q, words):
-    """Whole-word or whole-phrase hit on already-normalised text."""
-    return any(w and (" " + norm(w) + " ") in q for w in words)
 
 
 def veto(topic, title_ar=None, field=None):
@@ -4149,6 +4092,25 @@ def page_title(page):
         return strip_tags(m.group(1))
     m = re.search(r"(?is)<h1[^>]*>(.*?)</h1>", page or "")
     return strip_tags(m.group(1)) if m else ""
+
+
+# A translated headline has to still be a headline: the name and what happened. The owner's rule,
+# 2026-12-11, after the payload carried «جديد» for a NASA story and «صفقة» for an IPO: a one- or
+# two-word title is not a short title, it is a missing one, and it takes the place of a row that could
+# have been read. Four content words is the floor: three-word titles in this payload are fragments like
+# «أنثروبيك: السعر السهم», and every title at four or more reads as a sentence.
+TITLE_MIN_CONTENT_WORDS = 4
+
+
+def title_complete(title, min_words=TITLE_MIN_CONTENT_WORDS):
+    """(complete, content words, reason) for a headline that has been through translation."""
+    words = [w for w in norm_title(title or "").split() if len(w) >= 3 and w not in STOP]
+    if not words:
+        return False, 0, "the title has no content word at all"
+    if len(words) < min_words:
+        return False, len(words), ("%d content words: the translation kept a fragment, not a headline "
+                                  "(the name and what happened)" % len(words))
+    return True, len(words), ""
 
 
 def _title_variants(b):

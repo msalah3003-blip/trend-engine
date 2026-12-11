@@ -440,6 +440,24 @@ def merge_stories(payload):
             foreign += 1
         else:
             r.pop("foreign_language_source", None)
+    # The title gate, recorded and counted but not enforced yet (owner, 2026-12-11: he wants the price
+    # of the rule before paying it). A row whose Arabic title is a fragment is marked here, so the next
+    # payload says how many rows the gate would remove before it removes any.
+    _incomplete = 0
+    for _r in merged:
+        _ok, _nwords, _why = trends.title_complete(_r.get("title"))
+        _r["title_complete"] = _ok
+        _r["title_content_words"] = _nwords
+        if not _ok:
+            _r["title_problem"] = _why
+            _incomplete += 1
+    payload["title_gate"] = {
+        "floor_content_words": trends.TITLE_MIN_CONTENT_WORDS,
+        "rows": len(merged), "incomplete": _incomplete,
+        "would_drop": _incomplete,
+        "enforced": False,
+        "note": "a translated headline has to keep the name and what happened; a fragment is marked, "
+                "counted and not yet removed - the owner asked for the price before the rule is switched on"}
     merged.sort(key=lambda r: -(r.get("score") or 0))
     for n, r in enumerate(merged, 1):
         r["rank"] = n
