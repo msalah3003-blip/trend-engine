@@ -7085,7 +7085,7 @@ def _entity_kind(ent):
 OUTSIDE_CACHE_PATH = os.path.join(DATA, "cache", "outside.json")
 
 
-def outside_archive(items, cap=30, workers=6, attempt_cap=200):
+def outside_archive(items, cap=30, workers=3, attempt_cap=60):
     """Rows measured from headlines that did not come from our own archive.
 
     The owner's objection on 2026-12-11 was exact: 104 of 105 ready rows were questions we wrote from
@@ -8347,21 +8347,30 @@ def main():
     payload["lead_fetch"]["note"] = ("with_lead of attempted: candidates whose article page came back "
                                      "with a readable opening paragraph. lead_missing is reported, not "
                                      "estimated.")
-    try:
-        payload["outside_archive"] = outside_archive(cands)
-        _oa = payload["outside_archive"]
-        print("outside archive: %s rows from %s attempts in %ss (cap hit: %s, cache hits: %s)"
-              % (_oa.get("count"), _oa.get("tried"), _oa.get("elapsed_seconds"),
-                 _oa.get("cap_hit"), _oa.get("cache_hits")))
-    except Exception as _e:  # noqa: BLE001
-        log.fail("outside_archive", "world-feed demand", "-", _e)
-        payload["outside_archive"] = {"count": 0, "rows": [], "error": str(_e)[:200]}
+    # The owner's order on 2026-12-11: write the payload first, measure after. The pass must not be
+    # killed by a slow measurement step - a file with no outside rows is a usable file, a pass killed
+    # at 900 seconds with nothing written is not. The measurement runs below, after latest.json exists,
+    # and rewrites the file when it has something to add.
+    payload["outside_archive"] = {"count": None, "rows": [],
+                                  "status": "measured after this payload is written"}
     if _calls.get("demand_seed_ok") == 0 and (prev.get("calls") or {}).get("demand_seed_ok") == 0:
         log.fail("demand_seed", "the demand-first layer", "Google Trends",
                  "no seed row for two passes running: demand_seed_ok is 0 this pass and was 0 in the "
                  "previous one (%d failed this pass)"
                  % _calls.get("demand_seed_failed", 0))
     write_json(os.path.join(DATA, "latest.json"), payload)
+    # ---- the measurement step, deliberately after the payload is on disk
+    try:
+        _oa = outside_archive(cands)
+        payload["outside_archive"] = _oa
+        write_json(os.path.join(DATA, "latest.json"), payload)
+        print("outside archive: %s rows from %s attempts in %ss (cap hit: %s, cache hits: %s)"
+              % (_oa.get("count"), _oa.get("tried"), _oa.get("elapsed_seconds"),
+                 _oa.get("cap_hit"), _oa.get("cache_hits")))
+    except Exception as _e:  # noqa: BLE001
+        log.fail("outside_archive", "world-feed demand", "-", _e)
+        payload["outside_archive"] = {"count": 0, "rows": [], "error": str(_e)[:200],
+                                      "status": "failed after the payload was written"}
     try:
         write_json(AUDIENCE_PATH, aud)
     except Exception as e:  # noqa: BLE001
