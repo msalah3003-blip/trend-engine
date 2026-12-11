@@ -39,7 +39,7 @@ MAX_THROTTLE_WAIT = 6.0
 # A wait ceiling alone would let sixteen workers fire at wikipedia.org together once the queue is
 # long, which trades a slow pass for a 429 and a block. The ceiling is paired with a concurrency limit
 # per host: at most this many requests in flight, the rest wait for a slot (owner, 2026-12-11).
-HOST_CONCURRENCY = {"wikimedia.org": 4, "wikipedia.org": 4, "news.google.com": 6,
+HOST_CONCURRENCY = {"wikimedia.org": 3, "wikipedia.org": 3, "news.google.com": 6,
                     "trends.google.com": 6, "api.gdeltproject.org": 2,
                     "suggestqueries.google.com": 4}
 _host_sems = {}
