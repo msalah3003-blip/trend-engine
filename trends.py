@@ -7082,6 +7082,76 @@ def _entity_kind(ent):
     return None
 
 
+OUTSIDE_CACHE_PATH = os.path.join(DATA, "cache", "outside.json")
+
+
+def outside_archive(items, cap=20):
+    """Rows measured from headlines that did not come from our own archive.
+
+    The owner's objection on 2026-12-11 was exact: 104 of 105 ready rows were questions we wrote from
+    titles we had already published, so the engine was feeding production from its archive instead of
+    from the world. This path reads the world feeds only - an outlet's own headline, in its own
+    language - and keeps a row only when a number was actually measured for it:
+
+      the entity the headline names (Wikidata), the Arabic article behind that entity, its reads over
+      two weeks and the change against the week before, how many outlets in this pass carry the same
+      story, the language, the outlet and endpoint that brought it, and when it was measured.
+
+    A headline whose entity cannot be resolved is not emitted: an unmeasured row is not a trend row.
+    """
+    cache = load_json(OUTSIDE_CACHE_PATH, {})
+    if not isinstance(cache, dict):
+        cache = {}
+    counters = {"wikidata": 0, "pageviews": 0, "errors": 0, "wikidata_no_entity": 0}
+    heads = []
+    for it in items or []:
+        for d in (it.get("discovery") or []):
+            sig = d.get("signal") or {}
+            if sig.get("kind") == "world_feed" and sig.get("link"):
+                heads.append((it.get("title_original") or it.get("title") or "", sig, it))
+                break
+    def _keys(t):
+        return (_tokens(t) | set()) - GENERIC_WORDS
+    keyed = [(t, sig, it, _keys(t)) for t, sig, it in heads if t]
+    rows, tried = [], 0
+    for title, sig, it, keys in keyed:
+        if len(rows) >= cap:
+            break
+        if not keys:
+            continue
+        tried += 1
+        pv = verified_pageviews(cache, counters, title, (sig.get("lang") or "en")[:2])
+        if pv.get("views") is None:
+            continue
+        outlets = {sig.get("outlet")} if sig.get("outlet") else set()
+        for t2, sig2, _it2, k2 in keyed:
+            if len(k2 & keys) >= 2 and sig2.get("outlet"):
+                outlets.add(sig2.get("outlet"))
+        rows.append({
+            "topic": title, "language": sig.get("lang"),
+            "entity": (pv.get("entity") or {}),
+            "article": pv.get("article"),
+            "views": pv.get("views"), "views_prev": pv.get("views_prev"),
+            "change_pct": pv.get("change_pct"), "window_days": pv.get("days") or 14,
+            "outlets": len(outlets), "outlet_names": sorted(outlets)[:6],
+            "source": {"outlet": sig.get("outlet"), "endpoint": None,
+                       "link": sig.get("link"), "published_at": sig.get("published_at")},
+            "measured_at": pv.get("fetched_at") or now_iso(),
+            "pageviews_endpoint": pv.get("endpoint"),
+        })
+    try:
+        write_json(OUTSIDE_CACHE_PATH, cache)
+    except Exception:  # noqa: BLE001
+        pass
+    return {"count": len(rows), "headlines_seen": len(keyed), "tried": tried,
+            "no_entity": counters.get("wikidata_no_entity", 0),
+            "note": ("rows measured on world-feed headlines only: the estate's own published titles and "
+                     "its question lists are not in this path. A row is emitted only with a measured "
+                     "pageview number, the entity it resolved to, the outlets carrying it, its language, "
+                     "the source that brought it and the time it was measured."),
+            "rows": rows}
+
+
 def demand_list(built, items, log):
     """The daily demand list: the topics people are making Arabic videos about this week.
 
@@ -8249,6 +8319,11 @@ def main():
     payload["lead_fetch"]["note"] = ("with_lead of attempted: candidates whose article page came back "
                                      "with a readable opening paragraph. lead_missing is reported, not "
                                      "estimated.")
+    try:
+        payload["outside_archive"] = outside_archive(cands)
+    except Exception as _e:  # noqa: BLE001
+        log.fail("outside_archive", "world-feed demand", "-", _e)
+        payload["outside_archive"] = {"count": 0, "rows": [], "error": str(_e)[:200]}
     if _calls.get("demand_seed_ok") == 0 and (prev.get("calls") or {}).get("demand_seed_ok") == 0:
         log.fail("demand_seed", "the demand-first layer", "Google Trends",
                  "no seed row for two passes running: demand_seed_ok is 0 this pass and was 0 in the "
