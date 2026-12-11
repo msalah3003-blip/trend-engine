@@ -1128,6 +1128,12 @@ PUBMED_TERMS = [("GLP-1 obesity", "health"), ("sleep deprivation", "health"),
                 ("gut microbiome", "health"), ("vaccine hesitancy", "health"),
                 ("large language model medicine", "ai"), ("climate extreme weather", "weather")]
 
+# How many articles of the top-read table to keep per language. Twenty was a display default, and
+# the Arabic table carries 944 articles of which 45 land on a property of the estate: at twenty the
+# source contributed a single row. Arabic is where the estate writes, so it reads deeper.
+WIKI_TOP_CAP = {"ar": 200}
+WIKI_TOP_CAP_DEFAULT = 20
+
 WIKI_SKIP = re.compile(r"^(Main_Page|Special:|Wikipedia:|Portal:|File:|Help:|Category:|Talk:|"
                        r"الصفحة_الرئيسية|الصفحة_الرئيس|خاص:|ويكيبيديا:|ملف:|تصنيف:|نقاش:)", re.I)
 NS = re.compile(r"^(wikip[ée]dia|wikipedia|special|sp[ée]cial|spezial|especial|speciale|portal|portail|"
@@ -1575,7 +1581,7 @@ def wiki_top(log, lang, project):
         if WIKI_SKIP.match(art) or NS.match(art):
             continue
         rank += 1
-        if rank > 20:
+        if rank > WIKI_TOP_CAP.get(lang, WIKI_TOP_CAP_DEFAULT):
             break
         title = art.replace("_", " ")
         c = _cand(title, lang=lang, source=sid, endpoint=url,
