@@ -6550,6 +6550,8 @@ def demand_list(built, items, log):
     """
     field_blocks = blocked_field_entries()
     field_blocked = []
+    named_blocks, _nb = blocked_entries()
+    named_blocked = []
     note = ("one row per topic with the last seven days measured on YouTube in Arabic: videos made this "
             "week, the median views of those videos, and the age of the newest one. The order is that "
             "median, not a sum, because one hit video is a name and a spread of videos is a topic. A row "
@@ -6722,6 +6724,11 @@ def demand_list(built, items, log):
         if pol:
             r["excluded_political"] = why_pol
             continue
+        named = blocked_hit({"title": r.get("topic"), "title_ar": r.get("title_ar")}, named_blocks)
+        if named:
+            named_blocked.append({"topic": r.get("topic"), "blocked_id": named.get("id"),
+                                  "reason": named.get("reason")})
+            continue
         blk = blocked_field_hit(r, field_blocks)
         if blk:
             field_blocked.append({"topic": r.get("topic"), "field": blk.get("field"),
@@ -6852,6 +6859,10 @@ def demand_list(built, items, log):
                             "blocked": [{"field": e.get("field"), "added": e.get("added"),
                                          "reason": e.get("reason")} for e in field_blocks],
                             "dropped": field_blocked},
+            "named_block": {"note": ("rows that hit a topic the operator named. The gate used to mark "
+                                     "them TAKEN and leave them in the list; they are removed here, at "
+                                     "the source, with the id and the operator's reason."),
+                            "dropped": named_blocked},
             "failed_by": dict(sorted(PROBE_FAILURES.items(), key=lambda kv: -kv[1])[:12]),
             "axes": {"rows": axis_rows, "scope": scope_rows,
                      "question_demand": {"gate_not_ruler": ("this axis is a gate, not a ruler: the "
@@ -7337,9 +7348,16 @@ def main():
     # that never enters is not a row the gates have to judge.
     feed_field_blocks = blocked_field_entries()
     feed_field_blocked = []
-    if feed_field_blocks:
+    feed_named_blocks, _nbe = blocked_entries()
+    feed_named_blocked = []
+    if feed_field_blocks or feed_named_blocks:
         kept_rows = []
         for b in built:
+            named = blocked_hit(b, feed_named_blocks)
+            if named:
+                feed_named_blocked.append({"title": b.get("title"), "blocked_id": named.get("id"),
+                                           "reason": named.get("reason")})
+                continue
             blk = blocked_field_hit(b, feed_field_blocks)
             if blk:
                 feed_field_blocked.append({"title": b.get("title"), "field": blk.get("field"),
@@ -7587,6 +7605,12 @@ def main():
             "blocked": [{"field": e.get("field"), "added": e.get("added"), "reason": e.get("reason")}
                         for e in feed_field_blocks],
             "dropped": feed_field_blocked,
+        },
+        "named_block": {
+            "note": "Rows that hit a topic the operator named. Marking them TAKEN kept them out of the "
+                    "pick but left them in the feed, routed to a blog; the owner asked for the block at "
+                    "the source, so they are removed here and listed with the id and the reason.",
+            "dropped": feed_named_blocked,
         },
         "seed_guard": {
             "note": "Candidates kept out because they exist only as a seed-term match: routed by the "
