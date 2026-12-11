@@ -5130,10 +5130,13 @@ def arabic_channel_for(title, title_ar, field):
     # blog whenever the blog's subject happens to share a word, which is how a war story about
     # children kept landing on a children's channel after the field was fixed.
     def _takes(row):
+        """A property takes what is in its own fields and nothing else. A food blog does not take a
+        political-history topic because the fallback below found a shared word, and a kids blog does
+        not take a war story because the title mentions children."""
         pf = [str(f).lower() for f in (row.get("fields") or [])]
-        if set(pf) & SENSITIVE_SAFE_FIELDS:
-            return str(field or "").lower() in pf
-        return True
+        if not pf:
+            return True
+        return str(field or "").lower() in pf
 
     r = fit(title or "", title_ar, field, lang="ar")
     slug = (r.get("niche") or {}).get("slug")

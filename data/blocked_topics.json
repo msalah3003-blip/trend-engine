@@ -1,18 +1,68 @@
 {
  "note": "Topics the operator named after seeing them published. Every term group in an entry has to hit the title, so a hit is TAKEN for every blog and is not a similarity score. This list is a data file: empty it to let a topic back in, no code change.",
- "updated": "2026-12-09",
+ "updated": "2026-12-11",
  "blocked": [
   {
    "id": "roman-space-telescope",
    "added": "2026-12-09",
    "reason": "published four times on the estate (mostaqbal-alalam, ghumood-wa-alghaz, hekayat-alnojoom, akhbar) and still handed to oneworld-explained; out of the pick until the lead comparison is in use",
-   "all": [["رومان", "roman"], ["تلسكوب", "telescope", "nasa"]]
+   "all": [
+    [
+     "رومان",
+     "roman"
+    ],
+    [
+     "تلسكوب",
+     "telescope",
+     "nasa"
+    ]
+   ]
   },
   {
    "id": "gatgpt",
    "added": "2026-12-09",
    "reason": "published on mostaqbal-alalam (2026-12-08) and still on the production line",
-   "all": [["gatgpt"]]
+   "all": [
+    [
+     "gatgpt"
+    ]
+   ]
+  },
+  {
+   "id": "child-exploitation-crime",
+   "added": "2026-12-11",
+   "reason": "a crime story about child exploitation was picked for a kids channel: the gates measure story strength, not whether the story belongs on that channel",
+   "all": [
+    [
+     "استغلال الأطفال"
+    ],
+    [
+     "بالتسول"
+    ]
+   ]
+  },
+  {
+   "id": "egyptian-political-religion",
+   "added": "2026-12-11",
+   "reason": "Egyptian political-religious movements are not neutral material for this estate and are not wanted on any blog: the owner named the family, and it is blocked at the source rather than at the gate",
+   "all": [
+    [
+     "حسن البنا",
+     "حسن البنّا",
+     "الإخوان المسلمين",
+     "الاخوان المسلمين",
+     "سيد قطب",
+     "الجماعة الإسلامية",
+     "الجماعة الاسلامية",
+     "مرشد الإخوان",
+     "التنظيم الدولي للإخوان",
+     "Muslim Brotherhood",
+     "Hassan al-Banna",
+     "Sayyid Qutb",
+     "al-Gamaa al-Islamiyya",
+     "Hashemite"
+    ]
+   ]
   }
  ]
 }
