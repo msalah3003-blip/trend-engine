@@ -781,6 +781,429 @@
    ],
    "queued": [],
    "note": "15 questions written from the channel's own published titles."
+  },
+  "little-hearts-world-tv": {
+   "rows": [
+    {
+     "topic": "إزاي بريطانيا هتتأكد من سن الطفل فعلًا بعد رفع سن وسائل التواصل لـ16، وإيه اللي بيحصل للحساب اللي بيتقفل؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "بريطانيا ترفع سن وسائل التواصل إلى 16: ماذا يعني القرار لطفلك؟",
+     "new_for_the_reader": "المنشور عن القرار وتاريخه؛ السؤال عن طريقة التحقق من السن ومصير الحساب.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ستون دقيقة حركة في اليوم — إيه الرقم للأطفال اللي عندهم إعاقة حركية أو ربو، ومين نشره؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "ستون دقيقة في اليوم: كم حركة يحتاجها طفلك فعلًا؟",
+     "new_for_the_reader": "المنشور عن الرقم العام ومصدره؛ السؤال عن المجموعات اللي الرقم مش معمول ليها.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "كام ساعة نوم محتاجها الطفل في كل عمر، وإمتى قلة النوم بتبقى حالة طبية مش عادة؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "روتين المساء: كيف نجعل وقت النوم أسهل في البيت؟",
+     "new_for_the_reader": "المنشور عن الروتين؛ السؤال عن الأرقام العمرية والحد اللي بعده يبقى طب.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "في أي عمر بيبدأ الطفل يسمّي شعوره، وإيه اللي بيحصل في دماغه قبل السن ده؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "تسمية المشاعر: كيف تعلّم طفلك أن يقول ما يشعر به؟",
+     "new_for_the_reader": "المنشور عن الطريقة؛ السؤال عن التوقيت والنمو اللي ورا القدرة دي.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بيتغيّر في مخ القطة بالليل، وهل «الزوميز» عند كل القطط ولا نسبة منهم؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "ليه القطط بتجري في البيت بالليل؟ حكاية «الزوميز» اللي كلنا شفناها",
+     "new_for_the_reader": "المنشور عن الظاهرة؛ السؤال عن سببها العصبي ونسبتها.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي العلماء بيسألوا قطة «بتحب؟» من غير كلام — إيه الاختبار، وإيه اللي اتعارض مع نتيجته؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "القطط بتحب أصحابها؟ حكايات لولو، والعلم اللي جاوب على السؤال",
+     "new_for_the_reader": "المنشور عن الحكايات والجواب العام؛ السؤال عن الاختبار نفسه وحدوده.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بيخلي القطة تطلع على الرخامة بالظبط، وإيه اللي بيتغيّر في البيت بدل العقاب؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "مقالب القطط في المطبخ: ليه بيعملها، وإزاي توقفها من غير عقاب",
+     "new_for_the_reader": "المنشور عن السلوك والحلول؛ السؤال عن السبب البيئي المحدد.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه العلامات اللي الطفل يبص عليها بنفسه عشان يعرف إن صورة مش حقيقية؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "القطة العملاقة في شوارع المدينة: حقيقية ولا مصنوعة؟ وإزاي تعلّم طفلك يسأل",
+     "new_for_the_reader": "المنشور عن الحالة؛ السؤال عن قايمة علامات يستخدمها الطفل لوحده.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ليه القوس قزح قوس مش خط، وليه مش بنشوفه في نص النهار في الصيف؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "القوس قزح: ليه الألوان بتظهر بعد المطر؟",
+     "new_for_the_reader": "المنشور عن سبب الألوان؛ السؤال عن الشكل والتوقيت.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "كام مية على الأرض فعلًا، وهل صح إن المية اللي في الكوباية أقدم من الشمس؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "حكاية المية اللي بقت سحابة: إزاي تشرح دورة المية لطفلك في عشر دقايق",
+     "new_for_the_reader": "المنشور عن الدورة كشرح؛ السؤال عن الكمية وعمر المية.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "البطريق الأب بيصوم أسابيع — إيه اللي بيحصل في جسمه، وإزاي بيرجع ياكل؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "البطريق الأب: من يحضن البيضة في برد القطب؟",
+     "new_for_the_reader": "المنشور عن الحضانة؛ السؤال عن الفسيولوجيا والرجوع للأكل.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "النظريات اللي اتقالت عن رقبة الزرافة — أنهي واحدة عندها دليل حفري وأنهي واحدة فضلت حكاية؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "الزرافة: لماذا رقبتها طويلة جدًا؟ حكاية وعلم",
+     "new_for_the_reader": "المنشور عن السؤال؛ السؤال عن ترتيب النظريات بدليلها.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "صفير الدلفين لغة ولا أسماء؟ وإيه التجربة اللي بيّنت إنه بيرد على اسمه؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "الدلفين: حيوان ذكي يتكلم بالصفير فمن يفهمه؟",
+     "new_for_the_reader": "المنشور عن الذكاء الاجتماعي؛ السؤال عن التجربة والنوع اللغوي.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "كام نحلة بتشتغل عشان ملعقة عسل، وإيه اللي بيحصل في الخلية في الشتا؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "النحلة العاملة: كيف يصنع هذه الحشرة الصغيرة العسل؟",
+     "new_for_the_reader": "المنشور عن صناعة العسل؛ السؤال عن العدد وموسم الشتا.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي تفرّق بين سؤال بيستكشف وسؤال بيطلب انتباه، وإزاي الرد بيختلف؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "لماذا؟ لماذا؟ كيف تجيب عن أسئلة طفلك دون أن تتعب",
+     "new_for_the_reader": "المنشور عن التعامل مع الأسئلة؛ السؤال عن التفرقة بين النوعين.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    }
+   ],
+   "published_titles_read": 24,
+   "note": "Built from the channel's own published titles in the estate snapshot of 2026-12-09: every question starts from a post the channel already published and asks what that post does not answer. No demand figure is attached and none was measured."
+  },
+  "ghumood-wa-alghaz": {
+   "rows": [
+    {
+     "topic": "التحقيق الروسي اللي اتعاد فتحه في دياتلوف سنة 2019 — إيه اللي قاله، وليه اتقفل تاني؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "قضية ممر دياتلوف: تسعة شباب، خيمة مقطوعة من جوه، وسؤال لسه مفتوح",
+     "new_for_the_reader": "المنشور عن الحادثة والفرضيات؛ السؤال عن التحقيق الأخير ومصيره.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "مين بيملك مخطوطة فوينيتش النهاردة، وإيه اللي بيمنع نشر صور كاملة ليها؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "مخطوطة فوينيتش (1/5): الكتاب اللي محدش عارف يقراه",
+     "new_for_the_reader": "المنشور عن الاكتشاف والتاريخ؛ السؤال عن الملكية والنشر.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "صور رومان السبعة اتصورت في كام يوم، وإيه اللي بيخلي الصورة الواسعة أرخص من الحادة؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "تلسكوب رومان بعت أول 7 صور: ليه الصورة الواسعة أهم من الصورة الجميلة؟",
+     "new_for_the_reader": "المنشور عن أهمية الصورة الواسعة؛ السؤال عن زمن الرصد والتكلفة.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه التجربة اللي استبعدت الريح نهائي في الحجارة اللي بتمشي، وإيه اللي خلّى المسارات تتوقف بعد 2014؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "الحجارة اللي بتمشي لوحدها: 70 سنة لغز اتحل بكاميرا وتلج رقيق",
+     "new_for_the_reader": "المنشور عن الحل؛ السؤال عن التجربة والتوقف.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي شعر فضل 74 سنة صالح لاستخراج الحمض النووي في قضية رجل سومرتون؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "رجل سومرتون: 74 سنة من غير اسم، والحل كان في شعر عالق في تمثال جبس",
+     "new_for_the_reader": "المنشور عن الحل؛ السؤال عن حفظ العينة نفسها.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "مين سمع صوت البلوب بعد كده، وهل فيه تسجيل تاني بيثبت إنه بيتكرر؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "ليه صوت البلوب في المحيط اتفسر بزلزال جليدي؟",
+     "new_for_the_reader": "المنشور عن التفسير؛ السؤال عن التسجيلات التانية والتكرار.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه الجزء الرابع اللي فضل من غير حل في كريبتوس، وإيه اللي اتعلموه من حل التلاتة التانيين؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "كريبتوس: اللغز الذي أمام مقر المخابرات الأمريكية وكيف انكشف سره من الباب الجانبي",
+     "new_for_the_reader": "المنشور عن الحل؛ السؤال عن الجزء الباقي والطريقة.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي في الأشجار اللي واقفة على حافة انفجار تونغوسكا، وإزاي شكلها حدّد اتجاه الانفجار وارتفاعه؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "تونغوسكا 1908: انفجار في سيبيريا بلا حفرة",
+     "new_for_the_reader": "المنشور عن الانفجار؛ السؤال عن الدليل الميداني.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي استبعدوا إن إشارة «واو» جاية من الأرض، وإيه اللي منع إنهم يلاقوها تاني؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "إشارة \"واو\": اثنتان وسبعون ثانية من الصمت الكوني",
+     "new_for_the_reader": "المنشور عن الإشارة؛ السؤال عن الاستبعاد ومحاولات التكرار.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي رسموا خطوط نازكا من غير ما يشوفوها من فوق، وإيه اللي أثبتته تجربة إعادة الرسم؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "خطوط نازكا: رسوم عملاقة على أرض صحراوية",
+     "new_for_the_reader": "المنشور عن الخطوط؛ السؤال عن طريقة الرسم والتجربة.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي قالته الحفريات الأخيرة عن مصير مستعمري رونوك، وإيه اللي لسه مش موجود؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "مستعمرة رونوك: كلمة واحدة منقوشة على عمود",
+     "new_for_the_reader": "المنشور عن الاختفاء؛ السؤال عن الحفريات الأخيرة.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه الدليل على إن تماثيل الفصح اتمشّت واقفة مش على زلاجات، وإيه اللي اتعمل في تجربة فعلية؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "تماثيل جزيرة الفصح: كيف تحرّكت وهي ثقيلة جدًا؟",
+     "new_for_the_reader": "المنشور عن الحركة؛ السؤال عن الدليل والتجربة.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي في الترس اللي فضل مش مفسّر في أنتيكيثيرا، وإيه اللي بيقوله عن دقة الصناعة؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "آلة أنتيكيثيرا: حاسوب إغريقي قبل ألفي سنة؟",
+     "new_for_the_reader": "المنشور عن الآلة؛ السؤال عن الترس المجهول والدقة.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه الدليل على إن الأحجار الزرقاء جت من ويلز، وكام مسافة اتنقلت فعلًا؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "ستونهنج: من أين جاءت أحجاره الزرقاء؟",
+     "new_for_the_reader": "المنشور عن المصدر؛ السؤال عن الدليل والمسافة.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "الأرقام بتقول إيه عن عدد الحوادث في مثلث برمودا مقابل المعدل الطبيعي لنفس المساحة؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "مثلث برمودا: هل يختفي فيه كل شيء حقا؟",
+     "new_for_the_reader": "المنشور عن الأسطورة؛ السؤال عن المعدل والمقارنة.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    }
+   ],
+   "published_titles_read": 23,
+   "note": "Built from the channel's own published titles in the estate snapshot of 2026-12-09: every question starts from a post the channel already published and asks what that post does not answer. No demand figure is attached and none was measured."
+  },
+  "mostaqbal-alalam": {
+   "rows": [
+    {
+     "topic": "مين بيملك كابل الإنترنت اللي بيتقطع تحت البحر، ومين بيدفع تصليحه؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "99% من الإنترنت بيمشي في كابلات تحت البحر، وأغلب الناس مش عارفة",
+     "new_for_the_reader": "المنشور عن الشبكة؛ السؤال عن الملكية والتكلفة.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "جهاز سحب المية من هوا الصحرا بيدي كام لتر في اليوم للمتر المربع، وإيه اللي بيمنعه في مصر؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "المياه من الهواء: شبكة معدنية بتسحب مية الشرب من جو الصحرا",
+     "new_for_the_reader": "المنشور عن التجربة؛ السؤال عن المعدل والعقبات المحلية.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي هيتقاس في مهمة «آي ماب» في الشهور الجاية، وإمتى أول نتائج كاملة؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "«آي ماب» ترسم حدود النظام الشمسي: حافة مموّجة وخيط رفيع لم يُرَ قبل كده",
+     "new_for_the_reader": "المنشور عن أول ستة شهور؛ السؤال عن الخطة والمواعيد.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي عملته بريطانيا بعد تحقيق بي بي سي عن جروك وجيميني — قانون ولا تحقيق ولا حاجة؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "جروك وجيميني أعطيا بي بي سي تعليمات صنع قنبلة: ما حدث وبماذا ردت بريطانيا",
+     "new_for_the_reader": "المنشور عن الواقعة والرد؛ السؤال عن الإجراء الرسمي اللي اتبع.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه الفرق بين أداة بتجمع آراء وأداة بتفتي، ومين المسؤول لو الفتوى غلط؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "هل الذكاء الاصطناعي مرجع للفتوى؟ ما قاله أمين المجلس الأعلى للشئون الإسلامية",
+     "new_for_the_reader": "المنشور عن الرأي؛ السؤال عن المسؤولية والفرق العملي.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بيتشال من حسابك لما توقف التوليد في كانفا، وهل شغلك القديم بيفضل ملكك؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "كانفا: كيف توقف الذكاء الاصطناعي التوليدي في حسابك، وماذا يتوقف فعلًا",
+     "new_for_the_reader": "المنشور عن خطوات الإيقاف؛ السؤال عن البيانات والملكية.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي أداة زي Artex بتتوقف، وهل فيه نسخة منها بتتباع لحد النهاردة؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "Artex: أداة ذكاء اصطناعي استخدمها قراصنة مرتبطون بالصين لاختراق وكالات أميركية",
+     "new_for_the_reader": "المنشور عن الاستخدام؛ السؤال عن مصير الأداة.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "اللعبة اللي الطفل بيبنيها بـRoblox Build ملك مين، وإيه اللي في شروط المنصة عن بيعها؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "روبلوكس تفتح «Build» لأمريكا: لعبة كاملة من وصف نصّي، و300 ألف لعبة في خمس دول",
+     "new_for_the_reader": "المنشور عن الإطلاق؛ السؤال عن الملكية والشروط.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي في مشروع قانون 2027 اللي طلبه رئيس مايكروسوفت، ومين بيعترض عليه وليه؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "رئيس مايكروسوفت: الذكاء الاصطناعي يخرج عن سيطرتنا ونريد قانونًا في 2027",
+     "new_for_the_reader": "المنشور عن الطلب؛ السؤال عن نص القانون والاعتراضات.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بيتغيّر في حقوق الصورة لما التعديل يبقى طبقات في نانو بنانا 3؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "نانو بنانا 3: جوجل تجعل تعديل الصور طبقات لا صورة جديدة من الصفر",
+     "new_for_the_reader": "المنشور عن الميزة؛ السؤال عن الحقوق والطبقة.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "الـ5 جيجاواط بتوع مجمع الذكاء الاصطناعي الإماراتي بيساووا استهلاك كام بيت، ومنين الكهربا؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "مجمع الذكاء الاصطناعي الإماراتي-الأمريكي: 200 ميجاواط تدخل مرحلة الاختبار",
+     "new_for_the_reader": "المنشور عن المرحلة؛ السؤال عن الاستهلاك ومصدر الطاقة.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بيحدد سعر طرح العشر شركات الحكومية في البورصة، ومين بيشتري الحصة الأكبر؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "10 شركات حكومية إلى البورصة في 2027: الرقم وحده لا يقول شيئًا",
+     "new_for_the_reader": "المنشور عن العدد؛ السؤال عن التسعير والمشترين.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي سُرّق فعلًا في اختراق DoorDash، وهل العملاء اتعوّضوا؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "اختراق DoorDash: أدوات ذكاء اصطناعي آلية هي التي فتحت الباب",
+     "new_for_the_reader": "المنشور عن الاختراق؛ السؤال عن البيانات والمصير.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "رقم الاحتيال 395% من أنهي تقرير وفترة، وإيه اللي بيخلي صوت مقلد يعدّي على بنك؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "الاحتيال بالذكاء الاصطناعي يقفز 395%: الصوت المقلد صار يفتح الحسابات",
+     "new_for_the_reader": "المنشور عن الرقم؛ السؤال عن مصدره وآلية التحقق في البنوك.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه حساسية أداة أكسفورد للقلب ودقتها، وكام واحد هيتحال زيادة لكل واحد هيتنقذ؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "أداة ذكاء اصطناعي من أكسفورد تتوقع النوبة القلبية قبل 10 سنين… و«NICE» وافقت عليها في NHS",
+     "new_for_the_reader": "المنشور عن الاعتماد؛ السؤال عن الأرقام والكلفة.",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    }
+   ],
+   "published_titles_read": 41,
+   "note": "Built from the channel's own published titles in the estate snapshot of 2026-12-09: every question starts from a post the channel already published and asks what that post does not answer. No demand figure is attached and none was measured."
   }
  },
  "note": "the same question is listed once: two channels that both explain everyday science would otherwise publish the same subject twice, and a duplicate on the publisher's own estate is not two chances, it is one subject counted twice"
