@@ -4872,20 +4872,61 @@ def story_words_in_titles(titles, title):
     return [w for w in wanted if counts.get(w, 0) >= 2], counts
 
 
+def _field_vocabulary():
+    """Every word the field lists already know. A phrase built only from these searches the field, not
+    the story: «علوم وتقنيات» returns generic science videos that never name anything."""
+    out = set()
+    for d in FIELDS.values():
+        for w in (d.get("en") or []) + (d.get("ar") or []):
+            w = norm_title(str(w))
+            if w:
+                out.add(w)
+                out.update(w.split())
+    return out
+
+
+FIELD_WORDS = None
+
+
+def _story_headline(title):
+    """The headline without the section label an outlet prints in front of it.
+
+    «علوم وتقنيات / مركز مستقبل الفضاء يطلق أطلس ...» opens with the section, not the story, and the
+    phrase picker took the first two words it saw. A short label before a separator is dropped.
+    """
+    t = title or ""
+    for sep in (" / ", " | ", " — ", " – ", " - ", ": ", ".."):
+        head, found, rest = t.partition(sep)
+        if found and rest.strip() and len(head.strip()) <= 25:
+            return rest.strip()
+    return t
+
+
 def _phrase_candidates(title):
-    """Two-word phrasings of the subject, in the order they appear in the headline."""
+    """Phrasings of the subject itself, in the order they appear in the headline.
+
+    The phrase is what the demand number is measured on, so it has to name the story: a phrase built
+    from field words measures the field, and the videos behind it never name anything, which is why
+    the science channel's rows carried a number no gate would accept. Candidates are two- and
+    three-word spans of the headline after the section label is dropped, and a span made only of
+    field words is kept last rather than first.
+    """
+    global FIELD_WORDS
+    if FIELD_WORDS is None:
+        FIELD_WORDS = _field_vocabulary()
     words = []
-    for w in norm_title(title or "").split():
+    for w in norm_title(_story_headline(title)).split():
         w = w.strip(".,:;!?\"'()[]«»،؛")
         if len(w) < 3 or w in GENERIC_WORDS or w in GENERIC_ENTITIES or w in SIGNAL_STOP:
             continue
         if w not in words:
             words.append(w)
-    out = []
-    for i in range(max(0, len(words) - 1)):
-        out.append(" ".join(words[i:i + 2]))
-        if len(out) >= 3:
-            break
+    spans = []
+    for n in (2, 3):
+        for i in range(0, max(0, len(words) - n + 1)):
+            spans.append(" ".join(words[i:i + n]))
+    story = [sp for sp in spans if any(w not in FIELD_WORDS for w in sp.split())]
+    out = (story or spans)[:5]
     if not out and words:
         out = [" ".join(words[:2])]
     return out
