@@ -270,7 +270,17 @@
     "كيمياء",
     "كيف يعمل",
     "طاقة شمسية",
-    "دوران الأرض"
+    "دوران الأرض",
+    "ناسا",
+    "وكالة الفضاء",
+    "مرصد",
+    "مسبار",
+    "مركبة فضائية",
+    "تلسكوب",
+    "المريخ",
+    "الفضاء",
+    "كوكب",
+    "مجرة"
    ],
    "fields": [
     "science",
@@ -278,7 +288,8 @@
     "weather"
    ],
    "fields_source": "posts",
-   "fields_basis": "posts: why-questions on sea salt, NASA, weather models, genome summit, child health"
+   "fields_basis": "posts: why-questions on sea salt, NASA, weather models, genome summit, child health",
+   "match_terms_note": "the words a science or space story is actually told with, added 2026-12-11 after five science and space rows of the same feed had no property at all (NASA NIAC, IMAP, the Mars rovers): the property's own field vocabulary, not words picked to make one headline pass"
   },
   {
    "slug": "little-hearts-world-tv",
@@ -552,14 +563,24 @@
     "نجوم",
     "الثريا",
     "فلك",
-    "قصص النجوم"
+    "قصص النجوم",
+    "ناسا",
+    "مرصد",
+    "مسبار",
+    "تلسكوب",
+    "المريخ",
+    "الفضاء",
+    "كوكب",
+    "مجرة",
+    "ثقب أسود"
    ],
    "fields": [
     "space",
     "science"
    ],
    "fields_source": "posts",
-   "fields_basis": "posts: stars, nebulae, meteor showers, telescope images"
+   "fields_basis": "posts: stars, nebulae, meteor showers, telescope images",
+   "match_terms_note": "the words a science or space story is actually told with, added 2026-12-11 after five science and space rows of the same feed had no property at all (NASA NIAC, IMAP, the Mars rovers): the property's own field vocabulary, not words picked to make one headline pass"
   },
   {
    "slug": "ummundoexplicado",

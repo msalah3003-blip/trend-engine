@@ -1030,6 +1030,20 @@ def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properti
     for n in niches:
         if n["lang"] != lang:
             continue
+        # Two narrow gates, both from the same finding: one shared word is not a subject, and a
+        # channel whose subject is one thing must not take a story whose field is another.
+        #
+        # 1. A health story belongs to a property that declares health. A ministry health statement
+        #    reached the kids channel because the headline said «الأطفال»; if no property that
+        #    declares health matches the story, the row stays unplaced rather than landing on a
+        #    channel that is near it by name.
+        # 2. A kids property takes only a story in its own fields. Its audience is the one place a
+        #    wrong subject costs the most, and the same rule already holds in the app's channel fit.
+        _nfields = [norm(f) for f in (n.get("fields") or []) if f]
+        if field_w == "health" and "health" not in _nfields:
+            continue
+        if "kids" in _nfields and field_w and field_w not in ("kids", "education", "family"):
+            continue
         seed_all = [t for t in n["seeds"] if hit(t) and norm(t) not in GENERIC]
         seed_hits = [t for t in seed_all if norm(t) not in WEAK][:3]
         weak_hits = [t for t in seed_all if norm(t) in WEAK]
