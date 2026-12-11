@@ -409,7 +409,10 @@ FIELDS = {
         "en": ["history", "ancient", "empire", "war", "civilization", "pharaoh", "roman", "ottoman",
                "archaeolog", "museum", "artifact", "tomb", "excavat", "century", "medieval"],
         "ar": ["تاريخ", "قديم", "إمبراطورية", "حرب", "حضارة", "فرعون", "رومان", "عثماني", "آثار",
-               "متحف", "مقبرة", "تنقيب", "قرن", "العصور الوسطى"],
+               "متحف", "مقبرة", "تنقيب", "قرن", "العصور الوسطى",
+               # the words a history piece is told with: «مسلة حمورابي تباع في مزاد» was filed general
+               # and left the history channel with no row at all
+               "مسلة", "مسلات", "مخطوطة", "نقش", "رقيم", "أثري", "آشور", "بابل", "سومر", "حمورابي"],
         "owned": "history-civilizations", "angle_gap": "the artefact's own story, with the date chain",
     },
     "mystery": {
@@ -6545,6 +6548,76 @@ def english_seed(cache, counters, log):
 
 
 EXPLAINER_CHANNELS = {"ulum-basita-science"}
+
+# A fixed reading list, not today's ranking. The owner's decision, 2026-12-11: the channel cannot be a
+# hostage of a table that is football one day and drama the next. These are science subjects whose
+# Arabic Wikipedia articles are read every day; the pageviews are read per article and a subject above
+# the floor becomes a candidate. Nothing here is a headline, so no publication date and no outlet count
+# is invented for it: what is measured is that people read the subject, and the YouTube number for the
+# question about it.
+SCIENCE_ARTICLES = [
+    "فيزياء", "كيمياء", "علم الأحياء", "علم الفلك", "الدماغ", "الجهاز المناعي", "مناخ", "تطور",
+    "طاقة", "علم المواد", "محيط", "حشرة", "فيروس", "خلية", "حمض نووي ريبوزي منقوص الأكسجين",
+    "جاذبية", "ضوء", "كهرباء", "مغناطيسية", "ذرة", "جزيء", "بروتين", "دم", "قلب", "رئة", "كبد",
+    "سرطان", "لقاح", "بكتيريا", "نجم", "مجرة", "ثقب أسود", "كوكب", "القمر", "المريخ", "الشمس",
+    "الأرض", "زلزال", "بركان", "غابة", "تنوع حيوي", "انقراض", "حفرية", "ديناصور", "نمل", "نحل",
+    "بعوض", "ذاكرة", "نوم", "حلم", "هرمون", "إنزيم", "أيض", "تلوث", "احتباس حراري",
+    "طاقة متجددة", "طاقة شمسية", "طاقة نووية", "نظرية النسبية", "ميكانيكا الكم", "الحمض النووي",
+]
+SCIENCE_VIEWS_FLOOR = 300  # reads over the pageviews window; below it the subject is not being read
+
+
+def science_pageviews_seed(cache, counters, log):
+    """Science subjects read on Arabic Wikipedia today, from a fixed list rather than today's ranking."""
+    rows, dropped = [], []
+    counters.setdefault("pageviews", 0)
+    for title in SCIENCE_ARTICLES:
+        try:
+            pv = pageviews_for_article(cache, title, "ar")
+        except Exception as e:  # noqa: BLE001
+            log.fail("science_seed", "article pageviews", title[:40], e)
+            continue
+        counters["pageviews"] += 1
+        _count_error(counters, "pageviews", pv.get("endpoint"), pv.get("error"))
+        views = pv.get("views")
+        if not isinstance(views, int) or views < SCIENCE_VIEWS_FLOOR:
+            dropped.append({"article": title, "views": views,
+                            "reason": ("read %s times, below the %d floor" % (views, SCIENCE_VIEWS_FLOOR))
+                            if isinstance(views, int) else ("no pageviews came back: %s"
+                                                            % (pv.get("error") or pv.get("miss")))})
+            continue
+        article_url = "https://ar.wikipedia.org/wiki/%s" % urllib.parse.quote(title.replace(" ", "_"))
+        rows.append({
+            "source": "demand_seed", "seed_source": "explainer_pageviews",
+            "topic": title, "topic_en": None, "title_ar": title, "field": "science",
+            "score": None, "rank": None, "route_to": "ulum-basita-science",
+            "target_blog": "ulum-basita-science",
+            "fit": _fit_block(fit_for(title, None, "science"), "ulum-basita-science", "science"),
+            "sites": None,
+            "channel": {"slug": "ulum-basita-science", "language": "ar",
+                        "basis": "the explainer channel for science subjects",
+                        "note": "an explainer subject from a fixed reading list, not an event"},
+            "search": {"phrase": title, "seed": title, "needle": None, "phrase_probes": [],
+                       "note": ("a subject on the science reading list, read on Arabic Wikipedia; the "
+                                "demand is the YouTube number for the question about it")},
+            "volume": {"value": views, "number": views, "type": "ar_wikipedia_pageviews",
+                       "locale": "AR", "endpoint": pv.get("endpoint"), "fetched_at": pv.get("fetched_at"),
+                       "matched": "reads of this article over the pageviews window"},
+            "volume_note": None, "arabic_volume": None,
+            "match": "strong",
+            "match_basis": "the subject is a named encyclopedia article, not a search query",
+            "why_it_can_rank": ("الموضوع بيُقرأ: %s قراءة على ويكيبيديا العربية في %s يوم، والصفحة نفسها "
+                                "مرجع يتأكد منه الصف. مش خبر، فمفيش وسايل ولا تاريخ نشر."
+                                % (format(views, ","), pv.get("days"))),
+            "source_url": article_url, "source_url_kind": "article",
+            "suggest": None, "demand_locales": ["ar-EG"], "unavailable": [],
+            "attention": {"article": title, "views_7d": views, "days": pv.get("days"),
+                          "endpoint": pv.get("endpoint")},
+        })
+    counters.setdefault("science_seed", {}).update(
+        {"list": len(SCIENCE_ARTICLES), "rows": len(rows), "dropped": len(dropped),
+         "floor": SCIENCE_VIEWS_FLOOR})
+    return rows, dropped
 EXPLAINER_FIELDS = {"science", "space", "weather"}
 
 
@@ -6633,6 +6706,8 @@ def demand_seed(items, traffic_map, cache, counters, log, wiki_map=None):
     # trending query and the cap exists to divide trending queries between Trends and Wikipedia
     eng_rows, eng_dropped = english_seed(cache, counters, log)
     exp_rows, exp_dropped = explainer_seed(items, cache, counters, log)
+    sci_rows, sci_dropped = science_pageviews_seed(cache, counters, log)
+    exp_rows.extend(sci_rows)
     eng_rows.extend(exp_rows)
     counters.setdefault("explainer_seed_dropped", []).extend(
         [{"topic": d.get("topic"), "reason": d.get("reason")} for d in exp_dropped][:10])
