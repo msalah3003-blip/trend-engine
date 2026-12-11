@@ -5817,7 +5817,12 @@ def wikidata_entity(cache, name, lang="ar", want_kind=False):
     out = {"name": name, "qid": None, "label": None, "description": None, "article": None,
            "instance_of": [],
            "endpoint": None, "entity_endpoint": None, "fetched_at": now_iso(), "error": None}
-    surl = WIKIDATA_SEARCH % (urllib.parse.quote(name), lang, lang)
+    # The label of Q116758847 is "Anthropic" in English and "أنثروبيك" in Arabic. Searching an English
+    # name with language=ar returns the entity but labels it in Arabic script, so the exact-label test
+    # can never pass and the right entity is thrown away as a look-alike. A Latin name is therefore
+    # searched in English; the Arabic article still comes from its arwiki sitelink.
+    search_lang = "en" if re.search(r"[A-Za-z]", name or "") else lang
+    surl = WIKIDATA_SEARCH % (urllib.parse.quote(name), search_lang, search_lang)
     out["endpoint"] = surl
     status, data, err = fetch_json(surl)
     if err:
@@ -5895,10 +5900,14 @@ def headline_entities(title, n=3):
         if not nw or all(x in DESCRIPTIVE_WORDS for x in nw):
             continue
         keep.append(w)
-    cands = []
-    for i in range(len(keep) - 1):
-        cands.append("%s %s" % (keep[i], keep[i + 1]))
-    cands += keep[:5]
+    # A headline is a sentence, not a name: the pairs this used to send first - "Stock Rises",
+    # "Will This", "analyst cited" - resolved 3 times in 75 on 2026-12-11, and every miss was counted
+    # as a Wikidata failure when the truth was that a verb phrase is not an entity. A single word
+    # that looks like a name is tried first (a Latin word capitalised inside the sentence), then the
+    # longest single words, then the pairs, which still carry Arabic names written as two words.
+    singles = [w for w in keep if not re.match(r"^[a-z]", w)]
+    singles = sorted(set(singles), key=lambda w: -len(w))
+    cands = singles + ["%s %s" % (keep[i], keep[i + 1]) for i in range(len(keep) - 1)]
     out = []
     for c in cands:
         if c not in out:
@@ -5946,7 +5955,14 @@ def verified_pageviews(cache, counters, title, lang="ar"):
     for cand in headline_entities(title):
         ent = wikidata_entity(cache, cand, lang)
         counters["wikidata"] = counters.get("wikidata", 0) + 1
-        _count_error(counters, "wikidata", ent.get("endpoint") or "wikidata", (ent.get("error") if "no Arabic encyclopedia" not in (ent.get("error") or "") else None))
+        _ent_err = ent.get("error") or ""
+        if "knows no entity" in _ent_err:
+            # the candidate is not a name, so nothing was asked of the API and nothing failed: that
+            # miss gets its own counter instead of being counted as a failed call
+            counters["wikidata_no_entity"] = counters.get("wikidata_no_entity", 0) + 1
+            _ent_err = None
+        _count_error(counters, "wikidata", ent.get("endpoint") or "wikidata",
+                     (_ent_err if "no Arabic encyclopedia" not in _ent_err else None))
         if not ent.get("article"):
             continue
         pv = pageviews_for_article(cache, ent["article"], lang)
@@ -7479,6 +7495,7 @@ def demand_list(built, items, log):
                       "google_news_searches": counters["gnews"],
                       "wikipedia_pageviews": counters["pageviews"],
                       "wikidata_lookups": counters.get("wikidata", 0),
+                      "wikidata_no_entity": counters.get("wikidata_no_entity", 0),
                       "google_trends_requests": counters.get("trends", 0),
                       "demand_seed_ok": counters.get("demand_seed_ok", 0),
                       "demand_seed_failed": counters.get("demand_seed_failed", 0),
@@ -8222,6 +8239,16 @@ def main():
 
     _calls = ((payload.get("handoff") or {}).get("demand_list") or {}).get("calls") or {}
     payload["calls"] = _calls
+    # The owner asked to read this line every pass: how many candidates got a real lead paragraph out
+    # of how many tried. It lived only inside dupcheck.lead_pass, so it could not be found where he
+    # looks for it.
+    _lp = ((payload.get("dupcheck") or {}).get("lead_pass") or {})
+    payload["lead_fetch"] = {k: _lp.get(k) for k in ("cap", "candidates", "attempted", "with_lead",
+                                                     "lead_missing", "paywall_skipped", "no_link",
+                                                     "redirect_only")}
+    payload["lead_fetch"]["note"] = ("with_lead of attempted: candidates whose article page came back "
+                                     "with a readable opening paragraph. lead_missing is reported, not "
+                                     "estimated.")
     if _calls.get("demand_seed_ok") == 0 and (prev.get("calls") or {}).get("demand_seed_ok") == 0:
         log.fail("demand_seed", "the demand-first layer", "Google Trends",
                  "no seed row for two passes running: demand_seed_ok is 0 this pass and was 0 in the "
