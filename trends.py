@@ -6332,6 +6332,8 @@ def _seed_row(q, r, cache, counters, log):
     loc = "%s-%s" % (lang, geo)
     why = (("%s views on the Arabic Wikipedia top-read table, article rank %s, so people are reading "
             "this today" % (r.get("text"), r.get("trend_rank"))) if src == "wiki_top" else
+           ("سؤال تعليمي بيقرأه جمهور القناة: الطلب هو رقم يوتيوب للعبارة «%s» نفسها، مش قايمة "
+            "ترندينج — محدش بيدوّر عليها كخبر" % title) if src == "english_learning" else
            ("people in %s are searching this today: Google Trends rank %s with %s"
             % (geo, r.get("trend_rank"), r.get("text") or r.get("traffic"))))
     if questions:
@@ -6483,6 +6485,12 @@ def english_seed(cache, counters, log):
                                 row.get("field"))
         row["search"]["note"] = ("an educational question this property's audience asks, not a news "
                                  "headline; the demand is the YouTube number for this phrase")
+        # the property's own language and slug, so the app can name where it runs: a seed row that
+        # names a blog but no language writes "in None" into the instruction
+        row["channel"] = {"slug": ENGLISH_SEED_PROPERTY, "language": "ar",
+                          "basis": "the property that teaches English to Arabic speakers",
+                          "note": "the row is an educational question, so the property is named by the "
+                                  "seed rather than by the field classifier"}
         row["volume"] = {"value": None, "number": None, "type": "youtube_median_views_7d",
                          "locale": "EG", "endpoint": _english_endpoint(q),
                          "fetched_at": now_iso(),
