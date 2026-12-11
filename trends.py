@@ -35,6 +35,32 @@ _throttle_lock = threading.Lock()
 _host_next = {}
 # The longest a caller may be told to wait in the per-host queue. Six slots at the widest gap.
 MAX_THROTTLE_WAIT = 6.0
+
+# A wait ceiling alone would let sixteen workers fire at wikipedia.org together once the queue is
+# long, which trades a slow pass for a 429 and a block. The ceiling is paired with a concurrency limit
+# per host: at most this many requests in flight, the rest wait for a slot (owner, 2026-12-11).
+HOST_CONCURRENCY = {"wikimedia.org": 4, "wikipedia.org": 4, "news.google.com": 6,
+                    "trends.google.com": 6, "api.gdeltproject.org": 2,
+                    "suggestqueries.google.com": 4}
+_host_sems = {}
+_host_sems_lock = threading.Lock()
+HTTP_429 = {"count": 0}
+
+
+def _host_semaphore(host):
+    limit = None
+    for k, v in HOST_CONCURRENCY.items():
+        if host.endswith(k):
+            limit = v
+            break
+    if not limit:
+        return None
+    with _host_sems_lock:
+        sem = _host_sems.get(host)
+        if sem is None:
+            sem = threading.BoundedSemaphore(limit)
+            _host_sems[host] = sem
+        return sem
 MIN_GAP = {"wikimedia.org": 0.35, "wikipedia.org": 0.9, "news.google.com": 0.25,
            "trends.google.com": 0.15, "api.gdeltproject.org": 2.0,
            "suggestqueries.google.com": 0.2}
@@ -165,6 +191,17 @@ def _get(url, timeout=25, retries=2, extra_headers=None):
     if hit is not None:
         return hit["status"], hit["raw"].encode("utf-8"), None
     _throttle(url)
+    _sem = _host_semaphore(urllib.parse.urlparse(url).netloc)
+    if _sem is not None:
+        _sem.acquire()
+    try:
+        return _fetch(url, timeout, retries, headers)
+    finally:
+        if _sem is not None:
+            _sem.release()
+
+
+def _fetch(url, timeout, retries, headers):
     last = None
     for attempt in range(retries + 1):
         try:
@@ -182,6 +219,8 @@ def _get(url, timeout=25, retries=2, extra_headers=None):
             except Exception:
                 pass
             last = (e.code, body)
+            if e.code == 429:
+                HTTP_429["count"] = HTTP_429.get("count", 0) + 1
             if e.code in (429, 500, 502, 503, 504) and attempt < retries:
                 # A 429 from Wikipedia states how long to wait; obeying it beats a fixed backoff,
                 # which either retries too early or waits longer than the server asked.

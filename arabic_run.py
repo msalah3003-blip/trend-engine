@@ -704,7 +704,16 @@ def main():
     src = {}
     for it in rows:
         src[it.get("title_ar_source")] = src.get(it.get("title_ar_source"), 0) + 1
+    # the two numbers the throttle change is judged by: how long the pass took, and how many 429s it
+    # earned. A faster pass with 429s is not a fix, it is a different failure.
+    try:
+        _payload = json.load(open(path))
+        _payload.setdefault("run", {})["http_429"] = (trends.HTTP_429 or {}).get("count", 0)
+        json.dump(_payload, open(path, "w"), ensure_ascii=False)
+    except Exception:  # noqa: BLE001
+        pass
     print("arabic: %d rows, sources %s" % (len(rows), json.dumps(src, ensure_ascii=False)))
+    print("http 429: %d" % ((trends.HTTP_429 or {}).get("count", 0)))
     return rc
 
 
