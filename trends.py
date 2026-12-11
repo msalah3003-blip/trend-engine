@@ -964,6 +964,33 @@ def is_notice(topic, title_ar=None):
     return any((" " + w + " ") in q for w in NOTICE)
 
 
+@lru_cache(maxsize=1)
+def _route_exceptions():
+    """Stories whose field label is wrong, recorded one at a time with the owner's reason.
+
+    A field is the engine's classification, and it is occasionally wrong in a way no general rule
+    can catch: «جاذبية القمر.. عامل خفي يؤثر في نوم البشر» is filed health and is a space story,
+    while a fire on a staircase in the town of Borsa is filed health and is not a shares story even
+    though the headline carries the word «بورصة». Those are recorded here by hand, with the reason,
+    so a route change is a data decision someone can read rather than a rule nobody can audit.
+    """
+    path = os.path.join("data", "route_exceptions.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return tuple(json.load(f).get("exceptions") or ())
+    except Exception:
+        return ()
+
+
+def _route_exception(topic, title_ar=None):
+    q = " " + _strip_articles(norm(" ".join([topic or "", title_ar or ""]))) + " "
+    for e in _route_exceptions():
+        needle = _strip_articles(norm(e.get("title_match") or ""))
+        if needle and (" " + needle + " ") in q:
+            return e
+    return None
+
+
 def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properties.json", lang=None):
     """Best blog for this topic, or a record saying nothing here fits. Never forces a fit.
 
@@ -984,6 +1011,11 @@ def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properti
     if re.search(r"\b(vs|v|versus)\b", norm(topic or "")) or norm(field or "") == "sport":
         return {"niche": None, "reason": "sports fixture: no blog on the estate covers sport",
                 "language": lang}
+    _exc = _route_exception(topic, title_ar)
+    if _exc:
+        return {"niche": {"slug": _exc["property"], "score": 0.0, "basis": "recorded_exception",
+                          "reason": _exc["reason"]},
+                "reason": _exc["reason"], "language": lang, "exception": True}
     notice = is_notice(topic, title_ar)
     q = _strip_articles(norm(" ".join([topic or "", title_ar or ""])))
     q = " " + q + " "
@@ -1041,6 +1073,17 @@ def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properti
         #    wrong subject costs the most, and the same rule already holds in the app's channel fit.
         _nfields = [norm(f) for f in (n.get("fields") or []) if f]
         if field_w == "health" and "health" not in _nfields:
+            # A health label is the engine's classification, and it is sometimes wrong: a child who
+            # loves history, the moon's pull on sleep. The row may leave health for a property that
+            # does not declare it only when the property's own subject carries the story, not when a
+            # single shared word does: two of its seeds, or a seed beside one of its subject words.
+            # No general escape is written here on purpose. One was tried: allow the row out when
+            # the title names the candidate's field and the candidate's seed is not a weak audience
+            # word. It let the two stories below through, and it also put a fire on a staircase in
+            # the town of Borsa back on the shares blog, because «بورصة» is both a place and a
+            # market. A rule that cannot tell a place name from a subject is not a rule, so a story
+            # that leaves its field is recorded one at a time in data/route_exceptions.json with the
+            # owner's reason, the same way a blocked topic is recorded.
             continue
         if "kids" in _nfields and field_w and field_w not in ("kids", "education", "family"):
             continue

@@ -1,0 +1,21 @@
+{
+ "schema": "empire.route-exceptions/1",
+ "note": "Stories the engine files under a field that is not their subject. Each one is a recorded decision with its reason, not a rule: a rule that lets a health row out when the title names the target's field also put a fire on a staircase in the town of Borsa back on the shares blog, because «بورصة» is a place and a market at once.",
+ "decided_by": "owner, 2026-12-11",
+ "exceptions": [
+  {
+   "title_match": "محمد رشاد طفل اسواني يعشق التاريخ",
+   "property": "tarikh-hadarat",
+   "reason": "a child from Aswan who loves history: the story is about history, and the health label comes from the word «قلب» in «عن ظهر قلب» (by heart), an idiom. The owner asked for it back on the history channel on 2026-12-11, and the match is the word «تاريخ» in the headline.",
+   "field_seen": "health",
+   "field_should_be": "history"
+  },
+  {
+   "title_match": "جاذبية القمر عامل خفي يؤثر في نوم البشر",
+   "property": "hekayat-alnojoom",
+   "reason": "the moon's pull and human sleep: the subject is the moon, which is the space channel's own subject, and the health label comes from «نوم». The owner asked for it back on the space channel on 2026-12-11, with ulum as the fallback if hekayat did not match; hekayat matches on «القمر».",
+   "field_seen": "health",
+   "field_should_be": "space"
+  }
+ ]
+}
