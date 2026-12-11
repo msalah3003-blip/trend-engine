@@ -1328,7 +1328,7 @@
    "kind": "video",
    "language": "video · English",
    "lang_code": "en",
-   "subject": "Structures and loads: how a building carries what stands on it, worked through one case at a time.",
+   "subject": "Structural engineering and loads: how a building carries what stands on it, worked through one case at a time.",
    "not_for": "home renovation advice, or written articles.",
    "match_terms": [
     "loads",
@@ -1351,7 +1351,7 @@
    "kind": "video",
    "language": "video · English",
    "lang_code": "en",
-   "subject": "Maps read as evidence: a border, a road or a claim, and what the map itself shows.",
+   "subject": "Maps read as evidence: geography and history, and what a border, a road or a claim shows on the map itself.",
    "not_for": "travel planning, or written articles.",
    "match_terms": [
     "maps",
@@ -1367,8 +1367,52 @@
    "fields_source": "channel_registry",
    "fields_basis": "channels.json yt-map-evidence: theme maps and evidence, handle @MapEvidenceFiles; the field is the subject's field, not the language's, and language_verified is false because the language is assumed from the channel name",
    "language_verified": false
+  },
+  {
+   "slug": "instagram-mohamedsalah",
+   "name": "Mohamed Salah (instagram)",
+   "url": "https://www.instagram.com/mohamedsala77o/",
+   "kind": "video",
+   "platform": "instagram",
+   "language": "video · العربية",
+   "lang_code": "ar",
+   "subject": "عالم واحد: علوم، تاريخ، قصص، لغة، وتقنية في مكان واحد.",
+   "not_for": "anything outside those five subjects, or a second account: this is the profile whose bio states them.",
+   "match_terms": [
+    "عالم واحد"
+   ],
+   "fields": [
+    "science",
+    "history",
+    "education",
+    "tech"
+   ],
+   "fields_source": "profile_bio",
+   "fields_basis": "the profile page itself, read 2026-12-11: name Mohamed Salah, Arabic bio «عالم واحد: علوم، تاريخ، قصص، لغة، وتقنية في مكان واحد», 6 posts. The fields come from the bio, not from the posts, so match_terms is the account's own name and not a word bag: a bio line is not evidence that every science or history story belongs here.",
+   "language_verified": true
+  },
+  {
+   "slug": "kids-video240",
+   "name": "kids video (kids.video240)",
+   "url": "https://www.tiktok.com/@kids.video240",
+   "kind": "video",
+   "platform": "tiktok",
+   "language": "video · English",
+   "lang_code": "en",
+   "subject": "Kids and babies, in short vertical video.",
+   "not_for": "Arabic content, or anything outside kids and babies: the account states it in English.",
+   "match_terms": [
+    "kids",
+    "babies"
+   ],
+   "fields": [
+    "kids"
+   ],
+   "fields_source": "profile_bio",
+   "fields_basis": "the account's own name and bio (kids video / kids & babies), read 2026-12-11: one post, zero followers. Written as its own property and not linked to little-hearts on YouTube: the name and the language do not match, and a link would put English baby clips on an Arabic family channel.",
+   "language_verified": true
   }
  ],
  "fields_note": "fields are derived from what each property publishes (data/property_fields.json), not declared",
- "registry_note": "Six video properties written from data/channels.json on 2026-12-11: the eight channels with no property in the map were named in the app file, and six of them carry a handle and a name in the registry. tiktok-ar and ig-ar carry neither (session needed, handle not recorded) and are left out rather than invented."
+ "registry_note": "Six video properties written from data/channels.json on 2026-12-11: the eight channels with no property in the map were named in the app file, and six of them carry a handle and a name in the registry. tiktok-ar and ig-ar carry neither (session needed, handle not recorded) and are left out rather than invented. On the same day: the Instagram profile is written from its own bio, and the only TikTok account found (kids.video240) is written as its own English kids property. tiktok-ar stays out of the map: no account for it was found, and the one account that exists is not it."
 }

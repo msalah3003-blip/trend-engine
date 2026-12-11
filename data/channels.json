@@ -287,8 +287,10 @@
     "*"
    ],
    "theme": "short vertical",
-   "status": "session needed, handle not recorded",
-   "source": "YouTube publisher agent report 2026-12-08"
+   "status": "no account: the only TikTok account found (kids.video240) is an English kids account, not this channel",
+   "source": "YouTube publisher agent report 2026-12-08",
+   "property": null,
+   "property_note": "kept out of properties.json on the owner's decision 2026-12-11: a handle is not written for a channel it does not belong to, and the channel is not in the map without one. The account that was found is written as its own property, kids-video240."
   },
   {
    "id": "ig-ar",
@@ -299,8 +301,11 @@
     "*"
    ],
    "theme": "reels",
-   "status": "session needed, handle not recorded",
-   "source": "YouTube publisher agent report 2026-12-08"
+   "status": "exists",
+   "source": "YouTube publisher agent report 2026-12-08; handle and bio read from the profile page 2026-12-11",
+   "handle": "mohamedsala77o",
+   "url": "https://www.instagram.com/mohamedsala77o/",
+   "property": "instagram-mohamedsalah"
   },
   {
    "id": "rumble",

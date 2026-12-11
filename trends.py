@@ -405,6 +405,34 @@ FIELDS = {
                "عيش", "شوكولاتة", "رمضان", "إفطار", "سحور"],
         "owned": "sharh-bebasata", "angle_gap": "the recipe with the reason each step matters",
     },
+    # Three fields the map needed and the vocabulary did not have, added on the owner's decision of
+    # 2026-12-11. The alternative was to file each new channel under a field that is not its subject
+    # (load-logic under home+science, the deep-sea channel under science), and a field that is not the
+    # subject is how a row gets routed to a property that cannot carry it. The vocabulary widens.
+    "engineering": {
+        "en": ["engineering", "structural", "structure", "load", "load path", "beam", "concrete",
+               "foundation", "bridge", "truss", "column", "span", "soil", "retaining wall",
+               "tension", "compression"],
+        "ar": ["هندسة", "إنشائي", "أحمال", "كمرة", "خرسانة", "أساسات", "كوبري", "أعمدة", "شد",
+               "ضغط", "جسر", "تربة"],
+        "owned": "architecture-engineer",
+        "angle_gap": "how the structure carries the load, worked through one case",
+    },
+    "geography": {
+        "en": ["geography", "map", "border", "boundary", "territory", "coordinates", "atlas",
+               "cartograph", "strait", "delta", "watershed"],
+        "ar": ["جغرافيا", "خريطة", "خرايط", "حدود", "إحداثيات", "أطلس", "مضيق", "دلتا", "مجرى"],
+        "owned": "map-evidence-files",
+        "angle_gap": "what the map itself shows, read as evidence",
+    },
+    "nature": {
+        "en": ["nature", "wildlife", "ocean", "deep sea", "coral", "marine", "habitat", "species",
+               "ecosystem", "river", "water", "rain", "forest"],
+        "ar": ["طبيعة", "أعماق", "محيط", "بحر", "شعاب", "مياه", "موائل", "نظام بيئي", "غابة",
+               "أنهار", "مطر"],
+        "owned": "arabic-animal-world-ar",
+        "angle_gap": "one creature or one place, with what was actually observed",
+    },
     "history": {
         "en": ["history", "ancient", "empire", "war", "civilization", "pharaoh", "roman", "ottoman",
                "archaeolog", "museum", "artifact", "tomb", "excavat", "century", "medieval"],
@@ -864,7 +892,15 @@ def _build_niches(index_path):
     rows, _ = load_index(index_path)
     out = []
     for order, row in enumerate(rows or []):
-        if (row.get("kind") or "").lower() not in ("blog", "site"):
+        # A video channel is a routing target like a blog: before this line the index held only blogs
+        # and sites, so 17 YouTube channels could never be sent a row and the engine was routing for
+        # half the estate. A video property that mirrors an existing blog (fields_source "mirror") is
+        # the same publisher's second surface, and the blog stays the target: only a video channel with
+        # no blog twin is a target in its own right.
+        _kind = (row.get("kind") or "").lower()
+        if _kind not in ("blog", "site", "video"):
+            continue
+        if _kind == "video" and (row.get("fields_source") or "") == "mirror":
             continue
         if row.get("slug") in UTILITY:
             continue
