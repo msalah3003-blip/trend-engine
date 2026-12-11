@@ -2659,10 +2659,24 @@ def _conflict_context(text):
     return [w for w in CONFLICT_TERMS if w and norm_title(w) in n]
 
 
+# A figure of speech is not a subject. "not rocket science" is a diplomacy story, "Samsung Galaxy" is a
+# phone and a company can be in orbit: one ambiguous word must not carry a field on its own. The
+# owner's rule, 2026-12-11: when the field is not certain, leave the row without one rather than file
+# it wrong. A space story carries more than one of its words, so a single ambiguous hit is not enough.
+# The ambiguous list is English only: «مجرة» and «مذنب» name the thing in Arabic, while "galaxy" is a
+# phone and "orbit" is a company as often as they are astronomy.
+IDIOM_PHRASES = ("not rocket science", "rocket science", "not brain surgery", "brain surgery")
+SPACE_AMBIGUOUS = ("rocket", "orbit", "galaxy", "comet")
+
+
 def classify(title, context=""):
     """Field by keyword evidence. A hit in the topic's own title counts double a hit in a headline."""
     t_low = " %s " % norm_title(title)
     c_low = (" " + norm_title(context) + " ") if context else ""
+    for ph in IDIOM_PHRASES:
+        t_low = t_low.replace(ph, " ")
+        if c_low:
+            c_low = c_low.replace(ph, " ")
     hits = []
     _conflict = _conflict_context(title)
     for field, d in FIELDS.items():
@@ -2695,6 +2709,16 @@ def classify(title, context=""):
     # League history" is a football story that uses the word history, not a history story. When a
     # sport word is in the line and something else ties with it, the sport word is the subject.
     hits.sort(key=lambda h: (-h["points"], 0 if h["field"] == "sport" else 1, h["field"]))
+    if hits and hits[0]["field"] == "space":
+        sp = hits[0]
+        weak = [h.strip("*").lower() for h in sp["hits"] if h.strip("*").lower() in SPACE_AMBIGUOUS]
+        if sp["n"] <= 1 and weak:
+            hits = hits[1:]
+            if not hits:
+                return {"field": "general", "fields": [],
+                        "basis": "space rested on one ambiguous word (%s), which is a figure of speech or "
+                                 "a product name as often as a subject" % weak[0],
+                        "confidence": 0.0, "all": []}
     if not hits:
         return {"field": "general", "fields": [], "basis": "no field keyword matched", "confidence": 0.0,
                 "all": []}
