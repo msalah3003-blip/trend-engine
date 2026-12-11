@@ -6221,11 +6221,16 @@ def demand_seed(items, traffic_map, cache, counters, log):
     # both counters exist on every pass, so a zero is a reading and not a missing key
     counters.setdefault("demand_seed_ok", 0)
     counters.setdefault("demand_seed_failed", 0)
+    # a drop with no counter is a hole in the book: the seed layer loses a candidate three ways and
+    # only two of them were ever counted, so "fewer seeds than last pass" arrived with no reason
+    # attached. Every path out of the loop below leaves a mark here.
+    drop = counters.setdefault("demand_seed_drop", {})
     cands = [(q, r) for q, r in traffic_map.items() if r.get("geo") in DEMAND_SEED_GEOS]
     cands.sort(key=lambda x: -(x[1].get("traffic") or 0))
     rows, unmatched = [], []
     for q, r in cands:
         if len(rows) >= DEMAND_SEED_CAP:
+            drop["cap"] = 1
             break
         try:
             res = _seed_row(q, r, cache, counters, log)
@@ -6238,15 +6243,20 @@ def demand_seed(items, traffic_map, cache, counters, log):
         except Exception as e:  # noqa: BLE001
             log.fail("demand_seed", "trending query", q[:40], e)
             counters["demand_seed_failed"] = counters.get("demand_seed_failed", 0) + 1
+            drop["exception"] = drop.get("exception", 0) + 1
             continue
         if row:
             pol, why_pol = political_subject(row.get("topic"), row.get("field"))
             if pol:
                 row["excluded_political"] = why_pol
+                drop["political"] = drop.get("political", 0) + 1
                 continue
             rows.append(row)
         elif skip:
             unmatched.append(skip)
+            drop["no_property"] = drop.get("no_property", 0) + 1
+        else:
+            drop["empty"] = drop.get("empty", 0) + 1
     # the seed layer threw every row away for weeks and the failure read as a network error, so the
     # pass counts what it produced as well as what it lost
     counters["demand_seed_ok"] = counters.get("demand_seed_ok", 0) + len(rows)
@@ -6721,6 +6731,7 @@ def demand_list(built, items, log):
                       "google_trends_requests": counters.get("trends", 0),
                       "demand_seed_ok": counters.get("demand_seed_ok", 0),
                       "demand_seed_failed": counters.get("demand_seed_failed", 0),
+                      "demand_seed_drop": counters.get("demand_seed_drop", {}),
                       "failed": counters["errors"]},
             "cache": {"hits": len(CACHE_HITS),
                       "oldest_age_seconds": int(max(CACHE_HITS)) if CACHE_HITS else 0,
