@@ -7180,6 +7180,81 @@ def outside_archive(items, cap=30, workers=3, attempt_cap=60):
             "rows": rows}
 
 
+ARTICLE_CACHE_PATH = os.path.join(DATA, "cache", "articles.json")
+
+
+def article_candidates(cap=25, workers=3):
+    """Candidates generated from the estate's own published articles, then measured.
+
+    The owner's finding on 2026-12-11: one grade-A row in 108, and the 107 were generic phrases
+    («ذكاء اصطناعي», «تعلم الإنجليزية») that can never become a story however well they are measured.
+    A published article is already a specific subject with a question and an angle in it, so this path
+    starts there instead of at a keyword: the article's own title is the phrase, the channel that
+    published it is the channel that takes it, and the number is measured afterwards.
+
+    Each row records the article URL, the phrase, the median views of the last seven days of videos for
+    that phrase, how many video titles carry a word that names the subject, the channel, and when it was
+    measured. A cursor in the cache moves through the archive, so a pass reads new articles rather than
+    the same twenty-five every time.
+    """
+    cache = load_json(ARTICLE_CACHE_PATH, {})
+    if not isinstance(cache, dict):
+        cache = {}
+    snap = load_json(ESTATE_CACHE_PATH, {}) or {}
+    items = [i for i in (snap.get("items") or []) if i.get("title") and i.get("url")]
+    if not items:
+        return {"count": 0, "measured": 0, "eligible": 0, "rows": [],
+                "note": "no estate snapshot on disk, so no article could be read"}
+    # url host -> property slug, so a row names the channel that published the article
+    hosts = {}
+    for slug, p in (PROPERTIES or {}).items():
+        try:
+            hosts[urllib.parse.urlsplit(p.get("url") or "").netloc] = slug
+        except Exception:  # noqa: BLE001
+            continue
+    cur = int(cache.get("cursor") or 0) % max(1, len(items))
+    window = [items[(cur + i) % len(items)] for i in range(min(cap, len(items)))]
+    counters = {"youtube": 0, "errors": 0}
+    lock = threading.Lock()
+
+    def _job(it):
+        phrase = (it.get("title") or "").strip()
+        if len(phrase) < 8:
+            return None
+        yr = youtube_recent(cache, counters, phrase)
+        titles = (yr or {}).get("titles") or []
+        matched, counts = story_words_in_titles(titles, phrase)
+        return {"topic": phrase, "phrase": phrase,
+                "channel": hosts.get(urllib.parse.urlsplit(it.get("url") or "").netloc),
+                "channel_label": it.get("where"),
+                "article_url": it.get("url"),
+                "views_median_7d": (yr or {}).get("views_median_7d"),
+                "videos_7d": (yr or {}).get("videos_7d"),
+                "story_match": {"eligible": bool(matched), "matched_words": matched,
+                                "matched_in_videos": counts, "videos_read": len(titles)},
+                "measured_at": (yr or {}).get("fetched_at") or now_iso(),
+                "endpoint": (yr or {}).get("endpoint"),
+                "source": "published article"}
+    rows = []
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        for r in ex.map(_job, window):
+            if r:
+                rows.append(r)
+    cache["cursor"] = (cur + len(window)) % max(1, len(items))
+    try:
+        write_json(ARTICLE_CACHE_PATH, cache)
+    except Exception:  # noqa: BLE001
+        pass
+    measured = [r for r in rows if isinstance(r.get("views_median_7d"), (int, float))]
+    eligible = [r for r in measured if (r.get("story_match") or {}).get("eligible")]
+    return {"count": len(rows), "measured": len(measured), "eligible": len(eligible),
+            "cursor": cache["cursor"], "archive_size": len(items), "cap": cap,
+            "note": ("candidates generated from the estate's own published articles, not from keywords: "
+                     "the article's title is the phrase, the publishing channel is the channel that takes "
+                     "it, and a row counts as eligible only when the week's video titles name the subject."),
+            "rows": rows}
+
+
 def demand_list(built, items, log):
     """The daily demand list: the topics people are making Arabic videos about this week.
 
@@ -8371,6 +8446,16 @@ def main():
         log.fail("outside_archive", "world-feed demand", "-", _e)
         payload["outside_archive"] = {"count": 0, "rows": [], "error": str(_e)[:200],
                                       "status": "failed after the payload was written"}
+    try:
+        _ac = article_candidates()
+        payload["article_candidates"] = _ac
+        write_json(os.path.join(DATA, "latest.json"), payload)
+        print("article candidates: %s rows, %s measured, %s eligible (cursor %s of %s)"
+              % (_ac.get("count"), _ac.get("measured"), _ac.get("eligible"),
+                 _ac.get("cursor"), _ac.get("archive_size")))
+    except Exception as _e:  # noqa: BLE001
+        log.fail("article_candidates", "published articles", ESTATE_CACHE_PATH, _e)
+        payload["article_candidates"] = {"count": 0, "rows": [], "error": str(_e)[:200]}
     try:
         write_json(AUDIENCE_PATH, aud)
     except Exception as e:  # noqa: BLE001
