@@ -297,6 +297,9 @@ MARKET_BASIS = ("market weight and rpm index are assumptions from public display
 FIELDS = {
     "ai": {
         "en": ["ai ", " ai", "artificial intelligence", "chatgpt", "openai", "gemini", "llm", "claude",
+               # Companies, not words. An entity name is matched as a name: it is not a word to be
+               # widened later, and «xai» is here because "ai" can no longer match inside it.
+               "xai", "anthropic", "deepmind", "mistral", "cohere", "perplexity", "hugging face",
                "grok", "deepseek", "copilot", "machine learning", "robot", "agent", "nvidia", "gpu",
                "model", "midjourney", "sora", "anthropic", "deepmind", "chatbot", "prompt"],
         "ar": ["ذكاء اصطناعي", "ذكاء الاصطناعي", "شات جي بي تي", "تشات", "روبوت", "نموذج لغوي",
@@ -2641,11 +2644,18 @@ CONFLICT_TERMS = ("حرب", "معركة", "قصف", "غارة", "غارات", "�
 def _term_hit(term, text):
     """Whether a term occurs in the text as a word, not inside a longer one.
 
-    Arabic glues prefixes and suffixes onto words, so a bare substring test let the three-letter
-    «عيد» match «مواعيد», «تعيد» and «البعيدة»: three unrelated stories (a tax piece, a bus
-    timetable and a galaxy report) were filed as religion in one pass. A short term has to start a
-    word - the article «ال» is allowed in front of it - while longer terms keep the substring test
-    so a feminine ending still matches.
+    THE RULE, learned the hard way on 2026-12-11: a term of three letters or fewer, Arabic or Latin,
+    has to start a word. There is no exception.
+
+    Every field error that night came from this one defect, and each one put a story on a channel
+    that had nothing to do with it: «عيد» inside «مواعيد», «تعيد» and «البعيدة» filed a bus timetable
+    and a tax piece as religion; "ev" inside "review" filed a phone review as a car story; "ai"
+    inside "Chairman"; "iss" inside "mission"; "tea" inside "teacher". Eight rows of the 235 in
+    history were filed wrong for this reason alone.
+
+    Arabic starts at four letters rather than three because the article «ال» glues onto the word and
+    a headline drops it as often as not, so «الطفل» has to reach «طفل»; that is stricter than the
+    rule, never looser. Longer terms keep the substring test so a feminine ending still matches.
     """
     term = term.strip()
     if not term:
