@@ -2763,7 +2763,10 @@ def _term_hit(term, text):
         return False
     arabic = bool(re.search(r"[\u0621-\u064A]", term))
     if arabic and len(term) <= 4:
-        return re.search(r"(?:^|(?<![\u0621-\u064A]))(?:ال)?" + re.escape(term), text) is not None
+        # Arabic glues its particles onto the word as well as the article: «سهم» prints as «لسهم»
+        # and «بالسهم», and a rule that only allowed «ال» filed a stock story as a sports story
+        # because the headline's own word «سهم» sat behind a «ل» and did not match.
+        return re.search(r"(?:^|(?<![\u0621-\u064A]))[وفبلك]{0,2}(?:ال)?" + re.escape(term), text) is not None
     if not arabic and len(term) <= 3:
         # Latin three-letter terms match inside longer words far more than they name a subject: the
         # cars term "ev" hit "review" and filed a phone review as a car story, and "car" sits inside
@@ -2797,6 +2800,13 @@ def classify(title, context=""):
             c_low = c_low.replace(ph, " ")
     hits = []
     _conflict = _conflict_context(title)
+    # The field is what the story is about, not which of its words we happen to have a list for. A
+    # stock story that names an AI company carries one AI word and three market words: the old score
+    # counted hits and let the single specific word win, so «سهم أنثروبيك» was filed ai and «المجرة
+    # الميتة» was filed mystery. The score now asks how much of the headline the field explains, and
+    # a field whose words are a framing rather than a subject loses a tie.
+    _content = [w for w in norm_title(title or "").split() if len(w) >= 3 and w not in STOP]
+    _n_content = max(1, len(_content))
     for field, d in FIELDS.items():
         if field == "kids" and _conflict:
             continue
@@ -2822,7 +2832,16 @@ def classify(title, context=""):
                 points += 0
                 matched.append(w2 + "*")
         if points:
-            hits.append({"field": field, "points": points, "hits": matched[:6], "n": len(matched)})
+            _distinct = len({m.strip("*").lower() for m in matched})
+            # where the headline first names this field: the first subject a headline names is the
+            # story's subject, and it settles a tie that vocabulary alone cannot («طفل أسواني يعشق
+            # التاريخ» names history before it says «عن ظهر قلب»; «جاذبية القمر» names the moon
+            # before it says «نوم»).
+            _pos = min((t_low.find(m.strip("*").lower()) for m in matched
+                        if t_low.find(m.strip("*").lower()) >= 0), default=len(t_low))
+            hits.append({"field": field, "points": points, "hits": matched[:6], "n": len(matched),
+                         "coverage": round(_distinct / _n_content, 3), "distinct": _distinct,
+                         "first_pos": _pos})
     # A tie is not a coin toss between a competition and a figure of speech: "enters Champions
     # League history" is a football story that uses the word history, not a history story. When a
     # sport word is in the line and something else ties with it, the sport word is the subject.

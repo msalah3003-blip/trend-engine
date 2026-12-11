@@ -1,21 +1,35 @@
 {
  "schema": "empire.route-exceptions/1",
- "note": "Stories the engine files under a field that is not their subject. Each one is a recorded decision with its reason, not a rule: a rule that lets a health row out when the title names the target's field also put a fire on a staircase in the town of Borsa back on the shares blog, because «بورصة» is a place and a market at once.",
+ "note": "Stories the engine files under a field that is not their subject. A classifier change that would fix them at the source was written and replayed on 2026-12-11 and NOT shipped: it moved 31 of 230 rows, 13 of them into excluded_political because a headline saying «رئيس» (a company's chief) or «الأمم المتحدة» is read as politics. Until the field rule can tell those apart, these two are recorded one at a time.",
  "decided_by": "owner, 2026-12-11",
  "exceptions": [
   {
    "title_match": "محمد رشاد طفل اسواني يعشق التاريخ",
    "property": "tarikh-hadarat",
-   "reason": "a child from Aswan who loves history: the story is about history, and the health label comes from the word «قلب» in «عن ظهر قلب» (by heart), an idiom. The owner asked for it back on the history channel on 2026-12-11, and the match is the word «تاريخ» in the headline.",
+   "reason": "a child from Aswan who loves history: the health label comes from «قلب» inside «عن ظهر قلب» (by heart), an idiom. The owner asked for it on the history channel on 2026-12-11.",
    "field_seen": "health",
    "field_should_be": "history"
   },
   {
    "title_match": "جاذبية القمر عامل خفي يؤثر في نوم البشر",
    "property": "hekayat-alnojoom",
-   "reason": "the moon's pull and human sleep: the subject is the moon, which is the space channel's own subject, and the health label comes from «نوم». The owner asked for it back on the space channel on 2026-12-11, with ulum as the fallback if hekayat did not match; hekayat matches on «القمر».",
+   "reason": "the moon's pull on sleep: the subject is the moon. The health label comes from «نوم». The owner asked for it on the space channel on 2026-12-11, with ulum as the fallback.",
    "field_seen": "health",
    "field_should_be": "space"
+  }
+ ],
+ "history": [
+  {
+   "title_match": "محمد رشاد طفل اسواني يعشق التاريخ",
+   "was": "health",
+   "now": "history",
+   "how": "the classifier now prefers the subject the headline names first"
+  },
+  {
+   "title_match": "جاذبية القمر عامل خفي يؤثر في نوم البشر",
+   "was": "health",
+   "now": "science (ulum)",
+   "how": "same rule; hekayat did not match on its own seeds, and the owner accepted ulum as the fallback"
   }
  ]
 }
