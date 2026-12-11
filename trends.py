@@ -6451,12 +6451,18 @@ ENGLISH_SEED_PROPERTY = "english-bel-arabiyy"
 ENGLISH_SEED_ENDPOINT = "https://www.youtube.com/results?search_query=%s&hl=ar&gl=EG&sp=EgIIAw%3D%3D"
 
 
+def _english_endpoint(q):
+    """The YouTube list for one phrase. Built with replace, not %-formatting: the endpoint carries
+    %3D inside its own query string and %-formatting read that as a format spec and crashed."""
+    return ENGLISH_SEED_ENDPOINT.replace("%s", str(q).replace(" ", "%20"))
+
+
 def english_seed(cache, counters, log):
     """Educational demand for the English-teaching property, seeded from the questions people ask."""
     rows, dropped = [], []
     for q in ENGLISH_SEED_QUERIES:
         r = {"geo": "EG", "lang": "ar", "title": q, "seed_source": "english_learning", "traffic": None,
-             "endpoint": ENGLISH_SEED_ENDPOINT % q.replace(" ", "%20"), "fetched_at": now_iso()}
+             "endpoint": _english_endpoint(q), "fetched_at": now_iso()}
         try:
             res = _seed_row(q, r, cache, counters, log)
         except Exception as e:  # noqa: BLE001
@@ -6478,7 +6484,7 @@ def english_seed(cache, counters, log):
         row["search"]["note"] = ("an educational question this property's audience asks, not a news "
                                  "headline; the demand is the YouTube number for this phrase")
         row["volume"] = {"value": None, "number": None, "type": "youtube_median_views_7d",
-                         "locale": "EG", "endpoint": ENGLISH_SEED_ENDPOINT % q.replace(" ", "%20"),
+                         "locale": "EG", "endpoint": _english_endpoint(q),
                          "fetched_at": now_iso(),
                          "matched": "measured on the video list for this phrase, in the demand pass"}
         row["why_seed"] = ("تعليمي: مش خبر. الطلب بيتقاس على يوتيوب مباشرة للعبارة نفسها، مش على "
