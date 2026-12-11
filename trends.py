@@ -7234,6 +7234,12 @@ def article_candidates(cap=150, workers=3):
             if t.lower().startswith(lead):
                 t = t[len(lead):].strip()
                 break
+        # the owner's decision, 2026-12-11: search the name. Anything after a colon or a comma is the
+        # second half of the title («حاجز الدم والدماغ: ما هو، ولماذا يتعطل…» searched whole returned
+        # zero videos; the name alone returned 32).
+        for cut in (":", "،", " - "):
+            if cut in t:
+                t = t.split(cut)[0].strip()
         return t
 
     def _job(it):
@@ -7247,6 +7253,16 @@ def article_candidates(cap=150, workers=3):
         subject = _subject(title) or title
         yr = youtube_recent(cache, counters, subject)
         titles = (yr or {}).get("titles") or []
+        # A verb narrows the search as much as a question does: «الصابون بينضف» returned one video while
+        # the name alone is the subject people search. When the sample is under ten, drop the last word
+        # once and search again - measured, not guessed, and never more than one step.
+        shortened = False
+        if ((yr or {}).get("videos_7d") or 0) < 10 and len(subject.split()) > 1:
+            short = " ".join(subject.split()[:-1])
+            yr2 = youtube_recent(cache, counters, short)
+            if ((yr2 or {}).get("videos_7d") or 0) > ((yr or {}).get("videos_7d") or 0):
+                subject, yr, shortened = short, yr2, True
+                titles = (yr or {}).get("titles") or []
         matched, counts = story_words_in_titles(titles, title)
         s_matched, s_counts = story_words_in_titles(titles, subject) if subject else ([], {})
         return {"topic": title, "phrase": subject,
@@ -7259,7 +7275,7 @@ def article_candidates(cap=150, workers=3):
                                 "matched_in_videos": counts, "videos_read": len(titles)},
                 # the second measure sits beside the first and replaces nothing: a video about the
                 # subject is demand for the subject, whether or not it repeats the question's wording
-                "subject": subject,
+                "subject": subject, "shortened": shortened,
                 "subject_match": {"eligible": bool(s_matched), "matched_words": s_matched,
                                   "matched_in_videos": s_counts, "videos_read": len(titles)},
                 "measured_at": (yr or {}).get("fetched_at") or now_iso(),
