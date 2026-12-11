@@ -6600,6 +6600,88 @@ SCIENCE_SUBJECTS = [
 SCIENCE_VIEWS_FLOOR = 2000  # reads over the pageviews window; below it the subject is not being read
 
 
+# The owner's decision, 2026-12-11 (second call): we publish on YouTube, so the demand that matters is
+# YouTube's. The question seeds are real completed questions, the number is the median views of the
+# videos for that exact question, and a video that does not answer the question does not count. The
+# encyclopedia article is the page the row is checked against - it does not have to pass a read floor.
+SCIENCE_QUESTION_FRAMES = ["ليه", "إزاي", "إيه اللي بيحصل لما"]
+SCIENCE_QUESTION_WORDS = [
+    "السماء", "الدماغ", "النوم", "البعوض", "الديناصورات", "الثقب الأسود", "الزلازل", "البراكين",
+    "اللقاح", "المناعة", "البحر", "النجوم", "المجرة", "المريخ", "القمر", "السرطان", "الفيروسات",
+    "البكتيريا", "النحل", "النمل", "الملح", "السكر", "الطاقة", "الضوء", "الصوت", "الجاذبية",
+    "الكهرباء", "المناخ", "التلوث", "الأوزون", "الحفريات", "الخلايا", "الدم", "القلب", "الهرمونات",
+    "الذاكرة", "الأحلام", "الانقراض", "المحيط", "الأمطار", "الحرارة", "البرق", "الصدأ", "العفن",
+]
+
+
+def science_question_seed(cache, counters, log):
+    """Science questions people actually type, measured on YouTube, checked against a page."""
+    rows, dropped = [], []
+    seen = set()
+    counters.setdefault("pageviews", 0)
+    for frame in SCIENCE_QUESTION_FRAMES:
+        for word in SCIENCE_QUESTION_WORDS:
+            try:
+                sug = suggest_probe(cache, "%s %s" % (frame, word), "ar", "EG")
+            except Exception as e:  # noqa: BLE001
+                log.fail("science_question", "suggest", word[:30], e)
+                continue
+            counters["suggest"] += 1
+            _count_error(counters, "science_question", sug.get("endpoint"), sug.get("error"))
+            for q in (sug.get("items") or [])[:4]:
+                q = (q or "").strip()
+                if not q or q in seen or not q.startswith(frame) or len(q.split()) < 3:
+                    continue
+                seen.add(q)
+                yr = youtube_recent(cache, counters, q)
+                median = (yr or {}).get("views_median_7d")
+                titles = (yr or {}).get("titles") or []
+                matched, counts = story_words_in_titles(titles, q)
+                if not median or not matched:
+                    dropped.append({"question": q, "median": median,
+                                    "reason": ("no video for it names the question's own words"
+                                               if median else "no week of videos came back for it")})
+                    continue
+                pv = pageviews_for_article(cache, word, "ar")
+                counters["pageviews"] += 1
+                article = "https://ar.wikipedia.org/wiki/%s" % urllib.parse.quote(word.replace(" ", "_"))
+                rows.append({
+                    "source": "demand_seed", "seed_source": "explainer_question",
+                    "topic": q, "topic_en": None, "title_ar": q, "field": "science",
+                    "score": None, "rank": None, "opportunity": None,
+                    "route_to": "ulum-basita-science", "target_blog": "ulum-basita-science",
+                    "fit": _fit_block(fit_for(q, None, "science"), "ulum-basita-science", "science"),
+                    "sites": None,
+                    "channel": {"slug": "ulum-basita-science", "language": "ar",
+                                "basis": "the explainer channel for science questions",
+                                "note": "an explainer question, not an event"},
+                    "search": {"phrase": q, "seed": word, "needle": None, "phrase_probes": [],
+                               "note": ("a completed question from Google Suggest, measured on the videos "
+                                        "for the question itself")},
+                    "volume": {"value": median, "number": median, "type": "youtube_median_views_7d",
+                               "locale": "EG", "endpoint": (yr or {}).get("endpoint"),
+                               "fetched_at": (yr or {}).get("fetched_at"),
+                               "matched": "median views of the videos for this question"},
+                    "volume_note": None, "arabic_volume": None,
+                    "match": "strong",
+                    "match_basis": "the videos for the question carry its own words",
+                    "story_match": {"eligible": True, "matched_words": matched,
+                                    "matched_in_videos": counts, "videos_read": len(titles),
+                                    "basis": ("the videos for this question answer it: %s"
+                                              % ", ".join(matched[:3]))},
+                    "why_it_can_rank": ("سؤال كامل من Suggest، وفيديوهات الأسبوع بتجاوبه فعلًا: %s وسيط "
+                                        "مشاهدات في 7 أيام. الصفحة المرجعية: مقال «%s» على ويكيبيديا "
+                                        "العربية." % (format(median, ","), word)),
+                    "source_url": article, "source_url_kind": "article",
+                    "suggest": None, "demand_locales": ["ar-EG"], "unavailable": [],
+                    "attention": {"article": word, "views_7d": pv.get("views"), "days": pv.get("days"),
+                                  "endpoint": pv.get("endpoint")},
+                })
+    counters.setdefault("science_question_seed", {}).update(
+        {"questions_seen": len(seen), "rows": len(rows), "dropped": len(dropped)})
+    return rows, dropped
+
+
 def science_pageviews_seed(cache, counters, log):
     """Science subjects read on Arabic Wikipedia today, from a fixed list rather than today's ranking."""
     rows, dropped = [], []
@@ -6739,8 +6821,8 @@ def demand_seed(items, traffic_map, cache, counters, log, wiki_map=None):
     # trending query and the cap exists to divide trending queries between Trends and Wikipedia
     eng_rows, eng_dropped = english_seed(cache, counters, log)
     exp_rows, exp_dropped = explainer_seed(items, cache, counters, log)
-    sci_rows, sci_dropped = science_pageviews_seed(cache, counters, log)
-    exp_rows.extend(sci_rows)
+    q_rows, q_dropped = science_question_seed(cache, counters, log)
+    exp_rows.extend(q_rows)
     eng_rows.extend(exp_rows)
     counters.setdefault("explainer_seed_dropped", []).extend(
         [{"topic": d.get("topic"), "reason": d.get("reason")} for d in exp_dropped][:10])
