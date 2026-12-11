@@ -6605,6 +6605,12 @@ SCIENCE_VIEWS_FLOOR = 2000  # reads over the pageviews window; below it the subj
 # videos for that exact question, and a video that does not answer the question does not count. The
 # encyclopedia article is the page the row is checked against - it does not have to pass a read floor.
 SCIENCE_QUESTION_FRAMES = ["ليه", "إزاي", "إيه اللي بيحصل لما"]
+# A question whose everyday meaning is a different subject is not a science question: «ليه الكهرباء
+# بتموت» is a power cut, and the encyclopedia article about electricity does not cover it. The owner's
+# rule, 2026-12-11: the check has to happen before the row passes, not after reading the page.
+SCIENCE_QUESTION_REJECT = ["بتموت", "بتقطع", "بتغلى", "فاتورة", "سعر", "انقطاع", "مش بتنزل",
+                           "بتخلص", "بتضعف", "بتزيد", "بتقل", "مش بتشتغل", "بتوقف"]
+SCIENCE_QUESTION_MIN_VIEWS = 500
 SCIENCE_QUESTION_WORDS = [
     "السماء", "الدماغ", "النوم", "البعوض", "الديناصورات", "الثقب الأسود", "الزلازل", "البراكين",
     "اللقاح", "المناعة", "البحر", "النجوم", "المجرة", "المريخ", "القمر", "السرطان", "الفيروسات",
@@ -6632,12 +6638,15 @@ def science_question_seed(cache, counters, log):
                 q = (q or "").strip()
                 if not q or q in seen or not q.startswith(frame) or len(q.split()) < 3:
                     continue
+                if any(cue in q for cue in SCIENCE_QUESTION_REJECT):
+                    dropped.append({"question": q, "reason": "the everyday meaning is not the science one"})
+                    continue
                 seen.add(q)
                 yr = youtube_recent(cache, counters, q)
                 median = (yr or {}).get("views_median_7d")
                 titles = (yr or {}).get("titles") or []
                 matched, counts = story_words_in_titles(titles, q)
-                if not median or not matched:
+                if not median or median < SCIENCE_QUESTION_MIN_VIEWS or not matched:
                     dropped.append({"question": q, "median": median,
                                     "reason": ("no video for it names the question's own words"
                                                if median else "no week of videos came back for it")})
