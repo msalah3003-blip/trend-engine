@@ -322,7 +322,8 @@ FIELDS = {
                "obesity", "glp-1", "ozempic", "diet", "sleep", "mental health", "anxiety", "depression",
                "flu", "measles", "outbreak", "who ", "fda", "medicine", "drug", "surgery", "pregnancy",
                "baby", "autism", "adhd", "blood", "heart"],
-        "ar": ["صحة", "طبيب", "مستشفى", "مرض", "فيروس", "لقاح", "سرطان", "سكري", "سمنة", "حمية",
+        "ar": ["صحة", "طبيب", "أطباء", "مستشفى", "مستشفيات", "عيادة", "عيادات", "مرض", "أمراض",
+               "فيروس", "لقاح", "لقاحات", "عدوى", "جراحة", "كوليرا", "سرطان", "سكري", "سمنة", "حمية",
                "نوم", "صحة نفسية", "قلق", "اكتئاب", "إنفلونزا", "وباء", "دواء", "عملية جراحية", "الحمل",
                "قلب", "ضغط الدم"],
         "owned": "sharh-bebasata", "angle_gap": "the numbers that decide it, and when to see a doctor",
@@ -420,12 +421,15 @@ FIELDS = {
         "en": ["election", "president", "minister", "parliament", "government", "war", "ceasefire",
                "sanction", "protest", "treaty", "summit", "vote", "policy", "law"],
     "ar": ["انتخابات", "رئيس", "وزير", "برلمان", "حكومة", "حرب", "هدنة", "عقوبات", "احتجاج",
-               "معاهدة", "قمة", "تصويت", "قانون", "سياسة", "سياسي"],
+               "معاهدة", "قمة", "تصويت", "قانون", "سياسة", "سياسي", "النواب", "اليونيسف", "يونيسف",
+               "الأمم المتحدة", "حقوق الإنسان", "المجلس القومي", "الحكومة", "مجلس الوزراء",
+               "غزة", "قطاع غزة", "الضفة", "السودان", "لبنان", "سوريا", "اليمن"],
         "owned": None, "angle_gap": "what changes for a household, not the statement",
         "excluded_from_channels": True,
     },
     "tech": {
         "en": ["iphone", "android", "samsung", "google pixel", "app", "software", "update", "hack",
+               "chat gpt", "chatgpt", "gitex",
                "cyber", "security breach", "chip", "semiconductor", "5g", "wifi", "browser", "windows",
                "linux", "open source", "github"],
         "ar": ["آيفون", "أندرويد", "سامسونج", "تطبيق", "تحديث", "اختراق", "أمن سيبراني", "شريحة",
@@ -2634,6 +2638,22 @@ CONFLICT_TERMS = ("حرب", "معركة", "قصف", "غارة", "غارات", "�
                   "attack", "bombing", "displaced", "refugee")
 
 
+def _term_hit(term, text):
+    """Whether a term occurs in the text as a word, not inside a longer one.
+
+    Arabic glues prefixes and suffixes onto words, so a bare substring test let the three-letter
+    «عيد» match «مواعيد», «تعيد» and «البعيدة»: three unrelated stories (a tax piece, a bus
+    timetable and a galaxy report) were filed as religion in one pass. A short term has to start a
+    word - the article «ال» is allowed in front of it - while longer terms keep the substring test
+    so a feminine ending still matches.
+    """
+    if not term:
+        return False
+    if len(term) > 4 or not re.search(r"[\u0621-\u064A]", term):
+        return term in text
+    return re.search(r"(?:^|(?<![\u0621-\u064A]))(?:ال)?" + re.escape(term), text) is not None
+
+
 def _conflict_context(text):
     n = norm_title(text or "")
     return [w for w in CONFLICT_TERMS if w and norm_title(w) in n]
@@ -2659,8 +2679,8 @@ def classify(title, context=""):
             # "دوري أبطال أوروبا" has to reach the term "الدوري", or a cup tie is filed as general
             # and then lands on whichever blog shares a context word.
             bare = w2[2:] if (w2.startswith("\u0627\u0644") and len(w2) > 4) else None
-            in_title = ((" %s " % w2) in t_low or (w2 in t_low)
-                        or (bare is not None and (" %s " % bare) in t_low))
+            in_title = ((" %s " % w2) in t_low or _term_hit(w2, t_low)
+                        or (bare is not None and _term_hit(bare, t_low)))
             in_ctx = bool(c_low) and ((" %s " % w2) in c_low or (len(w2) > 4 and w2 in c_low))
             if in_title:
                 points += 2
@@ -5158,6 +5178,16 @@ def arabic_channel_for(title, title_ar, field):
         for w in words:
             if norm(w) and norm(w) in blob:
                 return row.get("slug"), "the property's own subject carries the field's word \u00ab%s\u00bb" % w
+    # A declared field is enough on its own. Requiring a shared word in the property's description
+    # left 34 rows homeless in one pass although akhbar declares politics, ai-sehha declares health
+    # and 9amazon declares business: the property exists and publishes that field, so the topic has
+    # a home. The most specific property (fewest fields) wins, then the estate's own order.
+    declaring = [r for r in _arabic_rows()
+                 if (r.get("fields") or [])
+                 and str(field or "").lower() in [str(f).lower() for f in (r.get("fields") or [])]]
+    if declaring:
+        declaring.sort(key=lambda r: len(r.get("fields") or []))
+        return declaring[0].get("slug"), "the property declares this field"
     return None, None
 
 
