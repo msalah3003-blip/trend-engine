@@ -4894,7 +4894,34 @@ def trends_traffic(items):
                 out[k] = {"title": it.get("title"), "traffic": sig.get("approx_traffic"),
                           "text": sig.get("approx_traffic_text"),
                           "geo": sig.get("geo"), "trend_rank": sig.get("rank"),
-                          "endpoint": d.get("endpoint"), "fetched_at": d.get("fetched_at")}
+                          "endpoint": d.get("endpoint"), "fetched_at": d.get("fetched_at"),
+                          "seed_source": "google_trends"}
+    return out
+
+
+def wiki_demand(items):
+    """What Arabic readers actually opened, keyed by article title.
+
+    Google Trends answers with what people type, and in the Arabic geos that answer is mostly
+    foreign football fixtures. The Arabic Wikipedia top-pageviews table answers with what people
+    read, which is the question the demand layer is actually asking. Views are the demand figure,
+    the rank is the position on that day's table, and the row carries its own seed_source so a
+    report can always split what came from here from what came from Trends.
+    """
+    out = {}
+    for it in items:
+        for d in it.get("discovery") or []:
+            sig = d.get("signal") or {}
+            if sig.get("kind") != "wiki_top" or sig.get("lang") != "ar" or not sig.get("views"):
+                continue
+            k = norm_title(it.get("title"))
+            prev = out.get(k)
+            if not prev or (sig.get("views") or 0) > (prev.get("traffic") or 0):
+                out[k] = {"title": it.get("title"), "traffic": sig.get("views"),
+                          "text": str(sig.get("views")),
+                          "geo": "AR", "lang": "ar", "trend_rank": sig.get("rank"),
+                          "endpoint": d.get("endpoint"), "fetched_at": d.get("fetched_at"),
+                          "seed_source": "wiki_top"}
     return out
 
 
@@ -6113,7 +6140,8 @@ def attention_for_topic(cache, counters, title, phrase, lang, article=None):
 def _seed_row(q, r, cache, counters, log):
     """One trending query, carried to a property of ours, with what people type under it."""
     geo = r.get("geo")
-    lang = GEO_LANG.get(geo, "en")
+    lang = r.get("lang") or GEO_LANG.get(geo, "en")
+    src = r.get("seed_source") or "google_trends"
     title = r.get("title") or q
     field = classify(title)["field"]
     home, _cb = arabic_channel_for(title, None, field)
@@ -6122,6 +6150,10 @@ def _seed_row(q, r, cache, counters, log):
     # property it names covers the subject, and a trending query in another language lands on an
     # Arabic blog with nothing checking it
     fitr = fit_for(title, None, field)
+    refusal = _family_refusal(title, home) if home else None
+    if refusal:
+        return None, {"query": title, "geo": geo, "traffic": r.get("traffic"), "field": field,
+                      "reason": refusal}
     if not home:
         return None, {"query": title, "geo": geo, "traffic": r.get("traffic"), "field": field,
                       "reason": "no Arabic property in the estate carries this trending query"}
@@ -6146,8 +6178,10 @@ def _seed_row(q, r, cache, counters, log):
     opportunity = (round(100.0 * demand_points / (100 + competition), 1)
                    if (demand_points and competition is not None) else None)
     loc = "%s-%s" % (lang, geo)
-    why = ("people in %s are searching this today: Google Trends rank %s with %s"
-           % (geo, r.get("trend_rank"), r.get("text") or r.get("traffic")))
+    why = (("%s views on the Arabic Wikipedia top-read table, article rank %s, so people are reading "
+            "this today" % (r.get("text"), r.get("trend_rank"))) if src == "wiki_top" else
+           ("people in %s are searching this today: Google Trends rank %s with %s"
+            % (geo, r.get("trend_rank"), r.get("text") or r.get("traffic"))))
     if questions:
         why += "; Google Suggest puts %d query(ies) under it, first «%s»" % (len(questions), questions[0])
     if pv and pv.get("views") is not None:
@@ -6163,15 +6197,21 @@ def _seed_row(q, r, cache, counters, log):
         unavailable.append("attention: %s" % (pv.get("miss") or pv.get("error") or "no pageviews"))
     return {
         "source": "demand_seed",
+        "seed_source": src,
         "topic": title, "title_ar": None, "field": field, "score": None, "rank": None,
         "route_to": route, "target_blog": home,
         "fit": _fit_block(fitr, home, field),
         "search": {"phrase": title, "seed": title, "needle": None, "phrase_probes": [],
-                   "note": "the query is a Google Trends item, not a headline we scored"},
+                   "note": ("the topic is a top-read Arabic Wikipedia article, not a headline we scored"
+                            if src == "wiki_top" else
+                            "the query is a Google Trends item, not a headline we scored")},
         "volume": {"value": r.get("text") or r.get("traffic"), "number": r.get("traffic"),
-                   "type": "google_trends_approx_traffic", "locale": geo,
+                   "type": ("ar_wikipedia_pageviews" if src == "wiki_top" else "google_trends_approx_traffic"),
+                   "locale": geo,
                    "endpoint": r.get("endpoint"), "fetched_at": r.get("fetched_at"),
-                   "matched": "trending query, rank %s in %s" % (r.get("trend_rank"), geo)},
+                   "matched": ("top-read article, rank %s on Arabic Wikipedia" % r.get("trend_rank")
+                               if src == "wiki_top" else
+                               "trending query, rank %s in %s" % (r.get("trend_rank"), geo))},
         "volume_note": None,
         "suggest": {"locales_probed": [loc],
                     "locales_demanding": [loc] if questions else [],
@@ -6187,9 +6227,13 @@ def _seed_row(q, r, cache, counters, log):
                        "change_pct": pv.get("change_pct"), "endpoint": pv.get("endpoint"),
                        "search_endpoint": pv.get("search_endpoint"),
                        "fetched_at": pv.get("fetched_at"), "error": pv.get("error")} if pv else None),
-        "direction": {"signal_score": None, "pattern": "trending in Google Trends today",
+        "direction": {"signal_score": None,
+                      "pattern": ("top-read on Arabic Wikipedia" if src == "wiki_top"
+                                  else "trending in Google Trends today"),
                       "sustained": None, "trend_rank": r.get("trend_rank"),
-                      "basis": "Google Trends daily list for this geography, not our own run history",
+                      "basis": ("Arabic Wikipedia top-pageviews table for the day Wikimedia answered, "
+                                "not our own run history" if src == "wiki_top" else
+                                "Google Trends daily list for this geography, not our own run history"),
                       "endpoint": r.get("endpoint"), "fetched_at": r.get("fetched_at")},
         "competition": {"outlets_covering": (len(seed_outlets) if seed_outlets is not None else None),
                         "saturation": saturation, "score": competition,
@@ -6212,7 +6256,36 @@ def _seed_row(q, r, cache, counters, log):
     }, None
 
 
-def demand_seed(items, traffic_map, cache, counters, log):
+# A strong story can still be the wrong story for the channel it would run on. The property's own
+# declared fields are the allow-list, and a crime, abuse or violence story never lands on a property
+# whose fields are kids, education or family, however many people searched for it.
+SENSITIVE_SAFE_FIELDS = {"kids", "education", "family"}
+SENSITIVE_WORDS = ("استغلال الأطفال", "استغلال أطفال", "تحرش", "اغتصاب", "إساءة", "عنف", "قتل",
+                   "جثة", "انتحار", "مخدرات", "اتجار بالبشر", "خطف", "اختطاف", "جنسانية",
+                   "abuse", "assault", "rape", "murder", "killed", "suicide", "trafficking", "sexuality")
+
+
+def _property_fields(slug):
+    for p in (load_property_list() or []):
+        if p.get("slug") == slug:
+            return [str(f).lower() for f in (p.get("fields") or [])]
+    return []
+
+
+def _family_refusal(title, home):
+    """Why this topic may not run on this property, or nothing. Fit before strength."""
+    pf = _property_fields(home)
+    if not (set(pf) & SENSITIVE_SAFE_FIELDS):
+        return None
+    n = norm(title or "")
+    hit = [w for w in SENSITIVE_WORDS if norm(w) and norm(w) in n]
+    if not hit:
+        return None
+    return ("a sensitive story (%s) on a property whose fields are %s"
+            % (", ".join(hit[:3]), "/".join(pf)))
+
+
+def demand_seed(items, traffic_map, cache, counters, log, wiki_map=None):
     """Demand first: what people are searching today, carried to a topic instead of the other way.
 
     Google Trends publishes what is being searched in each geography with an approximate traffic
@@ -6230,6 +6303,12 @@ def demand_seed(items, traffic_map, cache, counters, log):
     drop = counters.setdefault("demand_seed_drop", {})
     cands = [(q, r) for q, r in traffic_map.items() if r.get("geo") in DEMAND_SEED_GEOS]
     cands.sort(key=lambda x: -(x[1].get("traffic") or 0))
+    # what Arabic readers actually opened comes first: one pass built 1 row out of 30 Arabic-geo
+    # trending queries, while the Arabic Wikipedia top-read table put 45 articles on a property in
+    # the same day. The cap is shared, so the order decides which layer gets to use it.
+    wiki_cands = list((wiki_map or {}).items())
+    wiki_cands.sort(key=lambda x: -(x[1].get("traffic") or 0))
+    cands = wiki_cands + cands
     rows, unmatched = [], []
     for q, r in cands:
         if len(rows) >= DEMAND_SEED_CAP:
@@ -6263,6 +6342,10 @@ def demand_seed(items, traffic_map, cache, counters, log):
     # the seed layer threw every row away for weeks and the failure read as a network error, so the
     # pass counts what it produced as well as what it lost
     counters["demand_seed_ok"] = counters.get("demand_seed_ok", 0) + len(rows)
+    by_src = counters.setdefault("demand_seed_by_source", {})
+    for r in rows:
+        src = r.get("seed_source") or "google_trends"
+        by_src[src] = by_src.get(src, 0) + 1
     return rows, unmatched
 
 
@@ -6364,9 +6447,10 @@ def demand_list(built, items, log):
     if not isinstance(cache, dict):
         cache = {}
     traffic_map = trends_traffic(items)
+    wiki_map = wiki_demand(items)
     counters = {"suggest": 0, "youtube": 0, "gnews": 0, "errors": 0, "pageviews": 0}
     PROBE_FAILURES.clear()
-    seed_rows, unmatched = demand_seed(items, traffic_map, cache, counters, log)
+    seed_rows, unmatched = demand_seed(items, traffic_map, cache, counters, log, wiki_map)
     rows, no_channel, kept, excluded, no_arabic = [], [], [], [], []
     tried = 0
     budget = min(len(built), DEMAND_TOPICS + DEMAND_BACKFILL)
@@ -6735,6 +6819,7 @@ def demand_list(built, items, log):
                       "demand_seed_ok": counters.get("demand_seed_ok", 0),
                       "demand_seed_failed": counters.get("demand_seed_failed", 0),
                       "demand_seed_drop": counters.get("demand_seed_drop", {}),
+                      "demand_seed_by_source": counters.get("demand_seed_by_source", {}),
                       "failed": counters["errors"]},
             "cache": {"hits": len(CACHE_HITS),
                       "oldest_age_seconds": int(max(CACHE_HITS)) if CACHE_HITS else 0,
