@@ -75,7 +75,15 @@
      "demand_measured": false,
      "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
      "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
+    }
+   ],
+   "published_titles_read": 22,
+   "dropped_as_published": [
+    "إزاي اللقاح بيشتغل؟",
+    "ليه الصوت بيسمع أسرع في الماء؟",
+    "ليه القمر بيغيّر شكله؟"
+   ],
+   "queued": [
     {
      "topic": "إزاي بيحصل البركان؟",
      "subject": "بركان",
@@ -266,12 +274,7 @@
      "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
     }
    ],
-   "published_titles_read": 22,
-   "dropped_as_published": [
-    "إزاي اللقاح بيشتغل؟",
-    "ليه الصوت بيسمع أسرع في الماء؟",
-    "ليه القمر بيغيّر شكله؟"
-   ]
+   "note": "ten rows in the file at a time: 37 at once on one channel is more than the channel can consume, and the point of the first ten is to see how it uses them before building more"
   },
   "simple-science-explained": {
    "rows": [
@@ -280,6 +283,33 @@
      "subject": "صوت",
      "demand_measured": false,
      "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ليه المراية بتقلب وشك يمين وشمال ومش بتقلبه فوق وتحت؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "ليه بنشوف وش واحد بس من القمر؟ (نفس أسلوب القناة في الظواهر اليومية)",
+     "new_for_the_reader": "الظاهرة اليومية نفسها مش منشورة على القناة، والفرق بين المحورين مش في أي عنوان",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ليه السكر بيدوب أسرع في الشاي السخن، وإيه اللي الحرارة بتعمله بالظبط؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "إزاي تحفظ الأكل في التلاجة (نفس أسلوب الأرقام)",
+     "new_for_the_reader": "المنشور عن التبريد؛ السؤال عن سرعة الذوبان وحرارة المحلول",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ليه الكوباية الباردة بتعرّق من بره والمية جواها؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "الجليد بيطفو: إيه اللي بيخلي المية تتمدّد",
+     "new_for_the_reader": "المنشور عن تمدد الجليد؛ السؤال عن التكاثف على السطح الخارجي",
+     "source_list": "written from the channel's own published titles",
      "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
     }
    ],
@@ -326,7 +356,431 @@
     "ليه الشعاب المرجانية بتموت؟",
     "إزاي الجسم بيكتسب المناعة؟",
     "إيه اللي بيحصل في التفاعل الكيميائي؟"
-   ]
+   ],
+   "note": "four rows, three of them written for this channel rather than left over from ulum: the two channels share a subject but not a reader, and a question written for one is not automatically the other's"
+  },
+  "tarikh-hadarat": {
+   "rows": [
+    {
+     "topic": "ليه معاهدة قادش اتكتبت بنسختين، وكل نسخة بتقول إن ملكها هو اللي كسب؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "معاهدة قادش: أقدم سلام مكتوب، ونسخة منه في ممر بمبنى الأمم المتحدة",
+     "new_for_the_reader": "المنشور عن أقدمية المعاهدة؛ السؤال عن النسختين المتناقضتين",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي عرفنا إن سد مأرب انهار في القرن السادس الميلادي مش قبله ولا بعده؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "سد مأرب: السد اللي شال حضارة على ضهره، والانهيار اللي اتفرّق بعده أهل اليمن",
+     "new_for_the_reader": "المنشور عن الانهيار وأثره؛ السؤال عن دليل التاريخ",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "عمال مقابر الملوك كتبوا إضرابهم على ورق: مين كان بيقراه، وليه اتحفظ؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "أول إضراب في التاريخ: عمال مقابر الملوك اللي قالوا إحنا جعانين",
+     "new_for_the_reader": "المنشور عن الحدث؛ السؤال عن الوثيقة نفسها",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "مسلة حمورابي محفورة على حجر: مين كان بيقرا القانون ده فعلًا؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "مسلة حمورابي: ليست قانونًا بالمعنى الحديث",
+     "new_for_the_reader": "المنشور عن طبيعة القانون؛ السؤال عن القراءة والكتّاب",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ليه الفينيقيين وقفوا عند 22 حرف، وإيه اللي اتشال من الرموز اللي قبلهم؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "الفينيقيون والأبجدية: كيف اختُصر الحرف إلى رمز صوتي؟",
+     "new_for_the_reader": "المنشور عن مبدأ الاختصار؛ السؤال عن العدد والانتقاء",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "مين كان بيدفع فلوس ترجمة الكتب في بغداد، وإزاي كانت الترجمة بتتحسب؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "بيت الحكمة في بغداد: حقيقة المؤسسة وأسطورتها",
+     "new_for_the_reader": "المنشور عن المؤسسة والأسطورة؛ السؤال عن اقتصاد الترجمة",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي كانت البضاعة توصل من الصين لروما من غير ما تاجر واحد يقطع الطريق كله؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "طريق الحرير: لم يكن للحرير وحده",
+     "new_for_the_reader": "المنشور عن إن الطريق مش للحرير؛ السؤال عن سلسلة الوسطاء",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ملوك كوش حكموا مصر: ليه سابوا أسماءهم بالهيروغليفية المصرية مش بخطهم؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "حين حكم ملوك كوش مصر: الأسرة الخامسة والعشرون",
+     "new_for_the_reader": "المنشور عن فترة الحكم؛ السؤال عن اختيار اللغة في النقوش",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "الأنباط بنوا مدينة كاملة في صحرا: منين كانت بتيجي المية لكل الناس دي؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "بترا: كيف عاش الأنباط في قلب الصحراء؟",
+     "new_for_the_reader": "المنشور عن الحياة في الصحرا؛ السؤال عن شبكة المية",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ليه فنار الإسكندرية اتصوّر على عملات قبل ما يتوصف في أي كتاب؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "فنار الإسكندرية: كيف عمل وكيف اختفى؟",
+     "new_for_the_reader": "المنشور عن عمله واختفائه؛ السؤال عن العملات كدليل",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي كان الناس بيتعلموا الكتابة المسمارية، وكان فيه مدارس فعلًا؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "الكتابة المسمارية: كيف بدأ الإنسان تسجيل الحسابات؟",
+     "new_for_the_reader": "المنشور عن بداية التسجيل؛ السؤال عن التعليم",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ليه مقبرة توت عنخ آمون فضلت سليمة 3000 سنة وكل اللي حواليها اتسرق؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "كيف اكتُشفت مقبرة توت عنخ آمون عام 1922؟",
+     "new_for_the_reader": "المنشور عن الاكتشاف؛ السؤال عن سبب نجاتها",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "جسم واحد في التحنيط: كام واحد كان بيشتغل فيه، وإزاي كانوا بيتقاضوا؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "كيف حنّط المصريون القدماء موتاهم؟ خطوة بخطوة",
+     "new_for_the_reader": "المنشور عن الخطوات؛ السؤال عن الشغل والأجر",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "حجر رشيد: إيه اللي في النسخة المصرية ومش موجود في اليوناني؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "حجر رشيد: كيف قرأ الإنسان الهيروغليفية بعد ألف وخمسمئة سنة من الصمت؟",
+     "new_for_the_reader": "المنشور عن فك الشفرة؛ السؤال عن الفرق بين النسختين",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "وشوش هرم خوفو مش مضبوطة على الشمال الحقيقي بالمليمتر: ليه؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "هرم خوفو: ما نعرفه حقًّا وما يُقال عنه",
+     "new_for_the_reader": "المنشور عن المعرفة مقابل المتداول؛ السؤال عن خطأ التوجيه",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    }
+   ],
+   "queued": [],
+   "note": "15 questions written from the channel's own published titles; each row names the title it is built on and what the reader does not already have."
+  },
+  "hekayat-alnojoom": {
+   "rows": [
+    {
+     "topic": "ليه الثريا بتختفي في الصيف وتظهر في الشتا، والعرب ربطوا ظهورها بالزرع؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "الثريا: سبع نجوم حكت عنها العرب قبل ما يبقى فيه تلسكوب",
+     "new_for_the_reader": "المنشور عن الحكاية والأسماء؛ السؤال عن دورة ظهورها والتقويم",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "نجم منكب الجوزاء: إمتى المفروض ينفجر، وإزاي عرفنا إنه قريب؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "الجبار: التلات نجوم اللي على خط واحد، وحكاية نجم مستني ينفجر",
+     "new_for_the_reader": "المنشور عن الحكاية؛ السؤال عن القياس",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ليه شهب الجوزاء بتيجي كل ديسمبر من نفس الحتة في السما؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "شهب الجوزاء 2026: موعد الذروة وإزاي تشوفها من مصر",
+     "new_for_the_reader": "المنشور دليل مشاهدة؛ السؤال عن مصدر الشهب",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي بنعرف إن اللي في الصورة مجرة مش نجم، من غير ما نقيس المسافة؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "تلسكوب رومان: أول 7 صور من الفضاء وأكبر واحدة 10 جيجابكسل",
+     "new_for_the_reader": "المنشور عن الصور؛ السؤال عن التصنيف",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ليه القمر بيبان أحمر وقت الخسوف ومش بيختفي خالص؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "ليه القمر بيبان أكبر لما يكون عند الأفق؟",
+     "new_for_the_reader": "المنشور عن الحجم الظاهري؛ السؤال عن اللون",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "النجوم بتبان جنب بعض: إيه اللي بيمنعها إنها تتلاقى فعلًا؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "حكاية الشهب التي تزور السماء كل ديسمبر",
+     "new_for_the_reader": "المنشور عن الشهب؛ السؤال عن المسافات الحقيقية",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ليه السما بتلف حوالين نجم واحد في الليل، وإزاي ده علّم الناس الاتجاهات؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "الثريا: سبع نجوم حكت عنها العرب",
+     "new_for_the_reader": "المنشور عن الثريا؛ السؤال عن الدوران والاستدلال",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "النجم القطبي: ليه هو شبه ثابت، وإيه اللي بيحصل له على خط الاستواء؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "الجبار: التلات نجوم اللي على خط واحد",
+     "new_for_the_reader": "المنشور عن الجبار؛ السؤال عن النجم القطبي",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "أسماء النجوم اللي حطها العرب: إيه اللي منها لسه مستخدم في الفلك النهاردة؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "الثريا: سبع نجوم حكت عنها العرب",
+     "new_for_the_reader": "المنشور عن الحكاية؛ السؤال عن الأسماء وانتقالها",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ليه المجرة بتبان كخط لبن في السما وإحنا جواها؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "تلسكوب رومان: أول 7 صور من الفضاء",
+     "new_for_the_reader": "المنشور عن صور التلسكوب؛ السؤال عن الشكل من الداخل",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بيخلّي الشهاب يحترق في ثانية، والصاروخ بيطلع بره الغلاف؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "حكاية الشهب التي تزور السماء كل ديسمبر",
+     "new_for_the_reader": "المنشور عن الشهب؛ السؤال عن فرق السرعة والاحتكاك",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "النجوم بتغيّر لونها، واللون ده بيقول إيه عن عمرها؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "الجبار: … نجم مستني ينفجر",
+     "new_for_the_reader": "المنشور عن نجم واحد؛ السؤال عن اللون كمقياس",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي بيقيسوا مسافة نجم من غير ما يطلعوا له؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "تلسكوب رومان: أول 7 صور من الفضاء",
+     "new_for_the_reader": "المنشور عن الصور؛ السؤال عن طريقة القياس",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ليه الكواكب مش بتلمع زي النجوم؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "ليه القمر بيبان أكبر لما يكون عند الأفق؟",
+     "new_for_the_reader": "المنشور عن القمر؛ السؤال عن ضوء منعكس مقابل ضوء مصدره نجم",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بيتغير في السما لما تبعد 20 كيلو عن المدينة؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "شهب الجوزاء 2026: … وإزاي تشوفها من مصر",
+     "new_for_the_reader": "المنشور عن موعد الشهب؛ السؤال عن التلوث الضوئي",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    }
+   ],
+   "queued": [],
+   "note": "astronomy only. The channel has published about ten children's tales (a turtle, a parrot, a rabbit) which are drift from its own subject, recorded here as an observation for the content line and not treated as a reason to split the channel."
+  },
+  "architecture-engineer": {
+   "rows": [
+    {
+     "topic": "الخرسانة بتسخن وهي بتنشف: إيه اللي بيحصل لو الحرارة دي طلعت بسرعة؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "لماذا ننتظر 28 يومًا قبل الحكم على الخرسانة؟",
+     "new_for_the_reader": "المنشور عن مدة الانتظار؛ السؤال عن حرارة الإنعاش",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ليه حديد التسليح بيتحط في النص التحتاني للكمرة مش فوق؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "لماذا تعتمد الجسور والأسقف على المثلثات؟",
+     "new_for_the_reader": "المنشور عن المثلثات؛ السؤال عن مكان الحديد",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إزاي الأساسات بتنقل وزن البرج للتربة من غير ما التربة تهرب من تحته؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "ماذا يوجد تحت بيتك؟ دليل الأساسات للمبتدئين",
+     "new_for_the_reader": "المنشور دليل مبتدئين؛ السؤال عن انتقال الحمل",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "برج تايبيه 101: الكرة المعلقة دي بتعمل إيه بالظبط وقت الرياح؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "برج تايبيه 101: 380 خازوق تحت الأرض",
+     "new_for_the_reader": "المنشور عن الخوازيق؛ السؤال عن مخمد الكتلة",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "في الزلزال، المبنى بيتحرك مع الأرض مش ضدها: إيه اللي بيفصل بينهم؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "كيف تصمد المباني أمام الزلازل؟ فكرة العزل القاعدي",
+     "new_for_the_reader": "المنشور عن الفكرة عمومًا؛ السؤال عن الطبقات الفاصلة",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "ليه قبة فلورنسا احتاجت حل غير القوالب الخشبية، وإيه اللي كان بيمنع القوالب؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "قبة فلورنسا: كيف رُفعت دون هيكل خشبي كامل؟",
+     "new_for_the_reader": "المنشور عن الرفع؛ السؤال عن سبب استبعاد القوالب",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "سد هوفر: ليه القوس أحسن من حيطة مستقيمة في نفس المكان؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "سد هوفر: كيف تقاوم كتلة خرسانية ضغط بحيرة كاملة؟",
+     "new_for_the_reader": "المنشور عن المقاومة؛ السؤال عن شكل القوس",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "الطوب الطيني بيعزل الحرارة: ليه سمك الحيطة بيوقف عند حد؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "ليه البيت الطيني بيبقى بارد من غير تكييف؟",
+     "new_for_the_reader": "المنشور عن العزل؛ السؤال عن حد السمك وتكلفته",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "البانثيون فاضي من فوق من 2000 سنة: إيه اللي بيمنع القبة من السقوط؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "الخرسانة الرومانية: لماذا ما زال البانثيون واقفًا؟",
+     "new_for_the_reader": "المنشور عن الخرسانة؛ السؤال عن الفتحة العلوية",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "إيه اللي بيخلّي برج بيزا يميل ولا يقع، وإمتى الميل يبقى خطر؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "برج بيزا المائل: لماذا مال وكيف أُنقذ؟",
+     "new_for_the_reader": "المنشور عن الإنقاذ؛ السؤال عن حدود الميل",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "الملقف بيبرّد من غير كهرباء: إيه اللي بيحدد كفاءته؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "الملقف وبادجير: هندسة تبريد بلا كهرباء",
+     "new_for_the_reader": "المنشور عن المبدأ؛ السؤال عن العوامل",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "الفواصل المعدنية في الكوبري: إزاي بيحسبوا المسافة بينهم؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "ليه الكوبري بيعمل فواصل معدنية في نصه؟",
+     "new_for_the_reader": "المنشور عن سبب الفواصل؛ السؤال عن الحساب",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "نفق المانش اتحفر من الناحيتين: إزاي عرفوا إنهم على نفس الخط؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "قناة نفق المانش: ثلاثة أنفاق تحت البحر",
+     "new_for_the_reader": "المنشور عن الأنفاق؛ السؤال عن التوجيه",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "برج خليفة: إيه اللي بيخلّيه يقاوم الرياح في الارتفاع ده؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "برج خليفة: كيف يقف أطول مبنى في العالم بثبات؟",
+     "new_for_the_reader": "المنشور عن الوقوف؛ السؤال عن الرياح وشكل المقطع",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    },
+    {
+     "topic": "الأقواس في جامع قرطبة: ليه قوسين فوق بعض أحسن من قوس واحد عالي؟",
+     "subject": null,
+     "demand_measured": false,
+     "source_title": "ليه جامع قرطبة فيه قوسين فوق بعض؟",
+     "new_for_the_reader": "المنشور عن إنها هندسة؛ السؤال عن المقارنة",
+     "source_list": "written from the channel's own published titles",
+     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
+    }
+   ],
+   "queued": [],
+   "note": "15 questions written from the channel's own published titles."
   }
  },
  "note": "the same question is listed once: two channels that both explain everyday science would otherwise publish the same subject twice, and a duplicate on the publisher's own estate is not two chances, it is one subject counted twice"
