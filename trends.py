@@ -6555,23 +6555,56 @@ EXPLAINER_CHANNELS = {"ulum-basita-science"}
 # the floor becomes a candidate. Nothing here is a headline, so no publication date and no outlet count
 # is invented for it: what is measured is that people read the subject, and the YouTube number for the
 # question about it.
-SCIENCE_ARTICLES = [
-    "فيزياء", "كيمياء", "علم الأحياء", "علم الفلك", "الدماغ", "الجهاز المناعي", "مناخ", "تطور",
-    "طاقة", "علم المواد", "محيط", "حشرة", "فيروس", "خلية", "حمض نووي ريبوزي منقوص الأكسجين",
-    "جاذبية", "ضوء", "كهرباء", "مغناطيسية", "ذرة", "جزيء", "بروتين", "دم", "قلب", "رئة", "كبد",
-    "سرطان", "لقاح", "بكتيريا", "نجم", "مجرة", "ثقب أسود", "كوكب", "القمر", "المريخ", "الشمس",
-    "الأرض", "زلزال", "بركان", "غابة", "تنوع حيوي", "انقراض", "حفرية", "ديناصور", "نمل", "نحل",
-    "بعوض", "ذاكرة", "نوم", "حلم", "هرمون", "إنزيم", "أيض", "تلوث", "احتباس حراري",
-    "طاقة متجددة", "طاقة شمسية", "طاقة نووية", "نظرية النسبية", "ميكانيكا الكم", "الحمض النووي",
+SCIENCE_SUBJECTS = [
+    ("السماء", "ليه السما زرقا؟"),
+    ("النوم", "إيه اللي بيحصل في الدماغ وقت النوم؟"),
+    ("بعوض", "إزاي البعوضة بتلاقي دمك؟"),
+    ("ثقب أسود", "إيه اللي بيحصل جوه الثقب الأسود؟"),
+    ("انقراض الديناصورات", "إزاي انقرضت الديناصورات؟"),
+    ("احتباس حراري", "إيه اللي بيحصل للأرض مع الاحتباس الحراري؟"),
+    ("الجهاز المناعي", "إزاي جهاز المناعة بيدافع عن الجسم؟"),
+    ("لقاح", "إزاي اللقاح بيشتغل؟"),
+    ("حمض نووي ريبوزي منقوص الأكسجين", "إيه اللي بيعمله الحمض النووي في جسمك؟"),
+    ("خلايا جذعية", "إيه فايدة الخلايا الجذعية؟"),
+    ("زلزال", "ليه بتحصل الزلازل؟"),
+    ("بركان", "إزاي بيحصل البركان؟"),
+    ("مياه جوفية", "منين بتيجي المياه الجوفية؟"),
+    ("أوزون", "إيه اللي بيحصل في طبقة الأوزون؟"),
+    ("نظرية النسبية", "إيه معنى النظرية النسبية؟"),
+    ("ميكانيكا الكم", "إيه اللي بتقوله ميكانيكا الكم؟"),
+    ("جاذبية", "ليه الأرض بتجذب الأشياء؟"),
+    ("ضوء", "إزاي الضوء بيوصلنا من الشمس؟"),
+    ("صوت", "ليه الصوت بيسمع أسرع في الماء؟"),
+    ("طاقة شمسية", "إزاي بنحوّل ضوء الشمس لكهرباء؟"),
+    ("طاقة نووية", "إزاي المفاعل النووي بيشتغل؟"),
+    ("سرطان", "إزاي بيبدأ السرطان في الجسم؟"),
+    ("فيروس", "إيه الفرق بين الفيروس والبكتيريا؟"),
+    ("بكتيريا", "إزاي البكتيريا بتنفع أو بتضر؟"),
+    ("مجرة", "إيه اللي موجود في مجرتنا؟"),
+    ("المريخ", "ليه بنبعت مركبات للمريخ؟"),
+    ("القمر", "ليه القمر بيغيّر شكله؟"),
+    ("انتقاء طبيعي", "إزاي الانتقاء الطبيعي بيشتغل؟"),
+    ("حفرية", "إزاي بتتكوّن الحفرية؟"),
+    ("نحل العسل", "إزاي النحل بيعمل العسل؟"),
+    ("دماغ", "إزاي الدماغ بيخزّن الذاكرة؟"),
+    ("هرمون", "إيه اللي بتعمله الهرمونات؟"),
+    ("إنزيم", "إزاي الإنزيمات بتسرّع التفاعل؟"),
+    ("أيض", "إيه اللي بيحصل في الأيض؟"),
+    ("تلوث الهواء", "إيه اللي بيعمله تلوث الهواء في الرئة؟"),
+    ("محيط", "إيه اللي بيحصل في أعماق المحيط؟"),
+    ("شعاب مرجانية", "ليه الشعاب المرجانية بتموت؟"),
+    ("مناعة", "إزاي الجسم بيكتسب المناعة؟"),
+    ("تغير المناخ", "إيه اللي بيتغير في مناخ الأرض؟"),
+    ("كيمياء", "إيه اللي بيحصل في التفاعل الكيميائي؟"),
 ]
-SCIENCE_VIEWS_FLOOR = 300  # reads over the pageviews window; below it the subject is not being read
+SCIENCE_VIEWS_FLOOR = 2000  # reads over the pageviews window; below it the subject is not being read
 
 
 def science_pageviews_seed(cache, counters, log):
     """Science subjects read on Arabic Wikipedia today, from a fixed list rather than today's ranking."""
     rows, dropped = [], []
     counters.setdefault("pageviews", 0)
-    for title in SCIENCE_ARTICLES:
+    for title, question in SCIENCE_SUBJECTS:
         try:
             pv = pageviews_for_article(cache, title, "ar")
         except Exception as e:  # noqa: BLE001
@@ -6589,15 +6622,15 @@ def science_pageviews_seed(cache, counters, log):
         article_url = "https://ar.wikipedia.org/wiki/%s" % urllib.parse.quote(title.replace(" ", "_"))
         rows.append({
             "source": "demand_seed", "seed_source": "explainer_pageviews",
-            "topic": title, "topic_en": None, "title_ar": title, "field": "science",
+            "topic": question, "topic_en": None, "title_ar": question, "field": "science",
             "score": None, "rank": None, "route_to": "ulum-basita-science",
             "target_blog": "ulum-basita-science",
-            "fit": _fit_block(fit_for(title, None, "science"), "ulum-basita-science", "science"),
+            "fit": _fit_block(fit_for(question, None, "science"), "ulum-basita-science", "science"),
             "sites": None,
             "channel": {"slug": "ulum-basita-science", "language": "ar",
                         "basis": "the explainer channel for science subjects",
                         "note": "an explainer subject from a fixed reading list, not an event"},
-            "search": {"phrase": title, "seed": title, "needle": None, "phrase_probes": [],
+            "search": {"phrase": question, "seed": title, "needle": None, "phrase_probes": [],
                        "note": ("a subject on the science reading list, read on Arabic Wikipedia; the "
                                 "demand is the YouTube number for the question about it")},
             "volume": {"value": views, "number": views, "type": "ar_wikipedia_pageviews",
@@ -6606,16 +6639,16 @@ def science_pageviews_seed(cache, counters, log):
             "volume_note": None, "arabic_volume": None,
             "match": "strong", "opportunity": None,
             "match_basis": "the subject is a named encyclopedia article, not a search query",
-            "why_it_can_rank": ("الموضوع بيُقرأ: %s قراءة على ويكيبيديا العربية في %s يوم، والصفحة نفسها "
-                                "مرجع يتأكد منه الصف. مش خبر، فمفيش وسايل ولا تاريخ نشر."
-                                % (format(views, ","), pv.get("days"))),
+            "why_it_can_rank": ("سؤال محدد له مقال يُقرأ: %s قراءة على ويكيبيديا العربية في %s يوم "
+                                "(«%s»)، والصفحة نفسها مرجع يتأكد منه الصف. مش خبر، فمفيش وسايل ولا "
+                                "تاريخ نشر." % (format(views, ","), pv.get("days"), title)),
             "source_url": article_url, "source_url_kind": "article",
             "suggest": None, "demand_locales": ["ar-EG"], "unavailable": [],
             "attention": {"article": title, "views_7d": views, "days": pv.get("days"),
                           "endpoint": pv.get("endpoint")},
         })
     counters.setdefault("science_seed", {}).update(
-        {"list": len(SCIENCE_ARTICLES), "rows": len(rows), "dropped": len(dropped),
+        {"list": len(SCIENCE_SUBJECTS), "rows": len(rows), "dropped": len(dropped),
          "floor": SCIENCE_VIEWS_FLOOR})
     return rows, dropped
 EXPLAINER_FIELDS = {"science", "space", "weather"}
