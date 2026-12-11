@@ -64,5 +64,13 @@
     ]
    ]
   }
+ ],
+ "blocked_fields": [
+  {
+   "id": "religion-field",
+   "field": "religion",
+   "added": "2026-12-11",
+   "reason": "the operator's decision: religion as a field comes off the source. Not because it is dangerous but because nothing on the estate wants it, so the cost is zero and it closes a door we never use. It is the field, not the subject: a religious story the classifier files as politics or history is untouched, and the named political-religious family is blocked separately by id."
+  }
  ]
 }

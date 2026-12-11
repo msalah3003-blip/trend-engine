@@ -4294,6 +4294,30 @@ def blocked_hit(b, entries):
     return None
 
 
+def blocked_field_entries(path=BLOCKED_PATH):
+    """Fields the operator took off the source. Same data file as the named topics.
+
+    A field block is not a judgement about the stories in it: it says nothing on the estate wants
+    that field, so the cheapest place to stop it is where it enters, before it is scored, routed or
+    counted as a miss.
+    """
+    data = load_json(path, None)
+    if not isinstance(data, dict):
+        return []
+    return [r for r in (data.get("blocked_fields") or []) if isinstance(r, dict)]
+
+
+def blocked_field_hit(row, entries):
+    """A row whose classified field is on the operator's field list."""
+    field = str((row or {}).get("field") or "").strip().lower()
+    if not field:
+        return None
+    for e in entries:
+        if field == str(e.get("field") or "").strip().lower():
+            return e
+    return None
+
+
 # The owner's rule, 2026-12-09: a country and "government" are not a subject. A DUP verdict needs
 # a real title overlap and at least one shared term that is not a generic place or actor, and a
 # comparison that fails that bar comes back as CHECK, not CLEAR: a wrong CLEAR publishes a repeat,
@@ -6524,6 +6548,8 @@ def demand_list(built, items, log):
     name. Google Trends is not the axis: it answers HTTP 429 to this environment, and the attempt is
     recorded in source_ledger rather than dressed up.
     """
+    field_blocks = blocked_field_entries()
+    field_blocked = []
     note = ("one row per topic with the last seven days measured on YouTube in Arabic: videos made this "
             "week, the median views of those videos, and the age of the newest one. The order is that "
             "median, not a sum, because one hit video is a name and a spread of videos is a topic. A row "
@@ -6696,6 +6722,11 @@ def demand_list(built, items, log):
         if pol:
             r["excluded_political"] = why_pol
             continue
+        blk = blocked_field_hit(r, field_blocks)
+        if blk:
+            field_blocked.append({"topic": r.get("topic"), "field": blk.get("field"),
+                                  "reason": blk.get("reason")})
+            continue
         r["source"] = "our list"
         _consider(r, b)
     weak = [r for r in rows if r.get("match") != "strong"]
@@ -6815,6 +6846,12 @@ def demand_list(built, items, log):
                  "suggestqueries.google.com", "%d of %d demand probes failed"
                  % (counters["errors"], counters["suggest"] + counters["youtube"] + counters["gnews"]))
     return {"note": note, "count": len(strong), "kept_total": len(kept),
+            "field_block": {"note": ("rows whose classified field the operator took off the source. "
+                                     "They leave before they are ranked, and every one is listed here "
+                                     "with its title so the rule stays visible."),
+                            "blocked": [{"field": e.get("field"), "added": e.get("added"),
+                                         "reason": e.get("reason")} for e in field_blocks],
+                            "dropped": field_blocked},
             "failed_by": dict(sorted(PROBE_FAILURES.items(), key=lambda kv: -kv[1])[:12]),
             "axes": {"rows": axis_rows, "scope": scope_rows,
                      "question_demand": {"gate_not_ruler": ("this axis is a gate, not a ruler: the "
@@ -7296,6 +7333,20 @@ def main():
             built.append(build(it, wiki_map.get(it["key"]), news_map.get(it["key"]), hist))
         except Exception as e:  # noqa: BLE001
             log.fail("score", "scoring", it["title"][:40], e)
+    # A field the operator took off the source leaves here, before gating and before ranking: a row
+    # that never enters is not a row the gates have to judge.
+    feed_field_blocks = blocked_field_entries()
+    feed_field_blocked = []
+    if feed_field_blocks:
+        kept_rows = []
+        for b in built:
+            blk = blocked_field_hit(b, feed_field_blocks)
+            if blk:
+                feed_field_blocked.append({"title": b.get("title"), "field": blk.get("field"),
+                                           "reason": blk.get("reason")})
+                continue
+            kept_rows.append(b)
+        built = kept_rows
     gated, watch = [], []
     for b, it in zip(built, measure_set):
         pass
@@ -7528,6 +7579,14 @@ def main():
                     "the limit is reported here with zero kept rather than silently vanishing.",
             "feeds": sorted(AGE_DROPS.values(),
                             key=lambda f: (-(f.get("dropped_older_than_limit") or 0), f["outlet"])),
+        },
+        "field_block": {
+            "note": "Rows whose classified field the operator took off the source. They leave before "
+                    "gating and ranking, and every one is listed here with its title so the rule stays "
+                    "visible rather than becoming a smaller feed nobody can explain.",
+            "blocked": [{"field": e.get("field"), "added": e.get("added"), "reason": e.get("reason")}
+                        for e in feed_field_blocks],
+            "dropped": feed_field_blocked,
         },
         "seed_guard": {
             "note": "Candidates kept out because they exist only as a seed-term match: routed by the "
