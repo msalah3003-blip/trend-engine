@@ -7114,8 +7114,12 @@ def outside_archive(items, cap=20):
         return (_tokens(t) | set()) - GENERIC_WORDS
     keyed = [(t, sig, it, _keys(t)) for t, sig, it in heads if t]
     rows, tried = [], 0
+    # A cap on attempts, not only on rows: the first version walked all 206 world-feed headlines and
+    # each one costs a Wikidata search plus a pageview read, so the 12:15 pass on 2026-12-11 was
+    # killed at the script's 900-second limit after ranking was already done. 40 attempts is enough
+    # to fill 20 rows and bounded enough to finish.
     for title, sig, it, keys in keyed:
-        if len(rows) >= cap:
+        if len(rows) >= cap or tried >= 40:
             break
         if not keys:
             continue
