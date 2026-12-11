@@ -7181,9 +7181,11 @@ def outside_archive(items, cap=30, workers=3, attempt_cap=60):
 
 
 ARTICLE_CACHE_PATH = os.path.join(DATA, "cache", "articles.json")
+# the same floor the app uses for a pick: a subject below it is not demand worth acting on
+ARTICLE_DEMAND_FLOOR = 1000
 
 
-def article_candidates(cap=25, workers=3):
+def article_candidates(cap=150, workers=3):
     """Candidates generated from the estate's own published articles, then measured.
 
     The owner's finding on 2026-12-11: one grade-A row in 108, and the 107 were generic phrases
@@ -7217,6 +7219,23 @@ def article_candidates(cap=25, workers=3):
     counters = {"youtube": 0, "errors": 0}
     lock = threading.Lock()
 
+    def _subject(title):
+        """The thing the article is about, with the question form taken off.
+
+        The owner's finding on 2026-12-11: matching a video against the whole question measures the
+        wording, not the demand. A video about «الصابون» is demand for an article called «ليه الصابون
+        ينضف؟». The question words and the question mark are removed; what is left is the subject the
+        article and the video can share.
+        """
+        t = (title or "").strip()
+        t = re.sub(r"[؟?]+\s*$", "", t).strip()
+        for lead in ("ليه ", "لماذا ", "إزاي ", "ازاي ", "كيف ", "ماذا ", "ما هو ", "ما هي ", "هل ",
+                     "ايه ", "إيه ", "why ", "how ", "what "):
+            if t.lower().startswith(lead):
+                t = t[len(lead):].strip()
+                break
+        return t
+
     def _job(it):
         phrase = (it.get("title") or "").strip()
         if len(phrase) < 8:
@@ -7224,6 +7243,8 @@ def article_candidates(cap=25, workers=3):
         yr = youtube_recent(cache, counters, phrase)
         titles = (yr or {}).get("titles") or []
         matched, counts = story_words_in_titles(titles, phrase)
+        subject = _subject(phrase)
+        s_matched, s_counts = story_words_in_titles(titles, subject) if subject else ([], {})
         return {"topic": phrase, "phrase": phrase,
                 "channel": hosts.get(urllib.parse.urlsplit(it.get("url") or "").netloc),
                 "channel_label": it.get("where"),
@@ -7232,6 +7253,11 @@ def article_candidates(cap=25, workers=3):
                 "videos_7d": (yr or {}).get("videos_7d"),
                 "story_match": {"eligible": bool(matched), "matched_words": matched,
                                 "matched_in_videos": counts, "videos_read": len(titles)},
+                # the second measure sits beside the first and replaces nothing: a video about the
+                # subject is demand for the subject, whether or not it repeats the question's wording
+                "subject": subject,
+                "subject_match": {"eligible": bool(s_matched), "matched_words": s_matched,
+                                  "matched_in_videos": s_counts, "videos_read": len(titles)},
                 "measured_at": (yr or {}).get("fetched_at") or now_iso(),
                 "endpoint": (yr or {}).get("endpoint"),
                 "source": "published article"}
@@ -7247,7 +7273,21 @@ def article_candidates(cap=25, workers=3):
         pass
     measured = [r for r in rows if isinstance(r.get("views_median_7d"), (int, float))]
     eligible = [r for r in measured if (r.get("story_match") or {}).get("eligible")]
+    eligible_subject = [r for r in measured if (r.get("subject_match") or {}).get("eligible")]
+    # the owner's rule: a subject match does not publish anything on its own. The subject has to clear
+    # the same demand floor, and the decision to act on it is his, so both counts are reported and
+    # neither is used to pick anything yet.
+    subject_with_demand = [r for r in eligible_subject
+                           if (r.get("views_median_7d") or 0) >= ARTICLE_DEMAND_FLOOR]
     return {"count": len(rows), "measured": len(measured), "eligible": len(eligible),
+            "eligible_subject": len(eligible_subject),
+            "subject_with_demand": len(subject_with_demand),
+            "demand_floor": ARTICLE_DEMAND_FLOOR,
+            "eligible_subject_rows": [{"topic": r["topic"], "subject": r.get("subject"),
+                                       "views": r.get("views_median_7d"),
+                                       "article": r.get("article_url")}
+                                      for r in sorted(subject_with_demand,
+                                                      key=lambda x: -(x.get("views_median_7d") or 0))[:15]],
             "cursor": cache["cursor"], "archive_size": len(items), "cap": cap,
             "note": ("candidates generated from the estate's own published articles, not from keywords: "
                      "the article's title is the phrase, the publishing channel is the channel that takes "
