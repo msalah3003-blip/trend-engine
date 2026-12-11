@@ -154,3 +154,17 @@ latter when GDELT answers; in the run of 2026-12-08T11:05Z GDELT failed five tim
 
 Known gaps: `niche_first`, `watchlist` and `production.capped_stories` are not merged, and neither are
 capped stories in the handoff.
+
+## «اتعرض» مش «اتعمل»: what the app log records
+
+The app's `trends-log.json` writes an entry with `status: suggested` when a pick is published to the
+page. That is a record of the offer, not of the work. The status becomes `executed` only on evidence
+that a post with that topic exists: the factory's `trends-executed.json`, or the hub's published
+ledger showing a URL for the same topic on the same blog. Nothing else writes `executed`, and the
+queue's own "used" test (`already_published()`) reads the published ledger, never the suggestions.
+
+The two-hour window is a repeat guard: the same row is not offered twice inside it. A suggestion that
+is still unexecuted after three hours carries an alert ("offered for more than three cycles"), and
+after forty-eight hours it becomes `not executed` and its slot goes to another row. So a row is never
+consumed by being shown, and a row is never counted as produced when it was only suggested. A row
+that sits unexecuted for three cycles is a delivery problem, not a suggestion problem.
