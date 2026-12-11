@@ -7085,7 +7085,7 @@ def _entity_kind(ent):
 OUTSIDE_CACHE_PATH = os.path.join(DATA, "cache", "outside.json")
 
 
-def outside_archive(items, cap=20):
+def outside_archive(items, cap=30, workers=6, attempt_cap=200):
     """Rows measured from headlines that did not come from our own archive.
 
     The owner's objection on 2026-12-11 was exact: 104 of 105 ready rows were questions we wrote from
@@ -7116,43 +7116,61 @@ def outside_archive(items, cap=20):
         return (_tokens(t) | set()) - GENERIC_WORDS
     keyed = [(t, sig, it, _keys(t)) for t, sig, it in heads if t]
     rows, tried = [], 0
-    # A cap on attempts, not only on rows: the first version walked all 206 world-feed headlines and
-    # each one costs a Wikidata search plus a pageview read, so the 12:15 pass on 2026-12-11 was
-    # killed at the script's 900-second limit after ranking was already done. 40 attempts is enough
-    # to fill 20 rows and bounded enough to finish.
-    for title, sig, it, keys in keyed:
-        if len(rows) >= cap or tried >= 40:
-            break
-        if not keys:
-            continue
-        tried += 1
+    # The owner's objection on 2026-12-11, second round: three measured rows out of 108 is not a pick
+    # problem, it is a measurement rate problem. The first version walked the headlines one at a time -
+    # 40 attempts in 36.5 seconds - so the archive never gets measured. This runs the same work in a
+    # small pool: six at a time, 200 attempts a pass, which is the same rate per request and a much
+    # shorter wall clock. A miss is cheap and cached; the pass keeps going.
+    lock = threading.Lock()
+
+    def _job(entry):
+        title, sig, _it, keys = entry
+        with lock:
+            counters["in_flight"] = counters.get("in_flight", 0) + 1
         pv = verified_pageviews(cache, counters, title, (sig.get("lang") or "en")[:2])
-        if pv.get("cached"):
-            cache_hits[0] += 1
-        if pv.get("views") is None:
-            continue
-        outlets = {sig.get("outlet")} if sig.get("outlet") else set()
-        for t2, sig2, _it2, k2 in keyed:
-            if len(k2 & keys) >= 2 and sig2.get("outlet"):
-                outlets.add(sig2.get("outlet"))
-        rows.append({
-            "topic": title, "language": sig.get("lang"),
-            "entity": (pv.get("entity") or {}),
-            "article": pv.get("article"),
-            "views": pv.get("views"), "views_prev": pv.get("views_prev"),
-            "change_pct": pv.get("change_pct"), "window_days": pv.get("days") or 14,
-            "outlets": len(outlets), "outlet_names": sorted(outlets)[:6],
-            "source": {"outlet": sig.get("outlet"), "endpoint": None,
-                       "link": sig.get("link"), "published_at": sig.get("published_at")},
-            "measured_at": pv.get("fetched_at") or now_iso(),
-            "pageviews_endpoint": pv.get("endpoint"),
-        })
+        return title, sig, keys, pv
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = [ex.submit(_job, e) for e in keyed[:attempt_cap]]
+        for f in as_completed(futs):
+            if len(rows) >= cap:
+                for _f in futs:
+                    _f.cancel()
+                break
+            try:
+                title, sig, keys, pv = f.result()
+            except Exception as e:  # noqa: BLE001
+                counters["errors"] = counters.get("errors", 0) + 1
+                log_note = repr(e)[:120]
+                continue
+            tried += 1
+            if pv.get("cached"):
+                cache_hits[0] += 1
+            if pv.get("views") is None:
+                continue
+            outlets = {sig.get("outlet")} if sig.get("outlet") else set()
+            for t2, sig2, _it2, k2 in keyed:
+                if len(k2 & keys) >= 2 and sig2.get("outlet"):
+                    outlets.add(sig2.get("outlet"))
+            rows.append({
+                "topic": title, "language": sig.get("lang"),
+                "entity": (pv.get("entity") or {}),
+                "article": pv.get("article"),
+                "views": pv.get("views"), "views_prev": pv.get("views_prev"),
+                "change_pct": pv.get("change_pct"), "window_days": pv.get("days") or 14,
+                "outlets": len(outlets), "outlet_names": sorted(outlets)[:6],
+                "source": {"outlet": sig.get("outlet"), "endpoint": None,
+                           "link": sig.get("link"), "published_at": sig.get("published_at")},
+                "measured_at": pv.get("fetched_at") or now_iso(),
+                "pageviews_endpoint": pv.get("endpoint"),
+            })
     try:
         write_json(OUTSIDE_CACHE_PATH, cache)
     except Exception:  # noqa: BLE001
         pass
     return {"count": len(rows), "headlines_seen": len(keyed), "tried": tried,
-            "attempt_cap": 40, "cap_hit": bool(tried >= 40 and len(rows) < cap),
+            "attempt_cap": attempt_cap, "workers": workers,
+            "cap_hit": bool(tried >= attempt_cap and len(rows) < cap),
             "cache_hits": cache_hits[0], "elapsed_seconds": round(time.time() - _t0, 1),
             "no_entity": counters.get("wikidata_no_entity", 0),
             "note": ("rows measured on world-feed headlines only: the estate's own published titles and "
