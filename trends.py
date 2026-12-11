@@ -33,6 +33,8 @@ UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
 
 _throttle_lock = threading.Lock()
 _host_next = {}
+# The longest a caller may be told to wait in the per-host queue. Six slots at the widest gap.
+MAX_THROTTLE_WAIT = 6.0
 MIN_GAP = {"wikimedia.org": 0.35, "wikipedia.org": 0.9, "news.google.com": 0.25,
            "trends.google.com": 0.15, "api.gdeltproject.org": 2.0,
            "suggestqueries.google.com": 0.2}
@@ -47,12 +49,21 @@ def _throttle(url):
             break
     if not gap:
         return
+    # A reservation queue that grows without a ceiling. Each caller reserved the slot after the last
+    # one, so with sixteen workers and a 0.9s gap the last caller was told to wait minutes: on
+    # 2026-12-11 every worker was asleep inside this function and the pass was killed at 900s with
+    # nothing written. Past a short queue the caller now goes ahead instead of joining it: the rate
+    # stays roughly polite, and a pass can no longer be stalled by its own politeness.
     with _throttle_lock:
         now = time.time()
-        slot = max(now, _host_next.get(host, 0))
-        _host_next[host] = slot + gap
+        nxt = _host_next.get(host, 0.0)
+        if nxt - now > MAX_THROTTLE_WAIT:
+            slot = now
+        else:
+            slot = max(now, nxt)
+            _host_next[host] = slot + gap
     if slot > now:
-        time.sleep(min(slot - now, 5.0))
+        time.sleep(slot - now)
 
 
 def now_iso():
