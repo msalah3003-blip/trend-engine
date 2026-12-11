@@ -3929,5 +3929,7 @@
   "algo": "sha256",
   "covers": "every key of this document except source_stamp, reused, reuse_note and previous_file_note",
   "digest": "745dede8e797257823c7fcdfc8186d0b60859cfda298e74a320d9a31c8e66581"
- }
+ },
+ "reused": true,
+ "reuse_note": "rebuilt weekly; this copy is 17.4 hours old"
 }

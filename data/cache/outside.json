@@ -1,0 +1,3173 @@
+{
+ "wd5|ar|والحوثيون|plain": {
+  "name": "والحوثيون",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%88%D8%A7%D9%84%D8%AD%D9%88%D8%AB%D9%8A%D9%88%D9%86&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:22Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|ar|وانتقاله|plain": {
+  "name": "وانتقاله",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%88%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%84%D9%87&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:22Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|ar|إسرائيل|plain": {
+  "name": "إسرائيل",
+  "qid": "Q801",
+  "label": "إسرائيل",
+  "description": "دولة في غرب آسيا",
+  "article": "إسرائيل",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q801&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:22Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "إسرائيل",
+   "يعقوب",
+   "إسرائيل"
+  ]
+ },
+ "pva|ar|إسرائيل|14": {
+  "article": "إسرائيل",
+  "views": 5473,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:22Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 3189,
+  "change_pct": 71.6
+ },
+ "wd5|ar|المعارضة|plain": {
+  "name": "المعارضة",
+  "qid": "Q192852",
+  "label": "معارضة",
+  "description": "political force organized against the incumbent party/coalition",
+  "article": "معارضة",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%B1%D8%B6%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q192852&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:22Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "معارضة",
+   "المعارضة",
+   "المعارضة البيلاروسية"
+  ]
+ },
+ "wd5|ar|السعودي|plain": {
+  "name": "السعودي",
+  "qid": "Q123521089",
+  "label": "سعودي",
+  "description": "اسم العائلة",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q123521089&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:22Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "السعودية",
+   "الخط السعودي",
+   "سعودي"
+  ]
+ },
+ "wd5|ar|المتابعون؟|plain": {
+  "name": "المتابعون؟",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D9%88%D9%86%D8%9F&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:22Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|ar|العشرين|plain": {
+  "name": "العشرين",
+  "qid": "Q134602157",
+  "label": "العشرين",
+  "description": null,
+  "article": "العشرين (مسلسل)",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%D9%8A%D9%86&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q134602157&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:23Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "العشرون",
+   "العشرين",
+   "العشرينات الهادرة"
+  ]
+ },
+ "wd5|ar|ديمبيليه|plain": {
+  "name": "ديمبيليه",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%AF%D9%8A%D9%85%D8%A8%D9%8A%D9%84%D9%8A%D9%87&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:23Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|ar|معارضة|14": {
+  "article": "معارضة",
+  "views": 22,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%85%D8%B9%D8%A7%D8%B1%D8%B6%D8%A9/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:23Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 27,
+  "change_pct": -18.5
+ },
+ "wd5|ar|الذهبية|plain": {
+  "name": "الذهبية",
+  "qid": "Q16122149",
+  "label": "الذهبية",
+  "description": "قرية الذهبية هي قرية في سوريا تتبع إداريا لمحافظة حلب وريفها في الشمال السوري",
+  "article": "الذهبية (حلب)",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q16122149&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:23Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "الذهبية",
+   "الذهبية",
+   "الذهبية"
+  ]
+ },
+ "wd5|ar|يابانية|plain": {
+  "name": "يابانية",
+  "qid": "Q5287",
+  "label": "اليابانية",
+  "description": "لغة آسيوية",
+  "article": "اللغة اليابانية",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q5287&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:23Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "اليابانية",
+   "يابانية كلاسيكية",
+   "ياباني"
+  ]
+ },
+ "pva|ar|العشرين (مسلسل)|14": {
+  "article": "العشرين (مسلسل)",
+  "views": 12,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%D9%8A%D9%86_%28%D9%85%D8%B3%D9%84%D8%B3%D9%84%29/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:23Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 12,
+  "change_pct": 0.0
+ },
+ "wd5|ar|الأفريقية|plain": {
+  "name": "الأفريقية",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:23Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|ar|لاستضافة|plain": {
+  "name": "لاستضافة",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%84%D8%A7%D8%B3%D8%AA%D8%B6%D8%A7%D9%81%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:23Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|ar|الذهبية (حلب)|14": {
+  "article": "الذهبية (حلب)",
+  "views": 4,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%D8%A9_%28%D8%AD%D9%84%D8%A8%29/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:23Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 4,
+  "change_pct": 0.0
+ },
+ "wd5|ar|بريطانيا|plain": {
+  "name": "بريطانيا",
+  "qid": "Q23666",
+  "label": "بريطانيا",
+  "description": "جزيرة تقع شمال غرب القارة الأوروبية",
+  "article": "بريطانيا العظمى",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A%D8%A7&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q23666&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:24Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "بريطانيا",
+   "بريطانيا الرومانية",
+   "المملكة المتحدة"
+  ]
+ },
+ "wd5|ar|ليبيا|plain": {
+  "name": "ليبيا",
+  "qid": "Q1016",
+  "label": "ليبيا",
+  "description": "دولة في شمال إفريقيا",
+  "article": "ليبيا",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%84%D9%8A%D8%A8%D9%8A%D8%A7&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q1016&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:23Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "ليبيا",
+   "المغرب العربي",
+   "ربة"
+  ]
+ },
+ "pva|ar|اللغة اليابانية|14": {
+  "article": "اللغة اليابانية",
+  "views": 292,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A7%D9%84%D9%84%D8%BA%D8%A9_%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:23Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 346,
+  "change_pct": -15.6
+ },
+ "wd5|ar|الدحداح|plain": {
+  "name": "الدحداح",
+  "qid": "Q110243449",
+  "label": "أنطوان الدحداح",
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A7%D9%84%D8%AF%D8%AD%D8%AF%D8%A7%D8%AD&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q110243449&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:24Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "prefix",
+  "candidates": [
+   "أنطوان الدحداح"
+  ]
+ },
+ "pva|ar|بريطانيا العظمى|14": {
+  "article": "بريطانيا العظمى",
+  "views": 190,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A%D8%A7_%D8%A7%D9%84%D8%B9%D8%B8%D9%85%D9%89/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:24Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 202,
+  "change_pct": -5.9
+ },
+ "wd5|ar|متفجرات|plain": {
+  "name": "متفجرات",
+  "qid": "Q12870",
+  "label": "متفجرات",
+  "description": "reactive substance that contains a great amount of potential energy that can produce an explosion",
+  "article": "متفجرات",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%85%D8%AA%D9%81%D8%AC%D8%B1%D8%A7%D8%AA&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q12870&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:24Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "متفجرات"
+  ]
+ },
+ "wd5|ar|يحاولون|plain": {
+  "name": "يحاولون",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%8A%D8%AD%D8%A7%D9%88%D9%84%D9%88%D9%86&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:24Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|ar|هياكل|plain": {
+  "name": "هياكل",
+  "qid": "Q6554356",
+  "label": "هياكل البيانات المترابطة",
+  "description": "data structure which consists of a set of data records (nodes) linked together and organized by references (links or pointers)",
+  "article": "هياكل البيانات المترابطة",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%87%D9%8A%D8%A7%D9%83%D9%84&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q6554356&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:24Z",
+  "error": null,
+  "label_match": "prefix",
+  "candidates": [
+   "بنية بيانات",
+   "بعلبك",
+   "هياكل البيانات المترابطة"
+  ]
+ },
+ "pva|ar|ليبيا|14": {
+  "article": "ليبيا",
+  "views": 2303,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%84%D9%8A%D8%A8%D9%8A%D8%A7/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:24Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 2442,
+  "change_pct": -5.7
+ },
+ "wd5|ar|محاسبتها|plain": {
+  "name": "محاسبتها",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D8%AA%D9%87%D8%A7&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:25Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|ar|شعارنا|plain": {
+  "name": "شعارنا",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%B4%D8%B9%D8%A7%D8%B1%D9%86%D8%A7&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:25Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|ar|متفجرات|14": {
+  "article": "متفجرات",
+  "views": 62,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%85%D8%AA%D9%81%D8%AC%D8%B1%D8%A7%D8%AA/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:24Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 78,
+  "change_pct": -20.5
+ },
+ "wd5|ar|حكومة|plain": {
+  "name": "حكومة",
+  "qid": "Q7188",
+  "label": "حكومة",
+  "description": "هي مؤسسة تدير شؤون الدولة",
+  "article": "حكومة",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%AD%D9%83%D9%88%D9%85%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q7188&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:25Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "حكومة",
+   "الراج البريطاني",
+   "شوغونية توكوغاوا"
+  ]
+ },
+ "wd5|ar|الأمريكية|plain": {
+  "name": "الأمريكية",
+  "qid": "Q55381724",
+  "label": "وسام العرش من درجة ضابط",
+  "description": "نيشان مغربي",
+  "article": "وسام العرش من درجة ضابط",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q55381724&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:25Z",
+  "error": null,
+  "label_match": "other",
+  "candidates": [
+   "وسام العرش من درجة ضابط"
+  ]
+ },
+ "pva|ar|هياكل البيانات المترابطة|14": {
+  "article": "هياكل البيانات المترابطة",
+  "views": 2,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%87%D9%8A%D8%A7%D9%83%D9%84_%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%AA%D8%B1%D8%A7%D8%A8%D8%B7%D8%A9/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:25Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 3,
+  "change_pct": -33.3
+ },
+ "wd5|ar|عظمية|plain": {
+  "name": "عظمية",
+  "qid": "Q546243",
+  "label": "عظمية اللسان",
+  "description": "فَصيلة من الأسماك",
+  "article": "عظمية اللسان",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%B9%D8%B8%D9%85%D9%8A%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q546243&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:25Z",
+  "error": null,
+  "label_match": "prefix",
+  "candidates": [
+   "عظمية اللسان",
+   "عظمية دانكل",
+   "عظمية البطن"
+  ]
+ },
+ "pva|ar|حكومة|14": {
+  "article": "حكومة",
+  "views": 136,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%AD%D9%83%D9%88%D9%85%D8%A9/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:25Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 132,
+  "change_pct": 3.0
+ },
+ "wd5|ar|والمنفى|plain": {
+  "name": "والمنفى",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%88%D8%A7%D9%84%D9%85%D9%86%D9%81%D9%89&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:26Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|ar|الفردوس|plain": {
+  "name": "الفردوس",
+  "qid": "Q4116290",
+  "label": "الفردوس",
+  "description": "مستوطنة في الكويت",
+  "article": "الفردوس (الكويت)",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A7%D9%84%D9%81%D8%B1%D8%AF%D9%88%D8%B3&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q4116290&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:26Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "السموع",
+   "الفردوس",
+   "الفردوس"
+  ]
+ },
+ "pva|ar|وسام العرش من درجة ضابط|14": {
+  "article": "وسام العرش من درجة ضابط",
+  "views": 52,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%88%D8%B3%D8%A7%D9%85_%D8%A7%D9%84%D8%B9%D8%B1%D8%B4_%D9%85%D9%86_%D8%AF%D8%B1%D8%AC%D8%A9_%D8%B6%D8%A7%D8%A8%D8%B7/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:25Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 42,
+  "change_pct": 23.8
+ },
+ "wd5|ar|لاحتمال|plain": {
+  "name": "لاحتمال",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%84%D8%A7%D8%AD%D8%AA%D9%85%D8%A7%D9%84&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:26Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|ar|عظمية اللسان|14": {
+  "article": "عظمية اللسان",
+  "views": 1,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%B9%D8%B8%D9%85%D9%8A%D8%A9_%D8%A7%D9%84%D9%84%D8%B3%D8%A7%D9%86/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:26Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 1,
+  "change_pct": 0.0
+ },
+ "wd5|ar|ميلووكي|plain": {
+  "name": "ميلووكي",
+  "qid": "Q169637",
+  "label": "ميلووكي باكس",
+  "description": "American professional basketball team",
+  "article": "ميلووكي باكس",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%85%D9%8A%D9%84%D9%88%D9%88%D9%83%D9%8A&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q169637&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:26Z",
+  "error": null,
+  "label_match": "prefix",
+  "candidates": [
+   "ميلواكي",
+   "ميلووكي باكس",
+   "جيفري دامر"
+  ]
+ },
+ "wd5|ar|بالصومال|plain": {
+  "name": "بالصومال",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A8%D8%A7%D9%84%D8%B5%D9%88%D9%85%D8%A7%D9%84&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:26Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|ar|إقلاعها|plain": {
+  "name": "إقلاعها",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A5%D9%82%D9%84%D8%A7%D8%B9%D9%87%D8%A7&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:26Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|ar|الفردوس (الكويت)|14": {
+  "article": "الفردوس (الكويت)",
+  "views": 29,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A7%D9%84%D9%81%D8%B1%D8%AF%D9%88%D8%B3_%28%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%29/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:26Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 22,
+  "change_pct": 31.8
+ },
+ "wd5|ar|مروحية|plain": {
+  "name": "مروحية",
+  "qid": "Q34486",
+  "label": "مروحية",
+  "description": "آلة ميكانيكية لديها القدرة على الطيران",
+  "article": "مروحية",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%85%D8%B1%D9%88%D8%AD%D9%8A%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q34486&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:27Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "مروحية",
+   "مروحية متعددة الأغراض",
+   "مروحية هجومية"
+  ]
+ },
+ "wd5|ar|لاستعارة|plain": {
+  "name": "لاستعارة",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D8%A7%D8%B1%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:27Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|ar|ميلووكي باكس|14": {
+  "article": "ميلووكي باكس",
+  "views": 11,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%85%D9%8A%D9%84%D9%88%D9%88%D9%83%D9%8A_%D8%A8%D8%A7%D9%83%D8%B3/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:26Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 21,
+  "change_pct": -47.6
+ },
+ "wd5|ar|برشلونة|plain": {
+  "name": "برشلونة",
+  "qid": "Q1492",
+  "label": "برشلونة",
+  "description": "مدينة إسبانية تقع شرق البلاد وثاني أكبر مدنها",
+  "article": "برشلونة",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A8%D8%B1%D8%B4%D9%84%D9%88%D9%86%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q1492&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:27Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "برشلونة",
+   "برشلونة",
+   "برشلونة"
+  ]
+ },
+ "wd5|ar|البرلمان|plain": {
+  "name": "البرلمان",
+  "qid": "Q35749",
+  "label": "برلمان",
+  "description": "الهيئة التشريعية للحكومة",
+  "article": "برلمان",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A7%D9%84%D8%A8%D8%B1%D9%84%D9%85%D8%A7%D9%86&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q35749&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:27Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "برلمان",
+   "البرلمان",
+   "البرلمان الغالي"
+  ]
+ },
+ "pva|ar|مروحية|14": {
+  "article": "مروحية",
+  "views": 111,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%85%D8%B1%D9%88%D8%AD%D9%8A%D8%A9/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:27Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 112,
+  "change_pct": -0.9
+ },
+ "wd5|ar|الإسرائيلية|plain": {
+  "name": "الإسرائيلية",
+  "qid": "Q234180",
+  "label": "فلسطين",
+  "description": "صفحة توضيح لويكيميديا",
+  "article": "إسرائيل (توضيح)",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q234180&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:27Z",
+  "error": null,
+  "label_match": "other",
+  "candidates": [
+   "فلسطين"
+  ]
+ },
+ "pva|ar|برشلونة|14": {
+  "article": "برشلونة",
+  "views": 408,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A8%D8%B1%D8%B4%D9%84%D9%88%D9%86%D8%A9/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:27Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 417,
+  "change_pct": -2.2
+ },
+ "wd5|ar|مولودية|plain": {
+  "name": "مولودية",
+  "qid": "Q1044640",
+  "label": "مولودية الجزائر",
+  "description": "نادي كرة قدم جزائري",
+  "article": "مولودية الجزائر",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%85%D9%88%D9%84%D9%88%D8%AF%D9%8A%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q1044640&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:28Z",
+  "error": null,
+  "label_match": "prefix",
+  "candidates": [
+   "مولودية الجزائر",
+   "نادي مولودية وهران",
+   "مولودية قسنطينة"
+  ]
+ },
+ "pva|ar|برلمان|14": {
+  "article": "برلمان",
+  "views": 54,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A8%D8%B1%D9%84%D9%85%D8%A7%D9%86/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:27Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 57,
+  "change_pct": -5.3
+ },
+ "wd5|ar|أمريكية|plain": {
+  "name": "أمريكية",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:28Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|ar|تضليلهم|plain": {
+  "name": "تضليلهم",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%AA%D8%B6%D9%84%D9%8A%D9%84%D9%87%D9%85&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:28Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|ar|يقاضون|plain": {
+  "name": "يقاضون",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%8A%D9%82%D8%A7%D8%B6%D9%88%D9%86&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:28Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|ar|إسرائيل (توضيح)|14": {
+  "article": "إسرائيل (توضيح)",
+  "views": 20,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84_%28%D8%AA%D9%88%D8%B6%D9%8A%D8%AD%29/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:28Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 16,
+  "change_pct": 25.0
+ },
+ "wd5|ar|الإسرائيلية؟|plain": {
+  "name": "الإسرائيلية؟",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A%D8%A9%D8%9F&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:28Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|ar|مواقفهم؟|plain": {
+  "name": "مواقفهم؟",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D9%85%D9%88%D8%A7%D9%82%D9%81%D9%87%D9%85%D8%9F&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:28Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|ar|الفلسطينيين|plain": {
+  "name": "الفلسطينيين",
+  "qid": "Q201190",
+  "label": "فلسطينيون",
+  "description": "مجموعة عرقية عربية موطنها الأصلي منطقة فلسطين في جنوب غرب آسيا",
+  "article": "فلسطينيون",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A7%D9%84%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D9%8A%D9%86&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q201190&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:28Z",
+  "error": null,
+  "label_match": "other",
+  "candidates": [
+   "فلسطينيون",
+   "فلسطينيو الولايات المتحدة الأمريكية",
+   "فلسطينيو العراق"
+  ]
+ },
+ "wd5|ar|آيزنكوت|plain": {
+  "name": "آيزنكوت",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A2%D9%8A%D8%B2%D9%86%D9%83%D9%88%D8%AA&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:29Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|ar|المتطرف|plain": {
+  "name": "المتطرف",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A7%D9%84%D9%85%D8%AA%D8%B7%D8%B1%D9%81&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:29Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|ar|مولودية الجزائر|14": {
+  "article": "مولودية الجزائر",
+  "views": 1158,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%85%D9%88%D9%84%D9%88%D8%AF%D9%8A%D8%A9_%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:28Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 772,
+  "change_pct": 50.0
+ },
+ "wd5|ar|ألمانية|plain": {
+  "name": "ألمانية",
+  "qid": "Q12180265",
+  "label": "ألمانية",
+  "description": "village",
+  "article": "ألمانية (جنين)",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q12180265&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:29Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "الألمانية",
+   "ألمانيا الغربية",
+   "ألمانية"
+  ]
+ },
+ "wd5|ar|الجزائر|plain": {
+  "name": "الجزائر",
+  "qid": "Q262",
+  "label": "الجزائر",
+  "description": "دولة في شمال إفريقيا",
+  "article": "الجزائر",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1&language=ar&uselang=ar&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q262&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:29Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "الجزائر",
+   "الجزائر",
+   "الجزائر"
+  ]
+ },
+ "pva|ar|فلسطينيون|14": {
+  "article": "فلسطينيون",
+  "views": 228,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D9%88%D9%86/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:29Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 202,
+  "change_pct": 12.9
+ },
+ "wd5|en|Christmas|plain": {
+  "name": "Christmas",
+  "qid": "Q16826756",
+  "label": "Christmas",
+  "description": "family name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Christmas&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q16826756&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:29Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Christmas",
+   "Christmas",
+   "Christmas"
+  ]
+ },
+ "pva|ar|ألمانية (جنين)|14": {
+  "article": "ألمانية (جنين)",
+  "views": 1,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9_%28%D8%AC%D9%86%D9%8A%D9%86%29/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:29Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 0
+ },
+ "wd5|en|Zelensky|plain": {
+  "name": "Zelensky",
+  "qid": "Q37476057",
+  "label": "Zelensky",
+  "description": "family name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Zelensky&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q37476057&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:29Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Zelensky",
+   "Želenský",
+   "Zelenskyi"
+  ]
+ },
+ "wd5|en|Netanyahu|plain": {
+  "name": "Netanyahu",
+  "qid": "Q123659",
+  "label": "Netanyahu",
+  "description": "family name (נתניהו)",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Netanyahu&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q123659&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:30Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Benjamin Netanyahu",
+   "Netanyahu",
+   "Yonatan Netanyahu"
+  ]
+ },
+ "wd5|en|Russian|plain": {
+  "name": "Russian",
+  "qid": "Q7737",
+  "label": "Russian",
+  "description": "East Slavic language",
+  "article": "اللغة الروسية",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Russian&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q7737&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:30Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "Russian",
+   "Russia",
+   "Russian Wikipedia"
+  ]
+ },
+ "pva|ar|الجزائر|14": {
+  "article": "الجزائر",
+  "views": 4664,
+  "days": 14,
+  "lang": "ar",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ar.wikipedia/all-access/user/%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:29Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 4605,
+  "change_pct": 1.3
+ },
+ "wd5|en|Eisenkot|plain": {
+  "name": "Eisenkot",
+  "qid": "Q118186097",
+  "label": "Eisenkot",
+  "description": "family name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Eisenkot&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q118186097&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:30Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Gadi Eisenkot",
+   "Eisenkot",
+   "thirty-eighth government of Israel"
+  ]
+ },
+ "wd5|en|Eritreans|plain": {
+  "name": "Eritreans",
+  "qid": "Q98083465",
+  "label": "Eritreans",
+  "description": "citizens or residents of Eritrea",
+  "article": "إرتريون",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Eritreans&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q98083465&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:30Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "Eritreans",
+   "Eritreans in Germany",
+   "Eritreans in Denmark"
+  ]
+ },
+ "wd5|en|Israeli|plain": {
+  "name": "Israeli",
+  "qid": "Q37571859",
+  "label": "Israeli",
+  "description": "family name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Israeli&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q37571859&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:30Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Israeli",
+   "Israelis",
+   "Israel"
+  ]
+ },
+ "pva|en|اللغة الروسية|14": {
+  "article": "اللغة الروسية",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%A7%D9%84%D9%84%D8%BA%D8%A9_%D8%A7%D9%84%D8%B1%D9%88%D8%B3%D9%8A%D8%A9/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:30Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|Maldives|plain": {
+  "name": "Maldives",
+  "qid": "Q826",
+  "label": "Maldives",
+  "description": "sovereign state in South Asia, situated on an archipelago in the Arabian Sea",
+  "article": "المالديف",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Maldives&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q826&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:30Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "Maldives",
+   "Maldives",
+   "Maldives men's national football team"
+  ]
+ },
+ "wd5|en|German|plain": {
+  "name": "German",
+  "qid": "Q188",
+  "label": "German",
+  "description": "West Germanic language",
+  "article": "اللغة الألمانية",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=German&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q188&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:30Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "German",
+   "German",
+   "German"
+  ]
+ },
+ "pva|en|إرتريون|14": {
+  "article": "إرتريون",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%A5%D8%B1%D8%AA%D8%B1%D9%8A%D9%88%D9%86/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:30Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|Eritreans flee|plain": {
+  "name": "Eritreans flee",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Eritreans%20flee&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:31Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|en|flee mountains|plain": {
+  "name": "flee mountains",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=flee%20mountains&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:31Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|en|المالديف|14": {
+  "article": "المالديف",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%A7%D9%84%D9%85%D8%A7%D9%84%D8%AF%D9%8A%D9%81/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:30Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|Japanese|plain": {
+  "name": "Japanese",
+  "qid": "Q5287",
+  "label": "Japanese",
+  "description": "language spoken in East Asia",
+  "article": "اللغة اليابانية",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Japanese&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q5287&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:31Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "Japanese",
+   "Japanese people",
+   "Japanese Wikipedia"
+  ]
+ },
+ "wd5|en|Cyclone|plain": {
+  "name": "Cyclone",
+  "qid": "Q2733766",
+  "label": "Cyclone",
+  "description": "1978 album by Tangerine Dream",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Cyclone&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q2733766&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:31Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Cyclone",
+   "Cyclone",
+   "cyclone"
+  ]
+ },
+ "pva|en|اللغة الألمانية|14": {
+  "article": "اللغة الألمانية",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%A7%D9%84%D9%84%D8%BA%D8%A9_%D8%A7%D9%84%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:30Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|Lanka|plain": {
+  "name": "Lanka",
+  "qid": "Q10316231",
+  "label": "Lanka",
+  "description": "genus of flea beetles",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Lanka&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q10316231&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:31Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Lanka",
+   "Sri Lanka",
+   "Lanka"
+  ]
+ },
+ "wd5|en|India-Bangladesh|plain": {
+  "name": "India-Bangladesh",
+  "qid": "Q4855501",
+  "label": "Bangladesh–India relations",
+  "description": "diplomatic relations between the People's Republic of Bangladesh and the Republic of India",
+  "article": "العلاقات الهندية البنغالية",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=India-Bangladesh&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q4855501&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:31Z",
+  "error": null,
+  "label_match": "prefix",
+  "candidates": [
+   "Indo-Bangladesh enclaves",
+   "Bangladesh–India relations",
+   "India-Bangladesh boundary treaty of 2015"
+  ]
+ },
+ "wd5|en|000|plain": {
+  "name": "000",
+  "qid": "Q2806478",
+  "label": "000",
+  "description": "Australian national emergency phone number",
+  "article": "000 (رقم هاتف طوارئ)",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=000&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q2806478&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:31Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "Analytical Biochemistry",
+   "Four Tet",
+   "000"
+  ]
+ },
+ "pva|en|اللغة اليابانية|14": {
+  "article": "اللغة اليابانية",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%A7%D9%84%D9%84%D8%BA%D8%A9_%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:31Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|Punch|plain": {
+  "name": "Punch",
+  "qid": "Q18158462",
+  "label": "Punch",
+  "description": "American punk rock band",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Punch&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q18158462&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:32Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Punch",
+   "Punch",
+   "Punch"
+  ]
+ },
+ "wd5|en|Punch internet-famous|plain": {
+  "name": "Punch internet-famous",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Punch%20internet-famous&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:32Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|en|العلاقات الهندية البنغالية|14": {
+  "article": "العلاقات الهندية البنغالية",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%82%D8%A7%D8%AA_%D8%A7%D9%84%D9%87%D9%86%D8%AF%D9%8A%D8%A9_%D8%A7%D9%84%D8%A8%D9%86%D8%BA%D8%A7%D9%84%D9%8A%D8%A9/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:31Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|India-Bangladesh water|plain": {
+  "name": "India-Bangladesh water",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=India-Bangladesh%20water&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:32Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|en|Princess|plain": {
+  "name": "Princess",
+  "qid": "Q863048",
+  "label": "princess",
+  "description": "title of royalty",
+  "article": "أميرة (لقب)",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Princess&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q863048&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:32Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "princess",
+   "Princess",
+   "Princess"
+  ]
+ },
+ "wd5|en|water treaty|plain": {
+  "name": "water treaty",
+  "qid": "Q66251386",
+  "label": "Water Treaty Files (NAID 2771625)",
+  "description": "series in the National Archives and Records Administration's holdings",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=water%20treaty&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q66251386&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:32Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "prefix",
+  "candidates": [
+   "Water Treaty Files (NAID 2771625)"
+  ]
+ },
+ "pva|en|000 (رقم هاتف طوارئ)|14": {
+  "article": "000 (رقم هاتف طوارئ)",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/000_%28%D8%B1%D9%82%D9%85_%D9%87%D8%A7%D8%AA%D9%81_%D8%B7%D9%88%D8%A7%D8%B1%D8%A6%29/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:32Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|allowed keep|plain": {
+  "name": "allowed keep",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=allowed%20keep&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:32Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|en|China|plain": {
+  "name": "China",
+  "qid": "Q29520",
+  "label": "China",
+  "description": "cultural region, ancient civilization, and nation in East Asia; mostly refers to the People's Republic of China in political situation and rarely refers to the Republic of China",
+  "article": "الصين (منطقة)",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=China&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q29520&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:32Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "People's Republic of China",
+   "Taiwan",
+   "China"
+  ]
+ },
+ "pva|en|أميرة (لقب)|14": {
+  "article": "أميرة (لقب)",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%A3%D9%85%D9%8A%D8%B1%D8%A9_%28%D9%84%D9%82%D8%A8%29/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:32Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|Pakistan|plain": {
+  "name": "Pakistan",
+  "qid": "Q843",
+  "label": "Pakistan",
+  "description": "sovereign state in South Asia",
+  "article": "باكستان",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Pakistan&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q843&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:32Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "Pakistan",
+   "Pakistanis",
+   "Pakistan Journal of Pharmaceutical Sciences"
+  ]
+ },
+ "wd5|en|Buyer|plain": {
+  "name": "Buyer",
+  "qid": "Q37502087",
+  "label": "Buyer",
+  "description": "family name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Buyer&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q37502087&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:33Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Buyer",
+   "buyer",
+   "occurrence"
+  ]
+ },
+ "pva|en|الصين (منطقة)|14": {
+  "article": "الصين (منطقة)",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%A7%D9%84%D8%B5%D9%8A%D9%86_%28%D9%85%D9%86%D8%B7%D9%82%D8%A9%29/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:32Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|Diana|plain": {
+  "name": "Diana",
+  "qid": "Q645412",
+  "label": "Diana",
+  "description": "female given name",
+  "article": "ديانا (اسم)",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Diana&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q645412&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:33Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "Diana",
+   "Diana",
+   "Diana, Princess of Wales"
+  ]
+ },
+ "wd5|en|York|plain": {
+  "name": "York",
+  "qid": "Q42462",
+  "label": "York",
+  "description": "city in North Yorkshire, England, United Kingdom",
+  "article": "يورك",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=York&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q42462&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:33Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "York",
+   "Yorkshire",
+   "York"
+  ]
+ },
+ "pva|en|باكستان|14": {
+  "article": "باكستان",
+  "views": 3,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%A8%D8%A7%D9%83%D8%B3%D8%AA%D8%A7%D9%86/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:33Z",
+  "error": null,
+  "match": "strong",
+  "views_prev": 2,
+  "change_pct": 50.0
+ },
+ "wd5|en|Eritrea|plain": {
+  "name": "Eritrea",
+  "qid": "Q986",
+  "label": "Eritrea",
+  "description": "country in the Horn of Africa",
+  "article": "إرتريا",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Eritrea&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q986&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:33Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "Eritrea",
+   "Eritrea",
+   "HMS Larne"
+  ]
+ },
+ "pva|en|ديانا (اسم)|14": {
+  "article": "ديانا (اسم)",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%AF%D9%8A%D8%A7%D9%86%D8%A7_%28%D8%A7%D8%B3%D9%85%29/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:33Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|Venezuela|plain": {
+  "name": "Venezuela",
+  "qid": "Q717",
+  "label": "Venezuela",
+  "description": "country in South America",
+  "article": "فنزويلا",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Venezuela&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q717&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:34Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "Venezuela",
+   "Venezuela",
+   "Venezuela"
+  ]
+ },
+ "pva|en|يورك|14": {
+  "article": "يورك",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D9%8A%D9%88%D8%B1%D9%83/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:33Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|China celebrities|plain": {
+  "name": "China celebrities",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=China%20celebrities&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:34Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|en|Colombian|plain": {
+  "name": "Colombian",
+  "qid": "Q939021",
+  "label": "Colombian Liberal Party",
+  "description": "Center-left political party in Colombia",
+  "article": "الحزب الليبرالي الكولومبي",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Colombian&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q939021&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:34Z",
+  "error": null,
+  "label_match": "prefix",
+  "candidates": [
+   "Colombiana",
+   "Colombian Liberal Party",
+   "Colombian Conservative Party"
+  ]
+ },
+ "pva|en|إرتريا|14": {
+  "article": "إرتريا",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%A5%D8%B1%D8%AA%D8%B1%D9%8A%D8%A7/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:34Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|Eritrea condemns|plain": {
+  "name": "Eritrea condemns",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Eritrea%20condemns&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:34Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|en|condemns visa|plain": {
+  "name": "condemns visa",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=condemns%20visa&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:34Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|en|French|plain": {
+  "name": "French",
+  "qid": "Q150",
+  "label": "French",
+  "description": "Romance language",
+  "article": "اللغة الفرنسية",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=French&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q150&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:35Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "French",
+   "French",
+   "France"
+  ]
+ },
+ "pva|en|فنزويلا|14": {
+  "article": "فنزويلا",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D9%81%D9%86%D8%B2%D9%88%D9%8A%D9%84%D8%A7/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:34Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|Maduro|plain": {
+  "name": "Maduro",
+  "qid": "Q30098294",
+  "label": "Maduro",
+  "description": "family name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Maduro&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q30098294&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:46Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Maduro",
+   "Nicolás Maduro",
+   "Andres Maduro"
+  ]
+ },
+ "wd5|en|shipped than|plain": {
+  "name": "shipped than",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=shipped%20than&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:46Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|en|الحزب الليبرالي الكولومبي|14": {
+  "article": "الحزب الليبرالي الكولومبي",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%A7%D9%84%D8%AD%D8%B2%D8%A8_%D8%A7%D9%84%D9%84%D9%8A%D8%A8%D8%B1%D8%A7%D9%84%D9%8A_%D8%A7%D9%84%D9%83%D9%88%D9%84%D9%88%D9%85%D8%A8%D9%8A/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:34Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|Japan|plain": {
+  "name": "Japan",
+  "qid": "Q17",
+  "label": "Japan",
+  "description": "island country in East Asia",
+  "article": "اليابان",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Japan&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q17&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:46Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "Japan",
+   "Japanese",
+   "Empire of Japan"
+  ]
+ },
+ "pva|en|اليابان|14": {
+  "article": "اليابان",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:46Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|Farc|plain": {
+  "name": "Farc",
+  "qid": "Q155801",
+  "label": "Revolutionary Armed Forces of Colombia",
+  "description": "Colombian guerrilla movement",
+  "article": "القوات المسلحة الثورية الكولومبية",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Farc&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q155801&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:46Z",
+  "error": null,
+  "label_match": "other",
+  "candidates": [
+   "Revolutionary Armed Forces of Colombia",
+   "Farchant",
+   "Farciennes"
+  ]
+ },
+ "wd5|en|Punch monkey|plain": {
+  "name": "Punch monkey",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Punch%20monkey&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:46Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|en|اللغة الفرنسية|14": {
+  "article": "اللغة الفرنسية",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%A7%D9%84%D9%84%D8%BA%D8%A9_%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:35Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|Tropical|plain": {
+  "name": "Tropical",
+  "qid": "Q22909492",
+  "label": "Tropical",
+  "description": "2014 EP by Shit and Shine",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Tropical&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q22909492&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:46Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Tropical",
+   "tropical cyclone",
+   "Tropical Animal Health and Production"
+  ]
+ },
+ "pva|en|القوات المسلحة الثورية الكولومبية|14": {
+  "article": "القوات المسلحة الثورية الكولومبية",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%AD%D8%A9_%D8%A7%D9%84%D8%AB%D9%88%D8%B1%D9%8A%D8%A9_%D8%A7%D9%84%D9%83%D9%88%D9%84%D9%88%D9%85%D8%A8%D9%8A%D8%A9/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:46Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|Korea|plain": {
+  "name": "Korea",
+  "qid": "Q884",
+  "label": "South Korea",
+  "description": "country in East Asia",
+  "article": "كوريا الجنوبية",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Korea&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q884&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:46Z",
+  "error": null,
+  "label_match": "prefix",
+  "candidates": [
+   "Korean Wikipedia",
+   "South Korea",
+   "Korean"
+  ]
+ },
+ "wd5|en|Indian|plain": {
+  "name": "Indian",
+  "qid": "Q819425",
+  "label": "Indian Railways",
+  "description": "state-owned enterprise operating India's national railway system",
+  "article": "سكك الحديد الهندية",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Indian&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q819425&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:47Z",
+  "error": null,
+  "label_match": "prefix",
+  "candidates": [
+   "Indiana",
+   "Indianapolis",
+   "Indian Railways"
+  ]
+ },
+ "wd5|en|Colombian president|plain": {
+  "name": "Colombian president",
+  "qid": "Q2115187",
+  "label": "Colombian presidential election",
+  "description": "election in Colombia",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Colombian%20president&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q2115187&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:47Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "other",
+  "candidates": [
+   "Colombian presidential election",
+   "2010 Colombian presidential election",
+   "2018 Colombian presidential election"
+  ]
+ },
+ "wd5|en|Santa|plain": {
+  "name": "Santa",
+  "qid": "Q16281197",
+  "label": "Santa",
+  "description": "female given name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Santa&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q16281197&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:47Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Santa Claus",
+   "Bogotá",
+   "Santa"
+  ]
+ },
+ "wd5|en|Santa tightens|plain": {
+  "name": "Santa tightens",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Santa%20tightens&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:14:47Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|en|كوريا الجنوبية|14": {
+  "article": "كوريا الجنوبية",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D9%83%D9%88%D8%B1%D9%8A%D8%A7_%D8%A7%D9%84%D8%AC%D9%86%D9%88%D8%A8%D9%8A%D8%A9/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:47Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|David|plain": {
+  "name": "David",
+  "qid": "Q18057751",
+  "label": "David",
+  "description": "male given name",
+  "article": "ديفيد (اسم)",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=David&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q18057751&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:47Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "David",
+   "David",
+   "Dávid"
+  ]
+ },
+ "pva|en|سكك الحديد الهندية|14": {
+  "article": "سكك الحديد الهندية",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%B3%D9%83%D9%83_%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AF_%D8%A7%D9%84%D9%87%D9%86%D8%AF%D9%8A%D8%A9/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:47Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "pva|en|ديفيد (اسم)|14": {
+  "article": "ديفيد (اسم)",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%AF%D9%8A%D9%81%D9%8A%D8%AF_%28%D8%A7%D8%B3%D9%85%29/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:14:47Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|Jones|plain": {
+  "name": "Jones",
+  "qid": "Q59853",
+  "label": "Jones",
+  "description": "family name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Jones&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q59853&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:00Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Jones",
+   "Jones",
+   "Jones"
+  ]
+ },
+ "wd5|en|David Jones|plain": {
+  "name": "David Jones",
+  "qid": "Q728167",
+  "label": "David Jones",
+  "description": "Welsh politician and MP (born 1952)",
+  "article": "ديفيد جونز (سياسي بريطاني)",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=David%20Jones&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q728167&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:00Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "David Bowie",
+   "David Jones",
+   "David Jones"
+  ]
+ },
+ "pva|en|ديفيد جونز (سياسي بريطاني)|14": {
+  "article": "ديفيد جونز (سياسي بريطاني)",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%AF%D9%8A%D9%81%D9%8A%D8%AF_%D8%AC%D9%88%D9%86%D8%B2_%28%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A_%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A%29/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:00Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|en|‘Kell-yeah’|plain": {
+  "name": "‘Kell-yeah’",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%E2%80%98Kell-yeah%E2%80%99&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:00Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|en|North|plain": {
+  "name": "North",
+  "qid": "Q11790733",
+  "label": "North",
+  "description": "family name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=North&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q11790733&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:47Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "North",
+   "north",
+   "North Carolina"
+  ]
+ },
+ "wd5|en|Liberals|plain": {
+  "name": "Liberals",
+  "qid": "Q110857",
+  "label": "Liberals",
+  "description": "political party in Sweden",
+  "article": "حزب الشعب الليبرالي (السويد)",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Liberals&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q110857&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:00Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "Liberal Party",
+   "Liberals",
+   "liberals"
+  ]
+ },
+ "wd5|en|Ocean|plain": {
+  "name": "Ocean",
+  "qid": "Q71267306",
+  "label": "Ocean",
+  "description": "unisex given name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Ocean&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q71267306&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:14:47Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Ocean Software",
+   "Ocean",
+   "Oceanus"
+  ]
+ },
+ "pva|en|حزب الشعب الليبرالي (السويد)|14": {
+  "article": "حزب الشعب الليبرالي (السويد)",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D8%AD%D8%B2%D8%A8_%D8%A7%D9%84%D8%B4%D8%B9%D8%A8_%D8%A7%D9%84%D9%84%D9%8A%D8%A8%D8%B1%D8%A7%D9%84%D9%8A_%28%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%AF%29/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|fr|macronisme est|plain": {
+  "name": "macronisme est",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=macronisme%20est&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|en|’tsunami|plain": {
+  "name": "’tsunami",
+  "qid": "Q141002787",
+  "label": "'Tsunami'' y solidaridad",
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%E2%80%99tsunami&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q141002787&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:00Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "prefix",
+  "candidates": [
+   "'Tsunami'' y solidaridad"
+  ]
+ },
+ "wd5|en|NSW|plain": {
+  "name": "NSW",
+  "qid": "Q3224",
+  "label": "New South Wales",
+  "description": "state of Australia",
+  "article": "نيوساوث ويلز",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=NSW&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q3224&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": null,
+  "label_match": "other",
+  "candidates": [
+   "New South Wales",
+   "local government area of New South Wales",
+   "Geographical Names Register"
+  ]
+ },
+ "pva|en|نيوساوث ويلز|14": {
+  "article": "نيوساوث ويلز",
+  "views": null,
+  "days": 14,
+  "lang": "en",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%D9%86%D9%8A%D9%88%D8%B3%D8%A7%D9%88%D8%AB_%D9%88%D9%8A%D9%84%D8%B2/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|fr|est champ|plain": {
+  "name": "est champ",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=est%20champ&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|en|Taylor|plain": {
+  "name": "Taylor",
+  "qid": "Q15080511",
+  "label": "Taylor",
+  "description": "family name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Taylor&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q15080511&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Taylor",
+   "Taylor",
+   "Taylor"
+  ]
+ },
+ "wd5|fr|champ ruines|plain": {
+  "name": "champ ruines",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=champ%20ruines&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|fr|Sébastien|plain": {
+  "name": "Sébastien",
+  "qid": "Q1300642",
+  "label": "Sébastien",
+  "description": "male given name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=S%C3%A9bastien&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q1300642&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Sébastien",
+   "Sebastien",
+   "Sebastien Viret"
+  ]
+ },
+ "wd5|en|Burke|plain": {
+  "name": "Burke",
+  "qid": "Q1679720",
+  "label": "Burke",
+  "description": "family name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Burke&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q1679720&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Burke",
+   "Burke",
+   "House of Burgh"
+  ]
+ },
+ "wd5|fr|Kiev|plain": {
+  "name": "Kiev",
+  "qid": "Q576829",
+  "label": "Kiev",
+  "description": "1972 Kiev-class aircraft carrier",
+  "article": "حاملة الطائرات كييف",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Kiev&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q576829&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "Kyiv",
+   "Kiev",
+   "Kiev Gymnasium"
+  ]
+ },
+ "pva|fr|حاملة الطائرات كييف|14": {
+  "article": "حاملة الطائرات كييف",
+  "views": null,
+  "days": 14,
+  "lang": "fr",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/%D8%AD%D8%A7%D9%85%D9%84%D8%A9_%D8%A7%D9%84%D8%B7%D8%A7%D8%A6%D8%B1%D8%A7%D8%AA_%D9%83%D9%8A%D9%8A%D9%81/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|fr|Chine|plain": {
+  "name": "Chine",
+  "qid": "Q30239",
+  "label": "Chinese Wikipedia",
+  "description": "Chinese-language edition of Wikipedia",
+  "article": "ويكيبيديا الصينية",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Chine&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q30239&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": null,
+  "label_match": "other",
+  "candidates": [
+   "Chinese Wikipedia",
+   "CNKI",
+   "mountain ridge"
+  ]
+ },
+ "wd5|fr|Kiev attentat|plain": {
+  "name": "Kiev attentat",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Kiev%20attentat&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|fr|Lecornu|plain": {
+  "name": "Lecornu",
+  "qid": "Q36879550",
+  "label": "Lecornu",
+  "description": "family name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Lecornu&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q36879550&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Lecornu",
+   "Lecornu",
+   "Lecornu government"
+  ]
+ },
+ "wd5|fr|attentat voiture|plain": {
+  "name": "attentat voiture",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=attentat%20voiture&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|fr|copie finale|plain": {
+  "name": "copie finale",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=copie%20finale&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|fr|ويكيبيديا الصينية|14": {
+  "article": "ويكيبيديا الصينية",
+  "views": null,
+  "days": 14,
+  "lang": "fr",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/%D9%88%D9%8A%D9%83%D9%8A%D8%A8%D9%8A%D8%AF%D9%8A%D8%A7_%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D8%A9/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|fr|les maires|plain": {
+  "name": "les maires",
+  "qid": "Q58437787",
+  "label": "Les Maires de Nîmes depuis la Révolution",
+  "description": "book published in 2012",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=les%20maires&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q58437787&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "prefix",
+  "candidates": [
+   "Les Maires de Nîmes depuis la Révolution",
+   "Les maires (ré)élus par leur conseil municipal pour les six prochaines années",
+   "Les maires protestants du Gard : la politisation des identités confessionnelles (1920-1940)"
+  ]
+ },
+ "wd5|fr|maires opposés|plain": {
+  "name": "maires opposés",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=maires%20oppos%C3%A9s&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:02Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|fr|Face|plain": {
+  "name": "Face",
+  "qid": "Q37017",
+  "label": "face",
+  "description": "part of the body at the front of the head",
+  "article": "وجه (تشريح)",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Face&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q37017&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:02Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "Faceted Application of Subject Terminology",
+   "face",
+   "Facebook"
+  ]
+ },
+ "wd5|fr|Quand|plain": {
+  "name": "Quand",
+  "qid": "Q106781679",
+  "label": "Quand on était mômes",
+  "description": "2016 song by SCH",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Quand&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q106781679&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:01Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "prefix",
+  "candidates": [
+   "Quandt",
+   "Quand on était mômes",
+   "Quander"
+  ]
+ },
+ "wd5|fr|opposés réduction|plain": {
+  "name": "opposés réduction",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=oppos%C3%A9s%20r%C3%A9duction&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:02Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|fr|وجه (تشريح)|14": {
+  "article": "وجه (تشريح)",
+  "views": null,
+  "days": 14,
+  "lang": "fr",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/%D9%88%D8%AC%D9%87_%28%D8%AA%D8%B4%D8%B1%D9%8A%D8%AD%29/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:02Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|fr|Quand une|plain": {
+  "name": "Quand une",
+  "qid": "Q95365527",
+  "label": "Quand une loi interdit aux hommes d’être père après 60 ans",
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Quand%20une&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q95365527&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:02Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "prefix",
+  "candidates": [
+   "Riptide",
+   "Quand une loi interdit aux hommes d’être père après 60 ans",
+   "Quand une chrétienne prend la parole"
+  ]
+ },
+ "wd5|fr|Face Chine|plain": {
+  "name": "Face Chine",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Face%20Chine&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:02Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|fr|Nusseibeh|plain": {
+  "name": "Nusseibeh",
+  "qid": "Q115682608",
+  "label": "Nusseibeh",
+  "description": "family name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Nusseibeh&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q115682608&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:02Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Nusseibeh",
+   "Nusseibeh School for the memorization of the Koran Girls",
+   "Nusseibeh Bint Kaab for Girls School (Abu Kershola)"
+  ]
+ },
+ "wd5|fr|vapotage bientôt|plain": {
+  "name": "vapotage bientôt",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=vapotage%20bient%C3%B4t&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:02Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|fr|bientôt taxé|plain": {
+  "name": "bientôt taxé",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=bient%C3%B4t%20tax%C3%A9&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:02Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|fr|une fille|plain": {
+  "name": "une fille",
+  "qid": "Q2564464",
+  "label": "Une fille d'Ève",
+  "description": "1838 novel by Honoré de Balzac",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=une%20fille&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q2564464&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:02Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "An Easy Girl",
+   "Une fille d'Ève",
+   "Une Fille comme moi"
+  ]
+ },
+ "wd5|fr|émiratie|plain": {
+  "name": "émiratie",
+  "qid": "Q3510820",
+  "label": "Emirati",
+  "description": "native Arab population of the United Arab Emirates",
+  "article": "إماراتيون",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%C3%A9miratie&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q3510820&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:02Z",
+  "error": null,
+  "label_match": "other",
+  "candidates": [
+   "Emirati",
+   "Emirates Cricket Board",
+   "Emiratier i Sverige"
+  ]
+ },
+ "pva|fr|إماراتيون|14": {
+  "article": "إماراتيون",
+  "views": null,
+  "days": 14,
+  "lang": "fr",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%D9%8A%D9%88%D9%86/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:02Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|fr|taxé dans|plain": {
+  "name": "taxé dans",
+  "qid": "Q97955770",
+  "label": "taxe dans le domaine funéraire",
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=tax%C3%A9%20dans&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q97955770&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:02Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "other",
+  "candidates": [
+   "taxe dans le domaine funéraire"
+  ]
+ },
+ "wd5|fr|Saint-Denis|plain": {
+  "name": "Saint-Denis",
+  "qid": "Q160506",
+  "label": "Saint-Denis",
+  "description": "city and former commune in Seine-Saint-Denis, Île-de-France, France (-2024)",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Saint-Denis&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q160506&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:02Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Saint-Denis",
+   "Saint-Denis",
+   "Saint-Denis"
+  ]
+ },
+ "wd5|fr|Emmanuel|plain": {
+  "name": "Emmanuel",
+  "qid": "Q18001873",
+  "label": "Emmanuel",
+  "description": "male given name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Emmanuel&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q18001873&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:02Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Emmanuel",
+   "Jesus Christ",
+   "Emmanuel"
+  ]
+ },
+ "wd5|fr|Pitié-Salpêtrière|plain": {
+  "name": "Pitié-Salpêtrière",
+  "qid": "Q86253315",
+  "label": "Pitié-Salpêtrière",
+  "description": "bicycle-sharing station of Vélib’ Métropole network",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Piti%C3%A9-Salp%C3%AAtri%C3%A8re&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q86253315&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:02Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Pitié-Salpêtrière Hospital",
+   "Pitié-Salpêtrière",
+   "AP-HP Sorbonne University Hospital Group"
+  ]
+ },
+ "wd5|fr|Bagayoko|plain": {
+  "name": "Bagayoko",
+  "qid": "Q56537588",
+  "label": "Bagayoko",
+  "description": "family name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Bagayoko&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q56537588&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:02Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Bagayoko",
+   "Bagayoko Aminata Traore",
+   "Bagayoko"
+  ]
+ },
+ "wd5|fr|Attention|plain": {
+  "name": "Attention",
+  "qid": "Q6501338",
+  "label": "attention",
+  "description": "behavioral and cognitive process of selectively concentrating on a discrete aspect of information, whether deemed subjective or objective, while ignoring other perceivable information",
+  "article": "انتباه",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Attention&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q6501338&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:03Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "attention",
+   "Attention",
+   "Attention"
+  ]
+ },
+ "pva|fr|انتباه|14": {
+  "article": "انتباه",
+  "views": null,
+  "days": 14,
+  "lang": "fr",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/%D8%A7%D9%86%D8%AA%D8%A8%D8%A7%D9%87/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:03Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|fr|Paris|plain": {
+  "name": "Paris",
+  "qid": "Q90",
+  "label": "Paris",
+  "description": "capital and most populous city in France",
+  "article": "باريس",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Paris&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q90&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:03Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "Paris",
+   "Paris Saint-Germain FC",
+   "Paris"
+  ]
+ },
+ "wd5|fr|Parquet|plain": {
+  "name": "Parquet",
+  "qid": "Q108761017",
+  "label": "Parquet",
+  "description": "2021 video game",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Parquet&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q108761017&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:03Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Parquet",
+   "public prosecutor's office",
+   "parquetry"
+  ]
+ },
+ "pva|fr|باريس|14": {
+  "article": "باريس",
+  "views": null,
+  "days": 14,
+  "lang": "fr",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:03Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|fr|groupe intégriste|plain": {
+  "name": "groupe intégriste",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=groupe%20int%C3%A9griste&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:03Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|fr|Australie|plain": {
+  "name": "Australie",
+  "qid": "Q408",
+  "label": "Australia",
+  "description": "country in Oceania",
+  "article": "أستراليا",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Australie&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q408&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:03Z",
+  "error": null,
+  "label_match": "other",
+  "candidates": [
+   "Australia",
+   "Australian continent",
+   "Emily Manning"
+  ]
+ },
+ "wd5|fr|France|plain": {
+  "name": "France",
+  "qid": "Q142",
+  "label": "France",
+  "description": "country in Western Europe and other continents (through its overseas territories in America, Africa and Oceania)",
+  "article": "فرنسا",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=France&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q142&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:03Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "France",
+   "France",
+   "France"
+  ]
+ },
+ "pva|fr|أستراليا|14": {
+  "article": "أستراليا",
+  "views": null,
+  "days": 14,
+  "lang": "fr",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/%D8%A3%D8%B3%D8%AA%D8%B1%D8%A7%D9%84%D9%8A%D8%A7/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:03Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|fr|Australie victime|plain": {
+  "name": "Australie victime",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Australie%20victime&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:04Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|fr|États-Unis|plain": {
+  "name": "États-Unis",
+  "qid": "Q30",
+  "label": "United States",
+  "description": "country located primarily in North America",
+  "article": "الولايات المتحدة",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%C3%89tats-Unis&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q30&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:03Z",
+  "error": null,
+  "label_match": "other",
+  "candidates": [
+   "United States",
+   "Mexico",
+   "Etats-Unis"
+  ]
+ },
+ "wd5|fr|victime une|plain": {
+  "name": "victime une",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=victime%20une&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:04Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|fr|Hezbollah|plain": {
+  "name": "Hezbollah",
+  "qid": "Q41053",
+  "label": "Hezbollah",
+  "description": "Iranian-backed Shia Islamist political party and terrorist organization in Lebanon",
+  "article": "حزب الله",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Hezbollah&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q41053&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:04Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "Hezbollah",
+   "Hezbollah",
+   "Hezbollah"
+  ]
+ },
+ "pva|fr|فرنسا|14": {
+  "article": "فرنسا",
+  "views": null,
+  "days": 14,
+  "lang": "fr",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/%D9%81%D8%B1%D9%86%D8%B3%D8%A7/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:03Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "pva|fr|الولايات المتحدة|14": {
+  "article": "الولايات المتحدة",
+  "views": null,
+  "days": 14,
+  "lang": "fr",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/%D8%A7%D9%84%D9%88%D9%84%D8%A7%D9%8A%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:04Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|fr|Mali|plain": {
+  "name": "Mali",
+  "qid": "Q912",
+  "label": "Mali",
+  "description": "country in West Africa",
+  "article": "مالي",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Mali&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q912&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:04Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "Mali",
+   "Mali",
+   "rheumatoid arthritis"
+  ]
+ },
+ "wd5|fr|Milwaukee|plain": {
+  "name": "Milwaukee",
+  "qid": "Q37836",
+  "label": "Milwaukee",
+  "description": "city in and county seat of Milwaukee County, and largest city in State of Wisconsin, United States",
+  "article": "ميلواكي",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Milwaukee&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q37836&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:04Z",
+  "error": null,
+  "label_match": "exact",
+  "candidates": [
+   "Milwaukee",
+   "University of Wisconsin–Milwaukee",
+   "Atlanta Braves"
+  ]
+ },
+ "pva|fr|حزب الله|14": {
+  "article": "حزب الله",
+  "views": null,
+  "days": 14,
+  "lang": "fr",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/%D8%AD%D8%B2%D8%A8_%D8%A7%D9%84%D9%84%D9%87/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:04Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|fr|Nouveau|plain": {
+  "name": "Nouveau",
+  "qid": "Q310474",
+  "label": "Nouveau",
+  "description": "open source software driver for Nvidia GPU",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Nouveau&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q310474&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:05Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Nouveau",
+   "Nouveau",
+   "New Brunswick"
+  ]
+ },
+ "wd5|fr|Nouveau gouvernement|plain": {
+  "name": "Nouveau gouvernement",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Nouveau%20gouvernement&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:05Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|fr|مالي|14": {
+  "article": "مالي",
+  "views": null,
+  "days": 14,
+  "lang": "fr",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/%D9%85%D8%A7%D9%84%D9%8A/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:04Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|fr|Netanyahu|plain": {
+  "name": "Netanyahu",
+  "qid": "Q123659",
+  "label": "Netanyahu",
+  "description": "family name (נתניהו)",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Netanyahu&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q123659&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:05Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Benjamin Netanyahu",
+   "Netanyahu",
+   "Yonatan Netanyahu"
+  ]
+ },
+ "wd5|fr|une bombe|plain": {
+  "name": "une bombe",
+  "qid": "Q3549359",
+  "label": "Une bombe par hasard...",
+  "description": "1969 film by Jean-François Laguionie",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=une%20bombe&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q3549359&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:05Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "prefix",
+  "candidates": [
+   "Une bombe par hasard...",
+   "Une bombe à tout casser !",
+   "The Green Man"
+  ]
+ },
+ "wd5|fr|bombe sociale|plain": {
+  "name": "bombe sociale",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=bombe%20sociale&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:05Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|fr|ميلواكي|14": {
+  "article": "ميلواكي",
+  "views": null,
+  "days": 14,
+  "lang": "fr",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/%D9%85%D9%8A%D9%84%D9%88%D8%A7%D9%83%D9%8A/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:04Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|fr|sociale exploser|plain": {
+  "name": "sociale exploser",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=sociale%20exploser&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:05Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|fr|Benjamin|plain": {
+  "name": "Benjamin",
+  "qid": "Q817365",
+  "label": "Benjamin",
+  "description": "family name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Benjamin&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q817365&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:05Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Benjamin",
+   "Benjamín",
+   "Benjamin"
+  ]
+ },
+ "wd5|fr|Aux|plain": {
+  "name": "Aux",
+  "qid": "Q167600",
+  "label": "Auxerre",
+  "description": "prefecture and commune in Bourgogne-Franche-Comté, France",
+  "article": "أوكسار",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Aux&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q167600&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:05Z",
+  "error": null,
+  "label_match": "other",
+  "candidates": [
+   "Auxerre",
+   "auxiliary bishop",
+   "auxiliary verb"
+  ]
+ },
+ "wd5|fr|Cameroun|plain": {
+  "name": "Cameroun",
+  "qid": "Q1028848",
+  "label": "French Cameroons",
+  "description": "former French Mandate territory",
+  "article": "الكاميرون الفرنسية",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Cameroun&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q1028848&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:05Z",
+  "error": null,
+  "label_match": "other",
+  "candidates": [
+   "French Cameroons",
+   "Cameroon",
+   "Camerounophylla"
+  ]
+ },
+ "wd5|fr|Quel|plain": {
+  "name": "Quel",
+  "qid": "Q37494788",
+  "label": "Quel",
+  "description": "family name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Quel&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q37494788&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:05Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Quel",
+   "Quel",
+   "Queluz"
+  ]
+ },
+ "pva|fr|أوكسار|14": {
+  "article": "أوكسار",
+  "views": null,
+  "days": 14,
+  "lang": "fr",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/%D8%A3%D9%88%D9%83%D8%B3%D8%A7%D8%B1/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:06Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|fr|malgré intervention|plain": {
+  "name": "malgré intervention",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=malgr%C3%A9%20intervention&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:06Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|fr|intervention armée|plain": {
+  "name": "intervention armée",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=intervention%20arm%C3%A9e&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:06Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "wd5|fr|armée population|plain": {
+  "name": "armée population",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=arm%C3%A9e%20population&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:17Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|fr|الكاميرون الفرنسية|14": {
+  "article": "الكاميرون الفرنسية",
+  "views": null,
+  "days": 14,
+  "lang": "fr",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%8A%D8%B1%D9%88%D9%86_%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:06Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|fr|Eisenkot|plain": {
+  "name": "Eisenkot",
+  "qid": "Q118186097",
+  "label": "Eisenkot",
+  "description": "family name",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Eisenkot&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q118186097&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:17Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "exact",
+  "candidates": [
+   "Gadi Eisenkot",
+   "Eisenkot",
+   "thirty-eighth government of Israel"
+  ]
+ },
+ "wd5|fr|Jamaïque|plain": {
+  "name": "Jamaïque",
+  "qid": "Q2566710",
+  "label": "Jamaïque Vandamme",
+  "description": "Belgian footballer",
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Jama%C3%AFque&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q2566710&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:17Z",
+  "error": "the entity has no Arabic encyclopedia article",
+  "label_match": "prefix",
+  "candidates": [
+   "Jamaica",
+   "Jamaïque Vandamme",
+   "Jamaica"
+  ]
+ },
+ "wd5|fr|Gadi|plain": {
+  "name": "Gadi",
+  "qid": "Q3130",
+  "label": "Sydney",
+  "description": "capital city of New South Wales, Australia",
+  "article": "سيدني",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Gadi&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q3130&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:17Z",
+  "error": null,
+  "label_match": "other",
+  "candidates": [
+   "Sydney",
+   "Gadidae",
+   "Krishna"
+  ]
+ },
+ "pva|fr|سيدني|14": {
+  "article": "سيدني",
+  "views": null,
+  "days": 14,
+  "lang": "fr",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/%D8%B3%D9%8A%D8%AF%D9%86%D9%8A/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:17Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ },
+ "wd5|fr|Islande|plain": {
+  "name": "Islande",
+  "qid": "Q189",
+  "label": "Iceland",
+  "description": "Nordic island country in the North Atlantic Ocean",
+  "article": "آيسلندا",
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Islande&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q189&props=sitelinks|descriptions|labels&sitefilter=arwiki&format=json&origin=*",
+  "fetched_at": "2026-12-11T21:15:17Z",
+  "error": null,
+  "label_match": "other",
+  "candidates": [
+   "Iceland",
+   "Islanders",
+   "Britten-Norman BN-2 Islander"
+  ]
+ },
+ "wd5|fr|quels changements|plain": {
+  "name": "quels changements",
+  "qid": null,
+  "label": null,
+  "description": null,
+  "article": null,
+  "instance_of": [],
+  "endpoint": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=quels%20changements&language=en&uselang=en&format=json&limit=3&origin=*",
+  "entity_endpoint": null,
+  "fetched_at": "2026-12-11T21:15:17Z",
+  "error": "wikidata knows no entity by this name"
+ },
+ "pva|fr|آيسلندا|14": {
+  "article": "آيسلندا",
+  "views": null,
+  "days": 14,
+  "lang": "fr",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/fr.wikipedia/all-access/user/%D8%A2%D9%8A%D8%B3%D9%84%D9%86%D8%AF%D8%A7/daily/20261127/20261211",
+  "fetched_at": "2026-12-11T21:15:18Z",
+  "error": "HTTP 404",
+  "match": "strong"
+ }
+}

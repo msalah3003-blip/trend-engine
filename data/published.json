@@ -1,7 +1,83 @@
 {
- "updated_at": "2026-12-11T03:39:53Z",
- "count": 32,
+ "updated_at": "2026-12-11T21:04:10Z",
+ "count": 34,
  "taken": [
+  {
+   "topic": "تجمع Feedzai وCiklum بين أدوات الذكاء الاصطناعي لتقييم المخاطر وترحيل أنظمة تهيئة العملاء المصرفية",
+   "score": 45.0,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_08.html",
+   "story_words": [
+    "feedzai",
+    "العملاء",
+    "المخاطر",
+    "المصرفية",
+    "انظمة",
+    "تجمع",
+    "تهيئة",
+    "لتقييم"
+   ],
+   "lang": "ar",
+   "post": "البنوك الكبرى تمنع وكلاء الذكاء الاصطناعي من حسابات العملاء… والسبب «الوكيل المارق»",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_08.html",
+   "published": "2026-12-08T01:02:30.806-08:00",
+   "age_days": 3.5,
+   "matched_on": [
+    "العملاء",
+    "المصرفية",
+    "انظمة"
+   ],
+   "coverage": 0.3,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "العملاء",
+     "المصرفية",
+     "انظمة"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 3.5 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-11T21:04:10Z"
+  },
+  {
+   "topic": "اختتام قمة الطب الدقيق ومستقبل علوم الجينوم 2026",
+   "score": 44.6,
+   "blog": "ulum-basita-science",
+   "story_id": "https://ulum-basita-science.blogspot.com/2026/12/2026-567.html",
+   "story_words": [
+    "اختتام",
+    "الجينوم",
+    "الدقيق",
+    "الطب",
+    "علوم",
+    "ومستقبل"
+   ],
+   "lang": "ar",
+   "post": "قمة الجينوم 2026: قائمة جينية عربية لحديثي الولادة فيها 567 جينًا",
+   "url": "https://ulum-basita-science.blogspot.com/2026/12/2026-567.html",
+   "published": "2026-12-09T15:13:47.166-08:00",
+   "age_days": 1.91,
+   "matched_on": [
+    "الجينوم",
+    "الدقيق",
+    "الطب",
+    "2026",
+    "علوم"
+   ],
+   "coverage": 0.86,
+   "evidence": {
+    "shared_phrases": [
+     "الجينوم 2026"
+    ],
+    "distinctive_words": [
+     "الجينوم",
+     "الدقيق",
+     "الطب"
+    ]
+   },
+   "reason": "published on ulum-basita-science 1.91 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-11T21:04:10Z"
+  },
   {
    "topic": "الصين تستعرض روبوتًا عسكريًا بشري الهيئة في معرض الطيران والفضاء",
    "score": 46.2,
@@ -1155,6 +1231,124 @@
   }
  ],
  "skipped": [
+  {
+   "at": "2026-12-11T21:05:17Z",
+   "topic": "بينهم ماكرون وبيل جيتس وأنجلينا جولي.. اختراق بيانات جوازات سفر مشاهير ورؤساء في 6 دول",
+   "score": 50.9,
+   "story_id": "بينهم-ماكرون-وبيل-جيتس-وأنجلينا-جولي-اختراق-بيانات-جوازات-سف",
+   "lang": "ar",
+   "blocked_by": {
+    "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+    "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_385.html",
+    "blog": "mostaqbal-alalam",
+    "published": "2026-12-08T16:14:14.966-08:00",
+    "age_days": 0.35,
+    "source": "taken",
+    "matched_words": [
+     "اختراق",
+     "بيانات"
+    ]
+   },
+   "reason": "same story already published in ar on mostaqbal-alalam"
+  },
+  {
+   "at": "2026-12-11T21:05:17Z",
+   "topic": "\"فستان الانتقام\" للأميرة ديانا يدخل التاريخ.. أغلى قطعة أزياء تُباع في مزاد علني",
+   "score": 47.4,
+   "story_id": "فستان-الانتقام-للأميرة-ديانا-يدخل-التاريخ-أغلى-قطعة-أزياء-تب",
+   "lang": "ar",
+   "blocked_by": {
+    "story_id": "ثوب-الانتقام-للأميرة-ديانا-أغلى-فستان-في-تاريخ-المزادات",
+    "url": null,
+    "blog": "tarikh-hadarat",
+    "published": null,
+    "age_days": 0.73,
+    "source": "picks",
+    "matched_words": [
+     "اغلى",
+     "الانتقام",
+     "ديانا",
+     "فستان"
+    ]
+   },
+   "reason": "same story already published in ar on tarikh-hadarat"
+  },
+  {
+   "topic": "تجمع Feedzai وCiklum بين أدوات الذكاء الاصطناعي لتقييم المخاطر وترحيل أنظمة تهيئة العملاء المصرفية",
+   "score": 45.0,
+   "blog": "mostaqbal-alalam",
+   "story_id": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_08.html",
+   "story_words": [
+    "feedzai",
+    "العملاء",
+    "المخاطر",
+    "المصرفية",
+    "انظمة",
+    "تجمع",
+    "تهيئة",
+    "لتقييم"
+   ],
+   "lang": "ar",
+   "post": "البنوك الكبرى تمنع وكلاء الذكاء الاصطناعي من حسابات العملاء… والسبب «الوكيل المارق»",
+   "url": "https://mostaqbal-alalam.blogspot.com/2026/12/blog-post_08.html",
+   "published": "2026-12-08T01:02:30.806-08:00",
+   "age_days": 3.5,
+   "matched_on": [
+    "العملاء",
+    "المصرفية",
+    "انظمة"
+   ],
+   "coverage": 0.3,
+   "evidence": {
+    "shared_phrases": [],
+    "distinctive_words": [
+     "العملاء",
+     "المصرفية",
+     "انظمة"
+    ]
+   },
+   "reason": "published on mostaqbal-alalam 3.5 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-11T21:04:10Z"
+  },
+  {
+   "topic": "اختتام قمة الطب الدقيق ومستقبل علوم الجينوم 2026",
+   "score": 44.6,
+   "blog": "ulum-basita-science",
+   "story_id": "https://ulum-basita-science.blogspot.com/2026/12/2026-567.html",
+   "story_words": [
+    "اختتام",
+    "الجينوم",
+    "الدقيق",
+    "الطب",
+    "علوم",
+    "ومستقبل"
+   ],
+   "lang": "ar",
+   "post": "قمة الجينوم 2026: قائمة جينية عربية لحديثي الولادة فيها 567 جينًا",
+   "url": "https://ulum-basita-science.blogspot.com/2026/12/2026-567.html",
+   "published": "2026-12-09T15:13:47.166-08:00",
+   "age_days": 1.91,
+   "matched_on": [
+    "الجينوم",
+    "الدقيق",
+    "الطب",
+    "2026",
+    "علوم"
+   ],
+   "coverage": 0.86,
+   "evidence": {
+    "shared_phrases": [
+     "الجينوم 2026"
+    ],
+    "distinctive_words": [
+     "الجينوم",
+     "الدقيق",
+     "الطب"
+    ]
+   },
+   "reason": "published on ulum-basita-science 1.91 days ago, inside the 30-day no-repeat window",
+   "at": "2026-12-11T21:04:10Z"
+  },
   {
    "at": "2026-12-11T03:41:30Z",
    "topic": "أبوظبي تتيح أداة ذكاء اصطناعي مجانية لمحاكاة مرونة قطاع المياه عالمياً",
@@ -2778,6 +2972,22 @@
   }
  ],
  "picks": [
+  {
+   "at": "2026-12-11T21:05:17Z",
+   "deadline": "2026-12-11T23:05:17Z",
+   "topic": "صاروخ",
+   "score": 49.7,
+   "route_to": "oneworld-explained",
+   "blog": "hekayat-alnojoom",
+   "story_id": null,
+   "beat": null,
+   "considered": 13,
+   "lang": "en",
+   "angle": "cover it as why: no fetched headline does",
+   "story_words": [
+    "صاروخ"
+   ]
+  },
   {
    "at": "2026-12-11T03:41:30Z",
    "deadline": "2026-12-11T05:41:30Z",
