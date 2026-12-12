@@ -56,6 +56,17 @@ dispatch_hub() {
     return 1
   fi
 }
+
+# The hub workflow is the producer now and this script is the scheduler: it queues the job and touches
+# nothing. TREND_DISPATCH=0 restores the old path, where this box runs the engine and pushes the feed
+# itself - kept because a scheduler that cannot be turned back into a producer is a single point of
+# failure. The push is out of the default path because one producer is the point: on 2026-12-12 two of
+# them raced and the workflow died on a rebase conflict over generated JSON.
+if [ "${TREND_DISPATCH:-1}" != "0" ]; then
+  dispatch_hub || fail "dispatch refused - the hub workflow did not queue" 5
+  echo "OK: dispatched the hub workflow; nothing published from this box"
+  exit 0
+fi
 gen() { python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['generated_at'])" "$1" 2>/dev/null; }
 genin() { python3 -c "import json,sys;print(json.load(sys.stdin)['generated_at'])" 2>/dev/null; }
 sync_repo() { # $1 = url, $2 = dir
