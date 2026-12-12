@@ -593,7 +593,10 @@ def write(path, text):
 # The pass has a deadline of its own, shorter than the runner's 900s, so it can write what it has and
 # leave cleanly instead of being killed with nothing on disk (owner, 2026-12-12: «أي عملية ليها سقف زمني
 # إجباري، ولما توصل للسقف بتكتب اللي معاها وتخرج بـ0 مع تسجيل ناقص عند المرحلة X»).
-PASS_DEADLINE = 720
+# The ceiling is per stage now (the owner's order, 2026-12-12: two stages, each with its own 900s). It
+# was 720 for the whole pass, and the split left it in place, so the engine stage was still cut at 720
+# while the shell was willing to give it 900 - a ceiling nobody had raised.
+PASS_DEADLINE = int(os.environ.get("TREND_PASS_DEADLINE", "720"))
 STAGES = {"order": [], "seconds": {}}
 _T0 = time.time()
 
@@ -688,6 +691,13 @@ def _watchdog(path):
     print("DEADLINE: %ds reached, stage %s, payload %s"
           % (PASS_DEADLINE, STAGES["order"][-1] if STAGES["order"] else "start",
              "written" if wrote else "could not be written"))
+    # os._exit skips the flush, so every line this process printed - including the 600s warning - was
+    # lost when the deadline fired. A warning nobody can read is not a warning.
+    try:
+        sys.stdout.flush()
+        sys.stderr.flush()
+    except Exception:  # noqa: BLE001
+        pass
     os._exit(0)
 
 
