@@ -52,3 +52,29 @@ curl -s -o /dev/null -w 'blob=%{http_code}\n' -X POST -H "Authorization: Bearer 
   https://api.github.com/repos/msalah3003-blip/trend-engine/git/blobs
 # 201 = can write here, 403 = live but no write scope on this repo
 ```
+
+## Generated files are rebuilt, not merged
+
+The hub feed has more than one producer over a day, so a push can always lose the race. On
+2026-12-12T22:17Z the hub workflow's commit step rebased onto the hub and hit conflicts in four
+generated files at once - `data/trends/latest.json`, `data/trends/history.json`,
+`data/trends/state/topics.json`, `data/trends/state/translations.json` - and the job died with
+`##[error]rebase conflict` after the publish step had already succeeded. Rebasing generated JSON
+conflicts every time, and a retry conflicts again.
+
+The rule, in `.github/workflows/trends.yml` of `msalah3003-blip/msalah3003-blip.github.io`: a rejected
+push throws our commit away, resets onto the hub, and **rebuilds** the files from the same payload.
+Generated files are rebuilt, never merged. If you find yourself resolving a conflict in a file this
+engine wrote, the design is being undone.
+
+## The box is a scheduler, not a producer
+
+`trend-run.sh` dispatches the hub workflow and exits; it no longer writes the feed. One writer for the
+repo is the point - two producers is how the rebase conflict above happened. `TREND_DISPATCH=0` puts
+the old engine-and-push path back, and it exists as a rollback, not as a normal option.
+
+## Platform note, not ours: the cron drops slots
+
+GitHub's scheduler dropped the 22:17Z slot on 2026-12-12 (no run with `event=schedule` at all), and
+the hourly `17 * * * *` had fired only seven times in four days before that. One dropped slot is the
+platform. Nothing here depends on the cron: the external timer dispatches, and the cron is a backstop.
