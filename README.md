@@ -41,7 +41,7 @@ An earlier version of this note said no GitHub schedule in this estate had ever 
   05:52, 9 Dec 21:14, 10 Dec 09:47 (cancelled), 11 Dec 03:35, 11 Dec 20:59, 12 Dec 11:12. None at :17,
   and the gaps run 9 to 20 hours. The scheduled runs do publish: the 12 Dec 11:12 run is followed by
   commit `trends: 2026-12-12T11:25Z`.
-- the hub's `refresh-counts.yml` (`17 5 * * *`): 6 `schedule` runs — 8 Dec 16:49 (failure), 9 Dec 21:27,
+- the hub's `refresh-counts.yml` (`25 * * * *`): 6 `schedule` runs — 8 Dec 16:49 (failure), 9 Dec 21:27,
   10 Dec 10:33, 11 Dec 04:32, 11 Dec 22:10, 12 Dec 11:54. Once a day, never at the declared slot.
 - the hub's `gapscan.yml` (`7 */3 * * *`): 0 `schedule` runs so far; every run has been a `push`.
 
