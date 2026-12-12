@@ -667,6 +667,8 @@ def _write_what_we_have(path, reason):
     # from an engine that hung, so both are named.
     _entered = STAGES.get("entered") or []
     run["deadline"] = {"reason": reason, "deadline_seconds": PASS_DEADLINE,
+                       "cpu_seconds": round(time.process_time(), 1),
+                       "paused_or_idle_seconds": round((time.time() - _T0) - time.process_time(), 1),
                        "elapsed_seconds": round(time.time() - _T0, 1),
                        "incomplete_at_stage": (_entered[-1] if _entered
                                                else (STAGES["order"][-1] if STAGES["order"] else "start")),
@@ -704,8 +706,32 @@ def _watchdog(path):
 STAGE = os.environ.get("TREND_STAGE", "all")   # engine | rest | all
 
 
+def _on_term(signum, frame):
+    """A kill from the shell's timeout is not a crash: it is the ceiling arriving from outside.
+
+    On 2026-12-12 the engine stage was killed by `timeout 900` (exit 124) and left no record at all -
+    stdout was buffered and the buffer died with the process, so the log could not say which stage it
+    was in. Now a SIGTERM writes the same record the internal deadline writes, and flushes first.
+    """
+    path = os.path.join(DATA, "latest.json")
+    _write_what_we_have(path, "killed by an external ceiling (SIGTERM)")
+    print("SIGTERM: external ceiling, stage %s, elapsed %.0fs, payload written"
+          % ((STAGES.get("entered") or ["start"])[-1], time.time() - _T0))
+    try:
+        sys.stdout.flush()
+        sys.stderr.flush()
+    except Exception:  # noqa: BLE001
+        pass
+    os._exit(0)
+
+
 def main():
     path = os.path.join(DATA, "latest.json")
+    try:
+        import signal
+        signal.signal(signal.SIGTERM, _on_term)
+    except Exception:  # noqa: BLE001
+        pass
     _wd = threading.Thread(target=_watchdog, args=(path,), daemon=True)
     _wd.start()
     mark("start")
