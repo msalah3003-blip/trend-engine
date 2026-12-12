@@ -11,12 +11,13 @@ a source that does not answer is reported as failed and the list is shorter. Not
 - Rendered page: https://msalah3003-blip.github.io/trends/
 - Archive copy inside this repo: data/latest.json and docs/index.html
 
-The published copy lives in the hub repo (msalah3003-blip.github.io, path data/trends/) because the
-publishing token can write there and cannot write here. This repo keeps the code and the archive copy;
-it is no longer the address anyone reads.
+The published copy lives in the hub repo (msalah3003-blip.github.io, path data/trends/) because that is
+the address anyone reads. This repo keeps the code and the archive copy. The publishing token can write
+here too: a real push to this repo succeeded on 2026-12-12 (see "Making an engine change" below).
 
 `trend-run.sh` is the runner: it clones this repo, runs `arabic_run.py`, then publishes to the hub. The
-archive push is best effort (it prints when the token is refused, which it always is); the hub push is
+archive push is best effort: the vault token carries contents write here (measured 2026-12-12), so it
+succeeds, and the script prints only when a push is refused. The hub push is
 the one that must succeed. It refuses to publish when `generated_at` did not move and will not overwrite
 a hub copy that is already newer. History: the last 24 full payloads are kept, and `history.json` keeps
 168 runs with the numbers and top five for the older ones, so the hub stays around 20MB.
@@ -48,17 +49,24 @@ to the hub. A wake finds the feed stale, runs the script, and the script refuses
 
 Two limits worth knowing, both found the hard way:
 
-- The publishing token can write content, not configuration. Pushing a file under
-  `.github/workflows/` is refused ("without `workflow` scope"), and so is a contents-API write to a repo
-  the token does not own. Anything under `.github/` needs a browser session or a token with that scope.
+- The publishing token can write content and, since 2026-12-12, workflow files: it carries Workflows:
+  Read and write, and `.github/workflows/adsense-head.yml` in the hub was replaced through it (commit
+  b9411a0). A contents-API write to a repo the token does not own is still refused.
+- `Resource not accessible by personal access token` is an ambiguous 403: it comes both for a repository
+  the token cannot reach and for a missing permission (workflow scope, before this change). Read the
+  token's permissions before concluding the repo is not selected.
 - GitHub Pages serves the published feed with `cache-control: max-age=600`, so a reader can get a copy up
   to ten minutes old. A consumer that must see the newest run should read the API contents endpoint.
 
-## Making an engine change when the publishing token cannot write this repo
+## Making an engine change
 
-The publishing token can write the hub repo and nothing here: a push to this repo comes back 403. Changes
-here go through the user's signed-in browser session in the GitHub web editor. These are the exact steps,
-used on 2026-12-08 for commit 56c4f59 (`trends.py`, 159,410 bytes) and f87e178 (`data/properties.json`).
+A direct push works: on 2026-12-12 the vault publishing token (`tools vault write-file`, then `git push`)
+created a throwaway branch here, and the branch was deleted afterwards. So a change can land the normal
+way: clone, patch, commit, push to main.
+
+The browser route below still works, and it is the fallback when a push is refused or no token is at
+hand. These are the exact steps, used on 2026-12-08 for commit 56c4f59 (`trends.py`, 159,410 bytes) and
+f87e178 (`data/properties.json`).
 
 Before the browser:
 

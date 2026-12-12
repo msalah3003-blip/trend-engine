@@ -2,19 +2,19 @@
 
 Not a changelog. Things a person picking this repo up has to know that the code does not say.
 
-## A push credential is sitting in a git config on the box
+## A plaintext push credential was left in a git config on the run box
 
-A fine-grained GitHub token with **push on this repository** is stored in plain text in
-`/home/sandbox/replay/repo/.git/config`, inside that clone's remote URL. It is not in the vault, it
-has no expiry date recorded here, and nothing rotates it.
+A fine-grained GitHub token with **push on this repository** was stored in plain text in
+`/home/sandbox/replay/repo/.git/config`, inside that clone's remote URL: not in the vault, no expiry
+recorded here, nothing rotating it. Treat it as compromised. Do not read it, copy it, or build a push
+from it.
 
-- Never copy the value into another file, a commit, a message, a log or a report. Point at the
-  location instead, as this note does.
-- Any script that needs to push here can read it from that file, build an `http.extraheader`
-  `Authorization: Basic` value from `x-access-token:<token>`, and never put it in argv or a remote
-  URL.
-- **To do in a maintenance session, with the owner:** issue a new token, put it in the vault as a
-  login item, switch the push path to `tools vault write-file`, and revoke the old one.
+- The push path is the vault: `tools vault write-file` writes the login `GitHub publishing token
+  (m.salah3003)` to a 0600 file, `trend-run.sh` reads it into a `GIT_CONFIG` `http.extraheader`
+  (`Authorization: Basic`, `x-access-token:<token>`), never argv, never a remote URL, and shreds the
+  file on exit. That token carries contents write on this repo (measured 2026-12-12).
+- **Open, with the owner:** revoke that plaintext token in GitHub, and delete the clone at
+  `/home/sandbox/replay/repo` or rewrite its remote to a token-free URL. Nothing in this repo reads it.
 
 ## The engine pass resets its own clone
 
