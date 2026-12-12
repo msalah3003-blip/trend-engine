@@ -1,6 +1,6 @@
 {
  "schema": "empire.channel-backlog/2",
- "generated_at": "2026-12-12T03:16:58Z",
+ "generated_at": "2026-12-12T03:17:34Z",
  "source": "subjects from our own successful videos (267 videos, 80,611 views, 20 channels), each resolved to an Arabic Wikipedia page on the subject itself; plus three rows with no successful video of ours where the demand is measured on the page itself (path ب)",
  "source_note": "78 candidates matched by hand in four batches: 31 resolved, 47 dropped with their reason. A row without a page on its own subject is not written. Two paths: أ = our video >=20 views + page on the subject; ب = external demand measured + page on the subject.",
  "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
@@ -27,7 +27,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع · مدمج: دار الأوبرا بمترو القاهرة + تذكرة المترو (زوايا لنفس الكيان)"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع · مدمج: دار الأوبرا بمترو القاهرة + تذكرة المترو (زوايا لنفس الكيان)",
+     "views_total": 1811,
+     "videos_total": 4,
+     "demand_volume": 1811,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (4 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "مترو القاهرة"
     },
     {
      "topic": "السد العالي: الكهربا والمية والخزان، إيه اللي بيدخل في إيه؟",
@@ -47,7 +57,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 57,
+     "videos_total": 1,
+     "demand_volume": 57,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "السد العالي"
     }
    ]
   },
@@ -71,7 +91,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 1579,
+     "videos_total": 2,
+     "demand_volume": 1579,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (2 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "الحبار العملاق"
     },
     {
      "topic": "إيه اللي بيخلي الحوت الأزرق أكبر حيوان عاش؟",
@@ -91,7 +121,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 68,
+     "videos_total": 1,
+     "demand_volume": 68,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "الحوت الأزرق"
     },
     {
      "topic": "ليه سمكة المجداف بتخوّف الناس، وإيه اللي عرفناه عنها فعلًا؟",
@@ -111,7 +151,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 1312,
+     "videos_total": 1,
+     "demand_volume": 1312,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "سمكة المجداف"
     },
     {
      "topic": "إزاي غواص نزل لوحده لمكان أعمق من قمة إيفرست ورجع؟",
@@ -131,7 +181,9 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": null,
+     "videos_total": null
     },
     {
      "topic": "إيه حكاية السمكة اللي مالهاش ديل؟",
@@ -151,7 +203,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 455,
+     "videos_total": 1,
+     "demand_volume": 455,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "السمكة اللي مالهاش ديل"
     },
     {
      "topic": "لما الحوت بيموت، إيه اللي بيفتح في القاع؟",
@@ -171,7 +233,9 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": null,
+     "videos_total": null
     },
     {
      "topic": "الشعاب المرجانية مدن مش صخور: إيه اللي بيبنيها؟",
@@ -190,7 +254,17 @@
       "endpoint": "https://ar.wikipedia.org/w/api.php",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "مسار ب: مفيش فيديو ناجح عندنا، والطلب مقيس من مشاهدات الصفحة نفسها · مسار ب: طلب خارجي مقيس (مشاهدات الصفحة)، الفيديو عندنا جاب مشاهدات قليلة"
+     "note_ar": "مسار ب: مفيش فيديو ناجح عندنا، والطلب مقيس من مشاهدات الصفحة نفسها · مسار ب: طلب خارجي مقيس (مشاهدات الصفحة)، الفيديو عندنا جاب مشاهدات قليلة",
+     "views_total": 7,
+     "videos_total": 1,
+     "demand_volume": 7,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "الشعاب المرجانية"
     },
     {
      "topic": "أعمق نقطة في المحيط: ليه المية هناك مش بتغلي ومش بتتجمد؟",
@@ -209,7 +283,17 @@
       "endpoint": "https://ar.wikipedia.org/w/api.php",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "مسار ب: مفيش فيديو ناجح عندنا، والطلب مقيس من مشاهدات الصفحة نفسها · مسار ب: طلب خارجي مقيس (مشاهدات الصفحة)، الفيديو عندنا جاب مشاهدات قليلة"
+     "note_ar": "مسار ب: مفيش فيديو ناجح عندنا، والطلب مقيس من مشاهدات الصفحة نفسها · مسار ب: طلب خارجي مقيس (مشاهدات الصفحة)، الفيديو عندنا جاب مشاهدات قليلة",
+     "views_total": 2,
+     "videos_total": 1,
+     "demand_volume": 2,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "أعمق نقطة في المحيط"
     }
    ]
   },
@@ -233,7 +317,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع · الصفحة كانت «طاقة» العامة — اتضيّقت"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع · الصفحة كانت «طاقة» العامة — اتضيّقت",
+     "views_total": 1204,
+     "videos_total": 1,
+     "demand_volume": 1204,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "طاقة باطن الأرض"
     },
     {
      "topic": "ليه السيارات الكهربائية بقت ربع مبيعات العالم؟",
@@ -253,7 +347,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 1135,
+     "videos_total": 1,
+     "demand_volume": 1135,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "السيارات الكهربائية"
     },
     {
      "topic": "إيه دور الكيمياء في البطاريات اللي بتشيل الشبكة؟",
@@ -273,7 +377,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 43,
+     "videos_total": 1,
+     "demand_volume": 43,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "تخزين الكهرباء"
     },
     {
      "topic": "ليه 2027 ممكن يكون العام الأكثر حرا في التاريخ؟",
@@ -293,7 +407,9 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": null,
+     "videos_total": null
     }
    ]
   },
@@ -317,7 +433,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع · مدمج: تحلية المية (زاوية تانية لنفس الكيان)"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع · مدمج: تحلية المية (زاوية تانية لنفس الكيان)",
+     "views_total": 1048,
+     "videos_total": 1,
+     "demand_volume": 1048,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "التحلية"
     },
     {
      "topic": "البحر الميت بينقص ومياهه بتغيب: رايح على فين؟",
@@ -337,7 +463,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 270,
+     "videos_total": 1,
+     "demand_volume": 270,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "البحر الميت"
     }
    ]
   },
@@ -361,7 +497,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 995,
+     "videos_total": 1,
+     "demand_volume": 995,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "سور الصين"
     },
     {
      "topic": "إزاي أشكال الناس اتحفظت في رماد بومبي؟",
@@ -381,7 +527,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 961,
+     "videos_total": 1,
+     "demand_volume": 961,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "بومبي"
     },
     {
      "topic": "إزاي مدينة كاملة اتبنت في الصخر وعاشت في صحراء قليلة المطر؟",
@@ -401,7 +557,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 870,
+     "videos_total": 1,
+     "demand_volume": 870,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "البتراء"
     },
     {
      "topic": "إزاي خرسانة الرومان بتصلّح نفسها؟",
@@ -421,7 +587,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 590,
+     "videos_total": 1,
+     "demand_volume": 590,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "خرسانة الرومان"
     },
     {
      "topic": "إزاي حضارة كاملة سابت كتابتها وإحنا لسه ما بنقراهاش؟",
@@ -441,7 +617,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 991,
+     "videos_total": 1,
+     "demand_volume": 991,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "الكتابة المسمارية"
     },
     {
      "topic": "كليوباترا مش بس وجه على عملة: إيه اللي فات من حكايتها؟",
@@ -461,7 +647,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 784,
+     "videos_total": 1,
+     "demand_volume": 784,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "كليوباترا"
     },
     {
      "topic": "إيه القانون اللي حكم الطب خمسمية سنة؟",
@@ -481,7 +677,9 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": null,
+     "videos_total": null
     },
     {
      "topic": "من بنى الأهرامات؟ أدلة مدينة العمال في الجيزة بتقول إيه؟",
@@ -501,7 +699,9 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": null,
+     "videos_total": null
     }
    ]
   },
@@ -525,7 +725,9 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع · الصفحة كانت «فهرنهايت» (وحدة) — اتعادت على سلامة الغذاء"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع · الصفحة كانت «فهرنهايت» (وحدة) — اتعادت على سلامة الغذاء",
+     "views_total": null,
+     "videos_total": null
     },
     {
      "topic": "إزاي الميكروويف بيسخّن الأكل في دقيقة؟",
@@ -545,7 +747,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 1098,
+     "videos_total": 1,
+     "demand_volume": 1098,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "الميكروويف"
     },
     {
      "topic": "إيه اللي بيخلي حاجة تتفوت في أشعة بتتقرا سليمة؟",
@@ -565,7 +777,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 75,
+     "videos_total": 1,
+     "demand_volume": 75,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "الأشعة"
     }
    ]
   },
@@ -589,7 +811,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 236,
+     "videos_total": 1,
+     "demand_volume": 236,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "خرخرة القطط"
     },
     {
      "topic": "ليه قرن حوت النروال سنّة مش عضم؟",
@@ -609,7 +841,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 1395,
+     "videos_total": 1,
+     "demand_volume": 1395,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "حوت النروال"
     },
     {
      "topic": "ليه ودن الأرنب مش دليل على حرارته؟",
@@ -629,7 +871,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 1040,
+     "videos_total": 1,
+     "demand_volume": 1040,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "ودن الأرنب"
     },
     {
      "topic": "إيه اللي بيخلي جمبري السرعوف أقوى لكمة في البحر؟",
@@ -649,7 +901,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 549,
+     "videos_total": 1,
+     "demand_volume": 549,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "جمبري السرعوف"
     },
     {
      "topic": "الكلب مش ذئب مروّض: إيه اللي التدجين عمله فعلًا؟",
@@ -669,7 +931,9 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": null,
+     "videos_total": null
     },
     {
      "topic": "إزاي البطريق بيحضن بيضه في العاصفة؟",
@@ -689,7 +953,9 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": null,
+     "videos_total": null
     },
     {
      "topic": "إزاي الجمل بيشرب ١٠٠ لتر مية في دقايق؟",
@@ -709,7 +975,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 186,
+     "videos_total": 1,
+     "demand_volume": 186,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "الجمل"
     },
     {
      "topic": "إزاي فراشة بتقطع 4,000 كيلومتر ومحدش علّمها الطريق؟",
@@ -729,7 +1005,9 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": null,
+     "videos_total": null
     }
    ]
   },
@@ -753,7 +1031,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 213,
+     "videos_total": 1,
+     "demand_volume": 213,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "منحنى النسيان"
     },
     {
      "topic": "ليه فحص سرطان القولون بيبدأ من سن 45؟",
@@ -773,7 +1061,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 176,
+     "videos_total": 1,
+     "demand_volume": 176,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "سرطان القولون"
     },
     {
      "topic": "هل قطرة العين فيها ضرر مع الاستخدام الطويل؟",
@@ -793,7 +1091,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 58,
+     "videos_total": 1,
+     "demand_volume": 58,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "قطرة العين"
     },
     {
      "topic": "نقص فيتامين د: الأرقام الحقيقية إيه؟",
@@ -813,7 +1121,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 39,
+     "videos_total": 1,
+     "demand_volume": 39,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "نقص فيتامين د"
     }
    ]
   },
@@ -837,7 +1155,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 152,
+     "videos_total": 1,
+     "demand_volume": 152,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "الكولوسيوم"
     },
     {
      "topic": "إزاي بُنيت أشرعة أوبرا سيدني من كرة واحدة؟",
@@ -857,7 +1185,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 87,
+     "videos_total": 1,
+     "demand_volume": 87,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "أشرعة أوبرا سيدني"
     }
    ]
   },
@@ -881,7 +1219,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 146,
+     "videos_total": 1,
+     "demand_volume": 146,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "حلقات زحل"
     },
     {
      "topic": "إزاي اتاخدت أول صورة لثقب أسود؟",
@@ -901,7 +1249,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 136,
+     "videos_total": 1,
+     "demand_volume": 136,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "ثقب أسود"
     },
     {
      "topic": "إزاي تلات نجوم فاكرينهم جيران وبينهم مئات السنين الضوئية؟",
@@ -921,7 +1279,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 108,
+     "videos_total": 1,
+     "demand_volume": 108,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "حزام الجبار"
     },
     {
      "topic": "الشمس بتقذف ريح: إيه اللي بيوصل الأرض منها؟",
@@ -941,7 +1309,9 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": null,
+     "videos_total": null
     },
     {
      "topic": "فوياجر 1 بقت على بعد يوم ضوئي: يعني إيه، وهي رايحة فين؟",
@@ -961,7 +1331,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 54,
+     "videos_total": 1,
+     "demand_volume": 54,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "فوياجر 1"
     },
     {
      "topic": "القمر اتولد من تصادم: إيه اللي اتصادم وإمتى؟",
@@ -981,7 +1361,9 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": null,
+     "videos_total": null
     }
    ]
   },
@@ -1005,7 +1387,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 93,
+     "videos_total": 1,
+     "demand_volume": 93,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "مقاومة السلك"
     },
     {
      "topic": "قانون لنز بيحدد اتجاه التيار المستحث إزاي؟",
@@ -1025,7 +1417,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 86,
+     "videos_total": 1,
+     "demand_volume": 86,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "قانون لنز"
     },
     {
      "topic": "إزاي الناتج بيتغير لما المقاومتين يبقوا على التوازي؟",
@@ -1045,7 +1447,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 72,
+     "videos_total": 1,
+     "demand_volume": 72,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "مقاومتان على التوازي"
     },
     {
      "topic": "الرفع مش من فوق الجناح بس: إيه اللي ناسا بتقوله عن طيران الطيارة؟",
@@ -1065,7 +1477,9 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": null,
+     "videos_total": null
     },
     {
      "topic": "إزاي التيار والجهد بيتوزعوا على مقاومتين على التوالي؟",
@@ -1085,7 +1499,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 322,
+     "videos_total": 1,
+     "demand_volume": 322,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "مقاومتان على التوالي"
     },
     {
      "topic": "إزاي الكافيين بيقفل مفتاح النوم؟",
@@ -1105,7 +1529,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 109,
+     "videos_total": 1,
+     "demand_volume": 109,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "الكافيين"
     },
     {
      "topic": "القدرة والطاقة: 6 كيلووات.ساعة بكام جول؟",
@@ -1125,7 +1559,9 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": null,
+     "videos_total": null
     },
     {
      "topic": "إزاي بلاستيك وصل لدمنا؟",
@@ -1145,7 +1581,9 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": null,
+     "videos_total": null
     },
     {
      "topic": "إيه اللي بيحمي المخ، وبيتعطل إمتى في الزهايمر؟",
@@ -1165,7 +1603,17 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 120,
+     "videos_total": 1,
+     "demand_volume": 120,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "الحاجز بين الدم والمخ"
     },
     {
      "topic": "الزلزال بيبدأ من نقطة صغيرة: إيه اللي بيحصل تحت الأرض؟",
@@ -1184,7 +1632,17 @@
       "endpoint": "https://ar.wikipedia.org/w/api.php",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "مسار ب: مفيش فيديو ناجح عندنا، والطلب مقيس من مشاهدات الصفحة نفسها · مسار ب: طلب خارجي مقيس (مشاهدات الصفحة)، الفيديو عندنا جاب مشاهدات قليلة"
+     "note_ar": "مسار ب: مفيش فيديو ناجح عندنا، والطلب مقيس من مشاهدات الصفحة نفسها · مسار ب: طلب خارجي مقيس (مشاهدات الصفحة)، الفيديو عندنا جاب مشاهدات قليلة",
+     "views_total": 1,
+     "videos_total": 1,
+     "demand_volume": 1,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "الزلزال"
     }
    ]
   },
@@ -1208,9 +1666,21 @@
       "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
       "fetched_at": "2026-12-12T03:16:58Z"
      },
-     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
+     "views_total": 97,
+     "videos_total": 1,
+     "demand_volume": 97,
+     "demand_metric": "own_channel_video_views_total",
+     "demand_endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+     "demand_fetched_at": "2026-12-12T03:17:34Z",
+     "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
+     "rank_eligible": true,
+     "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
+     "demand_phrase": "السفينة اللي رجعوا لقوها فاضية"
     }
    ]
   }
- }
+ },
+ "demand_note": "demand_volume on a backlog row is the total views of our own videos about the subject, not a YouTube search number: the metric name says so on every row.",
+ "demand_phrase_note": "the phrase the number was measured on is the subject itself: the videos counted are the ones about this subject, and the subject is written on the row."
 }
