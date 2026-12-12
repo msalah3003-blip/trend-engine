@@ -33,6 +33,29 @@ B64=$(printf 'x-access-token:%s' "$(cat "$TF")" | base64 -w0)
 export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.https://github.com/.extraheader" GIT_CONFIG_VALUE_0="Authorization: Basic $B64"
 export GIT_TERMINAL_PROMPT=0
 unset B64
+
+# --- the hub workflow, as a second producer while this path still pushes
+# The job in the hub runs the same engine and publishes the same files with GITHUB_TOKEN, so it needs
+# no personal token and no secret. TREND_DISPATCH=0 turns it off; TREND_DISPATCH_URL points elsewhere.
+# While both producers are live, what keeps them from fighting is the hub-newer guard on each side and
+# the workflow's own concurrency group - not luck. Order of work: this push, then the dispatch, and
+# only after the feed has been seen to move does the push come out.
+DISPATCH_URL="${TREND_DISPATCH_URL:-https://api.github.com/repos/msalah3003-blip/msalah3003-blip.github.io/actions/workflows/trends.yml/dispatches}"
+dispatch_hub() {
+  [ "${TREND_DISPATCH:-1}" = "0" ] && { echo "dispatch: off (TREND_DISPATCH=0)"; return 0; }
+  [ -n "${TF:-}" ] && [ -f "$TF" ] || { echo "dispatch: no token file, skipped"; return 0; }
+  _code=$(curl -sS -o "$DIR/dispatch.json" -w '%{http_code}' -X POST \
+    -H "Authorization: Bearer $(cat "$TF")" \
+    -H 'Accept: application/vnd.github+json' \
+    -H 'Content-Type: application/json' \
+    -d '{"ref":"main"}' "$DISPATCH_URL" 2>>"$LOG") || _code=000
+  if [ "$_code" = "204" ]; then
+    echo "dispatch: hub workflow queued (204)"
+  else
+    echo "dispatch: refused ($_code) - see $DIR/dispatch.json"
+    return 1
+  fi
+}
 gen() { python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['generated_at'])" "$1" 2>/dev/null; }
 genin() { python3 -c "import json,sys;print(json.load(sys.stdin)['generated_at'])" 2>/dev/null; }
 sync_repo() { # $1 = url, $2 = dir
@@ -237,6 +260,7 @@ for i in 1 2 3; do
   if git push -q origin HEAD:main >>"$LOG" 2>&1; then
     echo "OK: published generated_at $NEW (was $OLD), $N items, in $(( $(date +%s) - START ))s"
     echo "PUBLIC: https://msalah3003-blip.github.io/data/trends/latest.json"
+    dispatch_hub || true
     exit 0
   fi
   echo "hub push rejected ($i), rebasing onto the production line" >>"$LOG"
