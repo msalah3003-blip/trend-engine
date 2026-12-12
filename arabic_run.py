@@ -688,10 +688,17 @@ def _write_what_we_have(path, reason):
 
 
 def _watchdog(path):
-    time.sleep(PASS_DEADLINE)
-    wrote = _write_what_we_have(path, "pass deadline %ds" % PASS_DEADLINE)
-    print("DEADLINE: %ds reached, stage %s, payload %s"
-          % (PASS_DEADLINE, STAGES["order"][-1] if STAGES["order"] else "start",
+    # The ceiling is CPU time, not wall clock. On 2026-12-12 a pass ran 900 wall seconds and spent 86
+    # of them working: 813 seconds were the container paused. A wall-clock ceiling cannot tell a slow
+    # pass from a frozen one, and it killed five passes in a row that had barely started. This loop
+    # sleeps in small steps and stops at PASS_DEADLINE seconds of actual CPU.
+    _step = 5.0
+    while time.process_time() < PASS_DEADLINE:
+        time.sleep(_step)
+    wrote = _write_what_we_have(path, "pass deadline %ds of CPU" % PASS_DEADLINE)
+    print("DEADLINE: %ds of CPU reached (wall %.0fs), stage %s, payload %s"
+          % (PASS_DEADLINE, time.time() - _T0,
+             (STAGES.get("entered") or ["start"])[-1],
              "written" if wrote else "could not be written"))
     # os._exit skips the flush, so every line this process printed - including the 600s warning - was
     # lost when the deadline fired. A warning nobody can read is not a warning.
