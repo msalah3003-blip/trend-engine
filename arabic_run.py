@@ -661,6 +661,14 @@ def _write_what_we_have(path, reason):
         payload = json.load(open(path))
     except Exception:  # noqa: BLE001
         return False
+    # A payload this pass never wrote is not this pass's to mark. 2026-12-12: the engine stage was killed
+    # before it wrote anything, and this function stamped `incomplete: true` on the payload already on
+    # disk, which belonged to an earlier pass - the file then read as "the last pass was incomplete"
+    # when the truth was "this pass never produced a payload".
+    _g = str(payload.get("generated_at") or "")
+    if _g and _g < _START_ISO:
+        print("what-we-have: not touching a payload written before this pass (%s)" % _g)
+        return False
     run = payload.setdefault("run", {})
     # the stage that was ENTERED last is where the pass was when it stopped; the stage that ENDED last
     # is only where it had got to. And a container that restarted under the pass is a different fault
@@ -710,6 +718,7 @@ def _watchdog(path):
     os._exit(0)
 
 
+_START_ISO = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 STAGE = os.environ.get("TREND_STAGE", "all")   # engine | rest | all
 
 
@@ -748,6 +757,10 @@ def main():
     # The owner's order, 2026-12-12: the pass is two stages, each with its own ceiling. Stage one builds
     # the payload and the demand list and stops; stage two translates, enriches, merges and publishes.
     # A single 720s ceiling was being spent inside the engine stage, so nothing downstream ever ran.
+    # `rc` was only assigned inside the engine branch, so the rest stage ran to the end, wrote the
+    # payload and then died on its last line with UnboundLocalError - work done, reported as failure.
+    # 2026-12-12: the first two-stage pass ended exactly like that, exit 1 after a complete run.
+    rc = 0
     if STAGE == "rest":
         print("stage rest: reading the payload the engine stage wrote")
         if not os.path.exists(path):
