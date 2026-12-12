@@ -1,7 +1,14 @@
 name: trends
+
+# The hourly run lives in the hub now: `.github/workflows/trends.yml` in
+# msalah3003-blip/msalah3003-blip.github.io. It has to, because GITHUB_TOKEN is scoped to the repo a
+# job runs in, and this repo's copy could only ever commit its own archive - the live feed never moved
+# from here (measured 2026-12-12: seven scheduled runs, all green, feed unchanged).
+#
+# What stays here is the archive copy, run by hand when someone wants it:
+# `gh workflow run trends.yml --repo msalah3003-blip/trend-engine`, or the Run workflow button.
+
 on:
-  schedule:
-    - cron: "17 * * * *"
   workflow_dispatch: {}
 permissions:
   contents: write
