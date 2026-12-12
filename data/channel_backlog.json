@@ -301,13 +301,7 @@
      "rank_eligible": true,
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
      "demand_phrase": "أعمق نقطة في المحيط",
-     "covered": true,
-     "covered_evidence": {
-      "site": "mystery",
-      "title": "ماري سيلست: سفينة وُجدت سليمة وبلا أحد على متنها",
-      "endpoint": "hub data/trends/cache/estate.json.gz",
-      "fetched_at": "2026-12-12T03:17:34Z"
-     }
+     "covered_note_fixed": "un-marked 2026-12-12: the marking script matched «ماري» inside «ماريانا»"
     }
    ]
   },
