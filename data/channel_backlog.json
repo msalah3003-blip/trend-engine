@@ -37,7 +37,14 @@
      "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (4 فيديو)",
      "rank_eligible": true,
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
-     "demand_phrase": "مترو القاهرة"
+     "demand_phrase": "مترو القاهرة",
+     "covered": true,
+     "covered_evidence": {
+      "site": "cairo",
+      "title": "الخط الرابع للمترو: 19 كيلومتر و17 محطة هيربطوا غرب الجيزة بالفسطاط",
+      "endpoint": "hub data/trends/cache/estate.json.gz",
+      "fetched_at": "2026-12-12T03:17:34Z"
+     }
     },
     {
      "topic": "السد العالي: الكهربا والمية والخزان، إيه اللي بيدخل في إيه؟",
@@ -293,7 +300,14 @@
      "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
      "rank_eligible": true,
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
-     "demand_phrase": "أعمق نقطة في المحيط"
+     "demand_phrase": "أعمق نقطة في المحيط",
+     "covered": true,
+     "covered_evidence": {
+      "site": "mystery",
+      "title": "ماري سيلست: سفينة وُجدت سليمة وبلا أحد على متنها",
+      "endpoint": "hub data/trends/cache/estate.json.gz",
+      "fetched_at": "2026-12-12T03:17:34Z"
+     }
     }
    ]
   },
@@ -357,7 +371,14 @@
      "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
      "rank_eligible": true,
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
-     "demand_phrase": "السيارات الكهربائية"
+     "demand_phrase": "السيارات الكهربائية",
+     "covered": true,
+     "covered_evidence": {
+      "site": "future",
+      "title": "السيارة الكهربائية: من تجربة غريبة إلى ربع المبيعات العالمية",
+      "endpoint": "hub data/trends/cache/estate.json.gz",
+      "fetched_at": "2026-12-12T03:17:34Z"
+     }
     },
     {
      "topic": "إيه دور الكيمياء في البطاريات اللي بتشيل الشبكة؟",
@@ -443,7 +464,14 @@
      "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
      "rank_eligible": true,
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
-     "demand_phrase": "التحلية"
+     "demand_phrase": "التحلية",
+     "covered": true,
+     "covered_evidence": {
+      "site": "future",
+      "title": "تحلية مياه البحر: كم من الطاقة تحتاج الكأس الواحدة؟",
+      "endpoint": "hub data/trends/cache/estate.json.gz",
+      "fetched_at": "2026-12-12T03:17:34Z"
+     }
     },
     {
      "topic": "البحر الميت بينقص ومياهه بتغيب: رايح على فين؟",
@@ -597,7 +625,14 @@
      "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
      "rank_eligible": true,
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
-     "demand_phrase": "خرسانة الرومان"
+     "demand_phrase": "خرسانة الرومان",
+     "covered": true,
+     "covered_evidence": {
+      "site": "arch",
+      "title": "الخرسانة الرومانية بتصلح نفسها: السر في حبيبات بيضا اتهموها بالغش",
+      "endpoint": "hub data/trends/cache/estate.json.gz",
+      "fetched_at": "2026-12-12T03:17:34Z"
+     }
     },
     {
      "topic": "إزاي حضارة كاملة سابت كتابتها وإحنا لسه ما بنقراهاش؟",
@@ -627,7 +662,14 @@
      "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
      "rank_eligible": true,
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
-     "demand_phrase": "الكتابة المسمارية"
+     "demand_phrase": "الكتابة المسمارية",
+     "covered": true,
+     "covered_evidence": {
+      "site": "history",
+      "title": "الكتابة المسمارية: كيف بدأ الإنسان تسجيل الحسابات؟",
+      "endpoint": "hub data/trends/cache/estate.json.gz",
+      "fetched_at": "2026-12-12T03:17:34Z"
+     }
     },
     {
      "topic": "كليوباترا مش بس وجه على عملة: إيه اللي فات من حكايتها؟",
@@ -679,7 +721,14 @@
      },
      "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
      "views_total": null,
-     "videos_total": null
+     "videos_total": null,
+     "covered": true,
+     "covered_evidence": {
+      "site": "history",
+      "title": "مسلة حمورابي: ليست قانونًا بالمعنى الحديث",
+      "endpoint": "hub data/trends/cache/estate.json.gz",
+      "fetched_at": "2026-12-12T03:17:34Z"
+     }
     },
     {
      "topic": "من بنى الأهرامات؟ أدلة مدينة العمال في الجيزة بتقول إيه؟",
@@ -911,7 +960,14 @@
      "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
      "rank_eligible": true,
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
-     "demand_phrase": "جمبري السرعوف"
+     "demand_phrase": "جمبري السرعوف",
+     "covered": true,
+     "covered_evidence": {
+      "site": "animals",
+      "title": "الروبيان السرعوف: أسرع لكمة في البحر وإزاي بتكسر صدفة مرتين",
+      "endpoint": "hub data/trends/cache/estate.json.gz",
+      "fetched_at": "2026-12-12T03:17:34Z"
+     }
     },
     {
      "topic": "الكلب مش ذئب مروّض: إيه اللي التدجين عمله فعلًا؟",
@@ -955,7 +1011,14 @@
      },
      "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع",
      "views_total": null,
-     "videos_total": null
+     "videos_total": null,
+     "covered": true,
+     "covered_evidence": {
+      "site": "animals",
+      "title": "البطريق الإمبراطوري: شتاء كامل فوق قدمين",
+      "endpoint": "hub data/trends/cache/estate.json.gz",
+      "fetched_at": "2026-12-12T03:17:34Z"
+     }
     },
     {
      "topic": "إزاي الجمل بيشرب ١٠٠ لتر مية في دقايق؟",
@@ -1041,7 +1104,14 @@
      "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
      "rank_eligible": true,
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
-     "demand_phrase": "منحنى النسيان"
+     "demand_phrase": "منحنى النسيان",
+     "covered": true,
+     "covered_evidence": {
+      "site": "why",
+      "title": "ليه بننسى؟ ما يقوله العلم عن النسيان ولماذا هو مفيد",
+      "endpoint": "hub data/trends/cache/estate.json.gz",
+      "fetched_at": "2026-12-12T03:17:34Z"
+     }
     },
     {
      "topic": "ليه فحص سرطان القولون بيبدأ من سن 45؟",
@@ -1259,7 +1329,14 @@
      "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
      "rank_eligible": true,
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
-     "demand_phrase": "ثقب أسود"
+     "demand_phrase": "ثقب أسود",
+     "covered": true,
+     "covered_evidence": {
+      "site": "why",
+      "title": "الثقب الأسود: المنطقة اللي حتى الضوء مش بيقدر يهرب منها",
+      "endpoint": "hub data/trends/cache/estate.json.gz",
+      "fetched_at": "2026-12-12T03:17:34Z"
+     }
     },
     {
      "topic": "إزاي تلات نجوم فاكرينهم جيران وبينهم مئات السنين الضوئية؟",
@@ -1289,7 +1366,14 @@
      "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
      "rank_eligible": true,
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
-     "demand_phrase": "حزام الجبار"
+     "demand_phrase": "حزام الجبار",
+     "covered": true,
+     "covered_evidence": {
+      "site": "stars",
+      "title": "الجبار: التلات نجوم اللي على خط واحد، وحكاية نجم مستني ينفجر",
+      "endpoint": "hub data/trends/cache/estate.json.gz",
+      "fetched_at": "2026-12-12T03:17:34Z"
+     }
     },
     {
      "topic": "الشمس بتقذف ريح: إيه اللي بيوصل الأرض منها؟",
@@ -1539,7 +1623,14 @@
      "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
      "rank_eligible": true,
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
-     "demand_phrase": "الكافيين"
+     "demand_phrase": "الكافيين",
+     "covered": true,
+     "covered_evidence": {
+      "site": "explainers",
+      "title": "الكافيين: 400 ملغ في اليوم يعني كام كوباية؟",
+      "endpoint": "hub data/trends/cache/estate.json.gz",
+      "fetched_at": "2026-12-12T03:17:34Z"
+     }
     },
     {
      "topic": "القدرة والطاقة: 6 كيلووات.ساعة بكام جول؟",
@@ -1613,7 +1704,14 @@
      "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
      "rank_eligible": true,
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
-     "demand_phrase": "الحاجز بين الدم والمخ"
+     "demand_phrase": "الحاجز بين الدم والمخ",
+     "covered": true,
+     "covered_evidence": {
+      "site": "science",
+      "title": "حاجز الدم والدماغ: ما هو، ولماذا يتعطل في الزهايمر قبل ظهور الأعراض؟",
+      "endpoint": "hub data/trends/cache/estate.json.gz",
+      "fetched_at": "2026-12-12T03:17:34Z"
+     }
     },
     {
      "topic": "الزلزال بيبدأ من نقطة صغيرة: إيه اللي بيحصل تحت الأرض؟",
@@ -1642,7 +1740,14 @@
      "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
      "rank_eligible": true,
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
-     "demand_phrase": "الزلزال"
+     "demand_phrase": "الزلزال",
+     "covered": true,
+     "covered_evidence": {
+      "site": "why",
+      "title": "الزلزال مش رقم واحد: القوة والطاقة واللي بتحسه تحت رجلك",
+      "endpoint": "hub data/trends/cache/estate.json.gz",
+      "fetched_at": "2026-12-12T03:17:34Z"
+     }
     }
    ]
   },
@@ -1676,11 +1781,19 @@
      "demand_scope": "مجموع مشاهدات كل فيديوهاتنا عن الكيان (1 فيديو)",
      "rank_eligible": true,
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
-     "demand_phrase": "السفينة اللي رجعوا لقوها فاضية"
+     "demand_phrase": "السفينة اللي رجعوا لقوها فاضية",
+     "covered": true,
+     "covered_evidence": {
+      "site": "mystery",
+      "title": "ماري سيلست: سفينة وُجدت سليمة وبلا أحد على متنها",
+      "endpoint": "hub data/trends/cache/estate.json.gz",
+      "fetched_at": "2026-12-12T03:17:34Z"
+     }
     }
    ]
   }
  },
  "demand_note": "demand_volume on a backlog row is the total views of our own videos about the subject, not a YouTube search number: the metric name says so on every row.",
- "demand_phrase_note": "the phrase the number was measured on is the subject itself: the videos counted are the ones about this subject, and the subject is written on the row."
+ "demand_phrase_note": "the phrase the number was measured on is the subject itself: the videos counted are the ones about this subject, and the subject is written on the row.",
+ "covered_note": "a covered row stays in the file and is never picked: deleting it means it comes back from another source next week, the mark means it is never written twice."
 }
