@@ -3905,7 +3905,10 @@ LEAD_CAP = 60
 LEAD_MAX_CHARS = 700
 LEAD_UA = {"User-Agent": "trend-engine/1.0 (+https://msalah3003-blip.github.io/)"}
 ESTATE_CACHE_PATH = os.path.join(DATA, "cache", "estate.json")
-ESTATE_TTL_HOURS = 6
+# The owner's rule, 2026-12-12: a three-day-old snapshot makes the coverage comparison blind, and a
+# site that published a story this morning looked uncovered. Two hours is one pass: the estate is
+# fetched once per pass at most, so this costs one crawl an hour instead of one every six.
+ESTATE_TTL_HOURS = 2
 BLOCKED_PATH = os.path.join(DATA, "blocked_topics.json")
 REVIEW_NOTE = "راجعه قبل الكتابة"
 LEAD_SKIP = ("cookie", "cookies", "subscribe", "newsletter", "sign in", "sign up", "log in",
