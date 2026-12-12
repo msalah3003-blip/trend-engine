@@ -1,1640 +1,1216 @@
 {
- "schema": "empire.channel-backlog/1",
- "generated_at": "2026-12-11T05:41:00Z",
- "source": "a channel's own declared question list minus what it already published; no demand measurement, because the question it answers is «do we have a subject to work on?», not «is the market asking?»",
- "published_titles_source": "hub data/trends/cache/estate.json.gz, read 2026-12-09",
+ "schema": "empire.channel-backlog/2",
+ "generated_at": "2026-12-12T03:16:58Z",
+ "source": "subjects from our own successful videos (267 videos, 80,611 views, 20 channels), each resolved to an Arabic Wikipedia page on the subject itself; plus three rows with no successful video of ours where the demand is measured on the page itself (path ب)",
+ "source_note": "78 candidates matched by hand in four batches: 31 resolved, 47 dropped with their reason. A row without a page on its own subject is not written. Two paths: أ = our video >=20 views + page on the subject; ب = external demand measured + page on the subject.",
+ "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+ "page_endpoint": "https://ar.wikipedia.org/w/api.php",
+ "count": 58,
  "channels": {
-  "ulum-basita-science": {
+  "alqahira": {
    "rows": [
     {
-     "topic": "ليه السما زرقا؟",
-     "subject": "السماء",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%85%D8%A7%D8%A1",
+     "topic": "إزاي مترو القاهرة بيغطي 23 محطة بـ15 جنيه؟",
+     "subject": "مترو القاهرة",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/مترو_أنفاق_القاهرة",
      "source_url_kind": "article",
-     "source_title": "سماء",
+     "source_title": "مترو أنفاق القاهرة",
      "source_endpoint": "https://ar.wikipedia.org/w/api.php",
-     "source_fetched_at": "2026-12-12T02:35:08Z"
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 5070,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 1811,
+      "video_title": "مترو القاهرة: 15 جنيه لحد 23 محطة",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع · مدمج: دار الأوبرا بمترو القاهرة + تذكرة المترو (زوايا لنفس الكيان)"
     },
     {
-     "topic": "إيه اللي بيحصل في الدماغ وقت النوم؟",
-     "subject": "النوم",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": "https://ar.wikipedia.org/wiki/%D9%86%D9%88%D9%85",
+     "topic": "السد العالي: الكهربا والمية والخزان، إيه اللي بيدخل في إيه؟",
+     "subject": "السد العالي",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/السد_العالي",
      "source_url_kind": "article",
-     "source_title": "نوم",
+     "source_title": "السد العالي",
      "source_endpoint": "https://ar.wikipedia.org/w/api.php",
-     "source_fetched_at": "2026-12-12T02:35:08Z"
-    },
-    {
-     "topic": "إزاي البعوضة بتلاقي دمك؟",
-     "subject": "بعوض",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": "https://ar.wikipedia.org/wiki/%D8%A8%D8%B9%D9%88%D8%B6%D9%8A%D8%A7%D8%AA",
-     "source_url_kind": "article",
-     "source_title": "بعوضيات",
-     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
-     "source_fetched_at": "2026-12-12T02:35:08Z"
-    },
-    {
-     "topic": "إيه اللي بيحصل جوه الثقب الأسود؟",
-     "subject": "ثقب أسود",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": "https://ar.wikipedia.org/wiki/%D8%AB%D9%82%D8%A8_%D8%A3%D8%B3%D9%88%D8%AF",
-     "source_url_kind": "article",
-     "source_title": "ثقب أسود",
-     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
-     "source_fetched_at": "2026-12-12T02:35:08Z"
-    },
-    {
-     "topic": "إزاي انقرضت الديناصورات؟",
-     "subject": "انقراض الديناصورات",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%86%D9%82%D8%B1%D8%A7%D8%B6_%D8%A7%D9%84%D8%B9%D8%B5%D8%B1_%D8%A7%D9%84%D8%B7%D8%A8%D8%A7%D8%B4%D9%8A%D8%B1%D9%8A_%D8%A7%D9%84%D8%A8%D8%A7%D9%84%D9%8A%D9%88%D8%AC%D9%8A%D9%86%D9%8A",
-     "source_url_kind": "article",
-     "source_title": "انقراض العصر الطباشيري الباليوجيني",
-     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
-     "source_fetched_at": "2026-12-12T02:35:08Z"
-    },
-    {
-     "topic": "إيه اللي بيحصل للأرض مع الاحتباس الحراري؟",
-     "subject": "احتباس حراري",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D8%A8%D8%A7%D8%B3_%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D8%B1%D9%8A",
-     "source_url_kind": "article",
-     "source_title": "الاحتباس الحراري",
-     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
-     "source_fetched_at": "2026-12-12T02:35:08Z"
-    },
-    {
-     "topic": "إزاي جهاز المناعة بيدافع عن الجسم؟",
-     "subject": "الجهاز المناعي",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": "https://ar.wikipedia.org/wiki/%D8%AC%D9%87%D8%A7%D8%B2_%D9%85%D9%86%D8%A7%D8%B9%D9%8A",
-     "source_url_kind": "article",
-     "source_title": "جهاز مناعي",
-     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
-     "source_fetched_at": "2026-12-12T02:35:08Z"
-    },
-    {
-     "topic": "إيه اللي بيعمله الحمض النووي في جسمك؟",
-     "subject": "حمض نووي ريبوزي منقوص الأكسجين",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": "https://ar.wikipedia.org/wiki/%D8%AD%D9%85%D8%B6_%D9%86%D9%88%D9%88%D9%8A_%D8%B1%D9%8A%D8%A8%D9%88%D8%B2%D9%8A_%D9%85%D9%86%D9%82%D9%88%D8%B5_%D8%A7%D9%84%D8%A3%D9%83%D8%B3%D8%AC%D9%8A%D9%86",
-     "source_url_kind": "article",
-     "source_title": "حمض نووي ريبوزي منقوص الأكسجين",
-     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
-     "source_fetched_at": "2026-12-12T02:35:08Z"
-    },
-    {
-     "topic": "إيه فايدة الخلايا الجذعية؟",
-     "subject": "خلايا جذعية",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": "https://ar.wikipedia.org/wiki/%D8%AE%D9%84%D9%8A%D8%A9_%D8%AC%D8%B0%D8%B9%D9%8A%D8%A9",
-     "source_url_kind": "article",
-     "source_title": "خلية جذعية",
-     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
-     "source_fetched_at": "2026-12-12T02:35:08Z"
-    },
-    {
-     "topic": "ليه بتحصل الزلازل؟",
-     "subject": "زلزال",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": "https://ar.wikipedia.org/wiki/%D8%B2%D9%84%D8%B2%D8%A7%D9%84",
-     "source_url_kind": "article",
-     "source_title": "زلزال",
-     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
-     "source_fetched_at": "2026-12-12T02:35:08Z"
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 4510,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 57,
+      "video_title": "السد العالي: كهربا ومية وخزان",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
     }
-   ],
-   "published_titles_read": 22,
-   "dropped_as_published": [
-    "إزاي اللقاح بيشتغل؟",
-    "ليه الصوت بيسمع أسرع في الماء؟",
-    "ليه القمر بيغيّر شكله؟"
-   ],
-   "queued": [
-    {
-     "topic": "إزاي بيحصل البركان؟",
-     "subject": "بركان",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "منين بتيجي المياه الجوفية؟",
-     "subject": "مياه جوفية",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إيه اللي بيحصل في طبقة الأوزون؟",
-     "subject": "أوزون",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إيه معنى النظرية النسبية؟",
-     "subject": "نظرية النسبية",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إيه اللي بتقوله ميكانيكا الكم؟",
-     "subject": "ميكانيكا الكم",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "ليه الأرض بتجذب الأشياء؟",
-     "subject": "جاذبية",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إزاي الضوء بيوصلنا من الشمس؟",
-     "subject": "ضوء",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إزاي بنحوّل ضوء الشمس لكهرباء؟",
-     "subject": "طاقة شمسية",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إزاي المفاعل النووي بيشتغل؟",
-     "subject": "طاقة نووية",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إزاي بيبدأ السرطان في الجسم؟",
-     "subject": "سرطان",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إيه الفرق بين الفيروس والبكتيريا؟",
-     "subject": "فيروس",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إزاي البكتيريا بتنفع أو بتضر؟",
-     "subject": "بكتيريا",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إيه اللي موجود في مجرتنا؟",
-     "subject": "مجرة",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "ليه بنبعت مركبات للمريخ؟",
-     "subject": "المريخ",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إزاي الانتقاء الطبيعي بيشتغل؟",
-     "subject": "انتقاء طبيعي",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إزاي بتتكوّن الحفرية؟",
-     "subject": "حفرية",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إزاي النحل بيعمل العسل؟",
-     "subject": "نحل العسل",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إزاي الدماغ بيخزّن الذاكرة؟",
-     "subject": "دماغ",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إيه اللي بتعمله الهرمونات؟",
-     "subject": "هرمون",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إزاي الإنزيمات بتسرّع التفاعل؟",
-     "subject": "إنزيم",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إيه اللي بيحصل في الأيض؟",
-     "subject": "أيض",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إيه اللي بيعمله تلوث الهواء في الرئة؟",
-     "subject": "تلوث الهواء",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إيه اللي بيحصل في أعماق المحيط؟",
-     "subject": "محيط",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "ليه الشعاب المرجانية بتموت؟",
-     "subject": "شعاب مرجانية",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إزاي الجسم بيكتسب المناعة؟",
-     "subject": "مناعة",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إيه اللي بيتغير في مناخ الأرض؟",
-     "subject": "تغير المناخ",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    },
-    {
-     "topic": "إيه اللي بيحصل في التفاعل الكيميائي؟",
-     "subject": "كيمياء",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب"
-    }
-   ],
-   "note": "ten rows in the file at a time: 37 at once on one channel is more than the channel can consume, and the point of the first ten is to see how it uses them before building more"
+   ]
   },
-  "simple-science-explained": {
+  "al-amak": {
    "rows": [
     {
-     "topic": "ليه الصوت بيسمع أسرع في الماء؟",
-     "subject": "صوت",
-     "demand_measured": false,
-     "source_list": "SCIENCE_SUBJECTS (the engine's fixed science question list)",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": "https://ar.wikipedia.org/wiki/%D8%B5%D9%88%D8%AA",
+     "topic": "إيه اللي عرفناه عن الحبار العملاق من جثث ومناقير في بطن الحيتان؟",
+     "subject": "الحبار العملاق",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/سبيدج_عملاق",
      "source_url_kind": "article",
-     "source_title": "صوت",
+     "source_title": "سبيدج عملاق",
      "source_endpoint": "https://ar.wikipedia.org/w/api.php",
-     "source_fetched_at": "2026-12-12T02:35:08Z"
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 887,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 1579,
+      "video_title": "الحبار العملاق: اللي عرفناه من جثث ومناقير في بطن الحيتان",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
     },
     {
-     "topic": "ليه المراية بتقلب وشك يمين وشمال ومش بتقلبه فوق وتحت؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "ليه بنشوف وش واحد بس من القمر؟ (نفس أسلوب القناة في الظواهر اليومية)",
-     "new_for_the_reader": "الظاهرة اليومية نفسها مش منشورة على القناة، والفرق بين المحورين مش في أي عنوان",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
+     "topic": "إيه اللي بيخلي الحوت الأزرق أكبر حيوان عاش؟",
+     "subject": "الحوت الأزرق",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/حوت_أزرق",
+     "source_url_kind": "article",
+     "source_title": "حوت أزرق",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 5016,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 68,
+      "video_title": "الحوت الأزرق: أكبر حيوان عاش",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
     },
     {
-     "topic": "ليه السكر بيدوب أسرع في الشاي السخن، وإيه اللي الحرارة بتعمله بالظبط؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "إزاي تحفظ الأكل في التلاجة (نفس أسلوب الأرقام)",
-     "new_for_the_reader": "المنشور عن التبريد؛ السؤال عن سرعة الذوبان وحرارة المحلول",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
+     "topic": "ليه سمكة المجداف بتخوّف الناس، وإيه اللي عرفناه عنها فعلًا؟",
+     "subject": "سمكة المجداف",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/سمك_مجدافي",
+     "source_url_kind": "article",
+     "source_title": "سمك مجدافي",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 1312,
+      "video_title": "سمكة المجداف — سمكة يوم القيامة اللي الناس بتخاف منها",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
     },
     {
-     "topic": "ليه الكوباية الباردة بتعرّق من بره والمية جواها؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "الجليد بيطفو: إيه اللي بيخلي المية تتمدّد",
-     "new_for_the_reader": "المنشور عن تمدد الجليد؛ السؤال عن التكاثف على السطح الخارجي",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
+     "topic": "إزاي غواص نزل لوحده لمكان أعمق من قمة إيفرست ورجع؟",
+     "subject": "غوص عميق",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/غوص_حر",
+     "source_url_kind": "article",
+     "source_title": "غوص حر",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 1131,
+      "video_title": "غواص نزل لوحده لمكان أعمق من قمة إيفرست، ورجع. إزاي؟",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إيه حكاية السمكة اللي مالهاش ديل؟",
+     "subject": "السمكة اللي مالهاش ديل",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/سمكة_شمس_المحيط",
+     "source_url_kind": "article",
+     "source_title": "سمكة شمس المحيط",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 455,
+      "video_title": "السمكة اللي مالهاش ديل",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "لما الحوت بيموت، إيه اللي بيفتح في القاع؟",
+     "subject": "الحوت الميت",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/سقوط_الحوت",
+     "source_url_kind": "article",
+     "source_title": "سقوط الحوت",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 222,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 189,
+      "video_title": "لما الحوت بيموت، بيفتح مطعم في القاع",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "الشعاب المرجانية مدن مش صخور: إيه اللي بيبنيها؟",
+     "subject": "الشعاب المرجانية",
+     "path": "ب",
+     "source_url": "https://ar.wikipedia.org/wiki/شعاب_مرجانية",
+     "source_url_kind": "article",
+     "source_title": "شعاب مرجانية",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 1350,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "external_pageviews",
+      "views_60d": 1350,
+      "endpoint": "https://ar.wikipedia.org/w/api.php",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "مسار ب: مفيش فيديو ناجح عندنا، والطلب مقيس من مشاهدات الصفحة نفسها · مسار ب: طلب خارجي مقيس (مشاهدات الصفحة)، الفيديو عندنا جاب مشاهدات قليلة"
+    },
+    {
+     "topic": "أعمق نقطة في المحيط: ليه المية هناك مش بتغلي ومش بتتجمد؟",
+     "subject": "أعمق نقطة في المحيط",
+     "path": "ب",
+     "source_url": "https://ar.wikipedia.org/wiki/خندق_ماريانا",
+     "source_url_kind": "article",
+     "source_title": "خندق ماريانا",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 3989,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "external_pageviews",
+      "views_60d": 3989,
+      "endpoint": "https://ar.wikipedia.org/w/api.php",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "مسار ب: مفيش فيديو ناجح عندنا، والطلب مقيس من مشاهدات الصفحة نفسها · مسار ب: طلب خارجي مقيس (مشاهدات الصفحة)، الفيديو عندنا جاب مشاهدات قليلة"
     }
-   ],
-   "published_titles_read": 19,
-   "dropped_as_published": [
-    "إيه اللي بيحصل جوه الثقب الأسود؟",
-    "إزاي اللقاح بيشتغل؟",
-    "ليه بتحصل الزلازل؟",
-    "إزاي الضوء بيوصلنا من الشمس؟",
-    "ليه القمر بيغيّر شكله؟",
-    "إيه اللي بيتغير في مناخ الأرض؟"
-   ],
-   "moved_elsewhere": [
-    "ليه السما زرقا؟",
-    "إيه اللي بيحصل في الدماغ وقت النوم؟",
-    "إزاي البعوضة بتلاقي دمك؟",
-    "إزاي انقرضت الديناصورات؟",
-    "إيه اللي بيحصل للأرض مع الاحتباس الحراري؟",
-    "إزاي جهاز المناعة بيدافع عن الجسم؟",
-    "إيه اللي بيعمله الحمض النووي في جسمك؟",
-    "إيه فايدة الخلايا الجذعية؟",
-    "إزاي بيحصل البركان؟",
-    "منين بتيجي المياه الجوفية؟",
-    "إيه اللي بيحصل في طبقة الأوزون؟",
-    "إيه معنى النظرية النسبية؟",
-    "إيه اللي بتقوله ميكانيكا الكم؟",
-    "ليه الأرض بتجذب الأشياء؟",
-    "إزاي بنحوّل ضوء الشمس لكهرباء؟",
-    "إزاي المفاعل النووي بيشتغل؟",
-    "إزاي بيبدأ السرطان في الجسم؟",
-    "إيه الفرق بين الفيروس والبكتيريا؟",
-    "إزاي البكتيريا بتنفع أو بتضر؟",
-    "إيه اللي موجود في مجرتنا؟",
-    "ليه بنبعت مركبات للمريخ؟",
-    "إزاي الانتقاء الطبيعي بيشتغل؟",
-    "إزاي بتتكوّن الحفرية؟",
-    "إزاي النحل بيعمل العسل؟",
-    "إزاي الدماغ بيخزّن الذاكرة؟",
-    "إيه اللي بتعمله الهرمونات؟",
-    "إزاي الإنزيمات بتسرّع التفاعل؟",
-    "إيه اللي بيحصل في الأيض؟",
-    "إيه اللي بيعمله تلوث الهواء في الرئة؟",
-    "إيه اللي بيحصل في أعماق المحيط؟",
-    "ليه الشعاب المرجانية بتموت؟",
-    "إزاي الجسم بيكتسب المناعة؟",
-    "إيه اللي بيحصل في التفاعل الكيميائي؟"
-   ],
-   "note": "four rows, three of them written for this channel rather than left over from ulum: the two channels share a subject but not a reader, and a question written for one is not automatically the other's"
-  },
-  "tarikh-hadarat": {
-   "rows": [
-    {
-     "topic": "ليه معاهدة قادش اتكتبت بنسختين، وكل نسخة بتقول إن ملكها هو اللي كسب؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "معاهدة قادش: أقدم سلام مكتوب، ونسخة منه في ممر بمبنى الأمم المتحدة",
-     "new_for_the_reader": "المنشور عن أقدمية المعاهدة؛ السؤال عن النسختين المتناقضتين",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إزاي عرفنا إن سد مأرب انهار في القرن السادس الميلادي مش قبله ولا بعده؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "سد مأرب: السد اللي شال حضارة على ضهره، والانهيار اللي اتفرّق بعده أهل اليمن",
-     "new_for_the_reader": "المنشور عن الانهيار وأثره؛ السؤال عن دليل التاريخ",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "عمال مقابر الملوك كتبوا إضرابهم على ورق: مين كان بيقراه، وليه اتحفظ؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "أول إضراب في التاريخ: عمال مقابر الملوك اللي قالوا إحنا جعانين",
-     "new_for_the_reader": "المنشور عن الحدث؛ السؤال عن الوثيقة نفسها",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "مسلة حمورابي محفورة على حجر: مين كان بيقرا القانون ده فعلًا؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "مسلة حمورابي: ليست قانونًا بالمعنى الحديث",
-     "new_for_the_reader": "المنشور عن طبيعة القانون؛ السؤال عن القراءة والكتّاب",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "ليه الفينيقيين وقفوا عند 22 حرف، وإيه اللي اتشال من الرموز اللي قبلهم؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "الفينيقيون والأبجدية: كيف اختُصر الحرف إلى رمز صوتي؟",
-     "new_for_the_reader": "المنشور عن مبدأ الاختصار؛ السؤال عن العدد والانتقاء",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "مين كان بيدفع فلوس ترجمة الكتب في بغداد، وإزاي كانت الترجمة بتتحسب؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "بيت الحكمة في بغداد: حقيقة المؤسسة وأسطورتها",
-     "new_for_the_reader": "المنشور عن المؤسسة والأسطورة؛ السؤال عن اقتصاد الترجمة",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إزاي كانت البضاعة توصل من الصين لروما من غير ما تاجر واحد يقطع الطريق كله؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "طريق الحرير: لم يكن للحرير وحده",
-     "new_for_the_reader": "المنشور عن إن الطريق مش للحرير؛ السؤال عن سلسلة الوسطاء",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "ملوك كوش حكموا مصر: ليه سابوا أسماءهم بالهيروغليفية المصرية مش بخطهم؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "حين حكم ملوك كوش مصر: الأسرة الخامسة والعشرون",
-     "new_for_the_reader": "المنشور عن فترة الحكم؛ السؤال عن اختيار اللغة في النقوش",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "الأنباط بنوا مدينة كاملة في صحرا: منين كانت بتيجي المية لكل الناس دي؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "بترا: كيف عاش الأنباط في قلب الصحراء؟",
-     "new_for_the_reader": "المنشور عن الحياة في الصحرا؛ السؤال عن شبكة المية",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "ليه فنار الإسكندرية اتصوّر على عملات قبل ما يتوصف في أي كتاب؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "فنار الإسكندرية: كيف عمل وكيف اختفى؟",
-     "new_for_the_reader": "المنشور عن عمله واختفائه؛ السؤال عن العملات كدليل",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إزاي كان الناس بيتعلموا الكتابة المسمارية، وكان فيه مدارس فعلًا؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "الكتابة المسمارية: كيف بدأ الإنسان تسجيل الحسابات؟",
-     "new_for_the_reader": "المنشور عن بداية التسجيل؛ السؤال عن التعليم",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "ليه مقبرة توت عنخ آمون فضلت سليمة 3000 سنة وكل اللي حواليها اتسرق؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "كيف اكتُشفت مقبرة توت عنخ آمون عام 1922؟",
-     "new_for_the_reader": "المنشور عن الاكتشاف؛ السؤال عن سبب نجاتها",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "جسم واحد في التحنيط: كام واحد كان بيشتغل فيه، وإزاي كانوا بيتقاضوا؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "كيف حنّط المصريون القدماء موتاهم؟ خطوة بخطوة",
-     "new_for_the_reader": "المنشور عن الخطوات؛ السؤال عن الشغل والأجر",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "حجر رشيد: إيه اللي في النسخة المصرية ومش موجود في اليوناني؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "حجر رشيد: كيف قرأ الإنسان الهيروغليفية بعد ألف وخمسمئة سنة من الصمت؟",
-     "new_for_the_reader": "المنشور عن فك الشفرة؛ السؤال عن الفرق بين النسختين",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "وشوش هرم خوفو مش مضبوطة على الشمال الحقيقي بالمليمتر: ليه؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "هرم خوفو: ما نعرفه حقًّا وما يُقال عنه",
-     "new_for_the_reader": "المنشور عن المعرفة مقابل المتداول؛ السؤال عن خطأ التوجيه",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    }
-   ],
-   "queued": [],
-   "note": "15 questions written from the channel's own published titles; each row names the title it is built on and what the reader does not already have."
-  },
-  "hekayat-alnojoom": {
-   "rows": [
-    {
-     "topic": "ليه الثريا بتختفي في الصيف وتظهر في الشتا، والعرب ربطوا ظهورها بالزرع؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "الثريا: سبع نجوم حكت عنها العرب قبل ما يبقى فيه تلسكوب",
-     "new_for_the_reader": "المنشور عن الحكاية والأسماء؛ السؤال عن دورة ظهورها والتقويم",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "نجم منكب الجوزاء: إمتى المفروض ينفجر، وإزاي عرفنا إنه قريب؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "الجبار: التلات نجوم اللي على خط واحد، وحكاية نجم مستني ينفجر",
-     "new_for_the_reader": "المنشور عن الحكاية؛ السؤال عن القياس",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "ليه شهب الجوزاء بتيجي كل ديسمبر من نفس الحتة في السما؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "شهب الجوزاء 2026: موعد الذروة وإزاي تشوفها من مصر",
-     "new_for_the_reader": "المنشور دليل مشاهدة؛ السؤال عن مصدر الشهب",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إزاي بنعرف إن اللي في الصورة مجرة مش نجم، من غير ما نقيس المسافة؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "تلسكوب رومان: أول 7 صور من الفضاء وأكبر واحدة 10 جيجابكسل",
-     "new_for_the_reader": "المنشور عن الصور؛ السؤال عن التصنيف",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "ليه القمر بيبان أحمر وقت الخسوف ومش بيختفي خالص؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "ليه القمر بيبان أكبر لما يكون عند الأفق؟",
-     "new_for_the_reader": "المنشور عن الحجم الظاهري؛ السؤال عن اللون",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "النجوم بتبان جنب بعض: إيه اللي بيمنعها إنها تتلاقى فعلًا؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "حكاية الشهب التي تزور السماء كل ديسمبر",
-     "new_for_the_reader": "المنشور عن الشهب؛ السؤال عن المسافات الحقيقية",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "ليه السما بتلف حوالين نجم واحد في الليل، وإزاي ده علّم الناس الاتجاهات؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "الثريا: سبع نجوم حكت عنها العرب",
-     "new_for_the_reader": "المنشور عن الثريا؛ السؤال عن الدوران والاستدلال",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "النجم القطبي: ليه هو شبه ثابت، وإيه اللي بيحصل له على خط الاستواء؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "الجبار: التلات نجوم اللي على خط واحد",
-     "new_for_the_reader": "المنشور عن الجبار؛ السؤال عن النجم القطبي",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "أسماء النجوم اللي حطها العرب: إيه اللي منها لسه مستخدم في الفلك النهاردة؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "الثريا: سبع نجوم حكت عنها العرب",
-     "new_for_the_reader": "المنشور عن الحكاية؛ السؤال عن الأسماء وانتقالها",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "ليه المجرة بتبان كخط لبن في السما وإحنا جواها؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "تلسكوب رومان: أول 7 صور من الفضاء",
-     "new_for_the_reader": "المنشور عن صور التلسكوب؛ السؤال عن الشكل من الداخل",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه اللي بيخلّي الشهاب يحترق في ثانية، والصاروخ بيطلع بره الغلاف؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "حكاية الشهب التي تزور السماء كل ديسمبر",
-     "new_for_the_reader": "المنشور عن الشهب؛ السؤال عن فرق السرعة والاحتكاك",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "النجوم بتغيّر لونها، واللون ده بيقول إيه عن عمرها؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "الجبار: … نجم مستني ينفجر",
-     "new_for_the_reader": "المنشور عن نجم واحد؛ السؤال عن اللون كمقياس",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إزاي بيقيسوا مسافة نجم من غير ما يطلعوا له؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "تلسكوب رومان: أول 7 صور من الفضاء",
-     "new_for_the_reader": "المنشور عن الصور؛ السؤال عن طريقة القياس",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "ليه الكواكب مش بتلمع زي النجوم؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "ليه القمر بيبان أكبر لما يكون عند الأفق؟",
-     "new_for_the_reader": "المنشور عن القمر؛ السؤال عن ضوء منعكس مقابل ضوء مصدره نجم",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه اللي بيتغير في السما لما تبعد 20 كيلو عن المدينة؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "شهب الجوزاء 2026: … وإزاي تشوفها من مصر",
-     "new_for_the_reader": "المنشور عن موعد الشهب؛ السؤال عن التلوث الضوئي",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    }
-   ],
-   "queued": [],
-   "note": "astronomy only. The channel has published about ten children's tales (a turtle, a parrot, a rabbit) which are drift from its own subject, recorded here as an observation for the content line and not treated as a reason to split the channel."
-  },
-  "architecture-engineer": {
-   "rows": [
-    {
-     "topic": "الخرسانة بتسخن وهي بتنشف: إيه اللي بيحصل لو الحرارة دي طلعت بسرعة؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "لماذا ننتظر 28 يومًا قبل الحكم على الخرسانة؟",
-     "new_for_the_reader": "المنشور عن مدة الانتظار؛ السؤال عن حرارة الإنعاش",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "ليه حديد التسليح بيتحط في النص التحتاني للكمرة مش فوق؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "لماذا تعتمد الجسور والأسقف على المثلثات؟",
-     "new_for_the_reader": "المنشور عن المثلثات؛ السؤال عن مكان الحديد",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إزاي الأساسات بتنقل وزن البرج للتربة من غير ما التربة تهرب من تحته؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "ماذا يوجد تحت بيتك؟ دليل الأساسات للمبتدئين",
-     "new_for_the_reader": "المنشور دليل مبتدئين؛ السؤال عن انتقال الحمل",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "برج تايبيه 101: الكرة المعلقة دي بتعمل إيه بالظبط وقت الرياح؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "برج تايبيه 101: 380 خازوق تحت الأرض",
-     "new_for_the_reader": "المنشور عن الخوازيق؛ السؤال عن مخمد الكتلة",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "في الزلزال، المبنى بيتحرك مع الأرض مش ضدها: إيه اللي بيفصل بينهم؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "كيف تصمد المباني أمام الزلازل؟ فكرة العزل القاعدي",
-     "new_for_the_reader": "المنشور عن الفكرة عمومًا؛ السؤال عن الطبقات الفاصلة",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "ليه قبة فلورنسا احتاجت حل غير القوالب الخشبية، وإيه اللي كان بيمنع القوالب؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "قبة فلورنسا: كيف رُفعت دون هيكل خشبي كامل؟",
-     "new_for_the_reader": "المنشور عن الرفع؛ السؤال عن سبب استبعاد القوالب",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "سد هوفر: ليه القوس أحسن من حيطة مستقيمة في نفس المكان؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "سد هوفر: كيف تقاوم كتلة خرسانية ضغط بحيرة كاملة؟",
-     "new_for_the_reader": "المنشور عن المقاومة؛ السؤال عن شكل القوس",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "الطوب الطيني بيعزل الحرارة: ليه سمك الحيطة بيوقف عند حد؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "ليه البيت الطيني بيبقى بارد من غير تكييف؟",
-     "new_for_the_reader": "المنشور عن العزل؛ السؤال عن حد السمك وتكلفته",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "البانثيون فاضي من فوق من 2000 سنة: إيه اللي بيمنع القبة من السقوط؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "الخرسانة الرومانية: لماذا ما زال البانثيون واقفًا؟",
-     "new_for_the_reader": "المنشور عن الخرسانة؛ السؤال عن الفتحة العلوية",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه اللي بيخلّي برج بيزا يميل ولا يقع، وإمتى الميل يبقى خطر؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "برج بيزا المائل: لماذا مال وكيف أُنقذ؟",
-     "new_for_the_reader": "المنشور عن الإنقاذ؛ السؤال عن حدود الميل",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "الملقف بيبرّد من غير كهرباء: إيه اللي بيحدد كفاءته؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "الملقف وبادجير: هندسة تبريد بلا كهرباء",
-     "new_for_the_reader": "المنشور عن المبدأ؛ السؤال عن العوامل",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "الفواصل المعدنية في الكوبري: إزاي بيحسبوا المسافة بينهم؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "ليه الكوبري بيعمل فواصل معدنية في نصه؟",
-     "new_for_the_reader": "المنشور عن سبب الفواصل؛ السؤال عن الحساب",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "نفق المانش اتحفر من الناحيتين: إزاي عرفوا إنهم على نفس الخط؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "قناة نفق المانش: ثلاثة أنفاق تحت البحر",
-     "new_for_the_reader": "المنشور عن الأنفاق؛ السؤال عن التوجيه",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "برج خليفة: إيه اللي بيخلّيه يقاوم الرياح في الارتفاع ده؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "برج خليفة: كيف يقف أطول مبنى في العالم بثبات؟",
-     "new_for_the_reader": "المنشور عن الوقوف؛ السؤال عن الرياح وشكل المقطع",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "الأقواس في جامع قرطبة: ليه قوسين فوق بعض أحسن من قوس واحد عالي؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "ليه جامع قرطبة فيه قوسين فوق بعض؟",
-     "new_for_the_reader": "المنشور عن إنها هندسة؛ السؤال عن المقارنة",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (drifted: كسوة الكعبة)"
-    }
-   ],
-   "queued": [],
-   "note": "15 questions written from the channel's own published titles."
-  },
-  "little-hearts-world-tv": {
-   "rows": [
-    {
-     "topic": "إزاي بريطانيا هتتأكد من سن الطفل فعلًا بعد رفع سن وسائل التواصل لـ16، وإيه اللي بيحصل للحساب اللي بيتقفل؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "بريطانيا ترفع سن وسائل التواصل إلى 16: ماذا يعني القرار لطفلك؟",
-     "new_for_the_reader": "المنشور عن القرار وتاريخه؛ السؤال عن طريقة التحقق من السن ومصير الحساب.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "ستون دقيقة حركة في اليوم — إيه الرقم للأطفال اللي عندهم إعاقة حركية أو ربو، ومين نشره؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "ستون دقيقة في اليوم: كم حركة يحتاجها طفلك فعلًا؟",
-     "new_for_the_reader": "المنشور عن الرقم العام ومصدره؛ السؤال عن المجموعات اللي الرقم مش معمول ليها.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "كام ساعة نوم محتاجها الطفل في كل عمر، وإمتى قلة النوم بتبقى حالة طبية مش عادة؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "روتين المساء: كيف نجعل وقت النوم أسهل في البيت؟",
-     "new_for_the_reader": "المنشور عن الروتين؛ السؤال عن الأرقام العمرية والحد اللي بعده يبقى طب.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "في أي عمر بيبدأ الطفل يسمّي شعوره، وإيه اللي بيحصل في دماغه قبل السن ده؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "تسمية المشاعر: كيف تعلّم طفلك أن يقول ما يشعر به؟",
-     "new_for_the_reader": "المنشور عن الطريقة؛ السؤال عن التوقيت والنمو اللي ورا القدرة دي.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه اللي بيتغيّر في مخ القطة بالليل، وهل «الزوميز» عند كل القطط ولا نسبة منهم؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "ليه القطط بتجري في البيت بالليل؟ حكاية «الزوميز» اللي كلنا شفناها",
-     "new_for_the_reader": "المنشور عن الظاهرة؛ السؤال عن سببها العصبي ونسبتها.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إزاي العلماء بيسألوا قطة «بتحب؟» من غير كلام — إيه الاختبار، وإيه اللي اتعارض مع نتيجته؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "القطط بتحب أصحابها؟ حكايات لولو، والعلم اللي جاوب على السؤال",
-     "new_for_the_reader": "المنشور عن الحكايات والجواب العام؛ السؤال عن الاختبار نفسه وحدوده.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه اللي بيخلي القطة تطلع على الرخامة بالظبط، وإيه اللي بيتغيّر في البيت بدل العقاب؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "مقالب القطط في المطبخ: ليه بيعملها، وإزاي توقفها من غير عقاب",
-     "new_for_the_reader": "المنشور عن السلوك والحلول؛ السؤال عن السبب البيئي المحدد.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه العلامات اللي الطفل يبص عليها بنفسه عشان يعرف إن صورة مش حقيقية؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "القطة العملاقة في شوارع المدينة: حقيقية ولا مصنوعة؟ وإزاي تعلّم طفلك يسأل",
-     "new_for_the_reader": "المنشور عن الحالة؛ السؤال عن قايمة علامات يستخدمها الطفل لوحده.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "ليه القوس قزح قوس مش خط، وليه مش بنشوفه في نص النهار في الصيف؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "القوس قزح: ليه الألوان بتظهر بعد المطر؟",
-     "new_for_the_reader": "المنشور عن سبب الألوان؛ السؤال عن الشكل والتوقيت.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "كام مية على الأرض فعلًا، وهل صح إن المية اللي في الكوباية أقدم من الشمس؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "حكاية المية اللي بقت سحابة: إزاي تشرح دورة المية لطفلك في عشر دقايق",
-     "new_for_the_reader": "المنشور عن الدورة كشرح؛ السؤال عن الكمية وعمر المية.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "البطريق الأب بيصوم أسابيع — إيه اللي بيحصل في جسمه، وإزاي بيرجع ياكل؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "البطريق الأب: من يحضن البيضة في برد القطب؟",
-     "new_for_the_reader": "المنشور عن الحضانة؛ السؤال عن الفسيولوجيا والرجوع للأكل.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "النظريات اللي اتقالت عن رقبة الزرافة — أنهي واحدة عندها دليل حفري وأنهي واحدة فضلت حكاية؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "الزرافة: لماذا رقبتها طويلة جدًا؟ حكاية وعلم",
-     "new_for_the_reader": "المنشور عن السؤال؛ السؤال عن ترتيب النظريات بدليلها.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "صفير الدلفين لغة ولا أسماء؟ وإيه التجربة اللي بيّنت إنه بيرد على اسمه؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "الدلفين: حيوان ذكي يتكلم بالصفير فمن يفهمه؟",
-     "new_for_the_reader": "المنشور عن الذكاء الاجتماعي؛ السؤال عن التجربة والنوع اللغوي.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "كام نحلة بتشتغل عشان ملعقة عسل، وإيه اللي بيحصل في الخلية في الشتا؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "النحلة العاملة: كيف يصنع هذه الحشرة الصغيرة العسل؟",
-     "new_for_the_reader": "المنشور عن صناعة العسل؛ السؤال عن العدد وموسم الشتا.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إزاي تفرّق بين سؤال بيستكشف وسؤال بيطلب انتباه، وإزاي الرد بيختلف؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "لماذا؟ لماذا؟ كيف تجيب عن أسئلة طفلك دون أن تتعب",
-     "new_for_the_reader": "المنشور عن التعامل مع الأسئلة؛ السؤال عن التفرقة بين النوعين.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    }
-   ],
-   "published_titles_read": 24,
-   "note": "Built from the channel's own published titles in the estate snapshot of 2026-12-09: every question starts from a post the channel already published and asks what that post does not answer. No demand figure is attached and none was measured."
-  },
-  "ghumood-wa-alghaz": {
-   "rows": [
-    {
-     "topic": "التحقيق الروسي اللي اتعاد فتحه في دياتلوف سنة 2019 — إيه اللي قاله، وليه اتقفل تاني؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "قضية ممر دياتلوف: تسعة شباب، خيمة مقطوعة من جوه، وسؤال لسه مفتوح",
-     "new_for_the_reader": "المنشور عن الحادثة والفرضيات؛ السؤال عن التحقيق الأخير ومصيره.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "مين بيملك مخطوطة فوينيتش النهاردة، وإيه اللي بيمنع نشر صور كاملة ليها؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "مخطوطة فوينيتش (1/5): الكتاب اللي محدش عارف يقراه",
-     "new_for_the_reader": "المنشور عن الاكتشاف والتاريخ؛ السؤال عن الملكية والنشر.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "صور رومان السبعة اتصورت في كام يوم، وإيه اللي بيخلي الصورة الواسعة أرخص من الحادة؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "تلسكوب رومان بعت أول 7 صور: ليه الصورة الواسعة أهم من الصورة الجميلة؟",
-     "new_for_the_reader": "المنشور عن أهمية الصورة الواسعة؛ السؤال عن زمن الرصد والتكلفة.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه التجربة اللي استبعدت الريح نهائي في الحجارة اللي بتمشي، وإيه اللي خلّى المسارات تتوقف بعد 2014؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "الحجارة اللي بتمشي لوحدها: 70 سنة لغز اتحل بكاميرا وتلج رقيق",
-     "new_for_the_reader": "المنشور عن الحل؛ السؤال عن التجربة والتوقف.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إزاي شعر فضل 74 سنة صالح لاستخراج الحمض النووي في قضية رجل سومرتون؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "رجل سومرتون: 74 سنة من غير اسم، والحل كان في شعر عالق في تمثال جبس",
-     "new_for_the_reader": "المنشور عن الحل؛ السؤال عن حفظ العينة نفسها.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "مين سمع صوت البلوب بعد كده، وهل فيه تسجيل تاني بيثبت إنه بيتكرر؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "ليه صوت البلوب في المحيط اتفسر بزلزال جليدي؟",
-     "new_for_the_reader": "المنشور عن التفسير؛ السؤال عن التسجيلات التانية والتكرار.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه الجزء الرابع اللي فضل من غير حل في كريبتوس، وإيه اللي اتعلموه من حل التلاتة التانيين؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "كريبتوس: اللغز الذي أمام مقر المخابرات الأمريكية وكيف انكشف سره من الباب الجانبي",
-     "new_for_the_reader": "المنشور عن الحل؛ السؤال عن الجزء الباقي والطريقة.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه اللي في الأشجار اللي واقفة على حافة انفجار تونغوسكا، وإزاي شكلها حدّد اتجاه الانفجار وارتفاعه؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "تونغوسكا 1908: انفجار في سيبيريا بلا حفرة",
-     "new_for_the_reader": "المنشور عن الانفجار؛ السؤال عن الدليل الميداني.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إزاي استبعدوا إن إشارة «واو» جاية من الأرض، وإيه اللي منع إنهم يلاقوها تاني؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "إشارة \"واو\": اثنتان وسبعون ثانية من الصمت الكوني",
-     "new_for_the_reader": "المنشور عن الإشارة؛ السؤال عن الاستبعاد ومحاولات التكرار.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إزاي رسموا خطوط نازكا من غير ما يشوفوها من فوق، وإيه اللي أثبتته تجربة إعادة الرسم؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "خطوط نازكا: رسوم عملاقة على أرض صحراوية",
-     "new_for_the_reader": "المنشور عن الخطوط؛ السؤال عن طريقة الرسم والتجربة.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه اللي قالته الحفريات الأخيرة عن مصير مستعمري رونوك، وإيه اللي لسه مش موجود؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "مستعمرة رونوك: كلمة واحدة منقوشة على عمود",
-     "new_for_the_reader": "المنشور عن الاختفاء؛ السؤال عن الحفريات الأخيرة.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه الدليل على إن تماثيل الفصح اتمشّت واقفة مش على زلاجات، وإيه اللي اتعمل في تجربة فعلية؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "تماثيل جزيرة الفصح: كيف تحرّكت وهي ثقيلة جدًا؟",
-     "new_for_the_reader": "المنشور عن الحركة؛ السؤال عن الدليل والتجربة.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه اللي في الترس اللي فضل مش مفسّر في أنتيكيثيرا، وإيه اللي بيقوله عن دقة الصناعة؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "آلة أنتيكيثيرا: حاسوب إغريقي قبل ألفي سنة؟",
-     "new_for_the_reader": "المنشور عن الآلة؛ السؤال عن الترس المجهول والدقة.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه الدليل على إن الأحجار الزرقاء جت من ويلز، وكام مسافة اتنقلت فعلًا؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "ستونهنج: من أين جاءت أحجاره الزرقاء؟",
-     "new_for_the_reader": "المنشور عن المصدر؛ السؤال عن الدليل والمسافة.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "الأرقام بتقول إيه عن عدد الحوادث في مثلث برمودا مقابل المعدل الطبيعي لنفس المساحة؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "مثلث برمودا: هل يختفي فيه كل شيء حقا؟",
-     "new_for_the_reader": "المنشور عن الأسطورة؛ السؤال عن المعدل والمقارنة.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    }
-   ],
-   "published_titles_read": 23,
-   "note": "Built from the channel's own published titles in the estate snapshot of 2026-12-09: every question starts from a post the channel already published and asks what that post does not answer. No demand figure is attached and none was measured."
+   ]
   },
   "mostaqbal-alalam": {
    "rows": [
     {
-     "topic": "مين بيملك كابل الإنترنت اللي بيتقطع تحت البحر، ومين بيدفع تصليحه؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "99% من الإنترنت بيمشي في كابلات تحت البحر، وأغلب الناس مش عارفة",
-     "new_for_the_reader": "المنشور عن الشبكة؛ السؤال عن الملكية والتكلفة.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
+     "topic": "إزاي آيسلندا بتدفّي 90% من بيوتها بحرارة البراكين؟",
+     "subject": "طاقة باطن الأرض",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/طاقة_حرارية_جوفية",
+     "source_url_kind": "article",
+     "source_title": "طاقة حرارية جوفية",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 282,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 1204,
+      "video_title": "طاقة باطن الأرض: إزاي آيسلندا بتدفّي 90% من بيوتها بحرارة البراكين؟",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع · الصفحة كانت «طاقة» العامة — اتضيّقت"
     },
     {
-     "topic": "جهاز سحب المية من هوا الصحرا بيدي كام لتر في اليوم للمتر المربع، وإيه اللي بيمنعه في مصر؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "المياه من الهواء: شبكة معدنية بتسحب مية الشرب من جو الصحرا",
-     "new_for_the_reader": "المنشور عن التجربة؛ السؤال عن المعدل والعقبات المحلية.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
+     "topic": "ليه السيارات الكهربائية بقت ربع مبيعات العالم؟",
+     "subject": "السيارات الكهربائية",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/سيارة_كهربائية",
+     "source_url_kind": "article",
+     "source_title": "سيارة كهربائية",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 1001,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 1135,
+      "video_title": "السيارات الكهربائية: ربع مبيعات العالم الجديدة — الأرقام الحقيقية",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
     },
     {
-     "topic": "إيه اللي هيتقاس في مهمة «آي ماب» في الشهور الجاية، وإمتى أول نتائج كاملة؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "«آي ماب» ترسم حدود النظام الشمسي: حافة مموّجة وخيط رفيع لم يُرَ قبل كده",
-     "new_for_the_reader": "المنشور عن أول ستة شهور؛ السؤال عن الخطة والمواعيد.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
+     "topic": "إيه دور الكيمياء في البطاريات اللي بتشيل الشبكة؟",
+     "subject": "تخزين الكهرباء",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/تخزين_الطاقة",
+     "source_url_kind": "article",
+     "source_title": "تخزين الطاقة",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 93,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 43,
+      "video_title": "تخزين الكهرباء: دور الكيمياء في البطاريات اللي بتشيل الشبكة",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
     },
     {
-     "topic": "إيه اللي عملته بريطانيا بعد تحقيق بي بي سي عن جروك وجيميني — قانون ولا تحقيق ولا حاجة؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "جروك وجيميني أعطيا بي بي سي تعليمات صنع قنبلة: ما حدث وبماذا ردت بريطانيا",
-     "new_for_the_reader": "المنشور عن الواقعة والرد؛ السؤال عن الإجراء الرسمي اللي اتبع.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه الفرق بين أداة بتجمع آراء وأداة بتفتي، ومين المسؤول لو الفتوى غلط؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "هل الذكاء الاصطناعي مرجع للفتوى؟ ما قاله أمين المجلس الأعلى للشئون الإسلامية",
-     "new_for_the_reader": "المنشور عن الرأي؛ السؤال عن المسؤولية والفرق العملي.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه اللي بيتشال من حسابك لما توقف التوليد في كانفا، وهل شغلك القديم بيفضل ملكك؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "كانفا: كيف توقف الذكاء الاصطناعي التوليدي في حسابك، وماذا يتوقف فعلًا",
-     "new_for_the_reader": "المنشور عن خطوات الإيقاف؛ السؤال عن البيانات والملكية.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إزاي أداة زي Artex بتتوقف، وهل فيه نسخة منها بتتباع لحد النهاردة؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "Artex: أداة ذكاء اصطناعي استخدمها قراصنة مرتبطون بالصين لاختراق وكالات أميركية",
-     "new_for_the_reader": "المنشور عن الاستخدام؛ السؤال عن مصير الأداة.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "اللعبة اللي الطفل بيبنيها بـRoblox Build ملك مين، وإيه اللي في شروط المنصة عن بيعها؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "روبلوكس تفتح «Build» لأمريكا: لعبة كاملة من وصف نصّي، و300 ألف لعبة في خمس دول",
-     "new_for_the_reader": "المنشور عن الإطلاق؛ السؤال عن الملكية والشروط.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه اللي في مشروع قانون 2027 اللي طلبه رئيس مايكروسوفت، ومين بيعترض عليه وليه؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "رئيس مايكروسوفت: الذكاء الاصطناعي يخرج عن سيطرتنا ونريد قانونًا في 2027",
-     "new_for_the_reader": "المنشور عن الطلب؛ السؤال عن نص القانون والاعتراضات.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه اللي بيتغيّر في حقوق الصورة لما التعديل يبقى طبقات في نانو بنانا 3؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "نانو بنانا 3: جوجل تجعل تعديل الصور طبقات لا صورة جديدة من الصفر",
-     "new_for_the_reader": "المنشور عن الميزة؛ السؤال عن الحقوق والطبقة.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "الـ5 جيجاواط بتوع مجمع الذكاء الاصطناعي الإماراتي بيساووا استهلاك كام بيت، ومنين الكهربا؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "مجمع الذكاء الاصطناعي الإماراتي-الأمريكي: 200 ميجاواط تدخل مرحلة الاختبار",
-     "new_for_the_reader": "المنشور عن المرحلة؛ السؤال عن الاستهلاك ومصدر الطاقة.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه اللي بيحدد سعر طرح العشر شركات الحكومية في البورصة، ومين بيشتري الحصة الأكبر؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "10 شركات حكومية إلى البورصة في 2027: الرقم وحده لا يقول شيئًا",
-     "new_for_the_reader": "المنشور عن العدد؛ السؤال عن التسعير والمشترين.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه اللي سُرّق فعلًا في اختراق DoorDash، وهل العملاء اتعوّضوا؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "اختراق DoorDash: أدوات ذكاء اصطناعي آلية هي التي فتحت الباب",
-     "new_for_the_reader": "المنشور عن الاختراق؛ السؤال عن البيانات والمصير.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "رقم الاحتيال 395% من أنهي تقرير وفترة، وإيه اللي بيخلي صوت مقلد يعدّي على بنك؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "الاحتيال بالذكاء الاصطناعي يقفز 395%: الصوت المقلد صار يفتح الحسابات",
-     "new_for_the_reader": "المنشور عن الرقم؛ السؤال عن مصدره وآلية التحقق في البنوك.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
-    },
-    {
-     "topic": "إيه حساسية أداة أكسفورد للقلب ودقتها، وكام واحد هيتحال زيادة لكل واحد هيتنقذ؟",
-     "subject": null,
-     "demand_measured": false,
-     "source_title": "أداة ذكاء اصطناعي من أكسفورد تتوقع النوبة القلبية قبل 10 سنين… و«NICE» وافقت عليها في NHS",
-     "new_for_the_reader": "المنشور عن الاعتماد؛ السؤال عن الأرقام والكلفة.",
-     "source_list": "written from the channel's own published titles",
-     "note_ar": "موضوع من قائمة القناة، مفيش قياس طلب",
-     "source_url": null,
-     "source_url_kind": null,
-     "queue_state": "unmeasured",
-     "unmeasured_reason": "no article page: the row names a question, not a subject that resolves to a page (no hit)"
+     "topic": "ليه 2027 ممكن يكون العام الأكثر حرا في التاريخ؟",
+     "subject": "العام الأكثر حرا",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/الاحتباس_الحراري",
+     "source_url_kind": "article",
+     "source_title": "الاحتباس الحراري",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 80852,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 820,
+      "video_title": "٢٠٢٧: العام الأكثر حرا في التاريخ؟",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
     }
-   ],
-   "published_titles_read": 41,
-   "note": "Built from the channel's own published titles in the estate snapshot of 2026-12-09: every question starts from a post the channel already published and asks what that post does not answer. No demand figure is attached and none was measured."
+   ]
+  },
+  "atlas-almaa": {
+   "rows": [
+    {
+     "topic": "مية البحر بتمن كام من الطاقة، والتحلية بتحل مشكلة المية ولا الطاقة؟",
+     "subject": "التحلية",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/تحلية_مياه",
+     "source_url_kind": "article",
+     "source_title": "تحلية مياه",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 675,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 1048,
+      "video_title": "التحلية: مية من البحر بتمن",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع · مدمج: تحلية المية (زاوية تانية لنفس الكيان)"
+    },
+    {
+     "topic": "البحر الميت بينقص ومياهه بتغيب: رايح على فين؟",
+     "subject": "البحر الميت",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/البحر_الميت",
+     "source_url_kind": "article",
+     "source_title": "البحر الميت",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 6275,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 270,
+      "video_title": "البحر الميت بينقص ومياهه بتغيب",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    }
+   ]
+  },
+  "tarikh-hadarat": {
+   "rows": [
+    {
+     "topic": "ليه سور الصين مش سور واحد؟",
+     "subject": "سور الصين",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/سور_الصين_العظيم",
+     "source_url_kind": "article",
+     "source_title": "سور الصين العظيم",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 9077,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 995,
+      "video_title": "سور الصين مش سور واحد",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إزاي أشكال الناس اتحفظت في رماد بومبي؟",
+     "subject": "بومبي",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/بومبي",
+     "source_url_kind": "article",
+     "source_title": "بومبي",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 2364,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 961,
+      "video_title": "أشكال بومبي: ناس اتحفظوا في الرماد",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إزاي مدينة كاملة اتبنت في الصخر وعاشت في صحراء قليلة المطر؟",
+     "subject": "البتراء",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/البتراء",
+     "source_url_kind": "article",
+     "source_title": "البتراء",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 9530,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 870,
+      "video_title": "البتراء في الأردن: إزاي مدينة في الصخر عاشت في صحراء قليلة المطر؟",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إزاي خرسانة الرومان بتصلّح نفسها؟",
+     "subject": "خرسانة الرومان",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/خرسانة_رومانية",
+     "source_url_kind": "article",
+     "source_title": "خرسانة رومانية",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 106,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 925,
+      "video_title": "خرسانة الرومان بتصلّح نفسها",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إزاي حضارة كاملة سابت كتابتها وإحنا لسه ما بنقراهاش؟",
+     "subject": "الكتابة المسمارية",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/كتابة_مسمارية",
+     "source_url_kind": "article",
+     "source_title": "كتابة مسمارية",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 860,
+      "video_title": "حضارة كاملة وعندنا كتابتها وما بنقراهاش",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "كليوباترا مش بس وجه على عملة: إيه اللي فات من حكايتها؟",
+     "subject": "كليوباترا",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/كليوباترا",
+     "source_url_kind": "article",
+     "source_title": "كليوباترا",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 784,
+      "video_title": "كليوباترا مش بس وجه على عملة",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إيه القانون اللي حكم الطب خمسمية سنة؟",
+     "subject": "قانون حمورابي",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/شريعة_حمورابي",
+     "source_url_kind": "article",
+     "source_title": "شريعة حمورابي",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 679,
+      "video_title": "القانون اللي حكم الطب خمسمية سنة",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "من بنى الأهرامات؟ أدلة مدينة العمال في الجيزة بتقول إيه؟",
+     "subject": "أهرامات الجيزة",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/أهرام_الجيزة",
+     "source_url_kind": "article",
+     "source_title": "أهرام الجيزة",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 7783,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 208,
+      "video_title": "من بنى الأهرامات؟ أدلة مدينة العمال في الجيزة بتقول حاجة تانية",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    }
+   ]
+  },
+  "simple-science-explained": {
+   "rows": [
+    {
+     "topic": "ليه درجة التلاجة اللي محدش بيقيسها هي اللي بتحدد أمان الأكل؟",
+     "subject": "سلامة الغذاء",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/سلامة_الغذاء",
+     "source_url_kind": "article",
+     "source_title": "سلامة الغذاء",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 291,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 772,
+      "video_title": "40 فهرنهايت أو أقل: درجة التلاجة اللي محدش بيقيسها",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع · الصفحة كانت «فهرنهايت» (وحدة) — اتعادت على سلامة الغذاء"
+    },
+    {
+     "topic": "إزاي الميكروويف بيسخّن الأكل في دقيقة؟",
+     "subject": "الميكروويف",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/فرن_الأمواج_الصغرية",
+     "source_url_kind": "article",
+     "source_title": "فرن الأمواج الصغرية",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 1098,
+      "video_title": "كيف يسخّن الميكروويف الطعام في دقيقة؟",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إيه اللي بيخلي حاجة تتفوت في أشعة بتتقرا سليمة؟",
+     "subject": "الأشعة",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/تصوير_شعاعي",
+     "source_url_kind": "article",
+     "source_title": "تصوير شعاعي",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 200,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 510,
+      "video_title": "أشعة بتتقرا سليمة — إيه اللي بيخلي حاجة تتفوت؟",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    }
+   ]
+  },
+  "animal-world": {
+   "rows": [
+    {
+     "topic": "إزاي القطة بتخرخر من غير عضلات؟",
+     "subject": "خرخرة القطط",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/خرخرة",
+     "source_url_kind": "article",
+     "source_title": "خرخرة",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 174,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 236,
+      "video_title": "خرخرة القطط: حنجرة بتطلع الصوت من غير عضلات",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "ليه قرن حوت النروال سنّة مش عضم؟",
+     "subject": "حوت النروال",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/كركدن_البحر",
+     "source_url_kind": "article",
+     "source_title": "كركدن البحر",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 1395,
+      "video_title": "حوت النروال — وحيد قرن البحار اللي قرنه سنّة مش عضم",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "ليه ودن الأرنب مش دليل على حرارته؟",
+     "subject": "ودن الأرنب",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/تنظيم_حراري",
+     "source_url_kind": "article",
+     "source_title": "تنظيم حراري",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 73,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 1040,
+      "video_title": "ودن الأرنب مش دليل لوحدها",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إيه اللي بيخلي جمبري السرعوف أقوى لكمة في البحر؟",
+     "subject": "جمبري السرعوف",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/سرعوف_مصلي",
+     "source_url_kind": "article",
+     "source_title": "سرعوف مصلي",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 63,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 549,
+      "video_title": "جمبري السرعوف: أقوى لكمة في البحر؟ | عالم الحيوان",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "الكلب مش ذئب مروّض: إيه اللي التدجين عمله فعلًا؟",
+     "subject": "تدجين الكلب",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/استئناس",
+     "source_url_kind": "article",
+     "source_title": "استئناس",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 375,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 361,
+      "video_title": "الكلب مش ذئب مروّض",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إزاي البطريق بيحضن بيضه في العاصفة؟",
+     "subject": "البطريق الإمبراطور",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/بطريق_إمبراطور",
+     "source_url_kind": "article",
+     "source_title": "بطريق إمبراطور",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 640,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 269,
+      "video_title": "البطريق اللي بيحضن في العاصفة",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إزاي الجمل بيشرب ١٠٠ لتر مية في دقايق؟",
+     "subject": "الجمل",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/جمل",
+     "source_url_kind": "article",
+     "source_title": "جمل",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 5939,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 186,
+      "video_title": "الجمل بيشرب ١٠٠ لتر مية في دقايق — إزاي؟",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إزاي فراشة بتقطع 4,000 كيلومتر ومحدش علّمها الطريق؟",
+     "subject": "فراشة الملك",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/فراشة_ملكية",
+     "source_url_kind": "article",
+     "source_title": "فراشة ملكية",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 389,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 76,
+      "video_title": "فراشة بتقطع أربع تلاف كيلومتر ومحدش علّمها",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    }
+   ]
+  },
+  "why-we-forget": {
+   "rows": [
+    {
+     "topic": "ليه بتفقد نص اللي اتعلمته في أول يوم؟",
+     "subject": "منحنى النسيان",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/منحنى_النسيان",
+     "source_url_kind": "article",
+     "source_title": "منحنى النسيان",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 213,
+      "video_title": "منحنى النسيان: إنت بتفقد نص اللي اتعلمته في أول يوم",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "ليه فحص سرطان القولون بيبدأ من سن 45؟",
+     "subject": "سرطان القولون",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/سرطان_القولون",
+     "source_url_kind": "article",
+     "source_title": "سرطان القولون",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 1854,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 176,
+      "video_title": "سرطان القولون: الفحص بيبدأ من سن 45",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "هل قطرة العين فيها ضرر مع الاستخدام الطويل؟",
+     "subject": "قطرة العين",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/قطرة_عين",
+     "source_url_kind": "article",
+     "source_title": "قطرة عين",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 107,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 58,
+      "video_title": "قطرة العين: هل فيها ضرر مع الاستخدام الطويل؟",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "نقص فيتامين د: الأرقام الحقيقية إيه؟",
+     "subject": "نقص فيتامين د",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/نقص_فيتامين_د",
+     "source_url_kind": "article",
+     "source_title": "نقص فيتامين د",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 39,
+      "video_title": "نقص فيتامين د: الأرقام الحقيقية",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    }
+   ]
+  },
+  "architecture-engineer": {
+   "rows": [
+    {
+     "topic": "إيه اللي في الكولوسيوم هندسة مش شكل؟",
+     "subject": "الكولوسيوم",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/الكولوسيوم",
+     "source_url_kind": "article",
+     "source_title": "الكولوسيوم",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 152,
+      "video_title": "الكولوسيوم: هندسة مش شكل",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إزاي بُنيت أشرعة أوبرا سيدني من كرة واحدة؟",
+     "subject": "أشرعة أوبرا سيدني",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/دار_أوبرا_سيدني",
+     "source_url_kind": "article",
+     "source_title": "دار أوبرا سيدني",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 87,
+      "video_title": "كيف بُنيت أشرعة أوبرا سيدني من كرة واحدة؟",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    }
+   ]
+  },
+  "hekayat-alnojoom": {
+   "rows": [
+    {
+     "topic": "ليه حلقات زحل مش قرص صلب؟",
+     "subject": "حلقات زحل",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/حلقات_زحل",
+     "source_url_kind": "article",
+     "source_title": "حلقات زحل",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 238,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 146,
+      "video_title": "حلقات زحل مش قرص صلب",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إزاي اتاخدت أول صورة لثقب أسود؟",
+     "subject": "ثقب أسود",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/ثقب_أسود",
+     "source_url_kind": "article",
+     "source_title": "ثقب أسود",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 6119,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 136,
+      "video_title": "أول صورة لثقب أسود",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إزاي تلات نجوم فاكرينهم جيران وبينهم مئات السنين الضوئية؟",
+     "subject": "حزام الجبار",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/حزام_الجبار",
+     "source_url_kind": "article",
+     "source_title": "حزام الجبار",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 108,
+      "video_title": "حزام الجبار: تلات نجوم فاكرينهم جيران وبينهم مئات السنين الضوئية",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "الشمس بتقذف ريح: إيه اللي بيوصل الأرض منها؟",
+     "subject": "الريح الشمسية",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/ريح_شمسية",
+     "source_url_kind": "article",
+     "source_title": "ريح شمسية",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 186,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 251,
+      "video_title": "الشمس بتقذف ريح",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "فوياجر 1 بقت على بعد يوم ضوئي: يعني إيه، وهي رايحة فين؟",
+     "subject": "فوياجر 1",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/فوياجر_1",
+     "source_url_kind": "article",
+     "source_title": "فوياجر 1",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 54,
+      "video_title": "فوياجر 1 بقت على بعد يوم ضوئي",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "القمر اتولد من تصادم: إيه اللي اتصادم وإمتى؟",
+     "subject": "نشأة القمر",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/فرضية_الاصطدام_العملاق",
+     "source_url_kind": "article",
+     "source_title": "فرضية الاصطدام العملاق",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 36,
+      "video_title": "القمر اتولد من تصادم",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    }
+   ]
+  },
+  "ulum-basita-science": {
+   "rows": [
+    {
+     "topic": "ليه مقاومة السلك بتتغير لما الطول ونصف القطر يتضاعفوا؟",
+     "subject": "مقاومة السلك",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/مقاومة_كهربائية",
+     "source_url_kind": "article",
+     "source_title": "مقاومة كهربائية",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 810,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 93,
+      "video_title": "مقاومة السلك: الطول والنصف قطر اتضاعفوا",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "قانون لنز بيحدد اتجاه التيار المستحث إزاي؟",
+     "subject": "قانون لنز",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/قانون_لينز",
+     "source_url_kind": "article",
+     "source_title": "قانون لينز",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 102,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 86,
+      "video_title": "قانون لنز: اتجاه التيار المستحث",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إزاي الناتج بيتغير لما المقاومتين يبقوا على التوازي؟",
+     "subject": "مقاومتان على التوازي",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/دارة_التوالي_أو_التوازي",
+     "source_url_kind": "article",
+     "source_title": "دارة التوالي أو التوازي",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 425,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 72,
+      "video_title": "مقاومتان على التوازي: الناتج بيتغير إزاي",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "الرفع مش من فوق الجناح بس: إيه اللي ناسا بتقوله عن طيران الطيارة؟",
+     "subject": "قوة الرفع",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/قوة_رفع",
+     "source_url_kind": "article",
+     "source_title": "قوة رفع",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 1117,
+      "video_title": "الرفع مش من فوق الجناح بس: اللي ناسا بتقوله عن طيران الطيارة",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إزاي التيار والجهد بيتوزعوا على مقاومتين على التوالي؟",
+     "subject": "مقاومتان على التوالي",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/دارة_التوالي_أو_التوازي",
+     "source_url_kind": "article",
+     "source_title": "دارة التوالي أو التوازي",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 425,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 322,
+      "video_title": "مقاومتان على التوالي: التيار والجهد على كل مقاومة",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إزاي الكافيين بيقفل مفتاح النوم؟",
+     "subject": "الكافيين",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/كافيين",
+     "source_url_kind": "article",
+     "source_title": "كافيين",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 304,
+      "video_title": "الكافيين بيقفل مفتاح النوم",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "القدرة والطاقة: 6 كيلووات.ساعة بكام جول؟",
+     "subject": "القدرة الكهربائية",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/قدرة_كهربائية",
+     "source_url_kind": "article",
+     "source_title": "قدرة كهربائية",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 196,
+      "video_title": "القدرة والطاقة: 6 كيلووات.ساعة بكام جول",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إزاي بلاستيك وصل لدمنا؟",
+     "subject": "البلاستيك في الدم",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/تلوث_لدائني",
+     "source_url_kind": "article",
+     "source_title": "تلوث لدائني",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 38,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 161,
+      "video_title": "بلاستيك في دمك",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "إيه اللي بيحمي المخ، وبيتعطل إمتى في الزهايمر؟",
+     "subject": "الحاجز بين الدم والمخ",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/حاجز_دموي_دماغي",
+     "source_url_kind": "article",
+     "source_title": "حاجز دموي دماغي",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 151,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 120,
+      "video_title": "الحاجز بين الدم والمخ: البواب اللي بيحمي المخ وبيتعطل في الزهايمر",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    },
+    {
+     "topic": "الزلزال بيبدأ من نقطة صغيرة: إيه اللي بيحصل تحت الأرض؟",
+     "subject": "الزلزال",
+     "path": "ب",
+     "source_url": "https://ar.wikipedia.org/wiki/زلزال",
+     "source_url_kind": "article",
+     "source_title": "زلزال",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": 4820,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "external_pageviews",
+      "views_60d": 4820,
+      "endpoint": "https://ar.wikipedia.org/w/api.php",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "مسار ب: مفيش فيديو ناجح عندنا، والطلب مقيس من مشاهدات الصفحة نفسها · مسار ب: طلب خارجي مقيس (مشاهدات الصفحة)، الفيديو عندنا جاب مشاهدات قليلة"
+    }
+   ]
+  },
+  "ghumood-wa-alghaz": {
+   "rows": [
+    {
+     "topic": "السفينة اللي رجعوا لقوها فاضية: إيه اللي حصل لطاقمها؟",
+     "subject": "السفينة اللي رجعوا لقوها فاضية",
+     "path": "أ",
+     "source_url": "https://ar.wikipedia.org/wiki/ماري_سليست",
+     "source_url_kind": "article",
+     "source_title": "ماري سليست",
+     "source_endpoint": "https://ar.wikipedia.org/w/api.php",
+     "source_fetched_at": "2026-12-12T03:16:58Z",
+     "pageviews_60d": null,
+     "demand_measured": true,
+     "demand_evidence": {
+      "kind": "own_video_views",
+      "views": 97,
+      "video_title": "السفينة اللي رجعوا لقوها فاضية",
+      "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
+      "fetched_at": "2026-12-12T03:16:58Z"
+     },
+     "note_ar": "كيان من فيديو ناجح على قناتنا، والصفحة على مقاس الموضوع"
+    }
+   ]
   }
- },
- "note": "the same question is listed once: two channels that both explain everyday science would otherwise publish the same subject twice, and a duplicate on the publisher's own estate is not two chances, it is one subject counted twice",
- "source_note": "every row now carries its own page or says it has none. Resolved on 2026-12-12 with the Arabic Wikipedia search API; a row with no page is unmeasured, not rejected: it is a writing job with no source to check it against yet.",
- "resolved_at": "2026-12-12T02:35:08Z",
- "resolved_endpoint": "https://ar.wikipedia.org/w/api.php"
+ }
 }
