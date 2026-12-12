@@ -30,7 +30,7 @@ a hub copy that is already newer. History: the last 24 full payloads are kept, a
   published address.
 - `briefs.py`, `plans.py`, `benchmarks.py`, `newsites.py`, `translate.py`: the handoff builders
   (production briefs, the five plans, benchmark ranks, new-site proposals, machine translation).
-- `.github/workflows/trends.yml`: the workflow file. Its cron is declared and has never fired. See below.
+- `.github/workflows/trends.yml`: the workflow file. Its cron fires, but hours late and not every hour. See below.
 
 ## The GitHub cron fires, but not on time and not every hour
 
