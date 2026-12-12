@@ -8,6 +8,7 @@ engine's glossary, or the field alone.
 
 Run: python3 arabic_run.py
 """
+import datetime
 import json
 import os
 import sys
@@ -597,6 +598,19 @@ STAGES = {"order": [], "seconds": {}}
 _T0 = time.time()
 
 
+def enter(name):
+    """Record that a stage has STARTED.
+
+    The owner's order, 2026-12-12: «ناقص عند المرحلة X» is useless when X is "start". On 2026-12-12 a
+    pass hit its 720s deadline inside the engine stage and the record said `start`, because the stage
+    was only marked when it ended - and it never ended. A stage is now marked on the way in as well, so
+    a pass that dies in the middle names the stage it died in.
+    """
+    STAGES.setdefault("entered", []).append(name)
+    STAGES.setdefault("entered_at", {})[name] = round(time.time() - _T0, 1)
+    return name
+
+
 def mark(name):
     """Record when a stage ended and how long it took, so a short pass says where its time went."""
     now = time.time()
@@ -608,15 +622,38 @@ def mark(name):
     return now
 
 
+def _boot_id():
+    """The container's boot id, so a restart under a pass is named as a restart, not as a hang."""
+    try:
+        with open("/proc/sys/kernel/random/boot_id") as f:
+            return f.read().strip()
+    except Exception:  # noqa: BLE001
+        return None
+
+
+_BOOT_ID = _boot_id()
+
+
 def _write_what_we_have(path, reason):
     try:
         payload = json.load(open(path))
     except Exception:  # noqa: BLE001
         return False
     run = payload.setdefault("run", {})
+    # the stage that was ENTERED last is where the pass was when it stopped; the stage that ENDED last
+    # is only where it had got to. And a container that restarted under the pass is a different fault
+    # from an engine that hung, so both are named.
+    _entered = STAGES.get("entered") or []
     run["deadline"] = {"reason": reason, "deadline_seconds": PASS_DEADLINE,
                        "elapsed_seconds": round(time.time() - _T0, 1),
-                       "incomplete_at_stage": STAGES["order"][-1] if STAGES["order"] else "start",
+                       "incomplete_at_stage": (_entered[-1] if _entered
+                                               else (STAGES["order"][-1] if STAGES["order"] else "start")),
+                       "stage_entered_at": (STAGES.get("entered_at") or {}).get(_entered[-1]) if _entered else None,
+                       "last_stage_ended": STAGES["order"][-1] if STAGES["order"] else None,
+                       "container": {"boot_id_at_start": _BOOT_ID,
+                                     "boot_id_now": _boot_id(),
+                                     "restarted": bool(_BOOT_ID and _boot_id() and _BOOT_ID != _boot_id()),
+                                     "pid": os.getpid()},
                        "stages": STAGES}
     payload["incomplete"] = True
     try:
@@ -640,13 +677,18 @@ def main():
     _wd = threading.Thread(target=_watchdog, args=(path,), daemon=True)
     _wd.start()
     mark("start")
+    print("pass start pid=%s boot=%s at %s" % (os.getpid(), _BOOT_ID,
+                                               datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")))
+    enter("engine")
     rc = trends.main()
     mark("engine")
+    enter("payload_read")
     if not os.path.exists(path):
         return rc
     payload = json.load(open(path))
     mark("payload_read")
     pool = list(payload.get("items") or []) + list((payload.get("handoff") or {}).get("publishing_line") or [])
+    enter("translation")
     try:
         cache, rep = translate.run(pool, os.path.join(DATA, "translations.json"), is_arabic=arabic.is_arabic)
         TRANSLATIONS.update(cache)
@@ -656,8 +698,10 @@ def main():
             payload.setdefault("failures", []).append({"source": "translation", "error": rep["stopped"]})
     except Exception as exc:  # noqa: BLE001
         payload.setdefault("failures", []).append({"source": "translation", "error": str(exc)[:120]})
+    enter("enrich")
     payload = enrich(payload)
     mark("enrich")
+    enter("merge")
     payload = merge_stories(payload)
     mark("merge")
     # Retry, then drop. The owner's decision, 2026-12-11: a fragment is a translation failure, not a
