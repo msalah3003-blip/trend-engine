@@ -48,7 +48,8 @@ sync_repo() { # $1 = url, $2 = dir
 }
 
 # --- the published ledger, merged additively
-# The engine keeps data/published.json inside the clone, and the archive push is refused, so without
+# The engine keeps data/published.json inside the clone, and the archive copy is no longer written
+# (retired: the hub feed is the only published copy), so without
 # this the ledger restarts from the repo's copy on every run. The durable copy lives in the hub repo
 # beside the feed. Merging is by post url (then blog+post, then topic+blog): entries are only ever
 # added, never replaced by a smaller set, so a run that dies before its push cannot drop what an
