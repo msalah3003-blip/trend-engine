@@ -622,6 +622,25 @@ def mark(name):
     return now
 
 
+def _iso(ts):
+    return datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _slow_warning(stage, limit=600, step=60):
+    """Say a stage is near its ceiling without cutting it.
+
+    The owner's order, 2026-12-12: he wants to see a stage approaching the ceiling, not learn about it
+    after it hits. This line costs nothing and it is the difference between a warning and an obituary.
+    """
+    t0 = time.time()
+    while time.time() - t0 < 900:
+        time.sleep(step)
+        el = time.time() - t0
+        if el >= limit:
+            print("WARNING: stage %s at %.0fs, past the %ds mark (its ceiling is 900s)" % (stage, el, limit))
+            return
+
+
 def _boot_id():
     """The container's boot id, so a restart under a pass is named as a restart, not as a hang."""
     try:
@@ -672,16 +691,38 @@ def _watchdog(path):
     os._exit(0)
 
 
+STAGE = os.environ.get("TREND_STAGE", "all")   # engine | rest | all
+
+
 def main():
     path = os.path.join(DATA, "latest.json")
     _wd = threading.Thread(target=_watchdog, args=(path,), daemon=True)
     _wd.start()
     mark("start")
-    print("pass start pid=%s boot=%s at %s" % (os.getpid(), _BOOT_ID,
-                                               datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")))
-    enter("engine")
-    rc = trends.main()
-    mark("engine")
+    print("pass start pid=%s boot=%s stage=%s at %s" % (
+        os.getpid(), _BOOT_ID, STAGE,
+        datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")))
+    # The owner's order, 2026-12-12: the pass is two stages, each with its own ceiling. Stage one builds
+    # the payload and the demand list and stops; stage two translates, enriches, merges and publishes.
+    # A single 720s ceiling was being spent inside the engine stage, so nothing downstream ever ran.
+    if STAGE == "rest":
+        print("stage rest: reading the payload the engine stage wrote")
+        if not os.path.exists(path):
+            print("stage rest: no payload to read, nothing to do")
+            return 3
+    else:
+        enter("engine")
+        _warn = threading.Thread(target=_slow_warning, args=("engine",), daemon=True)
+        _warn.start()
+        _t_engine = time.time()
+        rc = trends.main()
+        mark("engine")
+        print("stage engine: started_at %s finished_at %s duration_s %.1f" % (
+            _iso(_t_engine), _iso(time.time()), time.time() - _t_engine))
+        if STAGE == "engine":
+            print("stage engine: done, the payload and the demand list are on disk; "
+                  "translation and publishing are stage two")
+            return rc
     enter("payload_read")
     if not os.path.exists(path):
         return rc
@@ -704,6 +745,8 @@ def main():
     enter("merge")
     payload = merge_stories(payload)
     mark("merge")
+    print("stage rest: started_at %s finished_at %s duration_s %.1f" % (
+        _iso(_T0), _iso(time.time()), time.time() - _T0))
     # Retry, then drop. The owner's decision, 2026-12-11: a fragment is a translation failure, not a
     # bad story, so the row is re-translated before it is removed. The glossary builder had been winning
     # over the machine translator and handing back «جديد» for a NASA story: on the same twelve rows the
