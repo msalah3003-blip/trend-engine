@@ -1802,11 +1802,18 @@
       "gl": "eg"
      },
      "seed": "سعر موبايل",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 48713,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر موبايل سامسونج a17",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 5,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر موبايل اوبو a6",
@@ -1822,11 +1829,18 @@
       "gl": "eg"
      },
      "seed": "سعر موبايل",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 54267,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر موبايل اوبو a6",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 1,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر موبايل هونر 600",
@@ -1842,11 +1856,18 @@
       "gl": "eg"
      },
      "seed": "سعر موبايل",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 24149,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر موبايل هونر 600",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 8,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر موبايل ريدمي نوت 15",
@@ -1862,11 +1883,18 @@
       "gl": "eg"
      },
      "seed": "سعر موبايل",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 53762,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر موبايل ريدمي نوت 15",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 4,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر موبايل شاومي 128 جيجا",
@@ -1882,11 +1910,18 @@
       "gl": "eg"
      },
      "seed": "سعر موبايل",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 118736,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر موبايل شاومي 128 جيجا",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 3,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر موبايل اوبو رينو 15",
@@ -1902,11 +1937,18 @@
       "gl": "eg"
      },
      "seed": "سعر موبايل",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 85752,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر موبايل اوبو رينو 15",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 2,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر موبايل سامسونج a16",
@@ -1922,11 +1964,18 @@
       "gl": "eg"
      },
      "seed": "سعر موبايل",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 39498,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر موبايل سامسونج a16",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 9,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر موبايل هونر x9d",
@@ -1942,11 +1991,18 @@
       "gl": "eg"
      },
      "seed": "سعر موبايل",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 9883,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر موبايل هونر x9d",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 6,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر موبايل سامسونج a07",
@@ -1962,11 +2018,18 @@
       "gl": "eg"
      },
      "seed": "سعر موبايل",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 43546,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر موبايل سامسونج a07",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 5,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر موبايل ريدمي نوت 14",
@@ -1982,11 +2045,18 @@
       "gl": "eg"
      },
      "seed": "سعر موبايل",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 41330,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر موبايل ريدمي نوت 14",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 3,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل لابتوب للبرمجة",
@@ -2002,11 +2072,18 @@
       "gl": "eg"
      },
      "seed": "افضل لابتوب",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 19633,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل لابتوب للبرمجة",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 5,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل لابتوب للدراسة",
@@ -2022,11 +2099,18 @@
       "gl": "eg"
      },
      "seed": "افضل لابتوب",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 157206,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل لابتوب للدراسة",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 2,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل لابتوب في حدود 15000",
@@ -2042,11 +2126,18 @@
       "gl": "eg"
      },
      "seed": "افضل لابتوب",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 38568,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل لابتوب في حدود 15000",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 3,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل لابتوب جيمنج",
@@ -2062,11 +2153,18 @@
       "gl": "eg"
      },
      "seed": "افضل لابتوب",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 28115,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل لابتوب جيمنج",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 4,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل لابتوب 2026",
@@ -2082,11 +2180,18 @@
       "gl": "eg"
      },
      "seed": "افضل لابتوب",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 70623,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل لابتوب 2026",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 7,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل لابتوب بسعر 10000",
@@ -2102,11 +2207,18 @@
       "gl": "eg"
      },
      "seed": "افضل لابتوب",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 50190,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل لابتوب بسعر 10000",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 6,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل لابتوب استيراد",
@@ -2122,11 +2234,18 @@
       "gl": "eg"
      },
      "seed": "افضل لابتوب",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 127273,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل لابتوب استيراد",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 4,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل لابتوب في حدود 30000",
@@ -2142,11 +2261,18 @@
       "gl": "eg"
      },
      "seed": "افضل لابتوب",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 70896,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل لابتوب في حدود 30000",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 1,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل لابتوب لكلية حاسبات ومعلومات",
@@ -2162,11 +2288,18 @@
       "gl": "eg"
      },
      "seed": "افضل لابتوب",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 37286,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل لابتوب لكلية حاسبات ومعلومات",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 2,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر ايفون 18 برو ماكس في مصر",
@@ -2182,11 +2315,18 @@
       "gl": "eg"
      },
      "seed": "سعر ايفون",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 111846,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر ايفون 18 برو ماكس في مصر",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 7,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر ايفون ١٣ برو ماكس",
@@ -2202,11 +2342,18 @@
       "gl": "eg"
      },
      "seed": "سعر ايفون",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 88746,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر ايفون ١٣ برو ماكس",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 4,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر ايفون 13",
@@ -2226,7 +2373,14 @@
      "demand_volume": null,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر ايفون 13",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 0,
+     "validity_path": "unmeasured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر ايفون 17 برو ماكس",
@@ -2242,11 +2396,18 @@
       "gl": "eg"
      },
      "seed": "سعر ايفون",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 178266,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر ايفون 17 برو ماكس",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 5,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر ايفون ١٨",
@@ -2262,11 +2423,18 @@
       "gl": "eg"
      },
      "seed": "سعر ايفون",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 144760,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر ايفون ١٨",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 3,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر ايفون 11",
@@ -2282,11 +2450,18 @@
       "gl": "eg"
      },
      "seed": "سعر ايفون",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 5804,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر ايفون 11",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 1,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر ايفون ١٨ برو ماكس",
@@ -2302,11 +2477,18 @@
       "gl": "eg"
      },
      "seed": "سعر ايفون",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 438646,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر ايفون ١٨ برو ماكس",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 7,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر ايفون ١٣",
@@ -2322,11 +2504,18 @@
       "gl": "eg"
      },
      "seed": "سعر ايفون",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 8623,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر ايفون ١٣",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:44Z",
+     "demand_videos": 1,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر ايفون 15 برو max",
@@ -2342,11 +2531,18 @@
       "gl": "eg"
      },
      "seed": "سعر ايفون",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 31925,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر ايفون 15 برو max",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 5,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر ايفون ١٦ برو ماكس",
@@ -2362,11 +2558,18 @@
       "gl": "eg"
      },
      "seed": "سعر ايفون",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 66308,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر ايفون ١٦ برو ماكس",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 6,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل سماعة ايربودز",
@@ -2382,11 +2585,18 @@
       "gl": "eg"
      },
      "seed": "افضل سماعة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 36609,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل سماعة ايربودز",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:38Z",
+     "demand_videos": 3,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل سماعة بلوتوث",
@@ -2402,11 +2612,18 @@
       "gl": "eg"
      },
      "seed": "افضل سماعة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 231370,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل سماعة بلوتوث",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 2,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل سماعة بلوتوث في المكالمات",
@@ -2422,11 +2639,18 @@
       "gl": "eg"
      },
      "seed": "افضل سماعة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 5358,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل سماعة بلوتوث في المكالمات",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 1,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل سماعة طوق بلوتوث",
@@ -2442,11 +2666,18 @@
       "gl": "eg"
      },
      "seed": "افضل سماعة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 103894,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل سماعة طوق بلوتوث",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 5,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل سماعة ايربودز في حدود ١٠٠٠",
@@ -2462,11 +2693,18 @@
       "gl": "eg"
      },
      "seed": "افضل سماعة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 36590,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل سماعة ايربودز في حدود ١٠٠٠",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 3,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل سماعة طبية",
@@ -2482,11 +2720,18 @@
       "gl": "eg"
      },
      "seed": "افضل سماعة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 16142,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل سماعة طبية",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 3,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل سماعة ايربودز للمكالمات",
@@ -2502,11 +2747,18 @@
       "gl": "eg"
      },
      "seed": "افضل سماعة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 46098,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل سماعة ايربودز للمكالمات",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 2,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل سماعة طوق",
@@ -2522,11 +2774,18 @@
       "gl": "eg"
      },
      "seed": "افضل سماعة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 140377,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل سماعة طوق",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 4,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل سماعة للمكالمات",
@@ -2542,11 +2801,18 @@
       "gl": "eg"
      },
      "seed": "افضل سماعة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 36609,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل سماعة للمكالمات",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 3,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "افضل سماعة بلوتوث عازلة للضوضاء",
@@ -2562,11 +2828,18 @@
       "gl": "eg"
      },
      "seed": "افضل سماعة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 93619,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "افضل سماعة بلوتوث عازلة للضوضاء",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 1,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر تلفزيون سامسونج 50 بوصة",
@@ -2582,11 +2855,18 @@
       "gl": "eg"
      },
      "seed": "سعر تلفزيون",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 52003,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر تلفزيون سامسونج 50 بوصة",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 5,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر تلفزيون lg 65",
@@ -2606,7 +2886,14 @@
      "demand_volume": null,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر تلفزيون lg 65",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 0,
+     "validity_path": "unmeasured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر تلفزيون سامسونج ٦٥ بوصة",
@@ -2622,11 +2909,18 @@
       "gl": "eg"
      },
      "seed": "سعر تلفزيون",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 20330,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر تلفزيون سامسونج ٦٥ بوصة",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 6,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر تلفزيون سامسونج 55 بوصة",
@@ -2642,11 +2936,18 @@
       "gl": "eg"
      },
      "seed": "سعر تلفزيون",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 52003,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر تلفزيون سامسونج 55 بوصة",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 3,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر تلفزيون سامسونج 43",
@@ -2662,11 +2963,18 @@
       "gl": "eg"
      },
      "seed": "سعر تلفزيون",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 20940,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر تلفزيون سامسونج 43",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 2,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر تلفزيون سامسونج",
@@ -2682,11 +2990,18 @@
       "gl": "eg"
      },
      "seed": "سعر تلفزيون",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 52003,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر تلفزيون سامسونج",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 1,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر تلفزيون lg 55",
@@ -2706,7 +3021,14 @@
      "demand_volume": null,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر تلفزيون lg 55",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 0,
+     "validity_path": "unmeasured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر تلفزيون سامسونج ٣٢ بوصه",
@@ -2722,11 +3044,18 @@
       "gl": "eg"
      },
      "seed": "سعر تلفزيون",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 122142,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر تلفزيون سامسونج ٣٢ بوصه",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 2,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "سعر تلفزيون توشيبا 32",
@@ -2742,11 +3071,18 @@
       "gl": "eg"
      },
      "seed": "سعر تلفزيون",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 10487,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "سعر تلفزيون توشيبا 32",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 5,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "مراجعة بالانجليزي",
@@ -2766,7 +3102,14 @@
      "demand_volume": null,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "مراجعة بالانجليزي",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 0,
+     "validity_path": "unmeasured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "مراجعة التأسيس السليم pdf",
@@ -2782,11 +3125,18 @@
       "gl": "eg"
      },
      "seed": "مراجعة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 5389,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "مراجعة التأسيس السليم pdf",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 5,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "مراجعة محمد صلاح",
@@ -2802,11 +3152,18 @@
       "gl": "eg"
      },
      "seed": "مراجعة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 2413055,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "مراجعة محمد صلاح",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 9,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "مراجعة شهر اكتوبر",
@@ -2822,11 +3179,18 @@
       "gl": "eg"
      },
      "seed": "مراجعة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 396538,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "مراجعة شهر اكتوبر",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 10,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "مراجعة شهر نوفمبر",
@@ -2842,11 +3206,18 @@
       "gl": "eg"
      },
      "seed": "مراجعة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 257878,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "مراجعة شهر نوفمبر",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 10,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "مراجعة محمد صلاح تالته ثانوي",
@@ -2862,11 +3233,18 @@
       "gl": "eg"
      },
      "seed": "مراجعة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 2292503,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "مراجعة محمد صلاح تالته ثانوي",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 9,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "مراجعة عربي اولى اعدادي pdf ترم اول",
@@ -2882,11 +3260,18 @@
       "gl": "eg"
      },
      "seed": "مراجعة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 124964,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "مراجعة عربي اولى اعدادي pdf ترم اول",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 10,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "مراجعة دراسات الصف الثاني الاعدادي الترم الاول pdf",
@@ -2902,11 +3287,18 @@
       "gl": "eg"
      },
      "seed": "مراجعة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 308209,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "مراجعة دراسات الصف الثاني الاعدادي الترم الاول pdf",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 10,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "مراجعة شهر اكتوبر محمد صلاح",
@@ -2922,11 +3314,18 @@
       "gl": "eg"
      },
      "seed": "مراجعة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 2198727,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "مراجعة شهر اكتوبر محمد صلاح",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 10,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     }
    ]
   },
@@ -2946,11 +3345,18 @@
       "gl": "eg"
      },
      "seed": "ازاي اقول بالانجليزي",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 15282,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "ازاي اقول بالانجليزي انا",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 1,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "ازاي اقول بالانجليزي انت منين",
@@ -2966,11 +3372,18 @@
       "gl": "eg"
      },
      "seed": "ازاي اقول بالانجليزي",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 9731,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "ازاي اقول بالانجليزي انت منين",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 2,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "ازاي اقول بالانجليزي انا من مصر",
@@ -2986,11 +3399,18 @@
       "gl": "eg"
      },
      "seed": "ازاي اقول بالانجليزي",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 4300,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "ازاي اقول بالانجليزي انا من مصر",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 2,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "ازاي اقول بالانجليزي كم عمرك",
@@ -3006,11 +3426,18 @@
       "gl": "eg"
      },
      "seed": "ازاي اقول بالانجليزي",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 596228,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "ازاي اقول بالانجليزي كم عمرك",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 1,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "ازاي اقول بالانجليزي كيف حالك",
@@ -3026,11 +3453,18 @@
       "gl": "eg"
      },
      "seed": "ازاي اقول بالانجليزي",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 8138,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "ازاي اقول بالانجليزي كيف حالك",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 7,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "ازاي اقول بالانجليزي من اين انت",
@@ -3046,11 +3480,18 @@
       "gl": "eg"
      },
      "seed": "ازاي اقول بالانجليزي",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 30750,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "ازاي اقول بالانجليزي من اين انت",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 6,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "ازاي اقول بالانجليزي شكرا",
@@ -3066,11 +3507,18 @@
       "gl": "eg"
      },
      "seed": "ازاي اقول بالانجليزي",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 16932,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "ازاي اقول بالانجليزي شكرا",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 2,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "ازاي اقول بالانجليزي ليه",
@@ -3090,7 +3538,14 @@
      "demand_volume": null,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "ازاي اقول بالانجليزي ليه",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 0,
+     "validity_path": "unmeasured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "ازاي اقول بالانجليزي عامله ايه",
@@ -3110,7 +3565,14 @@
      "demand_volume": null,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "ازاي اقول بالانجليزي عامله ايه",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 0,
+     "validity_path": "unmeasured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "الفرق بين النبي والرسول",
@@ -3126,11 +3588,18 @@
       "gl": "eg"
      },
      "seed": "الفرق بين",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 23932,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "الفرق بين النبي والرسول",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 6,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "الفرق بين لبوس كافسيد للرضع والاطفال",
@@ -3146,11 +3615,18 @@
       "gl": "eg"
      },
      "seed": "الفرق بين",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 31232,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "الفرق بين لبوس كافسيد للرضع والاطفال",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 5,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "الفرق بين البقدونس والكزبرة",
@@ -3166,11 +3642,18 @@
       "gl": "eg"
      },
      "seed": "الفرق بين",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 85089,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "الفرق بين البقدونس والكزبرة",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 5,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "الفرق بين البقع البيضاء والبهاق بالصور",
@@ -3186,11 +3669,18 @@
       "gl": "eg"
      },
      "seed": "الفرق بين",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 264283,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "الفرق بين البقع البيضاء والبهاق بالصور",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 6,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "الفرق بين تاريخين",
@@ -3206,11 +3696,18 @@
       "gl": "eg"
      },
      "seed": "الفرق بين",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 11690,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "الفرق بين تاريخين",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 7,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "الفرق بين الحساب الجاري وحساب التوفير",
@@ -3226,11 +3723,18 @@
       "gl": "eg"
      },
      "seed": "الفرق بين",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 68441,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "الفرق بين الحساب الجاري وحساب التوفير",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 9,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "الفرق بين اللام الشمسية والقمرية",
@@ -3246,11 +3750,18 @@
       "gl": "eg"
      },
      "seed": "الفرق بين",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 206741,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "الفرق بين اللام الشمسية والقمرية",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 9,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "الفرق بين مصاريف الجنازة ومنحة الوفاة",
@@ -3266,11 +3777,18 @@
       "gl": "eg"
      },
      "seed": "الفرق بين",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 6325,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "الفرق بين مصاريف الجنازة ومنحة الوفاة",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 10,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "الفرق بين صلاة الفجر وصلاة الصبح",
@@ -3286,11 +3804,18 @@
       "gl": "eg"
      },
      "seed": "الفرق بين",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 30928,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "الفرق بين صلاة الفجر وصلاة الصبح",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 10,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "معنى كلمة توكسيك",
@@ -3306,11 +3831,18 @@
       "gl": "eg"
      },
      "seed": "معنى كلمة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 22137,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "معنى كلمة توكسيك",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 7,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "معنى كلمة ريد فلاج",
@@ -3326,11 +3858,18 @@
       "gl": "eg"
      },
      "seed": "معنى كلمة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 6299,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "معنى كلمة ريد فلاج",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 6,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "معنى كلمة باي",
@@ -3346,11 +3885,18 @@
       "gl": "eg"
      },
      "seed": "معنى كلمة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 38224,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "معنى كلمة باي",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 8,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "معنى كلمة اممم",
@@ -3366,11 +3912,18 @@
       "gl": "eg"
      },
      "seed": "معنى كلمة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 34808,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "معنى كلمة اممم",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 8,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "معنى كلمة بالعربي",
@@ -3386,11 +3939,18 @@
       "gl": "eg"
      },
      "seed": "معنى كلمة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 19637,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "معنى كلمة بالعربي",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 2,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "معنى كلمة تكساس",
@@ -3406,11 +3966,18 @@
       "gl": "eg"
      },
      "seed": "معنى كلمة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 1709,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "معنى كلمة تكساس",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 4,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "معنى كلمة فلوريدا",
@@ -3426,11 +3993,18 @@
       "gl": "eg"
      },
      "seed": "معنى كلمة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 1364,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "معنى كلمة فلوريدا",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 1,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "معنى كلمة crayon",
@@ -3446,11 +4020,18 @@
       "gl": "eg"
      },
      "seed": "معنى كلمة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 5526,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "معنى كلمة crayon",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 5,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "معنى كلمة ديفا",
@@ -3466,11 +4047,18 @@
       "gl": "eg"
      },
      "seed": "معنى كلمة",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 5076,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "معنى كلمة ديفا",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 6,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "ازاي انطق كلمه",
@@ -3486,11 +4074,18 @@
       "gl": "eg"
      },
      "seed": "ازاي انطق",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 947,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "ازاي انطق كلمه",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 2,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "ازاي انطق السكون",
@@ -3510,7 +4105,14 @@
      "demand_volume": null,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "ازاي انطق السكون",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 0,
+     "validity_path": "unmeasured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "ازاي انطق حرف الراء",
@@ -3526,11 +4128,18 @@
       "gl": "eg"
      },
      "seed": "ازاي انطق",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 294505,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "ازاي انطق حرف الراء",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:38:54Z",
+     "demand_videos": 7,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "ازاي انطق انجلش صح",
@@ -3550,7 +4159,14 @@
      "demand_volume": null,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "ازاي انطق انجلش صح",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 0,
+     "validity_path": "unmeasured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "ازاي انطق حرف السكون",
@@ -3586,11 +4202,18 @@
       "gl": "eg"
      },
      "seed": "ازاي انطق",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 87848,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "ازاي انطق حرف السين",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 6,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "ازاي انطق كلمه العاصمه الاداريه الجديده بالانجليزي",
@@ -3606,11 +4229,18 @@
       "gl": "eg"
      },
      "seed": "ازاي انطق",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 6075,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "ازاي انطق كلمه العاصمه الاداريه الجديده بالانجليزي",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 6,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "ازاي انطق الشده",
@@ -3630,7 +4260,14 @@
      "demand_volume": null,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "ازاي انطق الشده",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 0,
+     "validity_path": "unmeasured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "ازاي انطق كلمه بالانجليزي",
@@ -3646,11 +4283,18 @@
       "gl": "eg"
      },
      "seed": "ازاي انطق",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 2200668,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "ازاي انطق كلمه بالانجليزي",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 2,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "ازاي انطق كلمه لسان بالانجليزي",
@@ -3666,11 +4310,18 @@
       "gl": "eg"
      },
      "seed": "ازاي انطق",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 52492,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "ازاي انطق كلمه لسان بالانجليزي",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 6,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "كلمات انجليزي للاطفال",
@@ -3686,11 +4337,18 @@
       "gl": "eg"
      },
      "seed": "كلمات انجليزي",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 4804588,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "كلمات انجليزي للاطفال",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 3,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "كلمات انجليزي للاطفال من ٣ حروف",
@@ -3706,11 +4364,18 @@
       "gl": "eg"
      },
      "seed": "كلمات انجليزي",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 1977282,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "كلمات انجليزي للاطفال من ٣ حروف",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 6,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "كلمات انجليزية مهمة pdf",
@@ -3726,11 +4391,18 @@
       "gl": "eg"
      },
      "seed": "كلمات انجليزي",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 2433625,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "كلمات انجليزية مهمة pdf",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 2,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "كلمات انجليزي اولى ابتدائي",
@@ -3766,11 +4438,18 @@
       "gl": "eg"
      },
      "seed": "كلمات انجليزي",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 51026,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "كلمات انجليزي للصف الثاني الابتدائي",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 6,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "كلمات انجليزي من ٣ حروف",
@@ -3806,11 +4485,18 @@
       "gl": "eg"
      },
      "seed": "كلمات انجليزي",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 1594286,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "كلمات انجليزي للمبتدئين",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 1,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "كلمات انجليزي للحفظ",
@@ -3826,11 +4512,18 @@
       "gl": "eg"
      },
      "seed": "كلمات انجليزي",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 210967,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "كلمات انجليزي للحفظ",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 3,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "كلمات انجليزي صعبه",
@@ -3890,11 +4583,18 @@
       "gl": "eg"
      },
      "seed": "قصص اطفال",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 1232753,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "قصص اطفال قبل النوم مكتوبة بالعامية",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 3,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "قصص اطفال قبل النوم مكتوبة",
@@ -3930,11 +4630,18 @@
       "gl": "eg"
      },
      "seed": "قصص اطفال",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 769463,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "قصص اطفال مكتوبة قصيرة",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 7,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "قصص اطفال كرتون",
@@ -4010,11 +4717,18 @@
       "gl": "eg"
      },
      "seed": "قصص اطفال",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 648574,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "قصص اطفال مكتوبة هادفة قصيرة جدا",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 7,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "قصص اطفال للبنات قصيرة",
@@ -4030,11 +4744,18 @@
       "gl": "eg"
      },
      "seed": "قصص اطفال",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 1232753,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "قصص اطفال للبنات قصيرة",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 5,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "حكايات قبل النوم للكبار",
@@ -4050,11 +4771,18 @@
       "gl": "eg"
      },
      "seed": "حكايات قبل النوم",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 125077,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "حكايات قبل النوم للكبار",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 7,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "حكايات قبل النوم للكبار عن الحب",
@@ -4134,7 +4862,14 @@
      "demand_volume": null,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "حكايات قبل النوم للكبار pdf",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 0,
+     "validity_path": "unmeasured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "حكايات قبل النوم للاطفال بالعاميه",
@@ -4150,11 +4885,18 @@
       "gl": "eg"
      },
      "seed": "حكايات قبل النوم",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 842553,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "حكايات قبل النوم للاطفال بالعاميه",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 7,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "حكايات قبل النوم للكبار طويلة",
@@ -4290,11 +5032,18 @@
       "gl": "eg"
      },
      "seed": "قصة للاطفال",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 9792,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "قصة للاطفال عن الكذب",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 5,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "قصة للاطفال مكتوبة",
@@ -4310,11 +5059,18 @@
       "gl": "eg"
      },
      "seed": "قصة للاطفال",
-     "demand_measured": false,
-     "demand_volume": null,
+     "demand_measured": true,
+     "demand_volume": 445288,
      "queue_state": "unmeasured",
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
-     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج.",
+     "demand_phrase": "قصة للاطفال مكتوبة",
+     "demand_metric": "youtube_search_video_views_median",
+     "demand_endpoint": "https://www.googleapis.com/youtube/v3/search + /videos (regionCode=EG, relevanceLanguage=ar)",
+     "demand_fetched_at": "2026-12-12T16:39:23Z",
+     "demand_videos": 2,
+     "validity_path": "measured_phrase",
+     "demand_scope": "median views of the top-10 search results whose title names the phrase (at least two of its words)"
     },
     {
      "topic": "قصة للاطفال قبل النوم مكتوبة",
