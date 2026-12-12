@@ -19,7 +19,7 @@ import sys
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FuturesTimeout
 from datetime import datetime, timedelta, timezone
 
 
@@ -4200,6 +4200,11 @@ def fetch_lead(link, variants=()):
     return lead, None, status
 
 
+# How long the whole lead batch may take. A request has its own 25s timeout and two retries; this is the
+# ceiling on the batch, so one wedged future cannot eat the pass's whole budget.
+LEAD_BATCH_DEADLINE = 180
+
+
 def lead_pass(log, built, cap=LEAD_CAP, workers=6):
     """The opening paragraph behind the top candidates, fetched once per pass.
 
@@ -4252,16 +4257,26 @@ def lead_pass(log, built, cap=LEAD_CAP, workers=6):
         return b["title"], None, "; ".join(tried) or "no lead", src, None
 
     got = {}
+    # A deadline on the whole batch, not just on each request. On 2026-12-12 a pass sat in this
+    # as_completed until the runner killed it at 900s with nothing written: one future never came back
+    # and the pass had no way to stop waiting for it. Whatever has not answered by the deadline is
+    # recorded as unfinished and the pass moves on.
     with ThreadPoolExecutor(max_workers=workers) as ex:
         futs = [ex.submit(job, b, s) for b, s in todo]
-        for f in as_completed(futs):
-            try:
-                title, lead, err, src, status = f.result()
-                got[title] = {"lead": lead, "link": src["link"], "kind": src["kind"],
-                              "outlet": src.get("outlet"), "fetched_at": now_iso(),
-                              "error": err, "http_status": status}
-            except Exception as e:  # noqa: BLE001
-                log.fail("lead_fetch", "lead paragraph", "-", e)
+        try:
+            for f in as_completed(futs, timeout=LEAD_BATCH_DEADLINE):
+                try:
+                    title, lead, err, src, status = f.result()
+                    got[title] = {"lead": lead, "link": src["link"], "kind": src["kind"],
+                                  "outlet": src.get("outlet"), "fetched_at": now_iso(),
+                                  "error": err, "http_status": status}
+                except Exception as e:  # noqa: BLE001
+                    log.fail("lead_fetch", "lead paragraph", "-", e)
+        except FuturesTimeout:
+            done = sum(1 for f in futs if f.done())
+            log.fail("lead_fetch", "lead paragraph", "-",
+                     "batch deadline %ds: %d of %d answered, the rest abandoned"
+                     % (LEAD_BATCH_DEADLINE, done, len(futs)))
     rows = []
     for b in built[:cap]:
         r = got.get(b["title"]) or {"lead": None, "link": None, "kind": None, "outlet": None,
