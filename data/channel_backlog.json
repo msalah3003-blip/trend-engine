@@ -5,7 +5,7 @@
  "source_note": "78 candidates matched by hand in four batches: 31 resolved, 47 dropped with their reason. A row without a page on its own subject is not written. Two paths: أ = our video >=20 views + page on the subject; ب = external demand measured + page on the subject.",
  "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
  "page_endpoint": "https://ar.wikipedia.org/w/api.php",
- "count": 58,
+ "count": 188,
  "channels": {
   "alqahira": {
    "rows": [
@@ -1785,9 +1785,2622 @@
      }
     }
    ]
+  },
+  "9amazon": {
+   "rows": [
+    {
+     "topic": "سعر موبايل سامسونج a17",
+     "subject": "سعر موبايل سامسونج a17",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر موبايل",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر موبايل",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر موبايل اوبو a6",
+     "subject": "سعر موبايل اوبو a6",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر موبايل",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر موبايل",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر موبايل هونر 600",
+     "subject": "سعر موبايل هونر 600",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر موبايل",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر موبايل",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر موبايل ريدمي نوت 15",
+     "subject": "سعر موبايل ريدمي نوت 15",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر موبايل",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر موبايل",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر موبايل شاومي 128 جيجا",
+     "subject": "سعر موبايل شاومي 128 جيجا",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر موبايل",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر موبايل",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر موبايل اوبو رينو 15",
+     "subject": "سعر موبايل اوبو رينو 15",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر موبايل",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر موبايل",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر موبايل سامسونج a16",
+     "subject": "سعر موبايل سامسونج a16",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر موبايل",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر موبايل",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر موبايل هونر x9d",
+     "subject": "سعر موبايل هونر x9d",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر موبايل",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر موبايل",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر موبايل سامسونج a07",
+     "subject": "سعر موبايل سامسونج a07",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر موبايل",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر موبايل",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر موبايل ريدمي نوت 14",
+     "subject": "سعر موبايل ريدمي نوت 14",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر موبايل",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر موبايل",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل لابتوب للبرمجة",
+     "subject": "افضل لابتوب للبرمجة",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D9%84%D8%A7%D8%A8%D8%AA%D9%88%D8%A8",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل لابتوب",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل لابتوب",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل لابتوب للدراسة",
+     "subject": "افضل لابتوب للدراسة",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D9%84%D8%A7%D8%A8%D8%AA%D9%88%D8%A8",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل لابتوب",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل لابتوب",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل لابتوب في حدود 15000",
+     "subject": "افضل لابتوب في حدود 15000",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D9%84%D8%A7%D8%A8%D8%AA%D9%88%D8%A8",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل لابتوب",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل لابتوب",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل لابتوب جيمنج",
+     "subject": "افضل لابتوب جيمنج",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D9%84%D8%A7%D8%A8%D8%AA%D9%88%D8%A8",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل لابتوب",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل لابتوب",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل لابتوب 2026",
+     "subject": "افضل لابتوب 2026",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D9%84%D8%A7%D8%A8%D8%AA%D9%88%D8%A8",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل لابتوب",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل لابتوب",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل لابتوب بسعر 10000",
+     "subject": "افضل لابتوب بسعر 10000",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D9%84%D8%A7%D8%A8%D8%AA%D9%88%D8%A8",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل لابتوب",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل لابتوب",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل لابتوب استيراد",
+     "subject": "افضل لابتوب استيراد",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D9%84%D8%A7%D8%A8%D8%AA%D9%88%D8%A8",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل لابتوب",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل لابتوب",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل لابتوب في حدود 30000",
+     "subject": "افضل لابتوب في حدود 30000",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D9%84%D8%A7%D8%A8%D8%AA%D9%88%D8%A8",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل لابتوب",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل لابتوب",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل لابتوب لكلية حاسبات ومعلومات",
+     "subject": "افضل لابتوب لكلية حاسبات ومعلومات",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D9%84%D8%A7%D8%A8%D8%AA%D9%88%D8%A8",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل لابتوب",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل لابتوب",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر ايفون 18 برو ماكس في مصر",
+     "subject": "سعر ايفون 18 برو ماكس في مصر",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%8A%D9%81%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر ايفون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر ايفون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر ايفون ١٣ برو ماكس",
+     "subject": "سعر ايفون ١٣ برو ماكس",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%8A%D9%81%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر ايفون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر ايفون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر ايفون 13",
+     "subject": "سعر ايفون 13",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%8A%D9%81%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر ايفون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر ايفون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر ايفون 17 برو ماكس",
+     "subject": "سعر ايفون 17 برو ماكس",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%8A%D9%81%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر ايفون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر ايفون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر ايفون ١٨",
+     "subject": "سعر ايفون ١٨",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%8A%D9%81%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر ايفون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر ايفون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر ايفون 11",
+     "subject": "سعر ايفون 11",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%8A%D9%81%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر ايفون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر ايفون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر ايفون ١٨ برو ماكس",
+     "subject": "سعر ايفون ١٨ برو ماكس",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%8A%D9%81%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر ايفون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر ايفون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر ايفون ١٣",
+     "subject": "سعر ايفون ١٣",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%8A%D9%81%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر ايفون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر ايفون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر ايفون 15 برو max",
+     "subject": "سعر ايفون 15 برو max",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%8A%D9%81%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر ايفون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر ايفون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر ايفون ١٦ برو ماكس",
+     "subject": "سعر ايفون ١٦ برو ماكس",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%8A%D9%81%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر ايفون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر ايفون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل سماعة ايربودز",
+     "subject": "افضل سماعة ايربودز",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D8%B3%D9%85%D8%A7%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل سماعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل سماعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل سماعة بلوتوث",
+     "subject": "افضل سماعة بلوتوث",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D8%B3%D9%85%D8%A7%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل سماعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل سماعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل سماعة بلوتوث في المكالمات",
+     "subject": "افضل سماعة بلوتوث في المكالمات",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D8%B3%D9%85%D8%A7%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل سماعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل سماعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل سماعة طوق بلوتوث",
+     "subject": "افضل سماعة طوق بلوتوث",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D8%B3%D9%85%D8%A7%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل سماعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل سماعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل سماعة ايربودز في حدود ١٠٠٠",
+     "subject": "افضل سماعة ايربودز في حدود ١٠٠٠",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D8%B3%D9%85%D8%A7%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل سماعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل سماعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل سماعة طبية",
+     "subject": "افضل سماعة طبية",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D8%B3%D9%85%D8%A7%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل سماعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل سماعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل سماعة ايربودز للمكالمات",
+     "subject": "افضل سماعة ايربودز للمكالمات",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D8%B3%D9%85%D8%A7%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل سماعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل سماعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل سماعة طوق",
+     "subject": "افضل سماعة طوق",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D8%B3%D9%85%D8%A7%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل سماعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل سماعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل سماعة للمكالمات",
+     "subject": "افضل سماعة للمكالمات",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D8%B3%D9%85%D8%A7%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل سماعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل سماعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "افضل سماعة بلوتوث عازلة للضوضاء",
+     "subject": "افضل سماعة بلوتوث عازلة للضوضاء",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%81%D8%B6%D9%84%20%D8%B3%D9%85%D8%A7%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: افضل سماعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "افضل سماعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر تلفزيون سامسونج 50 بوصة",
+     "subject": "سعر تلفزيون سامسونج 50 بوصة",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر تلفزيون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر تلفزيون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر تلفزيون lg 65",
+     "subject": "سعر تلفزيون lg 65",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر تلفزيون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر تلفزيون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر تلفزيون سامسونج ٦٥ بوصة",
+     "subject": "سعر تلفزيون سامسونج ٦٥ بوصة",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر تلفزيون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر تلفزيون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر تلفزيون سامسونج 55 بوصة",
+     "subject": "سعر تلفزيون سامسونج 55 بوصة",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر تلفزيون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر تلفزيون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر تلفزيون سامسونج 43",
+     "subject": "سعر تلفزيون سامسونج 43",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر تلفزيون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر تلفزيون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر تلفزيون سامسونج",
+     "subject": "سعر تلفزيون سامسونج",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر تلفزيون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر تلفزيون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر تلفزيون lg 55",
+     "subject": "سعر تلفزيون lg 55",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر تلفزيون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر تلفزيون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر تلفزيون سامسونج ٣٢ بوصه",
+     "subject": "سعر تلفزيون سامسونج ٣٢ بوصه",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر تلفزيون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر تلفزيون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "سعر تلفزيون توشيبا 32",
+     "subject": "سعر تلفزيون توشيبا 32",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%B3%D8%B9%D8%B1%20%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: سعر تلفزيون",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "سعر تلفزيون",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "مراجعة بالانجليزي",
+     "subject": "مراجعة بالانجليزي",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: مراجعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "مراجعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "مراجعة التأسيس السليم pdf",
+     "subject": "مراجعة التأسيس السليم pdf",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: مراجعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "مراجعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "مراجعة محمد صلاح",
+     "subject": "مراجعة محمد صلاح",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: مراجعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "مراجعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "مراجعة شهر اكتوبر",
+     "subject": "مراجعة شهر اكتوبر",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: مراجعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "مراجعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "مراجعة شهر نوفمبر",
+     "subject": "مراجعة شهر نوفمبر",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: مراجعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "مراجعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "مراجعة محمد صلاح تالته ثانوي",
+     "subject": "مراجعة محمد صلاح تالته ثانوي",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: مراجعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "مراجعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "مراجعة عربي اولى اعدادي pdf ترم اول",
+     "subject": "مراجعة عربي اولى اعدادي pdf ترم اول",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: مراجعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "مراجعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "مراجعة دراسات الصف الثاني الاعدادي الترم الاول pdf",
+     "subject": "مراجعة دراسات الصف الثاني الاعدادي الترم الاول pdf",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: مراجعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "مراجعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "مراجعة شهر اكتوبر محمد صلاح",
+     "subject": "مراجعة شهر اكتوبر محمد صلاح",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: مراجعة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "مراجعة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    }
+   ]
+  },
+  "english-bel-arabiyy": {
+   "rows": [
+    {
+     "topic": "ازاي اقول بالانجليزي انا",
+     "subject": "ازاي اقول بالانجليزي انا",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%82%D9%88%D9%84%20%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي اقول بالانجليزي",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي اقول بالانجليزي",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "ازاي اقول بالانجليزي انت منين",
+     "subject": "ازاي اقول بالانجليزي انت منين",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%82%D9%88%D9%84%20%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي اقول بالانجليزي",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي اقول بالانجليزي",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "ازاي اقول بالانجليزي انا من مصر",
+     "subject": "ازاي اقول بالانجليزي انا من مصر",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%82%D9%88%D9%84%20%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي اقول بالانجليزي",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي اقول بالانجليزي",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "ازاي اقول بالانجليزي كم عمرك",
+     "subject": "ازاي اقول بالانجليزي كم عمرك",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%82%D9%88%D9%84%20%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي اقول بالانجليزي",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي اقول بالانجليزي",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "ازاي اقول بالانجليزي كيف حالك",
+     "subject": "ازاي اقول بالانجليزي كيف حالك",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%82%D9%88%D9%84%20%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي اقول بالانجليزي",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي اقول بالانجليزي",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "ازاي اقول بالانجليزي من اين انت",
+     "subject": "ازاي اقول بالانجليزي من اين انت",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%82%D9%88%D9%84%20%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي اقول بالانجليزي",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي اقول بالانجليزي",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "ازاي اقول بالانجليزي شكرا",
+     "subject": "ازاي اقول بالانجليزي شكرا",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%82%D9%88%D9%84%20%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي اقول بالانجليزي",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي اقول بالانجليزي",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "ازاي اقول بالانجليزي ليه",
+     "subject": "ازاي اقول بالانجليزي ليه",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%82%D9%88%D9%84%20%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي اقول بالانجليزي",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي اقول بالانجليزي",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "ازاي اقول بالانجليزي عامله ايه",
+     "subject": "ازاي اقول بالانجليزي عامله ايه",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%82%D9%88%D9%84%20%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي اقول بالانجليزي",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي اقول بالانجليزي",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "الفرق بين النبي والرسول",
+     "subject": "الفرق بين النبي والرسول",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%84%D9%81%D8%B1%D9%82%20%D8%A8%D9%8A%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: الفرق بين",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "الفرق بين",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "الفرق بين لبوس كافسيد للرضع والاطفال",
+     "subject": "الفرق بين لبوس كافسيد للرضع والاطفال",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%84%D9%81%D8%B1%D9%82%20%D8%A8%D9%8A%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: الفرق بين",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "الفرق بين",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "الفرق بين البقدونس والكزبرة",
+     "subject": "الفرق بين البقدونس والكزبرة",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%84%D9%81%D8%B1%D9%82%20%D8%A8%D9%8A%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: الفرق بين",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "الفرق بين",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "الفرق بين البقع البيضاء والبهاق بالصور",
+     "subject": "الفرق بين البقع البيضاء والبهاق بالصور",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%84%D9%81%D8%B1%D9%82%20%D8%A8%D9%8A%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: الفرق بين",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "الفرق بين",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "الفرق بين تاريخين",
+     "subject": "الفرق بين تاريخين",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%84%D9%81%D8%B1%D9%82%20%D8%A8%D9%8A%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: الفرق بين",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "الفرق بين",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "الفرق بين الحساب الجاري وحساب التوفير",
+     "subject": "الفرق بين الحساب الجاري وحساب التوفير",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%84%D9%81%D8%B1%D9%82%20%D8%A8%D9%8A%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: الفرق بين",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "الفرق بين",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "الفرق بين اللام الشمسية والقمرية",
+     "subject": "الفرق بين اللام الشمسية والقمرية",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%84%D9%81%D8%B1%D9%82%20%D8%A8%D9%8A%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: الفرق بين",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "الفرق بين",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "الفرق بين مصاريف الجنازة ومنحة الوفاة",
+     "subject": "الفرق بين مصاريف الجنازة ومنحة الوفاة",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%84%D9%81%D8%B1%D9%82%20%D8%A8%D9%8A%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: الفرق بين",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "الفرق بين",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "الفرق بين صلاة الفجر وصلاة الصبح",
+     "subject": "الفرق بين صلاة الفجر وصلاة الصبح",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D9%84%D9%81%D8%B1%D9%82%20%D8%A8%D9%8A%D9%86",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: الفرق بين",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "الفرق بين",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "معنى كلمة توكسيك",
+     "subject": "معنى كلمة توكسيك",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%85%D8%B9%D9%86%D9%89%20%D9%83%D9%84%D9%85%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: معنى كلمة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "معنى كلمة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "معنى كلمة ريد فلاج",
+     "subject": "معنى كلمة ريد فلاج",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%85%D8%B9%D9%86%D9%89%20%D9%83%D9%84%D9%85%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: معنى كلمة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "معنى كلمة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "معنى كلمة باي",
+     "subject": "معنى كلمة باي",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%85%D8%B9%D9%86%D9%89%20%D9%83%D9%84%D9%85%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: معنى كلمة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "معنى كلمة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "معنى كلمة اممم",
+     "subject": "معنى كلمة اممم",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%85%D8%B9%D9%86%D9%89%20%D9%83%D9%84%D9%85%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: معنى كلمة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "معنى كلمة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "معنى كلمة بالعربي",
+     "subject": "معنى كلمة بالعربي",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%85%D8%B9%D9%86%D9%89%20%D9%83%D9%84%D9%85%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: معنى كلمة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "معنى كلمة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "معنى كلمة تكساس",
+     "subject": "معنى كلمة تكساس",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%85%D8%B9%D9%86%D9%89%20%D9%83%D9%84%D9%85%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: معنى كلمة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "معنى كلمة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "معنى كلمة فلوريدا",
+     "subject": "معنى كلمة فلوريدا",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%85%D8%B9%D9%86%D9%89%20%D9%83%D9%84%D9%85%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: معنى كلمة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "معنى كلمة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "معنى كلمة crayon",
+     "subject": "معنى كلمة crayon",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%85%D8%B9%D9%86%D9%89%20%D9%83%D9%84%D9%85%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: معنى كلمة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "معنى كلمة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "معنى كلمة ديفا",
+     "subject": "معنى كلمة ديفا",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%85%D8%B9%D9%86%D9%89%20%D9%83%D9%84%D9%85%D8%A9",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: معنى كلمة",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "معنى كلمة",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "ازاي انطق كلمه",
+     "subject": "ازاي انطق كلمه",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%86%D8%B7%D9%82",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي انطق",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي انطق",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "ازاي انطق السكون",
+     "subject": "ازاي انطق السكون",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%86%D8%B7%D9%82",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي انطق",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي انطق",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "ازاي انطق حرف الراء",
+     "subject": "ازاي انطق حرف الراء",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%86%D8%B7%D9%82",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي انطق",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي انطق",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "ازاي انطق انجلش صح",
+     "subject": "ازاي انطق انجلش صح",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%86%D8%B7%D9%82",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي انطق",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي انطق",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "ازاي انطق حرف السكون",
+     "subject": "ازاي انطق حرف السكون",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%86%D8%B7%D9%82",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي انطق",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي انطق",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "ازاي انطق حرف السين",
+     "subject": "ازاي انطق حرف السين",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%86%D8%B7%D9%82",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي انطق",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي انطق",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "ازاي انطق كلمه العاصمه الاداريه الجديده بالانجليزي",
+     "subject": "ازاي انطق كلمه العاصمه الاداريه الجديده بالانجليزي",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%86%D8%B7%D9%82",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي انطق",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي انطق",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "ازاي انطق الشده",
+     "subject": "ازاي انطق الشده",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%86%D8%B7%D9%82",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي انطق",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي انطق",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "ازاي انطق كلمه بالانجليزي",
+     "subject": "ازاي انطق كلمه بالانجليزي",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%86%D8%B7%D9%82",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي انطق",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي انطق",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "ازاي انطق كلمه لسان بالانجليزي",
+     "subject": "ازاي انطق كلمه لسان بالانجليزي",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%A7%D8%B2%D8%A7%D9%8A%20%D8%A7%D9%86%D8%B7%D9%82",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: ازاي انطق",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "ازاي انطق",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "كلمات انجليزي للاطفال",
+     "subject": "كلمات انجليزي للاطفال",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%83%D9%84%D9%85%D8%A7%D8%AA%20%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: كلمات انجليزي",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "كلمات انجليزي",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "كلمات انجليزي للاطفال من ٣ حروف",
+     "subject": "كلمات انجليزي للاطفال من ٣ حروف",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%83%D9%84%D9%85%D8%A7%D8%AA%20%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: كلمات انجليزي",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "كلمات انجليزي",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "كلمات انجليزية مهمة pdf",
+     "subject": "كلمات انجليزية مهمة pdf",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%83%D9%84%D9%85%D8%A7%D8%AA%20%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: كلمات انجليزي",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "كلمات انجليزي",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "كلمات انجليزي اولى ابتدائي",
+     "subject": "كلمات انجليزي اولى ابتدائي",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%83%D9%84%D9%85%D8%A7%D8%AA%20%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: كلمات انجليزي",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "كلمات انجليزي",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "كلمات انجليزي للصف الثاني الابتدائي",
+     "subject": "كلمات انجليزي للصف الثاني الابتدائي",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%83%D9%84%D9%85%D8%A7%D8%AA%20%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: كلمات انجليزي",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "كلمات انجليزي",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "كلمات انجليزي من ٣ حروف",
+     "subject": "كلمات انجليزي من ٣ حروف",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%83%D9%84%D9%85%D8%A7%D8%AA%20%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: كلمات انجليزي",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "كلمات انجليزي",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "كلمات انجليزي للمبتدئين",
+     "subject": "كلمات انجليزي للمبتدئين",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%83%D9%84%D9%85%D8%A7%D8%AA%20%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: كلمات انجليزي",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "كلمات انجليزي",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "كلمات انجليزي للحفظ",
+     "subject": "كلمات انجليزي للحفظ",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%83%D9%84%D9%85%D8%A7%D8%AA%20%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: كلمات انجليزي",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "كلمات انجليزي",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "كلمات انجليزي صعبه",
+     "subject": "كلمات انجليزي صعبه",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%83%D9%84%D9%85%D8%A7%D8%AA%20%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: كلمات انجليزي",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "كلمات انجليزي",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    }
+   ]
+  },
+  "little-hearts-world-tv": {
+   "rows": [
+    {
+     "topic": "قصص اطفال قبل النوم",
+     "subject": "قصص اطفال قبل النوم",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%82%D8%B5%D8%B5%20%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: قصص اطفال",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "قصص اطفال",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "قصص اطفال قبل النوم مكتوبة بالعامية",
+     "subject": "قصص اطفال قبل النوم مكتوبة بالعامية",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%82%D8%B5%D8%B5%20%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: قصص اطفال",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "قصص اطفال",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "قصص اطفال قبل النوم مكتوبة",
+     "subject": "قصص اطفال قبل النوم مكتوبة",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%82%D8%B5%D8%B5%20%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: قصص اطفال",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "قصص اطفال",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "قصص اطفال مكتوبة قصيرة",
+     "subject": "قصص اطفال مكتوبة قصيرة",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%82%D8%B5%D8%B5%20%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: قصص اطفال",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "قصص اطفال",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "قصص اطفال كرتون",
+     "subject": "قصص اطفال كرتون",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%82%D8%B5%D8%B5%20%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: قصص اطفال",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "قصص اطفال",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "قصص اطفال رائعة",
+     "subject": "قصص اطفال رائعة",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%82%D8%B5%D8%B5%20%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: قصص اطفال",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "قصص اطفال",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "قصص اطفال قبل النوم 3 سنوات",
+     "subject": "قصص اطفال قبل النوم 3 سنوات",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%82%D8%B5%D8%B5%20%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: قصص اطفال",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "قصص اطفال",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "قصص اطفال مكتوبة هادفة قصيرة جدا",
+     "subject": "قصص اطفال مكتوبة هادفة قصيرة جدا",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%82%D8%B5%D8%B5%20%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: قصص اطفال",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "قصص اطفال",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "قصص اطفال للبنات قصيرة",
+     "subject": "قصص اطفال للبنات قصيرة",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%82%D8%B5%D8%B5%20%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: قصص اطفال",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "قصص اطفال",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "حكايات قبل النوم للكبار",
+     "subject": "حكايات قبل النوم للكبار",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D9%86%D9%88%D9%85",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: حكايات قبل النوم",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "حكايات قبل النوم",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "حكايات قبل النوم للكبار عن الحب",
+     "subject": "حكايات قبل النوم للكبار عن الحب",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D9%86%D9%88%D9%85",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: حكايات قبل النوم",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "حكايات قبل النوم",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "حكايات قبل النوم للأطفال",
+     "subject": "حكايات قبل النوم للأطفال",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D9%86%D9%88%D9%85",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: حكايات قبل النوم",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "حكايات قبل النوم",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "حكايات قبل النوم للبنات الكبار",
+     "subject": "حكايات قبل النوم للبنات الكبار",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D9%86%D9%88%D9%85",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: حكايات قبل النوم",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "حكايات قبل النوم",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "حكايات قبل النوم للكبار pdf",
+     "subject": "حكايات قبل النوم للكبار pdf",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D9%86%D9%88%D9%85",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: حكايات قبل النوم",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "حكايات قبل النوم",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "حكايات قبل النوم للاطفال بالعاميه",
+     "subject": "حكايات قبل النوم للاطفال بالعاميه",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D9%86%D9%88%D9%85",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: حكايات قبل النوم",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "حكايات قبل النوم",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "حكايات قبل النوم للكبار طويلة",
+     "subject": "حكايات قبل النوم للكبار طويلة",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D9%86%D9%88%D9%85",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: حكايات قبل النوم",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "حكايات قبل النوم",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "حكايات قبل النوم للصغار",
+     "subject": "حكايات قبل النوم للصغار",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D9%86%D9%88%D9%85",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: حكايات قبل النوم",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "حكايات قبل النوم",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "حكايات قبل النوم للكبار عن الحب طويلة",
+     "subject": "حكايات قبل النوم للكبار عن الحب طويلة",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D8%AD%D9%83%D8%A7%D9%8A%D8%A7%D8%AA%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D9%86%D9%88%D9%85",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: حكايات قبل النوم",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "حكايات قبل النوم",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "قصة للاطفال قبل النوم",
+     "subject": "قصة للاطفال قبل النوم",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%82%D8%B5%D8%A9%20%D9%84%D9%84%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: قصة للاطفال",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "قصة للاطفال",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "قصة للاطفال عن الصدق",
+     "subject": "قصة للاطفال عن الصدق",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%82%D8%B5%D8%A9%20%D9%84%D9%84%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: قصة للاطفال",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "قصة للاطفال",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "قصة للاطفال قصيرة",
+     "subject": "قصة للاطفال قصيرة",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%82%D8%B5%D8%A9%20%D9%84%D9%84%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: قصة للاطفال",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "قصة للاطفال",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "قصة للاطفال عن الكذب",
+     "subject": "قصة للاطفال عن الكذب",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%82%D8%B5%D8%A9%20%D9%84%D9%84%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: قصة للاطفال",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "قصة للاطفال",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "قصة للاطفال مكتوبة",
+     "subject": "قصة للاطفال مكتوبة",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%82%D8%B5%D8%A9%20%D9%84%D9%84%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: قصة للاطفال",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "قصة للاطفال",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "قصة للاطفال قبل النوم مكتوبة",
+     "subject": "قصة للاطفال قبل النوم مكتوبة",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%82%D8%B5%D8%A9%20%D9%84%D9%84%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: قصة للاطفال",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "قصة للاطفال",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "قصة للاطفال عن حرب اكتوبر",
+     "subject": "قصة للاطفال عن حرب اكتوبر",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%82%D8%B5%D8%A9%20%D9%84%D9%84%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: قصة للاطفال",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "قصة للاطفال",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "قصة للاطفال عن بر الوالدين",
+     "subject": "قصة للاطفال عن بر الوالدين",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%82%D8%B5%D8%A9%20%D9%84%D9%84%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: قصة للاطفال",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "قصة للاطفال",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    },
+    {
+     "topic": "قصة للاطفال عن الامانة",
+     "subject": "قصة للاطفال عن الامانة",
+     "path": "ج",
+     "source_url": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=%D9%82%D8%B5%D8%A9%20%D9%84%D9%84%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+     "source_url_kind": "autocomplete",
+     "source_title": "Google autocomplete: قصة للاطفال",
+     "source_endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=ar&gl=eg&q=",
+     "source_fetched_at": "2026-12-12T12:26:28Z",
+     "source_locale": {
+      "hl": "ar",
+      "gl": "eg"
+     },
+     "seed": "قصة للاطفال",
+     "demand_measured": false,
+     "demand_volume": null,
+     "queue_state": "unmeasured",
+     "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
+     "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
+    }
+   ]
   }
  },
  "demand_note": "demand_volume on a backlog row is the total views of our own videos about the subject, not a YouTube search number: the metric name says so on every row.",
  "demand_phrase_note": "the phrase the number was measured on is the subject itself: the videos counted are the ones about this subject, and the subject is written on the row.",
- "covered_note": "a covered row stays in the file and is never picked: deleting it means it comes back from another source next week, the mark means it is never written twice."
+ "covered_note": "a covered row stays in the file and is never picked: deleting it means it comes back from another source next week, the mark means it is never written twice.",
+ "autocomplete_note": "a fourth source: Google autocomplete with hl=ar&gl=eg. Every row carries the exact check URL and its fetched_at. A suggestion is evidence of a search, not of volume."
 }
