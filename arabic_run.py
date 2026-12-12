@@ -11,6 +11,8 @@ Run: python3 arabic_run.py
 import json
 import os
 import sys
+import threading
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -587,23 +589,77 @@ def write(path, text):
         f.write(text)
 
 
+# The pass has a deadline of its own, shorter than the runner's 900s, so it can write what it has and
+# leave cleanly instead of being killed with nothing on disk (owner, 2026-12-12: «أي عملية ليها سقف زمني
+# إجباري، ولما توصل للسقف بتكتب اللي معاها وتخرج بـ0 مع تسجيل ناقص عند المرحلة X»).
+PASS_DEADLINE = 720
+STAGES = {"order": [], "seconds": {}}
+_T0 = time.time()
+
+
+def mark(name):
+    """Record when a stage ended and how long it took, so a short pass says where its time went."""
+    now = time.time()
+    prev = STAGES["order"][-1] if STAGES["order"] else None
+    since = STAGES["seconds"].get(prev, 0.0) if prev else 0.0
+    STAGES["seconds"][name] = round(now - _T0, 1)
+    STAGES["order"].append(name)
+    STAGES["last_stage_seconds"] = round(STAGES["seconds"][name] - since, 1)
+    return now
+
+
+def _write_what_we_have(path, reason):
+    try:
+        payload = json.load(open(path))
+    except Exception:  # noqa: BLE001
+        return False
+    run = payload.setdefault("run", {})
+    run["deadline"] = {"reason": reason, "deadline_seconds": PASS_DEADLINE,
+                       "elapsed_seconds": round(time.time() - _T0, 1),
+                       "incomplete_at_stage": STAGES["order"][-1] if STAGES["order"] else "start",
+                       "stages": STAGES}
+    payload["incomplete"] = True
+    try:
+        json.dump(payload, open(path, "w"), ensure_ascii=False)
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _watchdog(path):
+    time.sleep(PASS_DEADLINE)
+    wrote = _write_what_we_have(path, "pass deadline %ds" % PASS_DEADLINE)
+    print("DEADLINE: %ds reached, stage %s, payload %s"
+          % (PASS_DEADLINE, STAGES["order"][-1] if STAGES["order"] else "start",
+             "written" if wrote else "could not be written"))
+    os._exit(0)
+
+
 def main():
-    rc = trends.main()
     path = os.path.join(DATA, "latest.json")
+    _wd = threading.Thread(target=_watchdog, args=(path,), daemon=True)
+    _wd.start()
+    mark("start")
+    rc = trends.main()
+    mark("engine")
     if not os.path.exists(path):
         return rc
     payload = json.load(open(path))
+    mark("payload_read")
     pool = list(payload.get("items") or []) + list((payload.get("handoff") or {}).get("publishing_line") or [])
     try:
         cache, rep = translate.run(pool, os.path.join(DATA, "translations.json"), is_arabic=arabic.is_arabic)
         TRANSLATIONS.update(cache)
         payload.setdefault("run", {})["translation"] = rep
+        mark("translation")
         if rep.get("stopped"):
             payload.setdefault("failures", []).append({"source": "translation", "error": rep["stopped"]})
     except Exception as exc:  # noqa: BLE001
         payload.setdefault("failures", []).append({"source": "translation", "error": str(exc)[:120]})
     payload = enrich(payload)
+    mark("enrich")
     payload = merge_stories(payload)
+    mark("merge")
     # Retry, then drop. The owner's decision, 2026-12-11: a fragment is a translation failure, not a
     # bad story, so the row is re-translated before it is removed. The glossary builder had been winning
     # over the machine translator and handing back «جديد» for a NASA story: on the same twelve rows the
@@ -715,6 +771,14 @@ def main():
         pass
     print("arabic: %d rows, sources %s" % (len(rows), json.dumps(src, ensure_ascii=False)))
     print("http 429: %d" % ((trends.HTTP_429 or {}).get("count", 0)))
+    try:
+        _p = json.load(open(path))
+        _p.setdefault("run", {})["stages"] = STAGES
+        _p.setdefault("run", {})["elapsed_seconds"] = round(time.time() - _T0, 1)
+        json.dump(_p, open(path, "w"), ensure_ascii=False)
+        print("stages: %s" % json.dumps(STAGES["seconds"], ensure_ascii=False))
+    except Exception:  # noqa: BLE001
+        pass
     return rc
 
 
