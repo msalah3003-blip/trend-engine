@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://msalah3003-blip.github.io/trend-engine/sitemap.xml
