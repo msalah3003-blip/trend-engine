@@ -1,6 +1,6 @@
 {
  "schema": "empire.channel-backlog/2",
- "generated_at": "2026-12-12T03:17:34Z",
+ "generated_at": "2026-12-14T04:17:05Z",
  "source": "subjects from our own successful videos (267 videos, 80,611 views, 20 channels), each resolved to an Arabic Wikipedia page on the subject itself; plus three rows with no successful video of ours where the demand is measured on the page itself (path ب)",
  "source_note": "78 candidates matched by hand in four batches: 31 resolved, 47 dropped with their reason. A row without a page on its own subject is not written. Two paths: أ = our video >=20 views + page on the subject; ب = external demand measured + page on the subject.",
  "endpoint": "YouTube Data API v3 (playlistItems.list + videos.list)",
@@ -76,7 +76,17 @@
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
      "demand_phrase": "السد العالي"
     }
-   ]
+   ],
+   "activity": {
+    "last_upload_at": "2026-12-13T07:09:08Z",
+    "uploads_in_window": 13,
+    "gap_days_avg": 0.69,
+    "days_since_last_upload": 0.88,
+    "channel_id": "UCLhKW7lh5FMIum6b0m42J3g",
+    "channel_name": "القاهرة على الخط",
+    "measured_at": "2026-12-14T04:17:05Z",
+    "source": "youtube-rss"
+   }
   },
   "al-amak": {
    "rows": [
@@ -303,7 +313,17 @@
      "demand_phrase": "أعمق نقطة في المحيط",
      "covered_note_fixed": "un-marked 2026-12-12: the marking script matched «ماري» inside «ماريانا»"
     }
-   ]
+   ],
+   "activity": {
+    "last_upload_at": "2026-12-13T15:29:18Z",
+    "uploads_in_window": 16,
+    "gap_days_avg": 0.41,
+    "days_since_last_upload": 0.53,
+    "channel_id": "UC9N-Y8PuoMHx-WWiqXTM_OQ",
+    "channel_name": "الأعماق",
+    "measured_at": "2026-12-14T04:17:05Z",
+    "source": "youtube-rss"
+   }
   },
   "mostaqbal-alalam": {
    "rows": [
@@ -426,7 +446,17 @@
      "views_total": null,
      "videos_total": null
     }
-   ]
+   ],
+   "activity": {
+    "last_upload_at": "2026-12-13T07:15:08Z",
+    "uploads_in_window": 16,
+    "gap_days_avg": 0.78,
+    "days_since_last_upload": 0.88,
+    "channel_id": "UC9tRFSF5RYQRNxKRxhn0xTQ",
+    "channel_name": "مستقبل العالم",
+    "measured_at": "2026-12-14T04:17:05Z",
+    "source": "youtube-rss"
+   }
   },
   "atlas-almaa": {
    "rows": [
@@ -497,7 +527,17 @@
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
      "demand_phrase": "البحر الميت"
     }
-   ]
+   ],
+   "activity": {
+    "last_upload_at": "2026-12-11T23:40:29Z",
+    "uploads_in_window": 12,
+    "gap_days_avg": 0.63,
+    "days_since_last_upload": 2.19,
+    "channel_id": "UCDGHOxXXxwI5JV9GCOWjd4Q",
+    "channel_name": "أطلس الماء العربي",
+    "measured_at": "2026-12-14T04:17:05Z",
+    "source": "youtube-rss"
+   }
   },
   "tarikh-hadarat": {
    "rows": [
@@ -746,7 +786,17 @@
      "views_total": null,
      "videos_total": null
     }
-   ]
+   ],
+   "activity": {
+    "last_upload_at": "2026-12-13T03:22:36Z",
+    "uploads_in_window": 16,
+    "gap_days_avg": 0.77,
+    "days_since_last_upload": 1.04,
+    "channel_id": "UCcz4HpFQbDJs8GY3yHzL-xw",
+    "channel_name": "تاريخ وحضارات",
+    "measured_at": "2026-12-14T04:17:05Z",
+    "source": "youtube-rss"
+   }
   },
   "simple-science-explained": {
    "rows": [
@@ -1066,7 +1116,17 @@
      "views_total": null,
      "videos_total": null
     }
-   ]
+   ],
+   "activity": {
+    "last_upload_at": "2026-12-13T03:20:11Z",
+    "uploads_in_window": 16,
+    "gap_days_avg": 0.98,
+    "days_since_last_upload": 1.04,
+    "channel_id": "UCU4RDytMW1I-sW8hX7B9zNg",
+    "channel_name": "عالم الحيوان بالعربي",
+    "measured_at": "2026-12-14T04:17:05Z",
+    "source": "youtube-rss"
+   }
   },
   "why-we-forget": {
    "rows": [
@@ -1197,7 +1257,17 @@
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
      "demand_phrase": "نقص فيتامين د"
     }
-   ]
+   ],
+   "activity": {
+    "last_upload_at": "2026-12-13T03:20:57Z",
+    "uploads_in_window": 13,
+    "gap_days_avg": 0.46,
+    "days_since_last_upload": 1.04,
+    "channel_id": "UCAyeLRExaX0own-DoW4llLw",
+    "channel_name": "لماذا ننسى",
+    "measured_at": "2026-12-14T04:17:05Z",
+    "source": "youtube-rss"
+   }
   },
   "architecture-engineer": {
    "rows": [
@@ -1261,7 +1331,17 @@
      "rank_basis": "عناوين فيديوهاتنا نفسها بتسمّي الكيان — الكيان اتستخرج من العنوان",
      "demand_phrase": "أشرعة أوبرا سيدني"
     }
-   ]
+   ],
+   "activity": {
+    "last_upload_at": "2026-12-13T07:08:13Z",
+    "uploads_in_window": 16,
+    "gap_days_avg": 3.19,
+    "days_since_last_upload": 0.88,
+    "channel_id": "UCUljN7NrnkK9OjHUHhxjj5Q",
+    "channel_name": "هندسة وعمارة",
+    "measured_at": "2026-12-14T04:17:05Z",
+    "source": "youtube-rss"
+   }
   },
   "hekayat-alnojoom": {
    "rows": [
@@ -1443,7 +1523,17 @@
      "views_total": null,
      "videos_total": null
     }
-   ]
+   ],
+   "activity": {
+    "last_upload_at": "2026-12-13T16:56:19Z",
+    "uploads_in_window": 16,
+    "gap_days_avg": 1.02,
+    "days_since_last_upload": 0.47,
+    "channel_id": "UCXpSGa-aMtJcBcqUthHWm2w",
+    "channel_name": "حكايات النجوم",
+    "measured_at": "2026-12-14T04:17:05Z",
+    "source": "youtube-rss"
+   }
   },
   "ulum-basita-science": {
    "rows": [
@@ -1743,7 +1833,17 @@
       "fetched_at": "2026-12-12T03:17:34Z"
      }
     }
-   ]
+   ],
+   "activity": {
+    "last_upload_at": "2026-12-13T16:46:32Z",
+    "uploads_in_window": 16,
+    "gap_days_avg": 1.02,
+    "days_since_last_upload": 0.48,
+    "channel_id": "UCGavIILx-JwoBVChQlQ4MtA",
+    "channel_name": "علوم بسيطة",
+    "measured_at": "2026-12-14T04:17:05Z",
+    "source": "youtube-rss"
+   }
   },
   "ghumood-wa-alghaz": {
    "rows": [
@@ -1784,7 +1884,17 @@
       "fetched_at": "2026-12-12T03:17:34Z"
      }
     }
-   ]
+   ],
+   "activity": {
+    "last_upload_at": "2026-12-13T07:14:22Z",
+    "uploads_in_window": 16,
+    "gap_days_avg": 0.78,
+    "days_since_last_upload": 0.88,
+    "channel_id": "UCu8KZUiwuY6AJrmKolysF7w",
+    "channel_name": "غموض وألغاز",
+    "measured_at": "2026-12-14T04:17:05Z",
+    "source": "youtube-rss"
+   }
   },
   "9amazon": {
    "rows": [
@@ -4545,7 +4655,17 @@
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
      "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
     }
-   ]
+   ],
+   "activity": {
+    "last_upload_at": "2026-12-12T16:20:38Z",
+    "uploads_in_window": 8,
+    "gap_days_avg": 1.59,
+    "days_since_last_upload": 1.5,
+    "channel_id": "UCR31my52W1u6EO8yaQu4o6g",
+    "channel_name": "إنجليزي بالعربي",
+    "measured_at": "2026-12-14T04:17:05Z",
+    "source": "youtube-rss"
+   }
   },
   "little-hearts-world-tv": {
    "rows": [
@@ -5152,11 +5272,35 @@
      "unmeasured_reason": "Google suggests it (link and date on the row); no volume measured yet",
      "note_ar": "اقتراح من أوتوكومبليت جوجل (hl=ar&gl=eg): دليل إن حد بيدوّر عليه، مش دليل حجم. لازم فيد تاني (مشاهدات صفحة أو فيديو) قبل ما يدخل الإنتاج."
     }
-   ]
+   ],
+   "activity": {
+    "last_upload_at": "2026-12-13T16:02:07Z",
+    "uploads_in_window": 16,
+    "gap_days_avg": 298.32,
+    "days_since_last_upload": 0.51,
+    "channel_id": "UC2NlKF0lTfjAIiQt0AsDnPQ",
+    "channel_name": "عالم القلوب الصغيرة",
+    "measured_at": "2026-12-14T04:17:05Z",
+    "source": "youtube-rss"
+   }
   }
  },
  "demand_note": "demand_volume on a backlog row is the total views of our own videos about the subject, not a YouTube search number: the metric name says so on every row.",
  "demand_phrase_note": "the phrase the number was measured on is the subject itself: the videos counted are the ones about this subject, and the subject is written on the row.",
  "covered_note": "a covered row stays in the file and is never picked: deleting it means it comes back from another source next week, the mark means it is never written twice.",
- "autocomplete_note": "a fourth source: Google autocomplete with hl=ar&gl=eg. Every row carries the exact check URL and its fetched_at. A suggestion is evidence of a search, not of volume."
+ "autocomplete_note": "a fourth source: Google autocomplete with hl=ar&gl=eg. Every row carries the exact check URL and its fetched_at. A suggestion is evidence of a search, not of volume.",
+ "measured_from": "youtube-rss",
+ "measured_channels": 13,
+ "measurement": {
+  "measured_at": "2026-12-14T04:17:05Z",
+  "measured_from": "youtube-rss",
+  "measured_channels": 13,
+  "unmapped_channels": [
+   "9amazon",
+   "simple-science-explained"
+  ],
+  "failed_channels": {},
+  "oldest_days_since_last_upload": 2.19,
+  "note": "generated_at هو وقت القياس الفعلي لنشاط القنوات (آخر رفع · متوسط الفاصل · عدد الرفعات في آخر 15). مش تاريخ تحرير الملف."
+ }
 }
