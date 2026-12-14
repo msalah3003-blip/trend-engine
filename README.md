@@ -180,3 +180,7 @@ is still unexecuted after three hours carries an alert ("offered for more than t
 after forty-eight hours it becomes `not executed` and its slot goes to another row. So a row is never
 consumed by being shown, and a row is never counted as produced when it was only suggested. A row
 that sits unexecuted for three cycles is a delivery problem, not a suggestion problem.
+
+---
+
+**الموقع:** https://msalah3003-blip.github.io/trend-engine/
