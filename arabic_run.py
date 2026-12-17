@@ -700,12 +700,22 @@ def _watchdog(path):
     # of them working: 813 seconds were the container paused. A wall-clock ceiling cannot tell a slow
     # pass from a frozen one, and it killed five passes in a row that had barely started. This loop
     # sleeps in small steps and stops at PASS_DEADLINE seconds of actual CPU.
+    #
+    # 2026-12-17: CPU alone cannot stop a pass that is stuck on the network either. Run 49881744698 spent
+    # 2121.7 wall seconds inside the engine stage while barely touching the CPU - every source call was
+    # blocking - so the CPU ceiling never arrived, the pass finished with an empty payload, and the hub
+    # was the one that had to refuse it. There is a second, much larger ceiling on wall time now. It is
+    # a runaway guard, not a speed limit: it only makes a stuck pass stop and say where it was.
+    WALL_CEILING = int(os.environ.get("TREND_WALL_CEILING", "1800"))
     _step = 5.0
-    while time.process_time() < PASS_DEADLINE:
+    while time.process_time() < PASS_DEADLINE and (time.time() - _T0) < WALL_CEILING:
         time.sleep(_step)
-    wrote = _write_what_we_have(path, "pass deadline %ds of CPU" % PASS_DEADLINE)
-    print("DEADLINE: %ds of CPU reached (wall %.0fs), stage %s, payload %s"
-          % (PASS_DEADLINE, time.time() - _T0,
+    cpu_hit = time.process_time() >= PASS_DEADLINE
+    reason = ("pass deadline %ds of CPU" % PASS_DEADLINE if cpu_hit
+              else "wall ceiling %ds (cpu %.0fs)" % (WALL_CEILING, time.process_time()))
+    wrote = _write_what_we_have(path, reason)
+    print("DEADLINE: %s (wall %.0fs), stage %s, payload %s"
+          % (reason, time.time() - _T0,
              (STAGES.get("entered") or ["start"])[-1],
              "written" if wrote else "could not be written"))
     # os._exit skips the flush, so every line this process printed - including the 600s warning - was
@@ -914,6 +924,22 @@ def main():
         pass
     print("arabic: %d rows, sources %s" % (len(rows), json.dumps(src, ensure_ascii=False)))
     print("http 429: %d" % ((trends.HTTP_429 or {}).get("count", 0)))
+    if not rows:
+        # 2026-12-17: run 49881744698 spent 2121.7 wall seconds in the engine stage, wrote a payload with
+        # no items, and exited 0. The hub refused to publish it - correctly - but the red run pointed at
+        # the publisher while the fault was here, and an empty latest.json sat on disk looking like a
+        # feed. A pass that produced nothing now says so in this step, with where its time went.
+        print("::error::the pass produced no items: every source returned nothing. stages: %s, "
+              "elapsed %.0fs" % (json.dumps(STAGES.get("seconds") or {}, ensure_ascii=False),
+                                 time.time() - _T0))
+        try:
+            _p = json.load(open(path))
+            _p["incomplete"] = True
+            _p.setdefault("run", {})["empty_payload"] = True
+            json.dump(_p, open(path, "w"), ensure_ascii=False)
+        except Exception:  # noqa: BLE001
+            pass
+        return 1
     try:
         _p = json.load(open(path))
         _p.setdefault("run", {})["stages"] = STAGES
