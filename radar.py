@@ -600,8 +600,15 @@ def main():
     if top:
         tax_row = tax.get(top.get("topic") or "") or {}
         chans = [c for c in (tax_row.get("channels") or []) if isinstance(c, str)]
+        # An English headline must not arrive at an Arabic channel as if it were ready to shoot.
+        # If the story has an Arabic variant, that is the title; if it has none, the brief says so
+        # and names the language, so production translates instead of publishing English.
+        ar_titles = [t for t in (top.get("titles") or []) if re.search(r"[\u0600-\u06FF]", t)]
+        is_ar = bool(re.search(r"[\u0600-\u06FF]", top["title"]))
+        topic_ar = (top["title"] if is_ar else (ar_titles[0] if ar_titles else None))
         briefs.append({
-            "topic": top["title"], "topic_ar": top["title"],
+            "topic": top["title"], "topic_ar": topic_ar,
+            "needs_translation": (not is_ar and not ar_titles),
             "field": top.get("topic"), "score": round(top["priority"] * 100, 1),
             "rank": 1, "format": "short + long", "duration": "45-60 s short, 8-10 min long",
             "language": "ar", "angle": top["signal"],
