@@ -1,0 +1,107 @@
+{
+ "schema": "channel-proposals/1",
+ "at": "2026-12-17T15:07Z",
+ "rule": "a handle is offered only after youtube.com/<handle> answered 404, which is the only free signal available without an account. A 200 means someone owns it.",
+ "topics": [
+  {
+   "topic": "tech",
+   "names": [
+    {
+     "name": "أجهزة وتطبيقات",
+     "handle": "@TechBelArabi",
+     "available": "مأخوذ"
+    },
+    {
+     "name": "تقنية كل يوم",
+     "handle": "@SharhTech",
+     "available": "مأخوذ"
+    },
+    {
+     "name": "شرح جهازك",
+     "handle": "@AghezaWaTatbiqat",
+     "available": "متاح"
+    }
+   ]
+  },
+  {
+   "topic": "space",
+   "names": [
+    {
+     "name": "الفضاء بالعربي",
+     "handle": "@SpaceBelArabi",
+     "available": "متاح"
+    },
+    {
+     "name": "عالم الفلك",
+     "handle": "@AlamAlFalak",
+     "available": "متاح"
+    },
+    {
+     "name": "ما وراء الأرض",
+     "handle": "@WaraAlArd",
+     "available": "متاح"
+    }
+   ]
+  },
+  {
+   "topic": "mystery",
+   "names": [
+    {
+     "name": "ألغاز بلا حل",
+     "handle": "@MalafatGhamda",
+     "available": "مأخوذ"
+    },
+    {
+     "name": "ملفات مغلقة",
+     "handle": "@AlghazBelaHal",
+     "available": "متاح"
+    },
+    {
+     "name": "غموض بالعربي",
+     "handle": "@QesasGhamda",
+     "available": "مأخوذ"
+    }
+   ]
+  },
+  {
+   "topic": "home",
+   "names": [
+    {
+     "name": "بيتك بالعربي",
+     "handle": "@BetakBelArabi",
+     "available": "متاح"
+    },
+    {
+     "name": "عمارة وبناء",
+     "handle": "@EmaraWaBenaa",
+     "available": "متاح"
+    },
+    {
+     "name": "تصميم بيتك",
+     "handle": "@TasmimBetak",
+     "available": "متاح"
+    }
+   ]
+  },
+  {
+   "topic": "entertainment",
+   "names": [
+    {
+     "name": "ترفيه بالعربي",
+     "handle": "@TarfeehBelArabi",
+     "available": "متاح"
+    },
+    {
+     "name": "سينما وكلام",
+     "handle": "@CinemaWaKalam",
+     "available": "متاح"
+    },
+    {
+     "name": "مشاهير وأخبار",
+     "handle": "@MashahirAkhbar",
+     "available": "متاح"
+    }
+   ]
+  }
+ ]
+}
