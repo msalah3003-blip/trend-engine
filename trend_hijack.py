@@ -43,6 +43,9 @@ th{color:var(--muted);font-weight:600;width:38%}
 ul{padding-inline-start:22px}
 li{margin:6px 0}
 .src{font-size:14px;color:var(--muted)}
+.result{background:#eef6f2;border:1px solid #cfe4d9;border-radius:12px;padding:16px 18px;margin:18px 0}
+.result .score{font-size:24px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.result ul{margin:8px 0 6px}
 .note{background:#fff8e6;border:1px solid #f2e2b8;border-radius:10px;padding:12px 14px;font-size:15px}
 footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
 """
@@ -77,6 +80,14 @@ def render_page(story, brief, taken_at):
     sources = "".join(
         '<li><a href="%s" rel="nofollow noopener">%s</a></li>' % (esc(f["source"]), esc(f["source"]))
         for f in {f["source"]: f for f in facts}.values())
+    res = brief.get("result")
+    result_html = ""
+    if res:
+        rows_r = "".join("<li>%s</li>" % esc(x) for x in res.get("lines", []))
+        result_html = (
+            '<div class="result"><div class="score">%s</div><ul>%s</ul>'
+            '<p class="src">النتيجة من %s — %s</p></div>'
+            % (esc(res.get("score", "")), rows_r, esc(res.get("source", "")), esc(res.get("at", ""))))
     sections = "".join(
         "<h2>%s</h2>\n%s" % (esc(s["h"]), "".join("<p>%s</p>" % esc(p) for p in s["p"]))
         for s in brief.get("sections", []))
@@ -93,6 +104,7 @@ def render_page(story, brief, taken_at):
 <body>
 <main>
 <h1>%(title)s</h1>
+%(result)s
 <div class="meta">
 <span class="badge">تريند في %(spread)d دولة</span>
 <span class="badge">%(status_ar)s</span>
@@ -124,6 +136,7 @@ def render_page(story, brief, taken_at):
                       "fading": "بدأ يهدى"}.get(story.get("status"), "قيد الرصد"),
         "updated": taken_at,
         "sections": sections,
+        "result": result_html,
         "rows": rows,
         "georows": geo_rows,
         "topgeo": esc(", ".join(sorted((story.get("ranks") or {}), key=lambda g: story["ranks"][g])[:3])),
@@ -183,6 +196,8 @@ def main():
     slug = brief["slug"]
     page_dir = os.path.join(a.out, slug)
     os.makedirs(page_dir, exist_ok=True)
+    if brief.get("result") and brief["result"].get("title_prefix"):
+        brief["title"] = brief["result"]["title_prefix"] + " — " + brief["title"]
     page = render_page(story, brief, taken_at)
     with open(os.path.join(page_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
