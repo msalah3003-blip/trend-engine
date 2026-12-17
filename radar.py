@@ -497,6 +497,23 @@ def main():
     with open(stories_p, "w", encoding="utf-8") as f:
         json.dump({"schema": "trend-radar-registry/1", "updated_at": taken_at, "stories": reg},
                   f, ensure_ascii=False)
+    # The handoff is the only part of this file another line reads. It carries the signals worth
+    # acting on now, not the whole snapshot: a publisher that has to filter 1000 rows will filter
+    # by something dumber than spread and velocity.
+    handoff = {
+        "schema": "trend-radar-handoff/1",
+        "taken_at": taken_at,
+        "rule": ("cross-country and two-country stories first, then new uploads on watched channels, "
+                 "then volume; a fading story is dropped because the window has closed"),
+        "rows": [{"title": s["title"], "signal": s["signal"], "status": s["status"],
+                  "spread": s["spread"], "geos": s["geos"], "langs": s["langs"],
+                  "velocity": s["velocity"], "traffic": s["traffic"],
+                  "first_seen": s["first_seen"], "age_minutes": s["age_minutes"],
+                  "url": s["first_url"]}
+                 for s in stories if s["status"] != "fading"][:20],
+    }
+    with open(os.path.join(a.out, "handoff.json"), "w", encoding="utf-8") as f:
+        json.dump(handoff, f, ensure_ascii=False, indent=1)
     with open(ledger_p, "a", encoding="utf-8") as f:
         f.write(json.dumps({
             "taken_at": taken_at, "rows": len(rows), "stories": len(stories),
