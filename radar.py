@@ -566,6 +566,22 @@ def main():
                   "url": s["first_url"]}
                  for s in stories if s["status"] != "fading"][:20],
     }
+    # A wide sports trend can fill all twenty rows and push every routable row out of the handoff,
+    # which is how a queue with a channel became empty. The best routable row is always kept.
+    _act = [r for r in handoff["rows"] if r.get("route") == "act"]
+    if not _act:
+        _extra = [{"title": s["title"], "signal": s["signal"], "status": s["status"],
+                   "spread": s["spread"], "geos": s["geos"], "langs": s["langs"],
+                   "velocity": s["velocity"], "traffic": s["traffic"],
+                   "first_seen": s["first_seen"], "age_minutes": s["age_minutes"],
+                   "topic": s.get("topic_guess"), "topic_ar": s.get("topic_ar"),
+                   "topic_confidence": s.get("topic_confidence"),
+                   "priority": s.get("priority"), "priority_basis": s.get("priority_basis"),
+                   "route": s.get("route"), "blocked_on": s.get("blocked_on"),
+                   "url": s["first_url"]}
+                  for s in stories if s.get("route") == "act"][:3]
+        handoff["rows"] = handoff["rows"] + _extra
+    handoff["rows"] = handoff["rows"][:23]
     with open(os.path.join(a.out, "handoff.json"), "w", encoding="utf-8") as f:
         json.dump(handoff, f, ensure_ascii=False, indent=1)
 
@@ -575,7 +591,10 @@ def main():
     # The brief the production line gets is the highest row it can actually route. A row that is
     # standing on a channel is reported, never promoted into the queue in place of a routable one.
     rows_h = handoff["rows"]
-    top = next((r for r in rows_h if r.get("route") == "act"), rows_h[0] if rows_h else None)
+    # If nothing in this pass is routable, the queue is EMPTY. Falling back to the top row sent a
+    # Spanish weather headline to production with no channel, which is the exact failure this rule
+    # exists to prevent: an unclassified row is not a brief.
+    top = next((r for r in rows_h if r.get("route") == "act"), None)
     standing = [r for r in rows_h if r.get("route") != "act"][:10]
     briefs = []
     if top:
@@ -598,8 +617,10 @@ def main():
         })
     with open(os.path.join(a.out, "production-queue.json"), "w", encoding="utf-8") as f:
         json.dump({"schema": "radar-production-queue/1", "taken_at": taken_at,
-                   "rule": ("the top row of this pass, in the brief shape the production line "
-                            "takes; a topic with no channel is standing, never rerouted"),
+                   "rule": ("the highest row this pass that has a channel, in the brief shape the "
+                            "production line takes. Empty when no row is routable: a standing row is "
+                            "never sent to production and never rerouted to the nearest channel."),
+                   "no_routable_row": top is None,
                    "briefs": briefs, "standing": standing}, f, ensure_ascii=False, indent=1)
     with open(ledger_p, "a", encoding="utf-8") as f:
         f.write(json.dumps({
