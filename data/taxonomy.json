@@ -2,378 +2,350 @@
  "schema": "trend-taxonomy/2",
  "generated_at": "2026-12-17T15:05Z",
  "rule": "the key is topic x format: one topic may carry more than one channel, and two channels on one topic are only allowed if the format really differs. A channel whose video count is zero has no proven format yet and is marked as such.",
+ "note": "has_channel is read from the channel registry's own fields. A topic with no channel is where a trend stands: it is recorded as 'واقف على قناة' and is not published.",
  "topics": [
   {
    "topic": "ai",
    "ar": "الذكاء الاصطناعي",
-   "keywords": "ai · llm · chatgpt · openai · gemini · نموذج · ذكاء اصطناعي",
+   "keywords": [
+    "anthropic",
+    "artificial intelligence",
+    "chatgpt",
+    "gemini",
+    "llm",
+    "openai",
+    "ذكاء اصطناعي",
+    "نموذج لغوي"
+   ],
+   "has_channel": true,
    "channels": [
-    {
-     "name": "مستقبل العالم",
-     "id": "yt-mostaqbal",
-     "theme": "future tech",
-     "videos": 0,
-     "format": "future tech · 33 فيديو (مقيس 17 ديسمبر)",
-     "videos_measured": 33
-    }
-   ],
-   "pages": [
-    "mostaqbal-alalam"
-   ],
-   "sites": [
-    "thikaa",
-    "thughrat",
-    "ai-sehha"
+    "مستقبل العالم"
    ]
   },
   {
    "topic": "tech",
    "ar": "التقنية والأجهزة",
-   "keywords": "iphone · android · chip · هاتف · شريحة · تطبيق · ios",
-   "channels": [],
-   "pages": [
-    "sharh-bebasata"
+   "keywords": [
+    "android",
+    "gadget",
+    "iphone",
+    "laptop",
+    "smartphone",
+    "تطبيق",
+    "شريحة"
    ],
-   "sites": [
-    "adawatik"
-   ]
+   "has_channel": false,
+   "channels": []
   },
   {
    "topic": "space",
    "ar": "الفضاء والفلك",
-   "keywords": "nasa · spacex · planet · moon · eclipse · فضاء · كوكب · كسوف",
-   "channels": [],
-   "pages": [
-    "ulum-basita-science",
-    "mostaqbal-alalam",
-    "ghumood-wa-alghaz",
-    "hekayat-alnojoom"
+   "keywords": [
+    "asteroid",
+    "eclipse",
+    "exoplanet",
+    "nasa",
+    "spacex",
+    "telescope",
+    "تلسكوب",
+    "فضاء",
+    "قمر",
+    "كسوف",
+    "كوكب",
+    "كويكب",
+    "ناسا"
    ],
-   "sites": []
+   "has_channel": false,
+   "channels": []
   },
   {
    "topic": "science",
    "ar": "العلم والاكتشافات",
-   "keywords": "study · research · discovery · دراسة · علماء · اكتشاف",
+   "keywords": [
+    "discovery",
+    "experiment",
+    "fossil",
+    "research",
+    "scientists",
+    "study",
+    "اكتشاف",
+    "دراسة",
+    "علماء"
+   ],
+   "has_channel": true,
    "channels": [
-    {
-     "name": "علوم بسيطة",
-     "id": "yt-ulum-basita-science",
-     "theme": "science",
-     "videos": null,
-     "format": "science · 53 فيديو (مقيس 17 ديسمبر)",
-     "videos_measured": 53
-    },
-    {
-     "name": "حكايات النجوم",
-     "id": "yt-hekayat-alnojoom",
-     "theme": "space",
-     "videos": null,
-     "format": "space · 15 فيديو (مقيس 17 ديسمبر)",
-     "videos_measured": 15
-    }
-   ],
-   "pages": [
-    "ulum-basita-science",
-    "architecture-engineer",
-    "arabic-animal-world-ar",
-    "simple-science-explained",
-    "sharh-bebasata",
-    "hekayat-alnojoom",
-    "ummundoexplicado",
-    "unmundoexplicado",
-    "lemondeexplique",
-    "dunya-aciklandi",
-    "die-welt-erklaert",
-    "il-mondo-spiegato",
-    "alamaq-albihar",
-    "sekainosetsumei"
-   ],
-   "sites": [
-    "simple-explainers",
-    "oneworld-explained",
-    "simple-science"
+    "علوم بسيطة",
+    "حكايات النجوم"
    ]
   },
   {
    "topic": "nature",
    "ar": "الطبيعة والحيوان",
-   "keywords": "animal · wildlife · ocean · حيوان · محيط · أنواع",
-   "channels": [
-    {
-     "name": "الأعماق",
-     "id": "yt-alaamaq-ar",
-     "theme": "deep sea",
-     "videos": 1,
-     "format": "deep sea · 26 فيديو (مقيس 17 ديسمبر)",
-     "videos_measured": 26
-    },
-    {
-     "name": "أطلس الماء العربي",
-     "id": "yt-atlas-water",
-     "theme": "water",
-     "videos": 0,
-     "format": "water · 11 فيديو (مقيس 17 ديسمبر)",
-     "videos_measured": 11
-    },
-    {
-     "name": "عالم الحيوان بالعربي",
-     "id": "yt-animal-ar",
-     "theme": "animals",
-     "videos": null,
-     "format": "animals · 30 فيديو (مقيس 17 ديسمبر)",
-     "videos_measured": 30
-    }
+   "keywords": [
+    "animal",
+    "deep sea",
+    "elephant",
+    "extinct species",
+    "giraffe",
+    "hyena",
+    "narwhal",
+    "octopus",
+    "shark",
+    "sponge",
+    "whale",
+    "wildlife",
+    "أخطبوط",
+    "أسماك",
+    "أنواع منقرضة",
+    "إسفنج",
+    "حوت",
+    "حيوان",
+    "حيوانات",
+    "زرافة",
+    "سمكة",
+    "ضبع",
+    "طيور",
+    "فيل",
+    "قرش",
+    "نروال"
    ],
-   "pages": [],
-   "sites": []
+   "has_channel": true,
+   "channels": [
+    "الأعماق",
+    "أطلس الماء العربي",
+    "عالم الحيوان بالعربي"
+   ]
   },
   {
    "topic": "health",
    "ar": "الصحة والطب",
-   "keywords": "virus · vaccine · disease · صحة · مرض · لقاح",
-   "channels": [
-    {
-     "name": "لماذا ننسى",
-     "id": "yt-lemaza-nansa",
-     "theme": "memory",
-     "videos": 0,
-     "format": "memory · 12 فيديو (مقيس 17 ديسمبر)",
-     "videos_measured": 12
-    }
+   "keywords": [
+    "cancer",
+    "outbreak",
+    "vaccine",
+    "virus",
+    "سرطان",
+    "فيروس",
+    "لقاح",
+    "وباء"
    ],
-   "pages": [],
-   "sites": [
-    "ai-sehha"
+   "has_channel": true,
+   "channels": [
+    "لماذا ننسى"
    ]
   },
   {
    "topic": "money",
    "ar": "المال والاقتصاد",
-   "keywords": "stock · gold · inflation · سهم · بورصة · ذهب · تضخم",
+   "keywords": [
+    "bitcoin",
+    "gold price",
+    "inflation",
+    "stock market",
+    "بورصة",
+    "تضخم",
+    "دولار",
+    "ذهب",
+    "سهم"
+   ],
+   "has_channel": true,
    "channels": [
-    {
-     "name": "مستقبل العالم",
-     "id": "yt-mostaqbal",
-     "theme": "future tech",
-     "videos": 0,
-     "format": "future tech · 33 فيديو (مقيس 17 ديسمبر)",
-     "videos_measured": 33
-    }
-   ],
-   "pages": [
-    "mostaqbal-alalam"
-   ],
-   "sites": [
-    "akhbar",
-    "preipo",
-    "ashum"
+    "مستقبل العالم"
    ]
   },
   {
    "topic": "business",
    "ar": "الأعمال والتجارة",
-   "keywords": "company · startup · merger · شركة · استحواذ · أرباح",
+   "keywords": [
+    "acquisition",
+    "bankruptcy",
+    "company",
+    "earnings",
+    "merger",
+    "startup",
+    "أرباح",
+    "استحواذ"
+   ],
+   "has_channel": true,
    "channels": [
-    {
-     "name": "مستقبل العالم",
-     "id": "yt-mostaqbal",
-     "theme": "future tech",
-     "videos": 0,
-     "format": "future tech · 33 فيديو (مقيس 17 ديسمبر)",
-     "videos_measured": 33
-    }
-   ],
-   "pages": [
-    "9amazon"
-   ],
-   "sites": [
-    "preipo"
+    "مستقبل العالم"
    ]
   },
   {
    "topic": "politics",
    "ar": "السياسة والأخبار",
-   "keywords": "president · election · war · رئيس · انتخابات · حرب",
-   "channels": [
-    {
-     "name": "القاهرة على الخط",
-     "id": "yt-cairo-online",
-     "theme": "Cairo",
-     "videos": 0,
-     "format": "Cairo · 19 فيديو (مقيس 17 ديسمبر)",
-     "videos_measured": 19
-    }
+   "keywords": [
+    "ceasefire",
+    "election",
+    "minister",
+    "parliament",
+    "president",
+    "sanctions",
+    "انتخابات"
    ],
-   "pages": [],
-   "sites": [
-    "akhbar"
+   "has_channel": true,
+   "channels": [
+    "القاهرة على الخط"
    ]
   },
   {
    "topic": "history",
    "ar": "التاريخ والحضارات",
-   "keywords": "ancient · empire · pharaoh · تاريخ · حضارة · فرعون",
+   "keywords": [
+    "ancient",
+    "archaeolog",
+    "civilization",
+    "dynasty",
+    "empire",
+    "pharaoh",
+    "tomb",
+    "آثار",
+    "إمبراطورية",
+    "حضارة",
+    "سلالة",
+    "فرعون",
+    "مقبرة"
+   ],
+   "has_channel": true,
    "channels": [
-    {
-     "name": "تاريخ وحضارات",
-     "id": "yt-tarikh",
-     "theme": "history",
-     "videos": null,
-     "format": "history · 30 فيديو (مقيس 17 ديسمبر)",
-     "videos_measured": 30
-    },
-    {
-     "name": "غموض وألغاز",
-     "id": "yt-ghumood",
-     "theme": "mystery",
-     "videos": null,
-     "format": "mystery · 18 فيديو (مقيس 17 ديسمبر)",
-     "videos_measured": 18
-    }
-   ],
-   "pages": [
-    "tarikh-hadarat"
-   ],
-   "sites": []
+    "تاريخ وحضارات",
+    "غموض وألغاز"
+   ]
   },
   {
    "topic": "mystery",
    "ar": "الغموض والألغاز",
-   "keywords": "mystery · disappeared · unsolved · لغز · اختفاء · غامض",
-   "channels": [],
-   "pages": [
-    "ghumood-wa-alghaz"
+   "keywords": [
+    "cold case",
+    "disappeared",
+    "mystery",
+    "strange",
+    "unsolved",
+    "اختفاء"
    ],
-   "sites": []
+   "has_channel": false,
+   "channels": []
   },
   {
    "topic": "kids",
    "ar": "الأطفال والحكايات",
-   "keywords": "kids · cartoon · story · أطفال · حكاية · كرتون",
+   "keywords": [
+    "cartoon",
+    "children",
+    "nursery",
+    "story",
+    "story for kids",
+    "أطفال",
+    "حكاية",
+    "كرتون"
+   ],
+   "has_channel": true,
    "channels": [
-    {
-     "name": "عالم القلوب الصغيرة",
-     "id": "yt-little-hearts",
-     "theme": "kids",
-     "videos": null,
-     "format": "kids · 43 فيديو (مقيس 17 ديسمبر)",
-     "videos_measured": 43
-    }
-   ],
-   "pages": [
-    "little-hearts-world-tv"
-   ],
-   "sites": []
+    "عالم القلوب الصغيرة"
+   ]
   },
   {
    "topic": "education",
    "ar": "التعليم واللغات",
-   "keywords": "exam · english · grammar · امتحان · إنجليزي · قواعد",
+   "keywords": [
+    "english",
+    "grammar",
+    "school",
+    "student",
+    "university",
+    "إنجليزي",
+    "امتحان",
+    "قواعد"
+   ],
+   "has_channel": true,
    "channels": [
-    {
-     "name": "عالم القلوب الصغيرة",
-     "id": "yt-little-hearts",
-     "theme": "kids",
-     "videos": null,
-     "format": "kids · 43 فيديو (مقيس 17 ديسمبر)",
-     "videos_measured": 43
-    },
-    {
-     "name": "شروحات ببساطة",
-     "id": "yt-sharh-bebasata",
-     "theme": "explainers",
-     "videos": null,
-     "format": "explainers · 19 فيديو (مقيس 17 ديسمبر)",
-     "videos_measured": 19
-    },
-    {
-     "name": "إنجليزي بالعربي",
-     "id": "yt-english-bel-arabiyy",
-     "theme": "english learning",
-     "videos": null,
-     "format": "english learning · 9 فيديو (مقيس 17 ديسمبر)",
-     "videos_measured": 9
-    }
-   ],
-   "pages": [
-    "english-bel-arabiyy"
-   ],
-   "sites": [
-    "mozakra"
+    "عالم القلوب الصغيرة",
+    "شروحات ببساطة",
+    "إنجليزي بالعربي"
    ]
   },
   {
    "topic": "home",
    "ar": "البيت والعمارة",
-   "keywords": "building · construction · design · مبنى · تصميم · عقار",
-   "channels": [],
-   "pages": [
-    "architecture-engineer"
+   "keywords": [
+    "architecture",
+    "bridge",
+    "concrete",
+    "construction site",
+    "skyscraper",
+    "تشييد",
+    "جسر",
+    "خرسانة",
+    "كوبري",
+    "ناطحة سحاب",
+    "هندسة معمارية"
    ],
-   "sites": []
+   "has_channel": false,
+   "channels": []
   },
   {
    "topic": "cars",
    "ar": "السيارات والنقل",
-   "keywords": "car · ev · engine · سيارة · محرك · مترو",
-   "channels": [
-    {
-     "name": "هندسة وعمارة",
-     "id": "yt-architecture",
-     "theme": "engineering",
-     "videos": null,
-     "format": "engineering · 28 فيديو (مقيس 17 ديسمبر)",
-     "videos_measured": 28
-    }
+   "keywords": [
+    "airline",
+    "engine",
+    "metro",
+    "tesla",
+    "سيارة"
    ],
-   "pages": [],
-   "sites": []
+   "has_channel": true,
+   "channels": [
+    "هندسة وعمارة"
+   ]
   },
   {
    "topic": "travel",
    "ar": "السفر والأماكن",
-   "keywords": "travel · visa · airport · سفر · فيزا · مطار",
+   "keywords": [
+    "airport",
+    "flight",
+    "hotel",
+    "tourism",
+    "travel"
+   ],
+   "has_channel": true,
    "channels": [
-    {
-     "name": "الرياض تمشي",
-     "id": "yt-riyadh",
-     "theme": "Riyadh mobility",
-     "videos": 0,
-     "format": "Riyadh mobility · 1 فيديو (مقيس 17 ديسمبر)",
-     "videos_measured": 1
-    }
-   ],
-   "pages": [
-    "cairoontheline",
-    "alamaq-albihar"
-   ],
-   "sites": []
+    "الرياض تمشي"
+   ]
   },
   {
    "topic": "sport",
    "ar": "الرياضة",
-   "keywords": "match · league · goal · مباراة · دوري · هدف · لاعب",
-   "channels": [],
-   "pages": [],
-   "sites": []
+   "keywords": [
+    "cup",
+    "fc",
+    "league",
+    "match",
+    "transfer",
+    "دوري",
+    "كأس",
+    "مباراة",
+    "منتخب",
+    "هدف"
+   ],
+   "has_channel": false,
+   "channels": []
   },
   {
    "topic": "entertainment",
    "ar": "الترفيه والمشاهير",
-   "keywords": "movie · series · actor · فيلم · مسلسل · ممثل",
-   "channels": [],
-   "pages": [
-    "mostaqbal-alalam"
+   "keywords": [
+    "actor",
+    "album",
+    "box office",
+    "celebrity",
+    "movie",
+    "series",
+    "trailer",
+    "مسلسل"
    ],
-   "sites": [
-    "laab"
-   ]
+   "has_channel": false,
+   "channels": []
   }
- ],
- "measured": {
-  "at": "2026-12-17T15:06Z",
-  "method": "read the channel's /videos tab and parsed its own video count",
-  "note": "the registry's videos=0 meant not measured; these are the real counts"
- }
+ ]
 }

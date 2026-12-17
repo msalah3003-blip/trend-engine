@@ -428,25 +428,40 @@ def main():
         # Joining an Arabic headline to its English twin is a translation problem, and it is
         # named as open work in README rather than guessed here.
 
+    # Topic classification and the standing rule. A trend whose topic has no channel is not
+    # published: it is recorded as standing on a channel, because "we have nowhere to put it" is a
+    # fact about the estate and not a reason to skip the row.
+    tax = {}
+    tp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "taxonomy.json")
+    if os.path.exists(tp):
+        try:
+            for t in json.load(open(tp, encoding="utf-8"))["topics"]:
+                tax[t["topic"]] = t
+        except Exception:
+            tax = {}
     for s in stories:
-        if s["spread"] >= 3:
-            s["signal"] = "cross_country"
-        elif s["spread"] == 2:
-            s["signal"] = "two_countries"
-        elif any(src.startswith("youtube_channel") for src in s["sources"]):
-            s["signal"] = "channel_upload"
-        elif (s["traffic"] or 0) >= 5000:
-            s["signal"] = "big_volume"
+        low = s["title"].lower()
+        hits = [(sum(1 for k in t["keywords"] if k in low), tid) for tid, t in tax.items()]
+        hits = [h for h in hits if h[0]]
+        tid = max(hits)[1] if hits else None
+        # A title keyword alone is a weak classifier: "stray kids" is a band, not children's
+        # content. The count is kept as confidence and a single hit is not enough to route.
+        conf = max(hits)[0] if hits else 0
+        s["topic_guess"] = tid
+        s["topic_ar"] = tax[tid]["ar"] if tid else None
+        s["topic_confidence"] = conf
+        if tid and conf < 2:
+            s["route"] = "needs_review"
+            s["blocked_on"] = None
+        elif tid and not tax[tid].get("has_channel"):
+            s["blocked_on"] = "قناة"
+            s["route"] = "standing"
+        elif not tid:
+            s["blocked_on"] = "تصنيف"
+            s["route"] = "unclassified"
         else:
-            s["signal"] = "press_only"
-    weight = {"cross_country": 4, "two_countries": 3, "channel_upload": 2, "big_volume": 2,
-              "press_only": 0}
-    stories.sort(key=lambda s: (weight[s["signal"]], s["spread"], s["traffic"] or 0), reverse=True)
-    for i, s in enumerate(stories, 1):
-        s["radar_rank"] = i
-
-    # The registry keeps first_seen across passes. That is the only way "how old is this
-    # trend" is a measurement rather than the age of the newest headline about it.
+            s["blocked_on"] = None
+            s["route"] = "act"
     reg = {}
     if os.path.exists(stories_p):
         try:
@@ -497,37 +512,41 @@ def main():
     with open(stories_p, "w", encoding="utf-8") as f:
         json.dump({"schema": "trend-radar-registry/1", "updated_at": taken_at, "stories": reg},
                   f, ensure_ascii=False)
-    # Topic classification and the standing rule. A trend whose topic has no channel is not
-    # published: it is recorded as standing on a channel, because "we have nowhere to put it" is a
-    # fact about the estate and not a reason to skip the row.
-    tax = {}
-    tp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "taxonomy.json")
-    if os.path.exists(tp):
-        try:
-            for t in json.load(open(tp, encoding="utf-8"))["topics"]:
-                tax[t["topic"]] = t
-        except Exception:
-            tax = {}
     for s in stories:
-        low = s["title"].lower()
-        hits = [(sum(1 for k in t["keywords"] if k in low), tid) for tid, t in tax.items()]
-        hits = [h for h in hits if h[0]]
-        tid = max(hits)[1] if hits else None
-        # A title keyword alone is a weak classifier: "stray kids" is a band, not children's
-        # content. The count is kept as confidence and a single hit is not enough to route.
-        conf = max(hits)[0] if hits else 0
-        s["topic_guess"] = tid
-        s["topic_ar"] = tax[tid]["ar"] if tid else None
-        s["topic_confidence"] = conf
-        if tid and conf < 2:
-            s["route"] = "needs_review"
-            s["blocked_on"] = None
-        elif tid and not tax[tid].get("has_channel"):
-            s["blocked_on"] = "قناة"
-            s["route"] = "standing"
+        if s["spread"] >= 3:
+            s["signal"] = "cross_country"
+        elif s["spread"] == 2:
+            s["signal"] = "two_countries"
+        elif any(src.startswith("youtube_channel") for src in s["sources"]):
+            s["signal"] = "channel_upload"
+        elif (s["traffic"] or 0) >= 5000:
+            s["signal"] = "big_volume"
         else:
-            s["blocked_on"] = None
-            s["route"] = "act"
+            s["signal"] = "press_only"
+    weight = {"cross_country": 4, "two_countries": 3, "channel_upload": 2, "big_volume": 2,
+              "press_only": 0}
+    # The owner's order on 2026-12-17: what our own channels actually watch first, the global
+    # trend second. The ten best videos in the estate are animals, nature and engineering, and
+    # there is nothing in religion, sport or AI near them, so a global trend in a topic nobody
+    # watches is not the top of the queue however wide its spread is.
+    TOPIC_PRIORITY = {"nature": 1.00, "home": 0.95, "history": 0.70}
+    for s in stories:
+        # An unclassified story has no evidence that anyone watches that topic here, so it does
+        # not outrank a classified one just because it is wide. Sports headlines in Latin script
+        # land here: "west indies vs pakistan" has no Arabic keyword and no topic.
+        # A single keyword hit is not a topic. The film "Avengers: Doomsday" matched an animal
+        # word and would have outranked real nature stories, so priority only honours a topic the
+        # classifier found at least twice in the title.
+        _tp = s.get("topic_guess") if (s.get("topic_confidence") or 0) >= 2 else None
+        s["priority_basis"] = TOPIC_PRIORITY.get(_tp or "", 0.20)
+        s["priority"] = round(s["priority_basis"] * (1 + 0.1 * s["spread"])
+                              * (1.2 if s["status"] == "rising" else 1.0), 3)
+    stories.sort(key=lambda s: (s["priority"], weight[s["signal"]], s["traffic"] or 0), reverse=True)
+    for i, s in enumerate(stories, 1):
+        s["radar_rank"] = i
+
+    # The registry keeps first_seen across passes. That is the only way "how old is this
+    # trend" is a measurement rather than the age of the newest headline about it.
     # The handoff is the only part of this file another line reads. It carries the signals worth
     # acting on now, not the whole snapshot: a publisher that has to filter 1000 rows will filter
     # by something dumber than spread and velocity.
@@ -542,12 +561,46 @@ def main():
                   "first_seen": s["first_seen"], "age_minutes": s["age_minutes"],
                   "topic": s.get("topic_guess"), "topic_ar": s.get("topic_ar"),
                   "topic_confidence": s.get("topic_confidence"),
+                  "priority": s.get("priority"), "priority_basis": s.get("priority_basis"),
                   "route": s.get("route"), "blocked_on": s.get("blocked_on"),
                   "url": s["first_url"]}
                  for s in stories if s["status"] != "fading"][:20],
     }
     with open(os.path.join(a.out, "handoff.json"), "w", encoding="utf-8") as f:
         json.dump(handoff, f, ensure_ascii=False, indent=1)
+
+    # One brief per pass, in the shape production.briefs already uses, so the top row enters the
+    # production line as a video instead of waiting on a page. A row whose topic has no channel is
+    # recorded as standing and NOT routed to the nearest channel: that mistake was made twice today.
+    # The brief the production line gets is the highest row it can actually route. A row that is
+    # standing on a channel is reported, never promoted into the queue in place of a routable one.
+    rows_h = handoff["rows"]
+    top = next((r for r in rows_h if r.get("route") == "act"), rows_h[0] if rows_h else None)
+    standing = [r for r in rows_h if r.get("route") != "act"][:10]
+    briefs = []
+    if top:
+        tax_row = tax.get(top.get("topic") or "") or {}
+        chans = [c for c in (tax_row.get("channels") or []) if isinstance(c, str)]
+        briefs.append({
+            "topic": top["title"], "topic_ar": top["title"],
+            "field": top.get("topic"), "score": round(top["priority"] * 100, 1),
+            "rank": 1, "format": "short + long", "duration": "45-60 s short, 8-10 min long",
+            "language": "ar", "angle": top["signal"],
+            "angle_ar": "زاوية الرادار: %s في %d دولة، الحركة %s" % (
+                top["signal"], top["spread"], top["status"]),
+            "source_languages": top.get("langs") or [], "paired_blog": None,
+            "basis": "radar priority %.2f = topic weight %.2f x spread %d x status %s" % (
+                top["priority"], top.get("priority_basis") or 0, top["spread"], top["status"]),
+            "channel": ({"status": "existing", "name": chans[0], "id": None}
+                        if chans else {"status": "none", "name": None, "id": None}),
+            "route": top.get("route"), "blocked_on": top.get("blocked_on"),
+            "first_seen": top.get("first_seen"), "source_url": top.get("url"),
+        })
+    with open(os.path.join(a.out, "production-queue.json"), "w", encoding="utf-8") as f:
+        json.dump({"schema": "radar-production-queue/1", "taken_at": taken_at,
+                   "rule": ("the top row of this pass, in the brief shape the production line "
+                            "takes; a topic with no channel is standing, never rerouted"),
+                   "briefs": briefs, "standing": standing}, f, ensure_ascii=False, indent=1)
     with open(ledger_p, "a", encoding="utf-8") as f:
         f.write(json.dumps({
             "taken_at": taken_at, "rows": len(rows), "stories": len(stories),
