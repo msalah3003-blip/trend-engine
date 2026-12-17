@@ -14,6 +14,7 @@ import os
 import sys
 import threading
 import time
+import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -286,6 +287,9 @@ def open_slot(payload, ledger_path=os.path.join(DATA, "published.json")):
         prod["slot_mode"] = "none"
         prod["briefs_considered"] = considered
         prod["briefs"] = []
+        # The engine found nothing, but the radar may have a routable row: that is exactly the
+        # case this injection exists for.
+        _inject_radar(prod, payload)
         payload.setdefault("run", {})["slot"] = {"picked": None, "considered": considered,
                                                  "skipped": len(skipped_now)}
         try:
@@ -311,6 +315,7 @@ def open_slot(payload, ledger_path=os.path.join(DATA, "published.json")):
     prod["briefs_considered"] = considered
     prod["briefs_all_count"] = len(prod.get("briefs") or [])
     prod["briefs"] = bs
+    _inject_radar(prod, payload, slot_topic=pick.get("title"))
     payload.setdefault("run", {})["slot"] = {"picked": pick.get("title"), "score": pick.get("score"),
                                              "beat": slot["beat"], "considered": considered,
                                              "skipped": len(skipped_now), "deadline": slot["deadline"]}
@@ -319,6 +324,49 @@ def open_slot(payload, ledger_path=os.path.join(DATA, "published.json")):
     except Exception as exc:  # noqa: BLE001
         payload.setdefault("failures", []).append({"source": "slot_record", "error": str(exc)[:120]})
     return payload
+
+
+RADAR_QUEUE = "https://msalah3003-blip.github.io/data/radar/production-queue.json"
+
+
+def _inject_radar(prod, payload, slot_topic=None):
+    """Put the radar's routable brief in front of production, after the routable filter, never before.
+
+    Why here and not in the production line: the line already reads production.briefs from this
+    payload, so one injection point serves it without a second consumer learning a second format.
+    Why after the filter: a brief on the wrong channel is worse than no brief. If the radar has no
+    routable row the queue is empty and nothing is added - an unclassified row is not a brief.
+    A failure to read the queue is recorded in failures and never fails the pass.
+    """
+    try:
+        req = urllib.request.Request(RADAR_QUEUE, headers={"User-Agent": "trend-engine/1.0"})
+        with urllib.request.urlopen(req, timeout=20) as f:
+            q = json.load(f)
+    except Exception as exc:  # noqa: BLE001
+        payload.setdefault("failures", []).append(
+            {"source": "radar_queue", "error": "%s: %s" % (type(exc).__name__, exc)})
+        prod["radar"] = {"injected": 0, "reason": "queue unreadable"}
+        return
+    briefs = q.get("briefs") or []
+    if not briefs:
+        prod["radar"] = {"injected": 0,
+                         "reason": q.get("no_routable_row") and "no routable row this pass"
+                                   or "queue empty"}
+        return
+    b = briefs[0]
+    if slot_topic and b.get("topic") == slot_topic:
+        prod["radar"] = {"injected": 0, "reason": "the slot already picked this topic"}
+        return
+    if not (b.get("channel") or {}).get("name"):
+        prod["radar"] = {"injected": 0, "reason": "brief has no channel; not routed"}
+        return
+    b = dict(b)
+    b["source"] = "radar"
+    b["radar_taken_at"] = q.get("taken_at")
+    prod.setdefault("briefs", []).append(b)
+    prod["radar"] = {"injected": 1, "topic": b.get("topic"), "channel": b["channel"].get("name"),
+                     "radar_taken_at": q.get("taken_at"), "first_seen": b.get("first_seen"),
+                     "priority": (q.get("briefs") or [{}])[0].get("score")}
 
 
 def published_address(payload):
