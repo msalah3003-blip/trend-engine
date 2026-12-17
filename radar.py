@@ -497,6 +497,37 @@ def main():
     with open(stories_p, "w", encoding="utf-8") as f:
         json.dump({"schema": "trend-radar-registry/1", "updated_at": taken_at, "stories": reg},
                   f, ensure_ascii=False)
+    # Topic classification and the standing rule. A trend whose topic has no channel is not
+    # published: it is recorded as standing on a channel, because "we have nowhere to put it" is a
+    # fact about the estate and not a reason to skip the row.
+    tax = {}
+    tp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "taxonomy.json")
+    if os.path.exists(tp):
+        try:
+            for t in json.load(open(tp, encoding="utf-8"))["topics"]:
+                tax[t["topic"]] = t
+        except Exception:
+            tax = {}
+    for s in stories:
+        low = s["title"].lower()
+        hits = [(sum(1 for k in t["keywords"] if k in low), tid) for tid, t in tax.items()]
+        hits = [h for h in hits if h[0]]
+        tid = max(hits)[1] if hits else None
+        # A title keyword alone is a weak classifier: "stray kids" is a band, not children's
+        # content. The count is kept as confidence and a single hit is not enough to route.
+        conf = max(hits)[0] if hits else 0
+        s["topic_guess"] = tid
+        s["topic_ar"] = tax[tid]["ar"] if tid else None
+        s["topic_confidence"] = conf
+        if tid and conf < 2:
+            s["route"] = "needs_review"
+            s["blocked_on"] = None
+        elif tid and not tax[tid].get("has_channel"):
+            s["blocked_on"] = "قناة"
+            s["route"] = "standing"
+        else:
+            s["blocked_on"] = None
+            s["route"] = "act"
     # The handoff is the only part of this file another line reads. It carries the signals worth
     # acting on now, not the whole snapshot: a publisher that has to filter 1000 rows will filter
     # by something dumber than spread and velocity.
@@ -509,6 +540,9 @@ def main():
                   "spread": s["spread"], "geos": s["geos"], "langs": s["langs"],
                   "velocity": s["velocity"], "traffic": s["traffic"],
                   "first_seen": s["first_seen"], "age_minutes": s["age_minutes"],
+                  "topic": s.get("topic_guess"), "topic_ar": s.get("topic_ar"),
+                  "topic_confidence": s.get("topic_confidence"),
+                  "route": s.get("route"), "blocked_on": s.get("blocked_on"),
                   "url": s["first_url"]}
                  for s in stories if s["status"] != "fading"][:20],
     }

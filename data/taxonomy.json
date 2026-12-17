@@ -1,0 +1,296 @@
+{
+ "schema": "trend-taxonomy/2",
+ "generated_at": "2026-12-17T15:05Z",
+ "rule": "the key is topic x format: one topic may carry more than one channel, and two channels on one topic are only allowed if the format really differs. A channel whose video count is zero has no proven format yet and is marked as such.",
+ "note": "has_channel is read from the channel registry's own fields. A topic with no channel is where a trend stands: it is recorded as 'واقف على قناة' and is not published.",
+ "topics": [
+  {
+   "topic": "ai",
+   "ar": "الذكاء الاصطناعي",
+   "keywords": [
+    "ai",
+    "llm",
+    "chatgpt",
+    "openai",
+    "gemini",
+    "نموذج",
+    "ذكاء اصطناعي"
+   ],
+   "has_channel": true,
+   "channels": [
+    "مستقبل العالم"
+   ]
+  },
+  {
+   "topic": "tech",
+   "ar": "التقنية والأجهزة",
+   "keywords": [
+    "iphone",
+    "android",
+    "chip",
+    "هاتف",
+    "شريحة",
+    "تطبيق",
+    "ios"
+   ],
+   "has_channel": false,
+   "channels": []
+  },
+  {
+   "topic": "space",
+   "ar": "الفضاء والفلك",
+   "keywords": [
+    "nasa",
+    "spacex",
+    "planet",
+    "moon",
+    "eclipse",
+    "فضاء",
+    "كوكب",
+    "كسوف"
+   ],
+   "has_channel": false,
+   "channels": []
+  },
+  {
+   "topic": "science",
+   "ar": "العلم والاكتشافات",
+   "keywords": [
+    "study",
+    "research",
+    "discovery",
+    "دراسة",
+    "علماء",
+    "اكتشاف"
+   ],
+   "has_channel": true,
+   "channels": [
+    "علوم بسيطة",
+    "حكايات النجوم"
+   ]
+  },
+  {
+   "topic": "nature",
+   "ar": "الطبيعة والحيوان",
+   "keywords": [
+    "animal",
+    "wildlife",
+    "ocean",
+    "حيوان",
+    "محيط",
+    "أنواع"
+   ],
+   "has_channel": true,
+   "channels": [
+    "الأعماق",
+    "أطلس الماء العربي",
+    "عالم الحيوان بالعربي"
+   ]
+  },
+  {
+   "topic": "health",
+   "ar": "الصحة والطب",
+   "keywords": [
+    "virus",
+    "vaccine",
+    "disease",
+    "صحة",
+    "مرض",
+    "لقاح"
+   ],
+   "has_channel": true,
+   "channels": [
+    "لماذا ننسى"
+   ]
+  },
+  {
+   "topic": "money",
+   "ar": "المال والاقتصاد",
+   "keywords": [
+    "stock",
+    "gold",
+    "inflation",
+    "سهم",
+    "بورصة",
+    "ذهب",
+    "تضخم"
+   ],
+   "has_channel": true,
+   "channels": [
+    "مستقبل العالم"
+   ]
+  },
+  {
+   "topic": "business",
+   "ar": "الأعمال والتجارة",
+   "keywords": [
+    "company",
+    "startup",
+    "merger",
+    "شركة",
+    "استحواذ",
+    "أرباح"
+   ],
+   "has_channel": true,
+   "channels": [
+    "مستقبل العالم"
+   ]
+  },
+  {
+   "topic": "politics",
+   "ar": "السياسة والأخبار",
+   "keywords": [
+    "president",
+    "election",
+    "war",
+    "رئيس",
+    "انتخابات",
+    "حرب"
+   ],
+   "has_channel": true,
+   "channels": [
+    "القاهرة على الخط"
+   ]
+  },
+  {
+   "topic": "history",
+   "ar": "التاريخ والحضارات",
+   "keywords": [
+    "ancient",
+    "empire",
+    "pharaoh",
+    "تاريخ",
+    "حضارة",
+    "فرعون"
+   ],
+   "has_channel": true,
+   "channels": [
+    "تاريخ وحضارات",
+    "غموض وألغاز"
+   ]
+  },
+  {
+   "topic": "mystery",
+   "ar": "الغموض والألغاز",
+   "keywords": [
+    "mystery",
+    "disappeared",
+    "unsolved",
+    "لغز",
+    "اختفاء",
+    "غامض"
+   ],
+   "has_channel": false,
+   "channels": []
+  },
+  {
+   "topic": "kids",
+   "ar": "الأطفال والحكايات",
+   "keywords": [
+    "kids",
+    "cartoon",
+    "story",
+    "أطفال",
+    "حكاية",
+    "كرتون"
+   ],
+   "has_channel": true,
+   "channels": [
+    "عالم القلوب الصغيرة"
+   ]
+  },
+  {
+   "topic": "education",
+   "ar": "التعليم واللغات",
+   "keywords": [
+    "exam",
+    "english",
+    "grammar",
+    "امتحان",
+    "إنجليزي",
+    "قواعد"
+   ],
+   "has_channel": true,
+   "channels": [
+    "عالم القلوب الصغيرة",
+    "شروحات ببساطة",
+    "إنجليزي بالعربي"
+   ]
+  },
+  {
+   "topic": "home",
+   "ar": "البيت والعمارة",
+   "keywords": [
+    "building",
+    "construction",
+    "design",
+    "مبنى",
+    "تصميم",
+    "عقار"
+   ],
+   "has_channel": false,
+   "channels": []
+  },
+  {
+   "topic": "cars",
+   "ar": "السيارات والنقل",
+   "keywords": [
+    "car",
+    "ev",
+    "engine",
+    "سيارة",
+    "محرك",
+    "مترو"
+   ],
+   "has_channel": true,
+   "channels": [
+    "هندسة وعمارة"
+   ]
+  },
+  {
+   "topic": "travel",
+   "ar": "السفر والأماكن",
+   "keywords": [
+    "travel",
+    "visa",
+    "airport",
+    "سفر",
+    "فيزا",
+    "مطار"
+   ],
+   "has_channel": true,
+   "channels": [
+    "الرياض تمشي"
+   ]
+  },
+  {
+   "topic": "sport",
+   "ar": "الرياضة",
+   "keywords": [
+    "match",
+    "league",
+    "goal",
+    "مباراة",
+    "دوري",
+    "هدف",
+    "لاعب"
+   ],
+   "has_channel": false,
+   "channels": []
+  },
+  {
+   "topic": "entertainment",
+   "ar": "الترفيه والمشاهير",
+   "keywords": [
+    "movie",
+    "series",
+    "actor",
+    "فيلم",
+    "مسلسل",
+    "ممثل"
+   ],
+   "has_channel": false,
+   "channels": []
+  }
+ ]
+}
