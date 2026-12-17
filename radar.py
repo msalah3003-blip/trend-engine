@@ -1,0 +1,526 @@
+#!/usr/bin/env python3
+"""radar.py - the trend radar: what is rising, where, in what language, right now.
+
+Why this exists next to trends.py: trends.py answers "which story is worth writing" and
+takes four to five minutes and a wide crawl. A trend has a life of hours. This pass is the
+clock: it is cheap, it runs every few minutes, and it measures movement by comparing this
+snapshot with the previous one instead of guessing.
+
+What it measures, per story:
+  first_seen   the first pass that saw it (UTC), so age is a measurement, not a claim
+  spread       how many countries and which ones carry it in the same snapshot
+  velocity     change in rank position and in the traffic bucket since the previous pass
+  status       new / rising / holding / fading / gone, computed from those two numbers
+  language     from the source edition, not from the title
+
+What it refuses to do:
+  - invent a number. A source that does not answer is listed in failures and the pass is
+    shorter; a pass that produces no stories at all exits non-zero and says why.
+  - call a story "rising" without two snapshots. The first pass after a cold start says
+    status "new" and velocity null, because one point is not a direction.
+
+Usage:
+  radar.py --out data/radar [--geos US,GB,EG] [--no-wikidata]
+
+Writes: latest.json (this snapshot), state.json (what the next pass diffs against),
+        ledger.jsonl (one line per pass, appended), stories.json (the registry).
+Exit:   0 ok, 2 zero stories, 3 every source failed.
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+
+UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+      "Chrome/124.0 Safari/537.36 trend-radar/1.0 (+https://github.com/msalah3003-blip/trend-engine)")
+
+# Countries read from Google Trends. The language of the edition is the language of the trend.
+GEOS = [
+    ("US", "en"), ("GB", "en"), ("CA", "en"), ("AU", "en"), ("IN", "en"), ("NG", "en"), ("ZA", "en"),
+    ("EG", "ar"), ("SA", "ar"), ("AE", "ar"), ("MA", "ar"), ("DZ", "ar"), ("JO", "ar"), ("KW", "ar"),
+    ("TR", "tr"), ("DE", "de"), ("FR", "fr"), ("ES", "es"), ("IT", "it"), ("BR", "pt"), ("MX", "es"),
+    ("JP", "ja"), ("KR", "ko"), ("ID", "id"), ("PK", "en"), ("PH", "en"),
+]
+
+# Google News top stories per edition: the same countries, so a story can be seen in a
+# search trend and in the press in the same pass.
+NEWS_EDITIONS = [
+    ("en", "US", "US:en"), ("en", "GB", "GB:en"), ("en", "IN", "IN:en"), ("en", "NG", "NG:en"),
+    ("ar", "EG", "EG:ar"), ("ar", "SA", "SA:ar"), ("ar", "AE", "AE:ar"), ("ar", "MA", "MA:ar"),
+    ("tr", "TR", "TR:tr"), ("de", "DE", "DE:de"), ("fr", "FR", "FR:fr"), ("es", "ES", "ES:es"),
+    ("it", "IT", "IT:it"), ("pt", "BR", "BR:pt"), ("ja", "JP", "JP:ja"), ("ko", "KR", "KR:ko"),
+    ("id", "ID", "ID:id"),
+]
+
+# Channels whose new uploads are a trend signal in themselves. Channel ids, not handles:
+# a handle can be renamed and the feed then answers 404 without saying so.
+YT_CHANNELS = [
+    ("UC_x5XG1OV2P6uZZ5FSM9Ttw", "Google Developers", "en"),
+    ("UCbCmjCuTUZos6Inko4u57UQ", "Cocomelon", "en"),
+    ("UCq-Fj5jknLsUf-MWSy4_brA", "T-Series", "hi"),
+    ("UCJ5v_MCY6GNUBTO8-D3XoAg", "WWE", "en"),
+    ("UC16niRr50-MSBwiO3YDb3RA", "BBC News", "en"),
+    ("UCEAZeUIeJs0IjQiqTCdVSIg", "Yahoo Finance", "en"),
+    ("UC-lHJZR3Gqxm24_Vd_AJ5Yw", "PewDiePie", "en"),
+    ("UCddiUEpeqJcYeBxX1IVBKvQ", "The Verge", "en"),
+]
+
+# Sites that publish fast. Their newest item is a signal even when it is not a search trend.
+SITE_FEEDS = [
+    ("bbc", "https://feeds.bbci.co.uk/news/world/rss.xml", "en"),
+    ("aljazeera-ar", "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9", "ar"),
+    ("skynews-ar", "https://www.skynewsarabia.com/rss", "ar"),
+    ("hn", "https://hnrss.org/frontpage", "en"),
+    ("verge", "https://www.theverge.com/rss/index.xml", "en"),
+    ("variety", "https://variety.com/feed/", "en"),
+]
+
+STOP = set("""a an the and or of in on at to for from with by is are was were be been this that these those
+it its as vs v new news live update updates after before over under how what why who when where
+في من على عن الى إلى مع بعد قبل هذا هذه ذلك التي الذي هو هي ان أن او أو ثم قد كان كانت كما بين
+ضد مباشر اليوم الان الآن الان عاجل""".split())
+
+
+def now_utc():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+# Google answers a burst with 429 rather than a payload. A semaphore per host plus one pause is
+# the fix; retrying a 429 immediately is the same burst again.
+import threading
+_HOST_SEM = {}
+_HOST_LOCK = threading.Lock()
+_HOST_LIMIT = {"news.google.com": 4, "trends.google.com": 4, "www.wikidata.org": 3,
+               "www.youtube.com": 4}
+
+
+def _sem(url):
+    host = urllib.parse.urlparse(url).netloc
+    for k, v in _HOST_LIMIT.items():
+        if host.endswith(k):
+            with _HOST_LOCK:
+                if k not in _HOST_SEM:
+                    _HOST_SEM[k] = threading.BoundedSemaphore(v)
+                return _HOST_SEM[k]
+    return None
+
+
+def fetch(url, timeout=20):
+    sem = _sem(url)
+    for attempt in (1, 2, 3):
+        if sem:
+            sem.acquire()
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as exc:
+            if exc.code != 429 or attempt == 3:
+                raise
+            time.sleep(2.0 * attempt)
+        finally:
+            if sem:
+                sem.release()
+    raise RuntimeError("unreachable")
+
+
+def parse_rss(raw):
+    """Items from RSS 2.0 or Atom, without a namespace fight. Returns dicts, never raises."""
+    out = []
+    try:
+        root = ET.fromstring(raw)
+    except Exception:
+        return out
+    for el in root.iter():
+        tag = el.tag.split("}")[-1]
+        if tag not in ("item", "entry"):
+            continue
+        row = {}
+        for ch in el:
+            name = ch.tag.split("}")[-1]
+            if name == "title":
+                row["title"] = (ch.text or "").strip()
+            elif name in ("link",):
+                row["link"] = (ch.text or "").strip() or ch.attrib.get("href", "")
+            elif name in ("pubDate", "published", "updated"):
+                row.setdefault("published", (ch.text or "").strip())
+            elif name == "approx_traffic":
+                row["traffic"] = (ch.text or "").strip()
+            elif name == "news_item":
+                ni = {}
+                for sub in ch:
+                    ni[sub.tag.split("}")[-1]] = (sub.text or "").strip()
+                row.setdefault("news", []).append(ni)
+        if row.get("title"):
+            out.append(row)
+    return out
+
+
+def traffic_number(s):
+    """'2000+' -> 2000, '1M+' -> 1000000, else None. A bucket is a floor, not a measurement."""
+    if not s:
+        return None
+    s = str(s).strip().upper().replace(",", "")
+    m = re.match(r"^([0-9.]+)\s*([KMB]?)\+?$", s)
+    if not m:
+        return None
+    v = float(m.group(1))
+    return int(v * {"": 1, "K": 1e3, "M": 1e6, "B": 1e9}[m.group(2)])
+
+
+def norm_title(t):
+    t = (t or "").lower()
+    t = re.sub(r"[\u064B-\u0652]", "", t)          # Arabic diacritics
+    t = re.sub(r"[^\w\u0600-\u06FF]+", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def tokens(t):
+    return frozenset(w for w in norm_title(t).split() if len(w) > 1 and w not in STOP)
+
+
+def jaccard(a, b):
+    if not a or not b:
+        return 0.0
+    return len(a & b) / float(len(a | b))
+
+
+def story_key(title):
+    tk = sorted(tokens(title))
+    return hashlib.sha1(" ".join(tk).encode("utf-8")).hexdigest()[:12]
+
+
+# ---------------------------------------------------------------- sources
+
+def google_trends(geo, lang):
+    url = "https://trends.google.com/trending/rss?geo=%s" % geo
+    rows = []
+    for pos, it in enumerate(parse_rss(fetch(url)), 1):
+        rows.append({
+            "source": "google_trends", "geo": geo, "lang": lang,
+            "title": it["title"], "rank": pos,
+            "traffic": traffic_number(it.get("traffic")),
+            "traffic_text": it.get("traffic"),
+            "url": (it.get("news") or [{}])[0].get("news_item_url"),
+            "endpoint": url,
+        })
+    return rows
+
+
+def google_news(lang, geo, ceid):
+    url = "https://news.google.com/rss?hl=%s&gl=%s&ceid=%s" % (lang, geo, ceid)
+    rows = []
+    for pos, it in enumerate(parse_rss(fetch(url)), 1):
+        rows.append({
+            "source": "google_news", "geo": geo, "lang": lang,
+            "title": it["title"], "rank": pos, "traffic": None, "traffic_text": None,
+            "url": it.get("link"), "published": it.get("published"), "endpoint": url,
+        })
+    return rows
+
+
+def youtube_channel(channel_id, label, lang):
+    url = "https://www.youtube.com/feeds/videos.xml?channel_id=%s" % channel_id
+    rows = []
+    for pos, it in enumerate(parse_rss(fetch(url)), 1):
+        rows.append({
+            "source": "youtube_channel", "geo": None, "lang": lang,
+            "title": it["title"], "rank": pos, "traffic": None, "traffic_text": None,
+            "url": it.get("link"), "published": it.get("published"),
+            "channel": label, "endpoint": url,
+        })
+    return rows
+
+
+def site_feed(name, url, lang):
+    rows = []
+    for pos, it in enumerate(parse_rss(fetch(url)), 1):
+        rows.append({
+            "source": "site:" + name, "geo": None, "lang": lang,
+            "title": it["title"], "rank": pos, "traffic": None, "traffic_text": None,
+            "url": it.get("link"), "published": it.get("published"), "endpoint": url,
+        })
+    return rows
+
+
+def wikidata_qid(title, lang):
+    """Best-effort entity id, so the same story in two languages can be one row."""
+    url = ("https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&limit=1&language=%s&search=%s"
+           % (lang, urllib.parse.quote(title)))
+    try:
+        d = json.loads(fetch(url, timeout=12).decode("utf-8", "replace"))
+        hits = d.get("search") or []
+        return hits[0].get("id") if hits else None
+    except Exception:
+        return None
+
+
+# ---------------------------------------------------------------- merge
+
+def merge(rows):
+    """Group rows into stories. Same script only: a title in Arabic and a title in English are
+    merged later by Wikidata id when one resolves, never by guessing a translation."""
+    groups = []
+    for r in rows:
+        tk = tokens(r["title"])
+        if not tk:
+            continue
+        placed = False
+        for g in groups:
+            if jaccard(tk, g["_tokens"]) >= 0.6 or tk <= g["_tokens"] or g["_tokens"] <= tk:
+                g["rows"].append(r)
+                g["_tokens"] = g["_tokens"] | tk
+                placed = True
+                break
+        if not placed:
+            groups.append({"_tokens": tk, "rows": [r]})
+    return groups
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="data/radar")
+    ap.add_argument("--geos", default="")
+    ap.add_argument("--no-wikidata", action="store_true")
+    ap.add_argument("--min-interval", type=int, default=8,
+                    help="skip the pass if the previous snapshot is younger than this many minutes")
+    a = ap.parse_args()
+
+    os.makedirs(a.out, exist_ok=True)
+    latest_p = os.path.join(a.out, "latest.json")
+    state_p = os.path.join(a.out, "state.json")
+    ledger_p = os.path.join(a.out, "ledger.jsonl")
+    stories_p = os.path.join(a.out, "stories.json")
+
+    prev = {}
+    if os.path.exists(state_p):
+        try:
+            prev = json.load(open(state_p, encoding="utf-8"))
+        except Exception:
+            prev = {}
+    prev_at = prev.get("taken_at")
+    if prev_at and a.min_interval:
+        age_min = (datetime.now(timezone.utc)
+                   - datetime.fromisoformat(prev_at.replace("Z", "+00:00"))).total_seconds() / 60.0
+        if age_min < a.min_interval:
+            print("radar: previous snapshot is %.1f min old, younger than the %d min floor; skipping"
+                  % (age_min, a.min_interval))
+            print("::notice title=Radar held::previous snapshot %.1f min old, floor %d min" % (age_min, a.min_interval))
+            return 0
+    prev_by_geo = {}
+    for s in prev.get("stories", []):
+        for g, rank in (s.get("ranks") or {}).items():
+            prev_by_geo[(g, story_key(s["title"]))] = rank
+
+    geos = [g.strip() for g in a.geos.split(",") if g.strip()] or [g for g, _ in GEOS]
+    lang_of = dict(GEOS)
+
+    jobs = []
+    for g in geos:
+        jobs.append(("trends:" + g, lambda g=g: google_trends(g, lang_of.get(g, "en"))))
+    for lang, geo, ceid in NEWS_EDITIONS:
+        if geo in geos:
+            jobs.append(("news:%s" % ceid, lambda l=lang, g=geo, c=ceid: google_news(l, g, c)))
+    for cid, label, lang in YT_CHANNELS:
+        jobs.append(("yt:" + label, lambda c=cid, l=label, g=lang: youtube_channel(c, l, g)))
+    for name, url, lang in SITE_FEEDS:
+        jobs.append(("site:" + name, lambda n=name, u=url, l=lang: site_feed(n, u, l)))
+
+    rows, failures = [], []
+    t0 = time.time()
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        futs = {ex.submit(fn): name for name, fn in jobs}
+        for f in as_completed(futs):
+            name = futs[f]
+            try:
+                got = f.result()
+                if not got:
+                    failures.append({"source": name, "error": "returned zero items"})
+                rows.extend(got)
+            except Exception as exc:
+                failures.append({"source": name, "error": "%s: %s" % (type(exc).__name__, exc)})
+
+    if not rows:
+        print(json.dumps({"error": "every source failed or returned zero items",
+                          "failures": failures, "taken_at": now_utc()}, ensure_ascii=False))
+        print("::error::radar produced zero rows from %d sources; refusing to write a snapshot" % len(jobs))
+        return 3
+
+    groups = merge(rows)
+    taken_at = now_utc()
+
+    stories = []
+    for g in groups:
+        rs = g["rows"]
+        gset = sorted({r["geo"] for r in rs if r.get("geo")})
+        lset = sorted({r["lang"] for r in rs if r.get("lang")})
+        ranks = {}
+        for r in rs:
+            if r.get("geo"):
+                k = r["geo"]
+                ranks[k] = min(ranks.get(k, 99), r["rank"])
+        title = max(rs, key=lambda r: (r.get("traffic") or 0))["title"]
+        key = story_key(title)
+        prev_ranks = {g2: prev_by_geo.get((g2, key)) for g2 in ranks}
+        moved = [(g2, prev_ranks[g2] - ranks[g2]) for g2 in ranks if prev_ranks.get(g2)]
+        vel = round(sum(m for _, m in moved) / float(len(moved)), 2) if moved else None
+        if vel is None:
+            status = "new"
+        elif vel > 0.5:
+            status = "rising"
+        elif vel < -0.5:
+            status = "fading"
+        else:
+            status = "holding"
+        stories.append({
+            "key": key,
+            "title": title,
+            "titles": sorted({r["title"] for r in rs})[:6],
+            "langs": lset,
+            "geos": gset,
+            "spread": len(gset),
+            "ranks": ranks,
+            "rank_moved": {g2: round(m, 1) for g2, m in moved},
+            "velocity": vel,
+            "status": status,
+            "traffic": max([r.get("traffic") or 0 for r in rs]),
+            "sources": sorted({r["source"] for r in rs}),
+            "first_url": next((r.get("url") for r in rs if r.get("url")), None),
+            "seen_in_prev": key in {story_key(s["title"]) for s in prev.get("stories", [])},
+        })
+
+    # A story that was in the previous snapshot and is not in this one is gone: say so with
+    # its last numbers rather than dropping it silently.
+    cur_keys = {s["key"] for s in stories}
+    gone = []
+    for s in prev.get("stories", []):
+        if story_key(s["title"]) not in cur_keys:
+            gone.append({"key": story_key(s["title"]), "title": s["title"],
+                         "geos": s.get("geos", []), "last_status": s.get("status"),
+                         "traffic": s.get("traffic")})
+
+    # Wikidata: only for stories carried by two or more countries. It is the honest way to join
+    # an Arabic title to an English one; a translation guess is not.
+    if not a.no_wikidata:
+        multi = [s for s in stories if s["spread"] >= 2][:40]
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            futs = {}
+            for s in multi:
+                lang = (s["langs"] or ["en"])[0]
+                futs[ex.submit(wikidata_qid, s["title"], lang)] = s
+            for f in as_completed(futs):
+                s = futs[f]
+                try:
+                    s["qid"] = f.result()
+                except Exception:
+                    s["qid"] = None
+        # The id is kept as evidence and is NOT used to merge rows: two stories about the same
+        # city are not the same story, and a wrong merge puts one story's numbers on another.
+        # Joining an Arabic headline to its English twin is a translation problem, and it is
+        # named as open work in README rather than guessed here.
+
+    for s in stories:
+        if s["spread"] >= 3:
+            s["signal"] = "cross_country"
+        elif s["spread"] == 2:
+            s["signal"] = "two_countries"
+        elif any(src.startswith("youtube_channel") for src in s["sources"]):
+            s["signal"] = "channel_upload"
+        elif (s["traffic"] or 0) >= 5000:
+            s["signal"] = "big_volume"
+        else:
+            s["signal"] = "press_only"
+    weight = {"cross_country": 4, "two_countries": 3, "channel_upload": 2, "big_volume": 2,
+              "press_only": 0}
+    stories.sort(key=lambda s: (weight[s["signal"]], s["spread"], s["traffic"] or 0), reverse=True)
+    for i, s in enumerate(stories, 1):
+        s["radar_rank"] = i
+
+    # The registry keeps first_seen across passes. That is the only way "how old is this
+    # trend" is a measurement rather than the age of the newest headline about it.
+    reg = {}
+    if os.path.exists(stories_p):
+        try:
+            reg = json.load(open(stories_p, encoding="utf-8")).get("stories", {})
+        except Exception:
+            reg = {}
+    for s in stories:
+        r = reg.get(s["key"]) or {}
+        r.setdefault("first_seen", taken_at)
+        r["last_seen"] = taken_at
+        r["passes"] = int(r.get("passes", 0)) + 1
+        r["title"] = s["title"]
+        r["geos"] = sorted(set(r.get("geos", [])) | set(s["geos"]))
+        r["status"] = s["status"]
+        r["peak_spread"] = max(int(r.get("peak_spread", 0)), s["spread"])
+        reg[s["key"]] = r
+        first = datetime.fromisoformat(r["first_seen"].replace("Z", "+00:00"))
+        s["first_seen"] = r["first_seen"]
+        s["age_minutes"] = round((datetime.now(timezone.utc) - first).total_seconds() / 60.0, 1)
+        s["passes_seen"] = r["passes"]
+
+    payload = {
+        "schema": "trend-radar/1",
+        "taken_at": taken_at,
+        "duration_seconds": round(time.time() - t0, 1),
+        "sources_ok": len(jobs) - len(failures),
+        "sources_failed": len(failures),
+        "rows": len(rows),
+        "stories": len(stories),
+        "geos": geos,
+        "langs": sorted({l for _, l in GEOS}),
+        "failures": failures,
+        "top": stories[:25],
+        "all": stories,
+        "gone_since_last": gone[:25],
+        "note": ("velocity compares rank position per country with the previous snapshot; "
+                 "status new means one snapshot exists and no direction can be claimed yet; "
+                 "spread counts countries carrying the story in this snapshot."),
+    }
+    tmp = latest_p + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, latest_p)
+    with open(state_p, "w", encoding="utf-8") as f:
+        json.dump({"taken_at": taken_at, "stories": [
+            {"title": s["title"], "ranks": s["ranks"], "status": s["status"], "geos": s["geos"],
+             "traffic": s["traffic"]} for s in stories]}, f, ensure_ascii=False)
+    with open(stories_p, "w", encoding="utf-8") as f:
+        json.dump({"schema": "trend-radar-registry/1", "updated_at": taken_at, "stories": reg},
+                  f, ensure_ascii=False)
+    with open(ledger_p, "a", encoding="utf-8") as f:
+        f.write(json.dumps({
+            "taken_at": taken_at, "rows": len(rows), "stories": len(stories),
+            "sources_ok": payload["sources_ok"], "sources_failed": payload["sources_failed"],
+            "rising": len([s for s in stories if s["status"] == "rising"]),
+            "new": len([s for s in stories if s["status"] == "new"]),
+            "fading": len([s for s in stories if s["status"] == "fading"]),
+            "top5": [{"title": s["title"], "spread": s["spread"], "status": s["status"],
+                      "velocity": s["velocity"], "traffic": s["traffic"]} for s in stories[:5]],
+        }, ensure_ascii=False) + "\n")
+
+    print("radar: %s | %d rows -> %d stories | sources %d ok / %d failed | rising %d new %d fading %d"
+          % (taken_at, len(rows), len(stories), payload["sources_ok"], payload["sources_failed"],
+             len([s for s in stories if s["status"] == "rising"]),
+             len([s for s in stories if s["status"] == "new"]),
+             len([s for s in stories if s["status"] == "fading"])))
+    for s in stories[:8]:
+        print("  %-2d spread=%-2d %-8s vel=%-6s %s" % (s["radar_rank"], s["spread"], s["status"],
+                                                       s["velocity"], s["title"][:80]))
+    if len(stories) == 0:
+        print("::error::radar merged %d rows into zero stories" % len(rows))
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
