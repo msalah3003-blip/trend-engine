@@ -409,6 +409,27 @@ def verify_brief(title, url):
     return True, v
 
 
+# A blog that already has a subject is not a dumping ground. cairoontheline is a Cairo street and
+# infrastructure blog that now also carries news, so a news brief may enter it only when it touches
+# the city, the country or how people move through it. Everything else stays standing.
+BLOG_RELEVANCE = {
+    "cairoontheline": ("القاهرة", "مصر", "المترو", "مترو", "شارع", "أسفلت", "الطرق", "النقل",
+                       "المواصلات", "الإسكان", "العقارات", "المحافظات", "حي ", "أحياء",
+                       "cairo", "egypt", "metro", "street", "transport", "housing"),
+}
+
+
+def _blog_fits(blog, title):
+    kws = BLOG_RELEVANCE.get(blog)
+    if not kws:
+        return True, None
+    low = (title or "").lower()
+    hit = [k for k in kws if k.lower() in low]
+    if hit:
+        return True, hit[0]
+    return False, "not about the city, the country or how people move through it"
+
+
 def _topic_blogs():
     """Topic -> the blog that can actually carry it. A channel without a blog is a brief with
     nowhere to go: the 07:11 brief routed to القاهرة على الخط, whose topic has no blog in the
@@ -814,7 +835,8 @@ def main():
                "langs": st.get("langs"), "sources": st.get("sources") or [],
                "direct": bool(st.get("first_url")) and "news.google.com" not in (st.get("first_url") or "")}
               for st in stories if st.get("route") == "act"
-              and _blogs.get(st.get("topic_guess") or "")]
+              and _blogs.get(st.get("topic_guess") or "")
+              and _blog_fits(_blogs.get(st.get("topic_guess") or ""), st["title"])[0]]
     # A direct source first: it is the only kind the verifier can read. An aggregator-only row is
     # still tried, and rejected in milliseconds without a fetch.
     # Direct source first, then a title we can publish without translating: an English headline on

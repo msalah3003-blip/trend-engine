@@ -503,7 +503,8 @@
     "التنقل في القاهرة"
    ],
    "fields": [
-    "travel"
+    "travel",
+    "politics"
    ],
    "fields_source": "posts",
    "fields_basis": "posts: Cairo metro lines 1-4, monorail, light rail, fares"
