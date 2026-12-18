@@ -371,8 +371,16 @@ def verify_brief(title, url):
     body, final_url = _article_text(url)
     v = {"url": url, "resolved_url": final_url, "checked_at": now_utc(), "body_chars": len(body)}
     if not body:
+        # A title with no number and no direction makes no claim that can be contradicted. It still
+        # has to name a real publisher, but refusing it for an unreadable body would throw away
+        # every story from a site that blocks scrapers while protecting nothing.
+        if not _percent_tokens(title) and not _direction(title):
+            v["status"] = "no_numeric_claim"
+            v["note"] = ("the title carries no percentage and no direction, so there is nothing to "
+                         "contradict; the publisher URL is named and the body was not needed")
+            return True, v
         v["status"] = "unreadable"
-        v["note"] = "the source body could not be read, so nothing in the title can be confirmed"
+        v["note"] = "the title makes a number or direction claim and the body could not be read to confirm it"
         return False, v
     missing = [n for n in _percent_tokens(title) if n not in _percent_tokens(body)]
     if missing:
@@ -399,6 +407,24 @@ def verify_brief(title, url):
     v["status"] = "verified"
     v["quote"] = body[max(0, idx - 160):idx + 200] if num and idx >= 0 else body[:280]
     return True, v
+
+
+def _topic_blogs():
+    """Topic -> the blog that can actually carry it. A channel without a blog is a brief with
+    nowhere to go: the 07:11 brief routed to القاهرة على الخط, whose topic has no blog in the
+    estate, and nothing could be published from it."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "properties.json")
+    out = {}
+    try:
+        props = json.load(open(path, encoding="utf-8"))["properties"]
+    except Exception:
+        return out
+    for x in (props.values() if isinstance(props, dict) else props):
+        if x.get("kind") != "blog":
+            continue
+        for f in (x.get("fields") or []):
+            out.setdefault(f, x.get("slug"))
+    return out
 
 
 def _feed_stats(rows):
@@ -585,8 +611,11 @@ def main():
         # by virtue of the feed it arrived in, and filing it there would route it to the wrong channel.
         _sf = [SITE_FIELD.get(sr.split(":", 1)[1]) for sr in s["sources"] if sr.startswith("site:")]
         _sf = [f for f in _sf if f]
-        if not tid and _sf and len(set(_sf)) == 1:
-            tid, conf = _sf[0], 2
+        if not tid and _sf:
+            # A scoped section wins over a general newsroom when a story appears in both: DW's
+            # science section is evidence about the story, DW's front page is not.
+            _scoped = [f for f in _sf if f != "politics"]
+            tid, conf = (_scoped[0] if _scoped else _sf[0]), 2
         s["topic_guess"] = tid
         s["topic_ar"] = tax[tid]["ar"] if tid else None
         s["topic_confidence"] = conf
@@ -776,6 +805,7 @@ def main():
     # The candidate list comes from every story, not from the twenty handoff rows: a wide sports
     # trend can fill the handoff and hide the only routable rows, which is how a queue with 298
     # routable stories came out empty.
+    _blogs = _topic_blogs()
     _cands = [{"title": st["title"], "titles": st.get("titles"), "url": st.get("first_url"),
                "signal": st["signal"], "status": st["status"], "spread": st["spread"],
                "priority": st.get("priority"), "priority_basis": st.get("priority_basis"),
@@ -783,7 +813,8 @@ def main():
                "blocked_on": st.get("blocked_on"), "first_seen": st.get("first_seen"),
                "langs": st.get("langs"), "sources": st.get("sources") or [],
                "direct": bool(st.get("first_url")) and "news.google.com" not in (st.get("first_url") or "")}
-              for st in stories if st.get("route") == "act"]
+              for st in stories if st.get("route") == "act"
+              and _blogs.get(st.get("topic_guess") or "")]
     # A direct source first: it is the only kind the verifier can read. An aggregator-only row is
     # still tried, and rejected in milliseconds without a fetch.
     # Direct source first, then a title we can publish without translating: an English headline on
@@ -846,7 +877,8 @@ def main():
             "language": "ar", "angle": cand["signal"],
             "angle_ar": "زاوية الرادار: %s في %d دولة، الحركة %s" % (
                 cand["signal"], cand["spread"], cand["status"]),
-            "source_languages": cand.get("langs") or [], "paired_blog": None,
+            "source_languages": cand.get("langs") or [],
+            "paired_blog": _blogs.get(cand.get("topic") or ""),
             "basis": "radar priority %.2f = topic weight %.2f x spread %d x status %s" % (
                 cand.get("priority") or 0, cand.get("priority_basis") or 0, cand["spread"], cand["status"]),
             "channel": ({"status": "existing", "name": chans[0], "id": None}
@@ -884,7 +916,8 @@ def main():
                 "angle": cand["signal"],
                 "angle_ar": "زاوية الرادار: %s في %d دولة، الحركة %s" % (
                     cand["signal"], cand["spread"], cand["status"]),
-                "source_languages": cand.get("langs") or [], "paired_blog": None,
+                "source_languages": cand.get("langs") or [],
+            "paired_blog": _blogs.get(cand.get("topic") or ""),
                 "basis": "radar priority %.2f (second pass, one per channel relaxed)" % (cand.get("priority") or 0),
                 "channel": ({"status": "existing", "name": ch3[0], "id": None}
                             if ch3 else {"status": "none", "name": None, "id": None}),
