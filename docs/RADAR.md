@@ -177,9 +177,11 @@ news, live, sport, engineering, education, devices and cars and planes, war, ene
 that has no channel today is therefore the thing that wave exists for, and every pass hands the list
 over rather than calling it a shortage.
 
-`channel_demand` in `production-queue.json` and in `briefs-pubitems.json` carries, per field with no
-channel: how many stories are waiting in it, the three highest-priority titles, the blog that keeps
-publishing it in the meantime (`keeps_publishing_via_blog`), and why it has no channel.
+`channel_demand` in `data/radar/capacity.json` carries, per field with no channel: how many stories
+are waiting in it, the three highest-priority titles, the blog that keeps publishing it in the
+meantime (`keeps_publishing_via_blog`), and why it has no channel. It sits in its own file because
+the delivery file's shape is a contract with a consumer this engine does not control, and a shape
+change reads on the other side as "no candidates".
 
 `no_target` carries the stories that have neither a channel nor a blog, with their numbers and their
 URL, up to twenty-five a pass. A story that cannot be published is still written down: "we had
@@ -202,3 +204,18 @@ So `channels-live.json` keeps `names_seen` per handle, and a channel stays drift
 for it differs from the recorded one, or if the registry itself marks it `religious`/`changed`. A
 later read can add a drift; it cannot clear one. Clearing it is a person editing `data/channels.json`,
 which is the point: the registry is the decision, the read is only evidence.
+
+## Where the delivery file actually is (added 2026-12-18)
+
+The pass runs in the hub repository and writes its delivery file there:
+
+    https://raw.githubusercontent.com/msalah3003-blip/msalah3003-blip.github.io/main/data/briefs-pubitems.json
+
+`data/briefs-pubitems.json` inside trend-engine is not that file. It was committed once at
+08:51:26Z on 2026-12-18 and never written again, because the pass runs with the hub as its working
+directory, and a workflow token for the hub cannot push to this repository. A consumer pointed at the
+trend-engine path therefore read `count=1` from a file five hours old while the live file carried
+three briefs, and reported "no candidates left". The stale copy is deleted rather than left to be
+mistaken for the feed: a 404 says "wrong address" and a five-hour-old file says "nothing new".
+
+Same rule for the queue: `data/radar/production-queue.json` in the hub is the live one.
