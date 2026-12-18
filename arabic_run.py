@@ -413,6 +413,15 @@ def _inject_radar(prod, payload, slot_topic=None):
                                    or "queue empty"}
         return
     b = briefs[0]
+    # The same two guards as the slot: a brief that still needs translation, or one the radar could
+    # not verify, is not handed to production by the back door either.
+    if b.get("needs_review"):
+        prod["radar"] = {"injected": 0, "reason": "verification failed: %s"
+                         % ((b.get("verification") or {}).get("status"))}
+        return
+    if b.get("needs_translation") or not b.get("topic_ar"):
+        prod["radar"] = {"injected": 0, "reason": "needs translation, no Arabic variant"}
+        return
     if slot_topic and b.get("topic") == slot_topic:
         prod["radar"] = {"injected": 0, "reason": "the slot already picked this topic"}
         return
