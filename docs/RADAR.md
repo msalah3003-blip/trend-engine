@@ -140,3 +140,32 @@ through the signed-in GitHub session in the cloud browser: open
 commit summary, commit to `main`, then confirm the commit through the contents API
 (`/repos/.../contents/<path>?ref=main`) because `raw.githubusercontent.com` can serve a copy minutes
 old. Do not go looking for a token file that is not there.
+
+## A target's identity is checked in the pass that uses it (added 2026-12-18)
+
+A gold-price trend was published to `@Mostaqbal3alam`, a channel recorded here as "مستقبل العالم" with
+`ai, technology, business, money`. By the time the video went out the channel had been renamed
+"الإيمان والغيب". Nothing in the estate compared the name it recorded with the name the channel
+carries now, so an economics video went onto a religious channel and the only detector was a person
+noticing.
+
+Two changes, one on each side of the map.
+
+**The channel map.** `data/channels.json` now carries `live_name`, `identity`
+(`unchanged` / `religious` / `changed` / `unknown`), `identity_checked_at` and, for a channel whose
+name no longer matches, `retired_fields` with `fields: []`. A drifted channel keeps no field until a
+person gives it one that matches its name. Read on 2026-12-18T14:24Z, eight of the handles had been
+renamed: `@AlAamaqAR`, `@AtlasWaterAR`, `@UlumBasita`, `@HekayatAlNojoom`, `@LemazaNansa`,
+`@AlamAlQuloob`, `@MapEvidenceFiles`, `@Mostaqbal3alam`. `briefs.py` therefore proposes a new channel
+for money, business, ai, nature, kids and health instead of borrowing a channel that no longer suits
+them.
+
+**The blog map.** `target_identity()` reads a brief's target blog from its own feed in the pass that
+is about to use it. A feed title that shares no word with the recorded name, or that carries a
+religious name while the brief is not religion, means the brief is refused with `target_mismatch` and
+listed in the queue's `rejected`, not published. An unreadable feed is not a mismatch: it is recorded
+as unverified and the brief proceeds, because a network hiccup must not stop the line.
+
+**Keeping the map honest.** Every entry in `field_fallbacks` carries `reviewed`. An entry older than
+the last rename is not evidence. The check is one read per target per pass, and the queue says which
+name it saw.
