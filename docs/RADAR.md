@@ -190,3 +190,15 @@ different jobs.
 `channel_drift` lists every channel whose live name no longer matches the recorded one, with the
 fields withheld from it. The check runs on every pass, cached for thirty minutes, so a channel created
 or renamed this afternoon is picked up by the next pass without anyone issuing an order.
+
+## A rename is sticky (added 2026-12-18)
+
+The first production pass after the identity check read `@Mostaqbal3alam` as "مستقبل العالم" and put
+its four fields back: the same handle had answered "الإيمان والغيب" from another vantage fifteen
+minutes earlier. A single page read is served by whichever edge answers, and a cached edge can undo a
+detection that was true.
+
+So `channels-live.json` keeps `names_seen` per handle, and a channel stays drifted if any name seen
+for it differs from the recorded one, or if the registry itself marks it `religious`/`changed`. A
+later read can add a drift; it cannot clear one. Clearing it is a person editing `data/channels.json`,
+which is the point: the registry is the decision, the read is only evidence.
