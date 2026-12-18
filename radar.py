@@ -597,6 +597,40 @@ def main():
         else:
             s["blocked_on"] = None
             s["route"] = "act"
+    # A feed's own subject, measured rather than assumed. If 60% of a feed's classified items are
+    # one topic, an unclassified item from that feed most likely belongs there too; below that share
+    # the feed is mixed and the item stays unclassified instead of being filed under the loudest topic.
+    # This replaces "every news feed is politics", which sent a story about a molecule smaller than a
+    # hair to the Cairo news channel.
+    _cnt = {}
+    for st in stories:
+        if not st.get("topic_guess"):
+            continue
+        for src in st["sources"]:
+            if src.startswith("site:"):
+                _cnt.setdefault(src, {})
+                _cnt[src][st["topic_guess"]] = _cnt[src].get(st["topic_guess"], 0) + 1
+    feed_dominant = {}
+    for src, c in _cnt.items():
+        top = max(c.items(), key=lambda kv: kv[1])
+        total = sum(c.values())
+        if total >= 5 and top[1] / float(total) >= 0.6:
+            feed_dominant[src] = (top[0], top[1] / float(total), total)
+    for st in stories:
+        if st.get("topic_guess"):
+            continue
+        srcs = [x for x in st["sources"] if x.startswith("site:")]
+        if len(srcs) == 1 and srcs[0] in feed_dominant:
+            top, share, total = feed_dominant[srcs[0]]
+            st["topic_guess"] = top
+            st["topic_confidence"] = 2
+            st["topic_basis"] = "feed dominant: %.0f%% of %d classified items in %s" % (
+                share * 100, total, srcs[0])
+            st["topic_ar"] = tax[top]["ar"] if top in tax else None
+            if not tax.get(top, {}).get("has_channel"):
+                st["route"], st["blocked_on"] = "standing", "قناة"
+            else:
+                st["route"], st["blocked_on"] = "act", None
     reg = {}
     if os.path.exists(stories_p):
         try:
@@ -767,7 +801,11 @@ def main():
                          "note": v.get("note"), "url": cand.get("url")})
     standing = [r for r in rows_h if r.get("route") != "act"][:10]
     briefs = []
-    for cand in _cands[:8]:
+    _used_channels = set()
+    _diverse = True
+    for cand in _cands[:25]:
+        if len(briefs) >= 3:
+            break
         if len(briefs) >= 3:
             break
         ok2, v2 = verify_brief(cand["title"], cand.get("url"))
@@ -780,6 +818,10 @@ def main():
         topic_ar = (cand["title"] if is_ar else (ar_titles[0] if ar_titles else None))
         tax_row = tax.get(cand.get("topic") or "") or {}
         chans = [c for c in (tax_row.get("channels") or []) if isinstance(c, str)]
+        # One brief per channel while the queue fills: three briefs for the same channel is one
+        # brief and two copies, and production can only run one of them.
+        if chans and chans[0] in _used_channels and _diverse:
+            continue
         briefs.append({
             "topic": cand["title"], "topic_ar": topic_ar,
             "needs_translation": (not is_ar and not ar_titles),
@@ -800,6 +842,42 @@ def main():
             "verification": v2, "needs_review": False,
             "primary_source": (v2 or {}).get("resolved_url"),
         })
+        if chans:
+            _used_channels.add(chans[0])
+    if len(briefs) < 3:
+        # A second pass that drops the one-per-channel preference, so a mixed estate does not leave
+        # production with one brief just because everything trending is news.
+        _diverse = False
+        for cand in _cands[:25]:
+            if len(briefs) >= 3:
+                break
+            if any(b["topic"] == cand["title"] for b in briefs):
+                continue
+            ok3, v3 = verify_brief(cand["title"], cand.get("url"))
+            if not ok3:
+                continue
+            ar3 = [t for t in (cand.get("titles") or []) if re.search(r"[\u0600-\u06FF]", t)]
+            is_ar3 = bool(re.search(r"[\u0600-\u06FF]", cand["title"]))
+            tax3 = tax.get(cand.get("topic") or "") or {}
+            ch3 = [c for c in (tax3.get("channels") or []) if isinstance(c, str)]
+            briefs.append({
+                "topic": cand["title"], "topic_ar": (cand["title"] if is_ar3 else (ar3[0] if ar3 else None)),
+                "needs_translation": (not is_ar3 and not ar3),
+                "field": cand.get("topic"), "score": round((cand.get("priority") or 0) * 100, 1),
+                "rank": len(briefs) + 1, "format": "short + long",
+                "duration": "45-60 s short, 8-10 min long", "language": "ar",
+                "angle": cand["signal"],
+                "angle_ar": "زاوية الرادار: %s في %d دولة، الحركة %s" % (
+                    cand["signal"], cand["spread"], cand["status"]),
+                "source_languages": cand.get("langs") or [], "paired_blog": None,
+                "basis": "radar priority %.2f (second pass, one per channel relaxed)" % (cand.get("priority") or 0),
+                "channel": ({"status": "existing", "name": ch3[0], "id": None}
+                            if ch3 else {"status": "none", "name": None, "id": None}),
+                "route": cand.get("route"), "blocked_on": cand.get("blocked_on"),
+                "first_seen": cand.get("first_seen"), "source_url": cand.get("url"),
+                "radar_taken_at": taken_at, "verification": v3, "needs_review": False,
+                "primary_source": (v3 or {}).get("resolved_url"),
+            })
     with open(os.path.join(a.out, "production-queue.json"), "w", encoding="utf-8") as f:
         json.dump({"schema": "radar-production-queue/1", "taken_at": taken_at,
                    "rule": ("the highest row this pass that has a channel, in the brief shape the "
