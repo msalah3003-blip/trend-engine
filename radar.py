@@ -328,18 +328,62 @@ def _strip_html(raw):
     return re.sub(r"\s+", " ", txt).strip()
 
 
+BOT_MARKERS = ("made us think that you are a bot", "Just a moment", "cf-browser-verification",
+               "Enable JavaScript and cookies to continue", "captcha")
+
+# Why a fetch failed, kept per address so a dropped brief can say what happened instead of "unreadable".
+_FETCH_ERRORS = {}
+
+
+def _fetch(url, timeout=25):
+    """One GET, with the address percent-encoded first.
+
+    The encoding is the whole point. www.dw.com/ar/<arabic-slug>/a-80258833 is a valid address and
+    urllib raises UnicodeEncodeError on the raw form, so every brief from a publisher with a
+    non-ASCII path came back empty and was dropped as if the publisher had blocked us. Measured
+    2026-12-18 on the two science briefs that had been refused all morning: the same DW address
+    returned 0 characters raw and 8,677 characters quoted, and DW had never blocked anything.
+    """
+    safe = urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~")
+    req = urllib.request.Request(safe, headers={"User-Agent": UA, "Accept": "*/*"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace"), r.geturl()
+
+
 def _article_text(url):
     """The article text and the address it actually landed on. The address matters: a Google News
     link is a redirect, and a brief that names a redirect as its source has not named a source."""
     if not url:
         return "", None
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
-        with urllib.request.urlopen(req, timeout=25) as r:
-            raw = r.read().decode("utf-8", "replace")
-            return _strip_html(raw), r.geturl()
-    except Exception:
+        raw, final = _fetch(url)
+        return _strip_html(raw), final
+    except Exception as exc:
+        _FETCH_ERRORS[url] = "%s: %s" % (type(exc).__name__, exc)
         return "", None
+
+
+def _read_source(url):
+    """(body, final_url, why) for one address. A bot wall is not a source and its text is not a fact.
+
+    Radware prints "your activity and behavior on this site made us think that you are a bot" and
+    Cloudflare prints "Just a moment"; both were being read as article text and quoted as facts.
+    Radware/Perfdrive also wraps the real address in an `ssc=` parameter, so the wrapper is unwound
+    and the publisher behind it is read instead.
+    """
+    body, final_url = _article_text(url)
+    if body and any(m.lower() in body.lower() for m in BOT_MARKERS):
+        body = ""
+    if final_url and any(w in final_url for w in ("perfdrive.com", "validate.", "captcha", "cloudflare")):
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(final_url).query)
+        real = (q.get("ssc") or [None])[0]
+        if real:
+            body, final_url = _article_text(real)
+        if not body:
+            return "", real, "bot_wall"
+    if not body:
+        return "", final_url, "unreadable"
+    return body, final_url, None
 
 
 def _percent_tokens(s):
@@ -360,35 +404,66 @@ def _direction(s):
     return None
 
 
-def verify_brief(title, url):
+def _alt_list(url, alt_urls):
+    """The other addresses the same story was carried on, in order, without duplicates.
+
+    A story that one publisher will not serve is still the same story on the next one, and a brief
+    that dies because the first address was a bot wall is the radar failing at its own job. Only
+    addresses that can be read directly are kept: a Google News redirect names no publisher.
+    """
+    out, seen = [], {url}
+    for a in (alt_urls or []):
+        au = a.get("url") if isinstance(a, dict) else a
+        if not au or au in seen or "news.google.com" in au:
+            continue
+        seen.add(au)
+        out.append((au, (a.get("source") if isinstance(a, dict) else None)))
+    return out
+
+
+def verify_brief(title, url, alt_urls=None):
     """Return (ok, verification). ok is False when the title's numbers or direction are not in the
-    source body, and the brief must not reach the slot."""
+    source body, and the brief must not reach the slot.
+
+    alt_urls are the other addresses the same story was seen on in this snapshot. They are tried in
+    order only when the named source cannot be read, and the verification then says which address
+    the facts came from: a captcha page is never counted as a verification, but a readable second
+    publisher of the same story is.
+    """
+    alts = _alt_list(url, alt_urls)
     if url and "news.google.com" in url:
-        v = {"url": url, "status": "aggregator_only", "checked_at": now_utc(),
-             "note": ("the link is a Google News redirect, which does not resolve to a publisher "
-                      "without JS, so the brief names no primary source. Discovery only.")}
-        return False, v
-    body, final_url = _article_text(url)
-    # A bot wall is not a source, and its text is not a fact. Radware prints "your activity and
-    # behavior on this site made us think that you are a bot" and Cloudflare prints "Just a moment";
-    # both were being read as article text and quoted as facts.
-    BOT_MARKERS = ("made us think that you are a bot", "Just a moment", "cf-browser-verification",
-                   "Enable JavaScript and cookies to continue", "captcha")
-    if body and any(m.lower() in body.lower() for m in BOT_MARKERS):
-        body = ""
-    # A bot wall is not a source. Radware/Perfdrive wraps the real address in an `ssc=` parameter,
-    # and a brief whose "primary source" is a captcha page has not named a source at all.
-    if final_url and any(w in final_url for w in ("perfdrive.com", "validate.", "captcha", "cloudflare")):
-        import urllib.parse as _up
-        q = _up.parse_qs(_up.urlparse(final_url).query)
-        real = (q.get("ssc") or [None])[0]
-        if real:
-            body, final_url = _article_text(real)
-        if not body:
-            v = {"url": url, "resolved_url": real, "status": "bot_wall", "checked_at": now_utc(),
-                 "note": "the publisher answered with a bot check, so the source was not read"}
+        if not alts:
+            v = {"url": url, "status": "aggregator_only", "checked_at": now_utc(),
+                 "note": ("the link is a Google News redirect, which does not resolve to a publisher "
+                          "without JS, so the brief names no primary source. Discovery only.")}
             return False, v
-    v = {"url": url, "resolved_url": final_url, "checked_at": now_utc(), "body_chars": len(body)}
+    body, final_url, why = ("", None, "aggregator_only") if (url and "news.google.com" in url) \
+        else _read_source(url)
+    primary = {"url": url, "status": why or "read"}
+    if not body:
+        for au, asrc in alts[:4]:
+            b2, f2, w2 = _read_source(au)
+            if b2:
+                body, final_url = b2, f2
+                primary["status"] = why or "unreadable"
+                primary["read_via"] = au
+                primary["read_via_source"] = asrc
+                break
+    if not body and url and "news.google.com" in url:
+        v = {"url": url, "status": "aggregator_only", "checked_at": now_utc(),
+             "note": ("the link is a Google News redirect and the other addresses for this story "
+                      "could not be read either, so the brief names no primary source."),
+             "tried": [a for a, _ in alts[:4]]}
+        return False, v
+    if not body and why == "bot_wall":
+        v = {"url": url, "resolved_url": final_url, "status": "bot_wall", "checked_at": now_utc(),
+             "note": "the publisher answered with a bot check and no other address for this story could be read",
+             "tried": [a for a, _ in alts[:4]]}
+        return False, v
+    v = {"url": url, "resolved_url": final_url, "checked_at": now_utc(), "body_chars": len(body),
+         "primary": primary}
+    if _FETCH_ERRORS.get(url):
+        v["fetch_error"] = _FETCH_ERRORS[url]
     if not body:
         # A title with no number and no direction makes no claim that can be contradicted. It still
         # has to name a real publisher, but refusing it for an unreadable body would throw away
@@ -425,7 +500,7 @@ def verify_brief(title, url):
     num = next(iter(_percent_tokens(title)), None)
     idx = body.find(num) if num else 0
     v["facts"] = extract_facts(body, final_url)
-    v["status"] = "verified"
+    v["status"] = "verified" if primary.get("read_via") is None else "verified_second_source"
     v["quote"] = body[max(0, idx - 160):idx + 200] if num and idx >= 0 else body[:280]
     return True, v
 
@@ -501,6 +576,19 @@ PUBITEMS_REL = "data/briefs-pubitems.json"
 BODIES_REL = "data/brief-bodies.json"
 
 
+def _clean_lead(sent):
+    """Drop a byline, a date and a picture credit from the front of a sentence.
+
+    A publisher's page starts its text with "<byline> 2026/12/18 ١٨ ديسمبر ٢٠٢٦ <lede>", and the
+    sentence splitter cannot see a boundary there because there is no full stop. Left alone, that
+    whole prefix travels in the quote the production line writes from, so a writer quoting it quotes
+    a photographer's name as if it were the news.
+    """
+    sent = re.sub(r"^.{0,60}?\d{4}/\d{1,2}/\d{1,2}\s+(?:\d{1,2}\s+\S+\s+\d{4}\s+)?", "", sent)
+    sent = re.sub(r"^(?:صورة من|الصورة من|Image|Photo)\s*:?\s*[^\u0600-\u06FF]{0,80}?(?=[\u0600-\u06FF])", "", sent)
+    return sent.strip()
+
+
 def extract_facts(body, url, limit=5):
     """The sentences a writer can build from, each with the original text it came from.
 
@@ -514,10 +602,12 @@ def extract_facts(body, url, limit=5):
     parts = re.split(r"(?<=[.!؟?])\s+", text)
     out = []
     for sent in parts:
-        sent = sent.strip()
+        sent = _clean_lead(sent.strip())
         if len(sent) < 80 or len(sent) > 400:
             continue
         if sent.count("|") > 2 or "http" in sent:
+            continue
+        if re.search(r"(picture alliance|Getty Images|/dpa/|/أ\.ف\.ب|/رويترز|image:)\s*$", sent[:120]):
             continue
         out.append({"claim": sent[:140], "quote": sent, "source": url})
         if len(out) >= limit:
@@ -718,6 +808,10 @@ def main():
     taken_at = now_utc()
 
     stories = []
+    # Every address the story was seen on, kept in memory for this pass only. The verifier needs a
+    # second readable publisher when the first one will not serve the page; the snapshots do not,
+    # and a snapshot that carried four urls per story would add a megabyte to every commit.
+    _story_urls = {}
     for g in groups:
         rs = g["rows"]
         gset = sorted({r["geo"] for r in rs if r.get("geo")})
@@ -729,6 +823,15 @@ def main():
                 ranks[k] = min(ranks.get(k, 99), r["rank"])
         title = max(rs, key=lambda r: (r.get("traffic") or 0))["title"]
         key = story_key(title)
+        _seen_u = set()
+        _urls = []
+        for r in rs:
+            u = r.get("url")
+            if not u or u in _seen_u or "news.google.com" in u:
+                continue
+            _seen_u.add(u)
+            _urls.append({"source": r.get("source"), "url": u})
+        _story_urls[key] = _urls[:4]
         prev_ranks = {g2: prev_by_geo.get((g2, key)) for g2 in ranks}
         moved = [(g2, prev_ranks[g2] - ranks[g2]) for g2 in ranks if prev_ranks.get(g2)]
         vel = round(sum(m for _, m in moved) / float(len(moved)), 2) if moved else None
@@ -1008,6 +1111,7 @@ def main():
     # routable stories came out empty.
     _blogs = _topic_blogs()
     _cands = [{"title": st["title"], "titles": st.get("titles"), "url": st.get("first_url"),
+               "urls": _story_urls.get(st.get("key") or "") or [],
                "signal": st["signal"], "status": st["status"], "spread": st["spread"],
                "priority": st.get("priority"), "priority_basis": st.get("priority_basis"),
                "topic": st.get("topic_guess"), "route": st.get("route"),
@@ -1041,7 +1145,7 @@ def main():
         _capped.append(c)
     _cands = _capped
     for cand in _cands[:8]:
-        ok, v = verify_brief(cand["title"], cand.get("url"))
+        ok, v = verify_brief(cand["title"], cand.get("url"), cand.get("urls"))
         if ok:
             top, _ver = cand, v
             break
@@ -1056,7 +1160,7 @@ def main():
             break
         if len(briefs) >= 3:
             break
-        ok2, v2 = verify_brief(cand["title"], cand.get("url"))
+        ok2, v2 = verify_brief(cand["title"], cand.get("url"), cand.get("urls"))
         if not ok2:
             rejected.append({"topic": cand["title"], "reason": v2.get("status"),
                              "note": v2.get("note"), "url": cand.get("url")})
@@ -1103,7 +1207,7 @@ def main():
                 break
             if any(b["topic"] == cand["title"] for b in briefs):
                 continue
-            ok3, v3 = verify_brief(cand["title"], cand.get("url"))
+            ok3, v3 = verify_brief(cand["title"], cand.get("url"), cand.get("urls"))
             if not ok3:
                 continue
             ar3 = [t for t in (cand.get("titles") or []) if re.search(r"[\u0600-\u06FF]", t)]
@@ -1127,6 +1231,10 @@ def main():
                 "route": cand.get("route"), "blocked_on": cand.get("blocked_on"),
                 "first_seen": cand.get("first_seen"), "source_url": cand.get("url"),
                 "radar_taken_at": taken_at, "verification": v3, "needs_review": False,
+                # The second pass dropped the facts and kept the verification, so every brief it
+                # produced said "verified" with an empty facts list and the production line refused
+                # it as "no verified facts". A brief with no facts is not a brief; carry them.
+                "facts": (v3 or {}).get("facts") or [],
                 "primary_source": (v3 or {}).get("resolved_url"),
             })
     _items, _skipped = emit_pubitems(briefs, taken_at, a.out)
