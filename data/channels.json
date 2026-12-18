@@ -8,15 +8,20 @@
    "name": "الأعماق",
    "handle": "@AlAamaqAR",
    "language": "ar",
-   "fields": [
-    "nature"
-   ],
+   "fields": [],
    "theme": "deep sea",
    "videos": 1,
    "subs": 0,
    "status": "exists",
    "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
-   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified",
+   "live_name": "عجائب البحر في القرآن",
+   "identity_checked_at": "2026-12-18T14:24Z",
+   "identity": "religious",
+   "retired_fields": [
+    "nature"
+   ],
+   "identity_note": "the channel was renamed to 'عجائب البحر في القرآن' on 2026-12-18; the fields it used to carry (nature) are off it until a channel that matches them is chosen. A field on a channel whose name contradicts the topic is the gold-video-on-a-religious-channel fault."
   },
   {
    "id": "yt-little-hearts",
@@ -24,16 +29,21 @@
    "name": "عالم القلوب الصغيرة",
    "handle": "@AlamAlQuloob",
    "language": "ar",
-   "fields": [
-    "kids",
-    "education"
-   ],
+   "fields": [],
    "theme": "kids",
    "videos": null,
    "subs": 28,
    "status": "exists",
    "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
-   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified",
+   "live_name": "ترفيه مباح",
+   "identity_checked_at": "2026-12-18T14:24Z",
+   "identity": "changed",
+   "retired_fields": [
+    "kids",
+    "education"
+   ],
+   "identity_note": "the channel was renamed to 'ترفيه مباح' on 2026-12-18; the fields it used to carry (kids, education) are off it until a channel that matches them is chosen. A field on a channel whose name contradicts the topic is the gold-video-on-a-religious-channel fault."
   },
   {
    "id": "yt-ulum-basita-science",
@@ -49,7 +59,10 @@
    "subs": 2,
    "status": "exists",
    "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
-   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified",
+   "live_name": "علوم بسيطة",
+   "identity_checked_at": "2026-12-18T14:24Z",
+   "identity": "unchanged"
   },
   {
    "id": "yt-sharh-bebasata",
@@ -66,7 +79,10 @@
    "subs": 1,
    "status": "exists",
    "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
-   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified",
+   "live_name": "شروحات ببساطة",
+   "identity_checked_at": "2026-12-18T14:24Z",
+   "identity": "unchanged"
   },
   {
    "id": "yt-hekayat-alnojoom",
@@ -74,15 +90,20 @@
    "name": "حكايات النجوم",
    "handle": "@HekayatAlNojoom",
    "language": "ar",
-   "fields": [
-    "science"
-   ],
+   "fields": [],
    "theme": "space",
    "videos": null,
    "subs": 2,
    "status": "exists",
    "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
-   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified",
+   "live_name": "تأملات في السماء",
+   "identity_checked_at": "2026-12-18T14:24Z",
+   "identity": "religious",
+   "retired_fields": [
+    "science"
+   ],
+   "identity_note": "the channel was renamed to 'تأملات في السماء' on 2026-12-18; the fields it used to carry (science) are off it until a channel that matches them is chosen. A field on a channel whose name contradicts the topic is the gold-video-on-a-religious-channel fault."
   },
   {
    "id": "yt-english-bel-arabiyy",
@@ -98,7 +119,10 @@
    "subs": 1,
    "status": "exists",
    "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
-   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified",
+   "live_name": "إنجليزي بالعربي",
+   "identity_checked_at": "2026-12-18T14:24Z",
+   "identity": "unchanged"
   },
   {
    "id": "yt-load-logic",
@@ -112,7 +136,10 @@
    "subs": 0,
    "status": "exists",
    "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
-   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified",
+   "live_name": "Load Logic",
+   "identity_checked_at": "2026-12-18T14:24Z",
+   "identity": "unchanged"
   },
   {
    "id": "yt-atlas-water",
@@ -120,15 +147,20 @@
    "name": "أطلس الماء العربي",
    "handle": "@AtlasWaterAR",
    "language": "ar",
-   "fields": [
-    "nature"
-   ],
+   "fields": [],
    "theme": "water",
    "videos": 0,
    "subs": 0,
    "status": "exists",
    "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
-   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified",
+   "live_name": "الماء في القرآن",
+   "identity_checked_at": "2026-12-18T14:24Z",
+   "identity": "religious",
+   "retired_fields": [
+    "nature"
+   ],
+   "identity_note": "the channel was renamed to 'الماء في القرآن' on 2026-12-18; the fields it used to carry (nature) are off it until a channel that matches them is chosen. A field on a channel whose name contradicts the topic is the gold-video-on-a-religious-channel fault."
   },
   {
    "id": "yt-lemaza-nansa",
@@ -136,15 +168,20 @@
    "name": "لماذا ننسى",
    "handle": "@LemazaNansa",
    "language": "ar",
-   "fields": [
-    "health"
-   ],
+   "fields": [],
    "theme": "memory",
    "videos": 0,
    "subs": 0,
    "status": "exists",
    "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
-   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified",
+   "live_name": "لماذا خُلقنا",
+   "identity_checked_at": "2026-12-18T14:24Z",
+   "identity": "religious",
+   "retired_fields": [
+    "health"
+   ],
+   "identity_note": "the channel was renamed to 'لماذا خُلقنا' on 2026-12-18; the fields it used to carry (health) are off it until a channel that matches them is chosen. A field on a channel whose name contradicts the topic is the gold-video-on-a-religious-channel fault."
   },
   {
    "id": "yt-animal-ar",
@@ -152,15 +189,20 @@
    "name": "عالم الحيوان بالعربي",
    "handle": "@UlumBasita",
    "language": "ar",
-   "fields": [
-    "nature"
-   ],
+   "fields": [],
    "theme": "animals",
    "videos": null,
    "subs": 7,
    "status": "exists",
    "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
-   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified",
+   "live_name": "قصص الحيوان في القرآن",
+   "identity_checked_at": "2026-12-18T14:24Z",
+   "identity": "religious",
+   "retired_fields": [
+    "nature"
+   ],
+   "identity_note": "the channel was renamed to 'قصص الحيوان في القرآن' on 2026-12-18; the fields it used to carry (nature) are off it until a channel that matches them is chosen. A field on a channel whose name contradicts the topic is the gold-video-on-a-religious-channel fault."
   },
   {
    "id": "yt-cairo-online",
@@ -177,7 +219,10 @@
    "subs": 0,
    "status": "exists",
    "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
-   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified",
+   "live_name": "القاهرة على الخط",
+   "identity_checked_at": "2026-12-18T14:24Z",
+   "identity": "unchanged"
   },
   {
    "id": "yt-map-evidence",
@@ -191,7 +236,12 @@
    "subs": 0,
    "status": "exists",
    "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
-   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified",
+   "live_name": "خرائط إسلامية",
+   "identity_checked_at": "2026-12-18T14:24Z",
+   "identity": "religious",
+   "retired_fields": [],
+   "identity_note": "the channel was renamed to 'خرائط إسلامية' on 2026-12-18; the fields it used to carry (none) are off it until a channel that matches them is chosen. A field on a channel whose name contradicts the topic is the gold-video-on-a-religious-channel fault."
   },
   {
    "id": "yt-tarikh",
@@ -207,7 +257,10 @@
    "subs": 2,
    "status": "exists",
    "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
-   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified",
+   "live_name": "تاريخ وحضارات",
+   "identity_checked_at": "2026-12-18T14:24Z",
+   "identity": "unchanged"
   },
   {
    "id": "yt-architecture",
@@ -224,7 +277,10 @@
    "subs": 5,
    "status": "exists",
    "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
-   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified",
+   "live_name": "هندسة وعمارة",
+   "identity_checked_at": "2026-12-18T14:24Z",
+   "identity": "unchanged"
   },
   {
    "id": "yt-riyadh",
@@ -241,7 +297,10 @@
    "subs": 0,
    "status": "exists",
    "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
-   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified",
+   "live_name": "الرياض تمشي",
+   "identity_checked_at": "2026-12-18T14:24Z",
+   "identity": "unchanged"
   },
   {
    "id": "yt-mostaqbal",
@@ -249,18 +308,23 @@
    "name": "مستقبل العالم",
    "handle": "@Mostaqbal3alam",
    "language": "ar",
-   "fields": [
-    "ai",
-    "technology",
-    "business",
-    "money"
-   ],
+   "fields": [],
    "theme": "future tech",
    "videos": 0,
    "subs": 0,
    "status": "exists",
    "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
-   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified",
+   "live_name": "الإيمان والغيب",
+   "identity_checked_at": "2026-12-18T14:24Z",
+   "identity": "religious",
+   "retired_fields": [
+    "ai",
+    "technology",
+    "business",
+    "money"
+   ],
+   "identity_note": "the channel was renamed to 'الإيمان والغيب' on 2026-12-18; the fields it used to carry (ai, technology, business, money) are off it until a channel that matches them is chosen. A field on a channel whose name contradicts the topic is the gold-video-on-a-religious-channel fault."
   },
   {
    "id": "yt-ghumood",
@@ -276,7 +340,10 @@
    "subs": 1,
    "status": "exists",
    "source": "channels-registry 2026-12-08T11:07+02:00, read from the YouTube account chooser",
-   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified"
+   "fields_note": "fields mapped by hand from theme; empty for English-assumed channels so briefs are not routed to a language that is unverified",
+   "live_name": "غموض وألغاز",
+   "identity_checked_at": "2026-12-18T14:24Z",
+   "identity": "unchanged"
   },
   {
    "id": "tiktok-ar",
@@ -327,5 +394,8 @@
    "status": "account exists, no videos",
    "source": "agent transcript read 2026-12-08 (publisher 03:41, social 02:09); name from transcript text, handle not verified"
   }
- ]
+ ],
+ "reviewed_at": "2026-12-18T14:24Z",
+ "review_method": "each handle's live YouTube page title read and compared with the name recorded here; a title that no longer matches is a drift, and a drifted channel keeps no field until a person puts it back with a name that matches",
+ "review_note": "reviewed 2026-12-18 after a gold-price trend was published to @Mostaqbal3alam, which had become 'الإيمان والغيب'. 8 of the channels whose names were read had been renamed."
 }
