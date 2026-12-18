@@ -1,0 +1,40 @@
+{
+ "schema": "blog-proposal/1",
+ "created_at": "2026-12-18T09:50Z",
+ "decision": "محمد، 18 ديسمبر: مدونة أخبار/سياسة واحدة تقابل قناة «القاهرة على الخط»، ومفيش أكتر من واحدة.",
+ "blog": {
+  "name_ar": "القاهرة على الخط — أخبار",
+  "slug": "cairoontheline-news",
+  "url": "https://cairoontheline-news.blogspot.com/",
+  "channel": "yt-cairo-online (القاهرة على الخط)",
+  "topic": "politics",
+  "language": "ar",
+  "template": "same house template as the other blogs (no bespoke design)",
+  "adsense": "NOT added to the AdSense review list. It is submitted on its own once it carries 20 sound articles.",
+  "gates": [
+   "every number and every legal claim names a primary source that was read, or the brief is refused",
+   "three internal links per article",
+   "every image confirmed through the API it came from; no public figure's picture without a rights source",
+   "no opinion: the article reports what the named source says and attributes quotes to it"
+  ],
+  "why_this_slug": "all six candidates answered 404 on 2026-12-18 (no blog there), and this one reads as the news sibling of the existing travel blog cairoontheline, not a new brand."
+ },
+ "first_three_briefs": [
+  {
+   "title": "مجلس النواب الأمريكي يحظر نهائيا استيراد السيارات الصينية لمدة 15 عاما",
+   "why": "هو البريف اللي أخد الـslot الساعة 07:11Z ومالقاش مدونة",
+   "source": "الرادار: google_news + فيدات مباشرة"
+  },
+  {
+   "title": "مورينيو يشيد بإندريك.. والبرازيلي يرد بطلب الرحيل",
+   "why": "أعلى بريف إخباري عربي متحقق في طابور 09:06Z",
+   "source": "الرادار: فيد عربي مباشر"
+  },
+  {
+   "title": "هل يعوض حزب الله خسائره أمام إسرائيل بالتصعيد في لبنان؟",
+   "why": "سؤال بلا رقم وبلا اتجاه، فمحتاج مصدر أساسي مسمّى قبل الكتابة",
+   "source": "الرادار: فيد عربي مباشر"
+  }
+ ],
+ "blocked_on": "creation only: the Blogger token lives with the production line, and this agent does not open a session of its own. Everything else (slug, template, gates, first briefs) is decided and written here."
+}
