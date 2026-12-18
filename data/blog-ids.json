@@ -1,205 +1,295 @@
 {
  "schema": "blog-ids/1",
- "checked_at": "2026-12-18T10:50Z",
- "note": "id from the production line's file; verified against the blog's own public feed, which carries tag:blogger.com,1999:blog-<id>",
+ "checked_at": "2026-12-18T13:33Z",
+ "note": "every id here was checked against the blog's own public feed, which carries tag:blogger.com,1999:blog-<id>; 36 of 36 matched on 2026-12-18T13:33Z. Re-check with check_blog_ids.py before trusting an id that has not been re-verified since.",
  "blogs": {
   "3yadatmasr": {
    "id": "2084567760247580500",
    "source": "production line file 2026-12-18",
-   "verified": false
+   "verified": true,
+   "feed_id": "2084567760247580500",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "عيادات مصر"
   },
   "9amazon": {
    "id": "4315008145767000412",
    "source": "production line file 2026-12-18",
    "verified": true,
-   "feed_id": "4315008145767000412"
+   "feed_id": "4315008145767000412",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "9amazon · الشراء من أمازون مصر | عالم واحد"
   },
   "alamaq-albihar": {
    "id": "1745344211586808720",
    "source": "production line file 2026-12-18",
    "verified": true,
-   "feed_id": "1745344211586808720"
+   "feed_id": "1745344211586808720",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "الأعماق"
   },
   "arabeytak": {
    "id": "6484728193588251962",
    "source": "production line file 2026-12-18",
-   "verified": false
+   "verified": true,
+   "feed_id": "6484728193588251962",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "عربيتك"
   },
   "arabic-animal-world-ar": {
    "id": "6361569385449727691",
    "source": "production line file 2026-12-18",
    "verified": true,
-   "feed_id": "6361569385449727691"
+   "feed_id": "6361569385449727691",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "عالم الحيوان بالعربي | عالم واحد"
   },
   "architecture-engineer": {
    "id": "3850560225419331561",
    "source": "production line file 2026-12-18",
    "verified": true,
-   "feed_id": "3850560225419331561"
+   "feed_id": "3850560225419331561",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "هندسة وعمارة | عالم واحد"
   },
   "asasyat-albarmaga": {
    "id": "5504587127578840683",
    "source": "production line file 2026-12-18",
-   "verified": false
+   "verified": true,
+   "feed_id": "5504587127578840683",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "أساسيات البرمجة"
   },
   "balkona-khadra": {
    "id": "1137479404861493010",
    "source": "production line file 2026-12-18",
-   "verified": false
+   "verified": true,
+   "feed_id": "1137479404861493010",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "بلكونة خضرا"
   },
   "bazaker-sah": {
    "id": "7200391870014246184",
    "source": "production line file 2026-12-18",
-   "verified": false
+   "verified": true,
+   "feed_id": "7200391870014246184",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "بذاكر صح"
   },
   "cairoontheline": {
    "id": "7593695801661298221",
    "source": "production line file 2026-12-18",
    "verified": true,
-   "feed_id": "7593695801661298221"
+   "feed_id": "7593695801661298221",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "القاهرة على الخط | عالم واحد"
   },
   "dalil-alashum": {
    "id": "9135932100095827162",
    "source": "production line file 2026-12-18",
-   "verified": false
+   "verified": true,
+   "feed_id": "9135932100095827162",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "دليل الأسهم"
   },
   "diewelterklaert": {
    "id": "6333887384705894211",
    "source": "production line file 2026-12-18",
-   "verified": false
+   "verified": true,
+   "feed_id": "6333887384705894211",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "Die Welt Erklärt | ONE WORLD"
   },
   "dunyaaciklandi": {
    "id": "2043913059046843224",
    "source": "production line file 2026-12-18",
-   "verified": false
+   "verified": true,
+   "feed_id": "2043913059046843224",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "Dünya Açıklandı | ONE WORLD"
   },
   "english-bel-arabiyy": {
    "id": "8391099258529039504",
    "source": "production line file 2026-12-18",
    "verified": true,
-   "feed_id": "8391099258529039504"
+   "feed_id": "8391099258529039504",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "إنجليزي بالعربي | عالم واحد"
   },
   "englizy-kol-yom": {
    "id": "4114744135355307458",
    "source": "production line file 2026-12-18",
-   "verified": false
+   "verified": true,
+   "feed_id": "4114744135355307458",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "إنجليزي كل يوم"
   },
   "flosk-bebasata": {
    "id": "5941168882991306783",
    "source": "production line file 2026-12-18",
-   "verified": false
+   "verified": true,
+   "feed_id": "5941168882991306783",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "فلوسك ببساطة"
   },
   "ghumood-wa-alghaz": {
    "id": "2147166148032038973",
    "source": "production line file 2026-12-18",
    "verified": true,
-   "feed_id": "2147166148032038973"
+   "feed_id": "2147166148032038973",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "غموض وألغاز | عالم واحد"
   },
   "hekayat-alnojoom": {
    "id": "6929438655400090468",
    "source": "production line file 2026-12-18",
    "verified": true,
-   "feed_id": "6929438655400090468"
+   "feed_id": "6929438655400090468",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "حكايات النجوم | عالم واحد"
   },
   "ielts-toefl-guide": {
    "id": "8808327813857805006",
    "source": "production line file 2026-12-18",
-   "verified": false
+   "verified": true,
+   "feed_id": "8808327813857805006",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "دليل الآيلتس والتوفل"
   },
   "ilmondospiegato": {
    "id": "9015024484418733916",
    "source": "production line file 2026-12-18",
-   "verified": false
+   "verified": true,
+   "feed_id": "9015024484418733916",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "Il Mondo Spiegato | ONE WORLD"
   },
   "lemondeexplique": {
    "id": "3367715567284256052",
    "source": "production line file 2026-12-18",
    "verified": true,
-   "feed_id": "3367715567284256052"
+   "feed_id": "3367715567284256052",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "Le Monde Expliqué | ONE WORLD"
   },
   "lisan-exams": {
    "id": "2329053366304948695",
    "source": "production line file 2026-12-18",
-   "verified": false
+   "verified": true,
+   "feed_id": "2329053366304948695",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "لسان — مرجع امتحانات اللغات"
   },
   "little-hearts-world-tv": {
    "id": "2589185073511675319",
    "source": "production line file 2026-12-18",
    "verified": true,
-   "feed_id": "2589185073511675319"
+   "feed_id": "2589185073511675319",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "عالم القلوب الصغيرة | عالم واحد"
   },
   "matbakh-elbait": {
    "id": "854367119600637259",
    "source": "production line file 2026-12-18",
-   "verified": false
+   "verified": true,
+   "feed_id": "854367119600637259",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "مطبخ البيت"
   },
   "mostaqbal-alalam": {
    "id": "2819222408994257423",
    "source": "production line file 2026-12-18",
    "verified": true,
-   "feed_id": "2819222408994257423"
+   "feed_id": "2819222408994257423",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "مستقبل العالم | عالم واحد"
   },
   "nusuk-codes": {
    "id": "373682940505675762",
    "source": "production line file 2026-12-18",
-   "verified": false
+   "verified": true,
+   "feed_id": "373682940505675762",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "أكواد نسك"
   },
   "oneworld-explained": {
    "id": "873777757357169173",
    "source": "production line file 2026-12-18",
-   "verified": false
+   "verified": true,
+   "feed_id": "873777757357169173",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "One World Explained"
   },
   "sallaha-bnafsak": {
    "id": "2675480476496009118",
    "source": "production line file 2026-12-18",
-   "verified": false
+   "verified": true,
+   "feed_id": "2675480476496009118",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "صلّحها بنفسك"
   },
   "sekainosetsumei": {
    "id": "6762032654579196137",
    "source": "production line file 2026-12-18",
    "verified": true,
-   "feed_id": "6762032654579196137"
+   "feed_id": "6762032654579196137",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "世界の説明"
   },
   "sharh-bebasata": {
    "id": "4419449302261418404",
    "source": "production line file 2026-12-18",
    "verified": true,
-   "feed_id": "4419449302261418404"
+   "feed_id": "4419449302261418404",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "شروحات ببساطة | عالم واحد"
   },
   "shoghl-masr": {
    "id": "5205468560361064920",
    "source": "production line file 2026-12-18",
-   "verified": false
+   "verified": true,
+   "feed_id": "5205468560361064920",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "شغل مصر"
   },
   "simple-science-explained": {
    "id": "2074623326651057520",
    "source": "production line file 2026-12-18",
    "verified": true,
-   "feed_id": "2074623326651057520"
+   "feed_id": "2074623326651057520",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "لماذا؟ | عالم واحد"
   },
   "tarikh-hadarat": {
    "id": "3462865577720685331",
    "source": "production line file 2026-12-18",
    "verified": true,
-   "feed_id": "3462865577720685331"
+   "feed_id": "3462865577720685331",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "تاريخ وحضارات | عالم واحد"
   },
   "ulum-basita-science": {
    "id": "1486100004760637732",
    "source": "production line file 2026-12-18",
    "verified": true,
-   "feed_id": "1486100004760637732"
+   "feed_id": "1486100004760637732",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "علوم بسيطة | عالم واحد"
   },
   "ummundoexplicado": {
    "id": "357664679639574503",
    "source": "production line file 2026-12-18",
    "verified": true,
-   "feed_id": "357664679639574503"
+   "feed_id": "357664679639574503",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "O Mundo Explicado | ONE WORLD"
   },
   "unmundoexplicado": {
    "id": "6072969363011358071",
    "source": "production line file 2026-12-18",
    "verified": true,
-   "feed_id": "6072969363011358071"
+   "feed_id": "6072969363011358071",
+   "verified_at": "2026-12-18T13:33Z",
+   "blog_title": "El Mundo Explicado | ONE WORLD"
   }
  }
 }
