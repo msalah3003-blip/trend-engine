@@ -621,6 +621,7 @@ def main():
                         if chans else {"status": "none", "name": None, "id": None}),
             "route": top.get("route"), "blocked_on": top.get("blocked_on"),
             "first_seen": top.get("first_seen"), "source_url": top.get("url"),
+            "radar_taken_at": taken_at,
         })
     with open(os.path.join(a.out, "production-queue.json"), "w", encoding="utf-8") as f:
         json.dump({"schema": "radar-production-queue/1", "taken_at": taken_at,
