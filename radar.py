@@ -369,6 +369,13 @@ def verify_brief(title, url):
                       "without JS, so the brief names no primary source. Discovery only.")}
         return False, v
     body, final_url = _article_text(url)
+    # A bot wall is not a source, and its text is not a fact. Radware prints "your activity and
+    # behavior on this site made us think that you are a bot" and Cloudflare prints "Just a moment";
+    # both were being read as article text and quoted as facts.
+    BOT_MARKERS = ("made us think that you are a bot", "Just a moment", "cf-browser-verification",
+                   "Enable JavaScript and cookies to continue", "captcha")
+    if body and any(m.lower() in body.lower() for m in BOT_MARKERS):
+        body = ""
     # A bot wall is not a source. Radware/Perfdrive wraps the real address in an `ssc=` parameter,
     # and a brief whose "primary source" is a captcha page has not named a source at all.
     if final_url and any(w in final_url for w in ("perfdrive.com", "validate.", "captcha", "cloudflare")):
@@ -387,6 +394,7 @@ def verify_brief(title, url):
         # has to name a real publisher, but refusing it for an unreadable body would throw away
         # every story from a site that blocks scrapers while protecting nothing.
         if not _percent_tokens(title) and not _direction(title):
+            v["facts"] = []
             v["status"] = "no_numeric_claim"
             v["note"] = ("the title carries no percentage and no direction, so there is nothing to "
                          "contradict; the publisher URL is named and the body was not needed")
@@ -416,6 +424,7 @@ def verify_brief(title, url):
         return False, v
     num = next(iter(_percent_tokens(title)), None)
     idx = body.find(num) if num else 0
+    v["facts"] = extract_facts(body, final_url)
     v["status"] = "verified"
     v["quote"] = body[max(0, idx - 160):idx + 200] if num and idx >= 0 else body[:280]
     return True, v
@@ -492,6 +501,30 @@ PUBITEMS_REL = "data/briefs-pubitems.json"
 BODIES_REL = "data/brief-bodies.json"
 
 
+def extract_facts(body, url, limit=5):
+    """The sentences a writer can build from, each with the original text it came from.
+
+    The verification gate answers "is this true"; this answers "what does the source actually say",
+    so the production line writes from the source's own sentences and not from a headline. Every
+    fact carries the quote and the link, and a fact with no quote is not emitted.
+    """
+    if not body:
+        return []
+    text = re.sub(r"\s+", " ", body)
+    parts = re.split(r"(?<=[.!؟?])\s+", text)
+    out = []
+    for sent in parts:
+        sent = sent.strip()
+        if len(sent) < 80 or len(sent) > 400:
+            continue
+        if sent.count("|") > 2 or "http" in sent:
+            continue
+        out.append({"claim": sent[:140], "quote": sent, "source": url})
+        if len(out) >= limit:
+            break
+    return out
+
+
 def _real_url(u):
     """The publisher's address, even when a bot wall wrapped it. A source list that names a captcha
     page names nothing."""
@@ -533,30 +566,44 @@ def emit_pubitems(briefs, taken_at, out_dir):
                             "reason": "no verified blog id for %r" % blog})
             continue
         _entry = bodies.get(b.get("topic")) or bodies.get(slug)
+        _hand_facts = []
         if isinstance(_entry, dict):
             slug = _entry.get("slug") or slug
             body = _entry.get("body")
+            _hand_facts = _entry.get("facts") or []
         else:
             body = _entry
-        if not body:
-            skipped.append({"topic": b.get("topic"), "reason": "no body written for slug %r" % slug})
+        src_url = _real_url((b.get("verification") or {}).get("resolved_url") or b.get("source_url") or "")
+        facts = _hand_facts or (b.get("facts") or [])
+        if not facts:
+            # No facts, no item. The production line writes the article; the radar supplies the
+            # sentences it may write from, and a brief without them is a headline pretending to be
+            # a source.
+            skipped.append({"topic": b.get("topic"),
+                            "reason": "no verified facts with quotes; the body could not be read"})
             continue
         body_rel = "briefs/%s.md" % slug
-        items.append({
+        item = {
             "title": b.get("topic"),
             "blog_id": bid,
-            "body_file": body_rel,
+            "facts": facts,
+            "verification": {k: (b.get("verification") or {}).get(k)
+                             for k in ("status", "note", "resolved_url", "checked_at")},
             "labels": "أخبار, القاهرة" if blog == "cairoontheline" else "أخبار",
             "sources": [{"url": _real_url((b.get("verification") or {}).get("resolved_url")
                                           or b.get("source_url") or "")}],  # publisher URL first
             "state": "queued",
             "priority": int(round(10 - (b.get("rank") or 1))),
             "slug": slug,
-        })
-        p = os.path.join(root, body_rel)
-        os.makedirs(os.path.dirname(p), exist_ok=True)
-        with open(p, "w", encoding="utf-8") as f:
-            f.write(body)
+        }
+        if body:
+            item["body_file"] = body_rel
+        items.append(item)
+        if body:
+            p = os.path.join(root, body_rel)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(body)
     _pi = os.path.join(root, PUBITEMS_REL)
     os.makedirs(os.path.dirname(_pi), exist_ok=True)
     with open(_pi, "w", encoding="utf-8") as f:
@@ -1029,6 +1076,7 @@ def main():
             "first_seen": cand.get("first_seen"), "source_url": cand.get("url"),
             "radar_taken_at": taken_at,
             "verification": v2, "needs_review": False,
+            "facts": v2.get("facts") or [],
             "primary_source": (v2 or {}).get("resolved_url"),
         })
         if chans:

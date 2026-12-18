@@ -1,11 +1,38 @@
 {
- "generated_at": "2026-12-18T08:45:49Z",
+ "generated_at": "2026-12-18T08:49:26Z",
  "count": 1,
  "items": [
   {
    "title": "القاهرة تستضيف توقيع مذكرة لتدريب الشرطة الفلسطينية في غزة",
    "blog_id": "7593695801661298221",
-   "body_file": "briefs/cairo-palestinian-police-training-mou.md",
+   "facts": [
+    {
+     "claim": "القاهرة استضافت مراسم توقيع مذكرة تفاهم بشأن تدريب وتأهيل عناصر الشرطة الفلسطينية الجديدة من أبناء قطاع غزة",
+     "quote": "استضافت القاهرة مراسم توقيع مذكرة تفاهم بشأن تدريب وتأهيل عناصر الشرطة الفلسطينية الجديدة من أبناء قطاع غزة، لإعداد كوادر أمنية مهنية مؤهلة لتولي المسؤولية الأمنية في القطاع.",
+     "source": "https://www.skynewsarabia.com/middle-east/1912061"
+    },
+    {
+     "claim": "التدريب ينفذه خبراء أمنيون مصريون ببرامج متخصصة",
+     "quote": "وتستهدف مذكرة التفاهم إعداد وتدريب عناصر الشرطة الفلسطينية وفق برامج تدريبية متخصصة، يتولى تنفيذها خبراء أمنيون مصريون.",
+     "source": "https://www.skynewsarabia.com/middle-east/1912061"
+    },
+    {
+     "claim": "التوقيع جاء في إطار تنفيذ اتفاق شرم الشيخ وخطة ترامب بشأن غزة",
+     "quote": "وجاء توقيع مذكرة التفاهم في إطار الجهود المصرية المتواصلة لتنفيذ اتفاق شرم الشيخ وخطة الرئيس الأميركي دونالد ترامب بشأن قطاع غزة.",
+     "source": "https://www.skynewsarabia.com/middle-east/1912061"
+    },
+    {
+     "claim": "حضر المراسم رئيس المخابرات العامة المصرية ووزير الداخلية وممثل مجلس السلام في غزة",
+     "quote": "وشهد مراسم التوقيع الوزير حسن رشاد، رئيس المخابرات العامة المصرية، ووزير الداخلية المصري محمود توفيق، ومساعد وزير الخارجية الأميركي لشؤون الشرق الأدنى، ونيكولاي ملادينوف، ممثل مجلس السلام في غزة.",
+     "source": "https://www.skynewsarabia.com/middle-east/1912061"
+    }
+   ],
+   "verification": {
+    "status": "verified",
+    "note": null,
+    "resolved_url": "https://validate.perfdrive.com/?ssa=f8e3691b-220a-44bf-8772-1845f51a0973&ssb=58263279130&ssc=https%3A%2F%2Fwww.skynewsarabia.com%2Fmiddle-east%2F1912061-%25D8%25A7%25D9%2584%25D9%2582%25D8%25A7%25D9%2587%25D8%25B1%25D8%25A9-%25D8%25AA%25D8%25B3%25D8%25AA%25D8%25B6%25D9%258A%25D9%2581-%25D8%25AA%25D9%2588%25D9%2582%25D9%258A%25D8%25B9-%25D9%2585%25D8%25B0%25D9%2583%25D8%25B1%25D8%25A9-%25D9%2584%25D8%25AA%25D8%25AF%25D8%25B1%25D9%258A%25D8%25A8-%25D8%25A7%25D9%2584%25D8%25B4%25D8%25B1%25D8%25B7%25D8%25A9-%25D8%25A7%25D9%2584%25D9%2581%25D9%2584%25D8%25B3%25D8%25B7%25D9%258A%25D9%2586%25D9%258A%25D8%25A9-%25D8%25BA%25D8%25B2%25D8%25A9&ssi=aed059be-cf43-4dc3-b189-af89ccc4b4f9&ssk=botmanager_support@radware.com&ssm=77491691620541886105996550368085&ssn=fec2630d46706ed622fc170ada91164c9cb51c0000e3-8155-48c3-a1485d&sso=4c2e8700-c105437cfaa2246f988d2c38ecf30ed0aa1102e8097fc01f&ssp=43648495041797521862179751205616043&ssq=64144218377051094026083770771009141255490&ssr=NjQuNzAuMTE1LjE1MA==&sst=Mozilla/5.0%20(X11;%20Linux%20x86_64)%20AppleWebKit/537.36%20(KHTML,%20like%20Gecko)%20Chrome/124.0%20Safari/537.36%20trend-radar/1.0%20(+https://github.com/msalah3003-blip/trend-engine)&ssu=&ssv=&ssw=&ssx=eyJfX3V6bWYiOiI3ZjkwMDAxYzAwMDBlMy04MTU1LTQ4YzMtYTcwMC1jMTA1NDM3Y2ZhYTIxLTE3OTc1ODM3NzAzNjIwLTAwNTFmYTEyN2QyOWNiZTVhOTExMCIsInV6bXgiOiI3ZmMwMDBkZjY3YmVkYy0yZTdiLTQ4MGQtYmY4OC0xYjNmN2E2MmU4NGExLTE3OTc1ODM3NzAzNjIwLTAxMmI0OGQyZDRkMjAzMTc4NDExMCIsInJkIjoic2t5bmV3c2FyYWJpYS5jb20ifQ==",
+    "checked_at": "2026-12-18T08:49:30Z"
+   },
    "labels": "أخبار, القاهرة",
    "sources": [
     {
@@ -14,17 +41,18 @@
    ],
    "state": "queued",
    "priority": 9,
-   "slug": "cairo-palestinian-police-training-mou"
+   "slug": "cairo-palestinian-police-training-mou",
+   "body_file": "briefs/cairo-palestinian-police-training-mou.md"
   }
  ],
  "skipped": [
   {
    "topic": "أكثر من 700 بحث وبرهان جديد: كيف غيّر الذكاء الاصطناعي علم الرياضيات؟",
-   "reason": "no blog id for 'ulum-basita-science'"
+   "reason": "no verified facts with quotes; the body could not be read"
   },
   {
    "topic": "لون البول وعدد مرات التبول.. ماذا يحاول جسمك إخبارك؟",
-   "reason": "no blog id for 'ulum-basita-science'"
+   "reason": "no verified facts with quotes; the body could not be read"
   }
  ],
  "note": "pub-items shape: labels is a comma string, sources is a list of objects with a url, blog_id is a numeric string, body_file is relative to the repo root"
