@@ -286,6 +286,95 @@ def merge(rows):
     return groups
 
 
+# ---------------------------------------------------------------- verification
+# A headline is a claim, not a fact. On 2026-12-18 the radar's brief carried "الذهب يرتفع وعقوده
+# الآجلة تقفز أكثر من 2%" while the source itself said futures were down 0.3% and spot up 0.3%.
+# A financial video built on that would have shipped a number that was the wrong way round, which is
+# worse than shipping nothing. So a number or a direction in the title has to be found in the source
+# body, and the sentence it was found in travels with the brief.
+
+DIRECTION_UP = ("ارتفع", "يرتفع", "صعد", "يصعد", "قفز", "يقفز", "صعود", "ربح", "مكسب", "rise", "rises",
+                "rising", "jump", "jumps", "gain", "gains", "up ")
+DIRECTION_DOWN = ("انخفض", "ينخفض", "هبط", "يهبط", "تراجع", "يتراجع", "هبوط", "خسر", "خسارة",
+                  "fall", "falls", "falling", "drop", "drops", "slide", "slips", "down ")
+
+
+def _strip_html(raw):
+    raw = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", raw)
+    txt = re.sub(r"(?s)<[^>]+>", " ", raw)
+    txt = (txt.replace("&nbsp;", " ").replace("&amp;", "&").replace("&quot;", '"')
+              .replace("&#39;", "'").replace("&lt;", "<").replace("&gt;", ">"))
+    return re.sub(r"\s+", " ", txt).strip()
+
+
+def _article_text(url):
+    """The article text and the address it actually landed on. The address matters: a Google News
+    link is a redirect, and a brief that names a redirect as its source has not named a source."""
+    if not url:
+        return "", None
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            raw = r.read().decode("utf-8", "replace")
+            return _strip_html(raw), r.geturl()
+    except Exception:
+        return "", None
+
+
+def _percent_tokens(s):
+    out = set()
+    for m in re.finditer(r"([0-9]+(?:[.,][0-9]+)?)\s*[%٪]", s):
+        out.add(m.group(1).replace(",", "."))
+    return out
+
+
+def _direction(s):
+    low = s.lower()
+    up = any(w in low for w in DIRECTION_UP)
+    dn = any(w in low for w in DIRECTION_DOWN)
+    if up and not dn:
+        return "up"
+    if dn and not up:
+        return "down"
+    return None
+
+
+def verify_brief(title, url):
+    """Return (ok, verification). ok is False when the title's numbers or direction are not in the
+    source body, and the brief must not reach the slot."""
+    body, final_url = _article_text(url)
+    v = {"url": url, "resolved_url": final_url, "checked_at": now_utc(), "body_chars": len(body)}
+    if not body:
+        v["status"] = "unreadable"
+        v["note"] = "the source body could not be read, so nothing in the title can be confirmed"
+        return False, v
+    missing = [n for n in _percent_tokens(title) if n not in _percent_tokens(body)]
+    if missing:
+        v["status"] = "number_not_in_source"
+        v["missing"] = sorted(missing)
+        v["note"] = ("the title carries a percentage the source body does not: %s" % ", ".join(sorted(missing)))
+        idx = body.find(missing[0])
+        v["quote"] = body[max(0, idx - 120):idx + 160] if idx >= 0 else body[:280]
+        return False, v
+    tdir = _direction(title)
+    bdir = _direction(body)
+    if tdir and bdir and tdir != bdir:
+        v["status"] = "direction_contradicted"
+        v["note"] = "the title says %s and the source body says %s" % (tdir, bdir)
+        v["quote"] = body[:280]
+        return False, v
+    if not final_url or "news.google.com" in (final_url or ""):
+        v["status"] = "no_primary_source"
+        v["note"] = ("the link never resolved past the aggregator, so the brief names no primary "
+                     "source; money, health and legal briefs are not published without one")
+        return False, v
+    num = next(iter(_percent_tokens(title)), None)
+    idx = body.find(num) if num else 0
+    v["status"] = "verified"
+    v["quote"] = body[max(0, idx - 160):idx + 200] if num and idx >= 0 else body[:280]
+    return True, v
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data/radar")
@@ -591,37 +680,45 @@ def main():
     # The brief the production line gets is the highest row it can actually route. A row that is
     # standing on a channel is reported, never promoted into the queue in place of a routable one.
     rows_h = handoff["rows"]
-    # If nothing in this pass is routable, the queue is EMPTY. Falling back to the top row sent a
-    # Spanish weather headline to production with no channel, which is the exact failure this rule
-    # exists to prevent: an unclassified row is not a brief.
-    top = next((r for r in rows_h if r.get("route") == "act"), None)
+    rejected = []
+    top, _ver = None, None
+    # Walk the routable rows in priority order and take the first one whose numbers survive the
+    # source. The first row is not automatically the brief: on 2026-12-18 the top row carried a
+    # percentage its own source contradicted, and taking it would have shipped a financial video
+    # with the number the wrong way round.
+    for cand in [r for r in rows_h if r.get("route") == "act"][:4]:
+        ok, v = verify_brief(cand["title"], cand.get("url"))
+        if ok:
+            top, _ver = cand, v
+            break
+        rejected.append({"topic": cand["title"], "reason": v.get("status"),
+                         "note": v.get("note"), "url": cand.get("url")})
     standing = [r for r in rows_h if r.get("route") != "act"][:10]
     briefs = []
     if top:
-        tax_row = tax.get(top.get("topic") or "") or {}
-        chans = [c for c in (tax_row.get("channels") or []) if isinstance(c, str)]
-        # An English headline must not arrive at an Arabic channel as if it were ready to shoot.
-        # If the story has an Arabic variant, that is the title; if it has none, the brief says so
-        # and names the language, so production translates instead of publishing English.
         ar_titles = [t for t in (top.get("titles") or []) if re.search(r"[\u0600-\u06FF]", t)]
         is_ar = bool(re.search(r"[\u0600-\u06FF]", top["title"]))
         topic_ar = (top["title"] if is_ar else (ar_titles[0] if ar_titles else None))
+        tax_row = tax.get(top.get("topic") or "") or {}
+        chans = [c for c in (tax_row.get("channels") or []) if isinstance(c, str)]
         briefs.append({
             "topic": top["title"], "topic_ar": topic_ar,
             "needs_translation": (not is_ar and not ar_titles),
-            "field": top.get("topic"), "score": round(top["priority"] * 100, 1),
+            "field": top.get("topic"), "score": round((top.get("priority") or 0) * 100, 1),
             "rank": 1, "format": "short + long", "duration": "45-60 s short, 8-10 min long",
             "language": "ar", "angle": top["signal"],
             "angle_ar": "زاوية الرادار: %s في %d دولة، الحركة %s" % (
                 top["signal"], top["spread"], top["status"]),
             "source_languages": top.get("langs") or [], "paired_blog": None,
             "basis": "radar priority %.2f = topic weight %.2f x spread %d x status %s" % (
-                top["priority"], top.get("priority_basis") or 0, top["spread"], top["status"]),
+                top.get("priority") or 0, top.get("priority_basis") or 0, top["spread"], top["status"]),
             "channel": ({"status": "existing", "name": chans[0], "id": None}
                         if chans else {"status": "none", "name": None, "id": None}),
             "route": top.get("route"), "blocked_on": top.get("blocked_on"),
             "first_seen": top.get("first_seen"), "source_url": top.get("url"),
             "radar_taken_at": taken_at,
+            "verification": _ver, "needs_review": False,
+            "primary_source": (_ver or {}).get("resolved_url"),
         })
     with open(os.path.join(a.out, "production-queue.json"), "w", encoding="utf-8") as f:
         json.dump({"schema": "radar-production-queue/1", "taken_at": taken_at,
@@ -629,7 +726,8 @@ def main():
                             "production line takes. Empty when no row is routable: a standing row is "
                             "never sent to production and never rerouted to the nearest channel."),
                    "no_routable_row": top is None,
-                   "briefs": briefs, "standing": standing}, f, ensure_ascii=False, indent=1)
+                   "briefs": briefs, "standing": standing, "rejected": rejected,
+                   "no_routable_row": (not briefs)}, f, ensure_ascii=False, indent=1)
     with open(ledger_p, "a", encoding="utf-8") as f:
         f.write(json.dumps({
             "taken_at": taken_at, "rows": len(rows), "stories": len(stories),

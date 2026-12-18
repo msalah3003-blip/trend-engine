@@ -377,6 +377,10 @@ def _radar_slot_brief():
     briefs.sort(key=lambda b: b.get("score") or 0, reverse=True)
     skipped = []
     for b in briefs:
+        if b.get("needs_review"):
+            skipped.append({"topic": b.get("topic"),
+                            "reason": "verification failed: %s" % ((b.get("verification") or {}).get("status"))})
+            continue
         if b.get("needs_translation") or not b.get("topic_ar"):
             skipped.append({"topic": b.get("topic"), "reason": "needs translation, no Arabic variant"})
             continue
