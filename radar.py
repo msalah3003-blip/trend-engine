@@ -92,12 +92,17 @@ SITE_FEEDS = [
     ("sciencedaily", "https://www.sciencedaily.com/rss/top/science.xml", "en"),
     ("nature", "https://www.nature.com/nature.rss", "en"),
     ("arabnews", "https://www.arabnews.com/rss.xml", "en"),
+    # The only Arabic science feed that answered with real items on 2026-12-18 (15 items).
+    # Without it every Arabic brief in the queue is a news brief, because every other Arabic
+    # direct feed in this list is a newsroom.
+    ("dw-ar-sci", "https://rss.dw.com/rdf/rss-ar-sci", "ar"),
 ]
 
 # Field for each site feed, so a row's topic does not have to be guessed from its title alone.
 SITE_FIELD = {"bbc": "politics", "bbc-ar": "politics", "dw-ar": "politics", "france24-ar": "politics",
               "aljazeera-ar": "politics", "skynews-ar": "politics", "arabnews": "politics",
-              "sciencedaily": "science", "nature": "science", "verge": "tech", "variety": "entertainment",
+              "sciencedaily": "science", "nature": "science", "dw-ar-sci": "science",
+              "verge": "tech", "variety": "entertainment",
               "hn": "tech"}
 
 STOP = set("""a an the and or of in on at to for from with by is are was were be been this that these those
@@ -776,7 +781,7 @@ def main():
                "priority": st.get("priority"), "priority_basis": st.get("priority_basis"),
                "topic": st.get("topic_guess"), "route": st.get("route"),
                "blocked_on": st.get("blocked_on"), "first_seen": st.get("first_seen"),
-               "langs": st.get("langs"),
+               "langs": st.get("langs"), "sources": st.get("sources") or [],
                "direct": bool(st.get("first_url")) and "news.google.com" not in (st.get("first_url") or "")}
               for st in stories if st.get("route") == "act"]
     # A direct source first: it is the only kind the verifier can read. An aggregator-only row is
@@ -792,6 +797,16 @@ def main():
     _words = [c for c in _cands if len(re.findall(r"[^\s]+", c["title"])) >= 3]
     if len(_words) >= 3:
         _cands = _words
+    # One feed with eighty items fills the candidate window and every brief comes from the same
+    # newsroom. Cap each feed at three candidates so the queue sees the estate, not the loudest feed.
+    _per, _capped = {}, []
+    for c in _cands:
+        src = (c.get("sources") or ["?"])[0] if isinstance(c, dict) and c.get("sources") else "?"
+        if _per.get(src, 0) >= 3:
+            continue
+        _per[src] = _per.get(src, 0) + 1
+        _capped.append(c)
+    _cands = _capped
     for cand in _cands[:8]:
         ok, v = verify_brief(cand["title"], cand.get("url"))
         if ok:
