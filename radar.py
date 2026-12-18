@@ -574,6 +574,16 @@ def emit_pubitems(briefs, taken_at, out_dir):
         else:
             body = _entry
         src_url = _real_url((b.get("verification") or {}).get("resolved_url") or b.get("source_url") or "")
+        # A verification whose resolved_url is a bot wall is worse than no verification: it says
+        # "checked" about a page nobody read. The item is dropped unless the publisher's own address
+        # is known - from the hand-read facts, which name the article they came from.
+        if any(w in (src_url or "") for w in ("perfdrive.com", "validate.", "captcha")):
+            if _hand_facts and (_hand_facts[0].get("source") or "").startswith("http"):
+                src_url = _hand_facts[0]["source"]
+            else:
+                skipped.append({"topic": b.get("topic"),
+                                "reason": "the source resolved to a bot wall, so nothing was read"})
+                continue
         facts = _hand_facts or (b.get("facts") or [])
         if not facts:
             # No facts, no item. The production line writes the article; the radar supplies the
@@ -587,8 +597,11 @@ def emit_pubitems(briefs, taken_at, out_dir):
             "title": b.get("topic"),
             "blog_id": bid,
             "facts": facts,
-            "verification": {k: (b.get("verification") or {}).get(k)
-                             for k in ("status", "note", "resolved_url", "checked_at")},
+            "verification": {"status": ("read_by_agent" if _hand_facts
+                                        else (b.get("verification") or {}).get("status")),
+                             "note": (b.get("verification") or {}).get("note"),
+                             "resolved_url": src_url,
+                             "checked_at": (b.get("verification") or {}).get("checked_at")},
             "labels": "أخبار, القاهرة" if blog == "cairoontheline" else "أخبار",
             "sources": [{"url": _real_url((b.get("verification") or {}).get("resolved_url")
                                           or b.get("source_url") or "")}],  # publisher URL first
