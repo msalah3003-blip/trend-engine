@@ -281,6 +281,36 @@ def open_slot(payload, ledger_path=os.path.join(DATA, "published.json")):
                                       "compare it with verify_against before writing, and drop it if it is "
                                       "the same story.")
     prod["second_angle"] = second_angle
+    # The radar's brief takes the slot before the old queue. See _radar_slot_brief for the rule
+    # and for why a brief that still needs translation is skipped instead of published.
+    _rb, _rb_note = _radar_slot_brief()
+    if _rb:
+        _at = payload.get("generated_at")
+        prod["slot_mode"] = "radar"
+        prod["slot"] = {"at": _at, "deadline": _plus_hours(_at, SLOT_HOURS),
+                        "topic": _rb.get("topic"), "score": _rb.get("score"),
+                        "route_to": _rb["channel"].get("name"), "blog": _rb.get("paired_blog"),
+                        "story_id": None, "beat": None, "considered": considered,
+                        "lang": "ar", "angle": _rb.get("angle_ar"),
+                        "story_words": consume.story_words(_rb.get("topic"), _rb.get("topic_ar")),
+                        "source": "radar"}
+        prod["briefs"] = [_rb]
+        prod["briefs_considered"] = considered
+        prod["briefs_all_count"] = 1
+        prod["radar"] = {"injected": 1, "took_slot": True, "topic": _rb.get("topic"),
+                         "channel": _rb["channel"].get("name"), "radar_taken_at": _rb.get("radar_taken_at"),
+                         "note": _rb_note}
+        payload.setdefault("run", {})["slot"] = {"picked": _rb.get("topic"), "score": _rb.get("score"),
+                                                 "beat": None, "considered": considered,
+                                                 "skipped": len(skipped_now),
+                                                 "deadline": prod["slot"]["deadline"],
+                                                 "source": "radar"}
+        try:
+            consume.record_pick(prod["slot"], os.path.dirname(ledger_path) or "data", skipped=skipped_now)
+        except Exception as exc:  # noqa: BLE001
+            payload.setdefault("failures", []).append({"source": "slot_record", "error": str(exc)[:120]})
+        return payload
+    prod["radar"] = {"injected": 0, "took_slot": False, "note": _rb_note}
     if not eligible:
         prod["slot"] = None
         prod["slot_note"] = "no topic qualified this pass; nothing handed to production"
@@ -327,6 +357,31 @@ def open_slot(payload, ledger_path=os.path.join(DATA, "published.json")):
 
 
 RADAR_QUEUE = "https://msalah3003-blip.github.io/data/radar/production-queue.json"
+
+
+def _radar_slot_brief():
+    """The radar's best brief that can actually be published, or None.
+
+    The owner's rule (2026-12-18): the radar's brief takes the slot before anything in the old
+    queue, because a brief that is hours old is still the trend and a queue topic from a week ago
+    has already missed. A brief that needs translation with no Arabic variant is skipped rather
+    than published in English on an Arabic channel, and the next one is tried.
+    """
+    try:
+        req = urllib.request.Request(RADAR_QUEUE, headers={"User-Agent": "trend-engine/1.0"})
+        with urllib.request.urlopen(req, timeout=20) as f:
+            q = json.load(f)
+    except Exception:  # noqa: BLE001
+        return None, "queue unreadable"
+    briefs = [b for b in (q.get("briefs") or []) if (b.get("channel") or {}).get("name")]
+    briefs.sort(key=lambda b: b.get("score") or 0, reverse=True)
+    skipped = []
+    for b in briefs:
+        if b.get("needs_translation") or not b.get("topic_ar"):
+            skipped.append({"topic": b.get("topic"), "reason": "needs translation, no Arabic variant"})
+            continue
+        return b, {"skipped": skipped}
+    return None, {"skipped": skipped, "reason": "no publishable radar brief"}
 
 
 def _inject_radar(prod, payload, slot_topic=None):
