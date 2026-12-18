@@ -82,7 +82,23 @@ SITE_FEEDS = [
     ("hn", "https://hnrss.org/frontpage", "en"),
     ("verge", "https://www.theverge.com/rss/index.xml", "en"),
     ("variety", "https://variety.com/feed/", "en"),
+    # Added 2026-12-18, each tested for a real XML body with dated items before it was added:
+    # 23, 48, 24, 60, 76 and 50 items respectively. These exist because a Google News link does
+    # not resolve to a publisher without JS, so a brief built on one names no primary source and
+    # is refused. A direct feed gives a URL the verifier can read.
+    ("bbc-ar", "https://feeds.bbci.co.uk/arabic/rss.xml", "ar"),
+    ("dw-ar", "https://rss.dw.com/rdf/rss-ar-all", "ar"),
+    ("france24-ar", "https://www.france24.com/ar/rss", "ar"),
+    ("sciencedaily", "https://www.sciencedaily.com/rss/top/science.xml", "en"),
+    ("nature", "https://www.nature.com/nature.rss", "en"),
+    ("arabnews", "https://www.arabnews.com/rss.xml", "en"),
 ]
+
+# Field for each site feed, so a row's topic does not have to be guessed from its title alone.
+SITE_FIELD = {"bbc": "politics", "bbc-ar": "politics", "dw-ar": "politics", "france24-ar": "politics",
+              "aljazeera-ar": "politics", "skynews-ar": "politics", "arabnews": "politics",
+              "sciencedaily": "science", "nature": "science", "verge": "tech", "variety": "entertainment",
+              "hn": "tech"}
 
 STOP = set("""a an the and or of in on at to for from with by is are was were be been this that these those
 it its as vs v new news live update updates after before over under how what why who when where
@@ -342,6 +358,11 @@ def _direction(s):
 def verify_brief(title, url):
     """Return (ok, verification). ok is False when the title's numbers or direction are not in the
     source body, and the brief must not reach the slot."""
+    if url and "news.google.com" in url:
+        v = {"url": url, "status": "aggregator_only", "checked_at": now_utc(),
+             "note": ("the link is a Google News redirect, which does not resolve to a publisher "
+                      "without JS, so the brief names no primary source. Discovery only.")}
+        return False, v
     body, final_url = _article_text(url)
     v = {"url": url, "resolved_url": final_url, "checked_at": now_utc(), "body_chars": len(body)}
     if not body:
@@ -373,6 +394,22 @@ def verify_brief(title, url):
     v["status"] = "verified"
     v["quote"] = body[max(0, idx - 160):idx + 200] if num and idx >= 0 else body[:280]
     return True, v
+
+
+def _feed_stats(rows):
+    """Per feed: language, field and how many items it produced in this pass, with the newest item's
+    age. A feed that is technically alive but a week stale is not a source, and the count says so."""
+    out = {}
+    for r in rows:
+        name = r["source"]
+        f = out.setdefault(name, {"source": name, "lang": r.get("lang"), "items": 0,
+                                  "field": SITE_FIELD.get(name.split(":", 1)[1]) if name.startswith("site:") else None,
+                                  "newest": None})
+        f["items"] += 1
+        p = r.get("published")
+        if p and (f["newest"] is None or p > f["newest"]):
+            f["newest"] = p
+    return sorted(out.values(), key=lambda x: -x["items"])
 
 
 def main():
@@ -440,7 +477,8 @@ def main():
 
     if not rows:
         print(json.dumps({"error": "every source failed or returned zero items",
-                          "failures": failures, "taken_at": now_utc()}, ensure_ascii=False))
+                          "failures": failures,
+        "feeds": _feed_stats(rows), "taken_at": now_utc()}, ensure_ascii=False))
         print("::error::radar produced zero rows from %d sources; refusing to write a snapshot" % len(jobs))
         return 3
 
@@ -536,6 +574,14 @@ def main():
         # A title keyword alone is a weak classifier: "stray kids" is a band, not children's
         # content. The count is kept as confidence and a single hit is not enough to route.
         conf = max(hits)[0] if hits else 0
+        # A scoped feed states its own subject: a Nature or ScienceDaily item is science, a Verge
+        # item is tech. That is evidence, not a guess, and it is worth more than one keyword in a
+        # headline. General news feeds are deliberately not mapped: a BBC world item is not politics
+        # by virtue of the feed it arrived in, and filing it there would route it to the wrong channel.
+        _sf = [SITE_FIELD.get(sr.split(":", 1)[1]) for sr in s["sources"] if sr.startswith("site:")]
+        _sf = [f for f in _sf if f]
+        if not tid and _sf and len(set(_sf)) == 1:
+            tid, conf = _sf[0], 2
         s["topic_guess"] = tid
         s["topic_ar"] = tax[tid]["ar"] if tid else None
         s["topic_confidence"] = conf
@@ -583,6 +629,7 @@ def main():
         "geos": geos,
         "langs": sorted({l for _, l in GEOS}),
         "failures": failures,
+        "feeds": _feed_stats(rows),
         "top": stories[:25],
         "all": stories,
         "gone_since_last": gone[:25],
@@ -652,6 +699,7 @@ def main():
                   "topic_confidence": s.get("topic_confidence"),
                   "priority": s.get("priority"), "priority_basis": s.get("priority_basis"),
                   "route": s.get("route"), "blocked_on": s.get("blocked_on"),
+                  "direct": bool(s["first_url"]) and "news.google.com" not in (s["first_url"] or ""),
                   "url": s["first_url"]}
                  for s in stories if s["status"] != "fading"][:20],
     }
@@ -686,7 +734,31 @@ def main():
     # source. The first row is not automatically the brief: on 2026-12-18 the top row carried a
     # percentage its own source contradicted, and taking it would have shipped a financial video
     # with the number the wrong way round.
-    for cand in [r for r in rows_h if r.get("route") == "act"][:4]:
+    # The candidate list comes from every story, not from the twenty handoff rows: a wide sports
+    # trend can fill the handoff and hide the only routable rows, which is how a queue with 298
+    # routable stories came out empty.
+    _cands = [{"title": st["title"], "titles": st.get("titles"), "url": st.get("first_url"),
+               "signal": st["signal"], "status": st["status"], "spread": st["spread"],
+               "priority": st.get("priority"), "priority_basis": st.get("priority_basis"),
+               "topic": st.get("topic_guess"), "route": st.get("route"),
+               "blocked_on": st.get("blocked_on"), "first_seen": st.get("first_seen"),
+               "langs": st.get("langs"),
+               "direct": bool(st.get("first_url")) and "news.google.com" not in (st.get("first_url") or "")}
+              for st in stories if st.get("route") == "act"]
+    # A direct source first: it is the only kind the verifier can read. An aggregator-only row is
+    # still tried, and rejected in milliseconds without a fetch.
+    # Direct source first, then a title we can publish without translating: an English headline on
+    # an Arabic channel is not a brief, it is homework.
+    _cands.sort(key=lambda r: (not r.get("direct"),
+                               not bool(re.search(r"[\u0600-\u06FF]", r["title"])),
+                               -(r.get("priority") or 0)))
+    # A bare trend word ("فائدة", "لبنان") is a search term, not a story a person can make a video
+    # from. A brief needs a headline with at least three words; if nothing qualifies, the wider list
+    # is used rather than handing production an empty hour.
+    _words = [c for c in _cands if len(re.findall(r"[^\s]+", c["title"])) >= 3]
+    if len(_words) >= 3:
+        _cands = _words
+    for cand in _cands[:8]:
         ok, v = verify_brief(cand["title"], cand.get("url"))
         if ok:
             top, _ver = cand, v
@@ -695,37 +767,44 @@ def main():
                          "note": v.get("note"), "url": cand.get("url")})
     standing = [r for r in rows_h if r.get("route") != "act"][:10]
     briefs = []
-    if top:
-        ar_titles = [t for t in (top.get("titles") or []) if re.search(r"[\u0600-\u06FF]", t)]
-        is_ar = bool(re.search(r"[\u0600-\u06FF]", top["title"]))
-        topic_ar = (top["title"] if is_ar else (ar_titles[0] if ar_titles else None))
-        tax_row = tax.get(top.get("topic") or "") or {}
+    for cand in _cands[:8]:
+        if len(briefs) >= 3:
+            break
+        ok2, v2 = verify_brief(cand["title"], cand.get("url"))
+        if not ok2:
+            rejected.append({"topic": cand["title"], "reason": v2.get("status"),
+                             "note": v2.get("note"), "url": cand.get("url")})
+            continue
+        ar_titles = [t for t in (cand.get("titles") or []) if re.search(r"[\u0600-\u06FF]", t)]
+        is_ar = bool(re.search(r"[\u0600-\u06FF]", cand["title"]))
+        topic_ar = (cand["title"] if is_ar else (ar_titles[0] if ar_titles else None))
+        tax_row = tax.get(cand.get("topic") or "") or {}
         chans = [c for c in (tax_row.get("channels") or []) if isinstance(c, str)]
         briefs.append({
-            "topic": top["title"], "topic_ar": topic_ar,
+            "topic": cand["title"], "topic_ar": topic_ar,
             "needs_translation": (not is_ar and not ar_titles),
-            "field": top.get("topic"), "score": round((top.get("priority") or 0) * 100, 1),
-            "rank": 1, "format": "short + long", "duration": "45-60 s short, 8-10 min long",
-            "language": "ar", "angle": top["signal"],
+            "field": cand.get("topic"), "score": round((cand.get("priority") or 0) * 100, 1),
+            "rank": len(briefs) + 1, "format": "short + long",
+            "duration": "45-60 s short, 8-10 min long",
+            "language": "ar", "angle": cand["signal"],
             "angle_ar": "زاوية الرادار: %s في %d دولة، الحركة %s" % (
-                top["signal"], top["spread"], top["status"]),
-            "source_languages": top.get("langs") or [], "paired_blog": None,
+                cand["signal"], cand["spread"], cand["status"]),
+            "source_languages": cand.get("langs") or [], "paired_blog": None,
             "basis": "radar priority %.2f = topic weight %.2f x spread %d x status %s" % (
-                top.get("priority") or 0, top.get("priority_basis") or 0, top["spread"], top["status"]),
+                cand.get("priority") or 0, cand.get("priority_basis") or 0, cand["spread"], cand["status"]),
             "channel": ({"status": "existing", "name": chans[0], "id": None}
                         if chans else {"status": "none", "name": None, "id": None}),
-            "route": top.get("route"), "blocked_on": top.get("blocked_on"),
-            "first_seen": top.get("first_seen"), "source_url": top.get("url"),
+            "route": cand.get("route"), "blocked_on": cand.get("blocked_on"),
+            "first_seen": cand.get("first_seen"), "source_url": cand.get("url"),
             "radar_taken_at": taken_at,
-            "verification": _ver, "needs_review": False,
-            "primary_source": (_ver or {}).get("resolved_url"),
+            "verification": v2, "needs_review": False,
+            "primary_source": (v2 or {}).get("resolved_url"),
         })
     with open(os.path.join(a.out, "production-queue.json"), "w", encoding="utf-8") as f:
         json.dump({"schema": "radar-production-queue/1", "taken_at": taken_at,
                    "rule": ("the highest row this pass that has a channel, in the brief shape the "
                             "production line takes. Empty when no row is routable: a standing row is "
                             "never sent to production and never rerouted to the nearest channel."),
-                   "no_routable_row": top is None,
                    "briefs": briefs, "standing": standing, "rejected": rejected,
                    "no_routable_row": (not briefs)}, f, ensure_ascii=False, indent=1)
     with open(ledger_p, "a", encoding="utf-8") as f:
