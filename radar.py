@@ -505,6 +505,67 @@ def verify_brief(title, url, alt_urls=None):
     return True, v
 
 
+# The target has to still be what it was when the map was written. A channel or a blog can be renamed
+# overnight: @Mostaqbal3alam was "مستقبل العالم" and became "الإيمان والغيب" on 2026-12-18, and a gold
+# trend went out on it before anyone looked. So a brief's target is read from its own feed in the pass
+# that is about to use it, and a target whose name no longer matches the recorded one, or whose name
+# says it is now about religion while the brief is not, does not get the brief.
+RELIGIOUS_WORDS = ("القرآن", "قرآن", "إسلام", "اسلام", "الإيمان", "الايمان", "الغيب", "خُلقنا", "خلقنا",
+                   "تأملات", "ديني", "دينية", "خرائط إسلامية", "قصص الحيوان في القرآن")
+_TARGET_CACHE = {}
+_BLOG_URLS = {}
+
+
+def _words(s):
+    s = re.sub(r"[|·–—-]+", " ", s or "")
+    s = re.sub(r"\([^)]*\)", " ", s)
+    return {w for w in re.split(r"\s+", s.strip()) if len(w) >= 3}
+
+
+def target_identity(blog, recorded_name=None):
+    """(ok, why) for a blog as it is right now, read from its own public feed.
+
+    ok is False when the feed answers with a name that shares no word with the name the index
+    recorded: that is a different blog or a renamed one, and either way the brief was routed on a
+    stale fact. An unreadable feed is not a mismatch (the publisher can be down); it is recorded as
+    unverified and the brief is allowed, because blocking on a failed read would stop the line on a
+    network hiccup.
+    """
+    if not blog:
+        return True, None
+    if blog in _TARGET_CACHE:
+        return _TARGET_CACHE[blog]
+    live, why = None, None
+    cands = []
+    if _BLOG_URLS.get(blog):
+        cands.append(_BLOG_URLS[blog].rstrip("/"))
+    cands.append("https://%s.blogspot.com" % blog)
+    cands.append("https://%s.blogspot.com" % blog.replace("-", ""))
+    for base in cands:
+        try:
+            body, final = _fetch(base + "/feeds/posts/default?alt=json&max-results=1")
+            live = ((json.loads(body).get("feed") or {}).get("title") or {}).get("$t")
+            if live:
+                break
+        except Exception as exc:
+            why = "target feed unreadable (%s at %s), so the target was not verified" % (
+                type(exc).__name__, base)
+    if not live:
+        _TARGET_CACHE[blog] = (True, why)
+        return True, why
+    if any(w in live for w in RELIGIOUS_WORDS):
+        res = (False, "the target %r is now a religious channel, and this brief is not religion" % live)
+    elif recorded_name:
+        shared = _words(live) & _words(recorded_name)
+        res = (True, None) if shared else (
+            False, "the target now reads %r, which shares nothing with the recorded name %r"
+            % (live, recorded_name))
+    else:
+        res = (True, None)
+    _TARGET_CACHE[blog] = res
+    return res
+
+
 # A blog that already has a subject is not a dumping ground. cairoontheline is a Cairo street and
 # infrastructure blog that now also carries news, so a news brief may enter it only when it touches
 # the city, the country or how people move through it. Everything else stays standing.
@@ -569,9 +630,48 @@ def _topic_blogs():
         for f in (x.get("fields") or []):
             out.setdefault(f, x.get("slug"))
     for f, rule in (doc.get("field_fallbacks") or {}).items():
-        blog = rule.get("blog") if isinstance(rule, dict) else rule
-        if blog and f not in out:
+        if not isinstance(rule, dict):
+            rule = {"blog": rule}
+        blog = rule.get("blog")
+        if rule.get("override"):
+            # A declared override replaces the derived target, because the derived one is what broke:
+            # money was derived to mostaqbal-alalam, whose YouTube channel was renamed to a religious
+            # channel on 2026-12-18, and a gold-price trend published there.
+            if blog:
+                out[f] = blog
+            else:
+                out.pop(f, None)
+        elif blog and f not in out:
             out[f] = blog
+    return out
+
+
+def _blog_names():
+    """slug -> the name the index recorded for that blog, used to notice a rename."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "properties.json")
+    out = {}
+    try:
+        props = json.load(open(path, encoding="utf-8"))["properties"]
+    except Exception:
+        return out
+    for x in (props.values() if isinstance(props, dict) else props):
+        if x.get("kind") == "blog" and x.get("slug"):
+            out[x["slug"]] = x.get("name")
+    return out
+
+
+def _blog_urls():
+    """slug -> the address the index records for that blog. The blogspot subdomain is not always the
+    slug with its hyphens: three blogs dropped them, so the slug alone answers 404."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "properties.json")
+    out = {}
+    try:
+        props = json.load(open(path, encoding="utf-8"))["properties"]
+    except Exception:
+        return out
+    for x in (props.values() if isinstance(props, dict) else props):
+        if x.get("kind") == "blog" and x.get("slug") and x.get("url"):
+            out[x["slug"]] = x["url"]
     return out
 
 
@@ -1137,6 +1237,9 @@ def main():
     # trend can fill the handoff and hide the only routable rows, which is how a queue with 298
     # routable stories came out empty.
     _blogs = _topic_blogs()
+    _BLOG_NAMES = _blog_names()
+    global _BLOG_URLS
+    _BLOG_URLS = _blog_urls()
     _cands = [{"title": st["title"], "titles": st.get("titles"), "url": st.get("first_url"),
                "urls": _story_urls.get(st.get("key") or "") or [],
                "signal": st["signal"], "status": st["status"], "spread": st["spread"],
@@ -1201,6 +1304,12 @@ def main():
         # brief and two copies, and production can only run one of them.
         if chans and chans[0] in _used_channels and _diverse:
             continue
+        _b = _blogs.get(cand.get("topic") or "")
+        _ok_t, _twhy = target_identity(_b, _BLOG_NAMES.get(_b))
+        if not _ok_t:
+            rejected.append({"topic": cand["title"], "reason": "target_mismatch",
+                             "note": _twhy, "url": cand.get("url")})
+            continue
         briefs.append({
             "topic": cand["title"], "topic_ar": topic_ar,
             "needs_translation": (not is_ar and not ar_titles),
@@ -1241,6 +1350,12 @@ def main():
             is_ar3 = bool(re.search(r"[\u0600-\u06FF]", cand["title"]))
             tax3 = tax.get(cand.get("topic") or "") or {}
             ch3 = [c for c in (tax3.get("channels") or []) if isinstance(c, str)]
+            _b3 = _blogs.get(cand.get("topic") or "")
+            _ok_t3, _twhy3 = target_identity(_b3, _BLOG_NAMES.get(_b3))
+            if not _ok_t3:
+                rejected.append({"topic": cand["title"], "reason": "target_mismatch",
+                                 "note": _twhy3, "url": cand.get("url")})
+                continue
             briefs.append({
                 "topic": cand["title"], "topic_ar": (cand["title"] if is_ar3 else (ar3[0] if ar3 else None)),
                 "needs_translation": (not is_ar3 and not ar3),
