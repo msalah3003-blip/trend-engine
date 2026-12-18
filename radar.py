@@ -571,7 +571,17 @@ def _blog_ids():
         d = json.load(open(path, encoding="utf-8"))["blogs"]
     except Exception:
         return {}
-    return {k: v["id"] for k, v in d.items() if v.get("verified")}
+    out = {}
+    for k, v in d.items():
+        if not v.get("verified"):
+            continue
+        out[k] = v["id"]
+        # properties.json writes some slugs with hyphens (die-welt-erklaert, il-mondo-spiegato,
+        # dunya-aciklandi) while the blog's own subdomain has none. Without this, those three blogs
+        # resolved to no id and every brief routed to them was skipped as "no verified blog id",
+        # which is a silent zero: the row had a channel and nothing said the id was the reason.
+        out.setdefault(k.replace("-", ""), v["id"])
+    return out
 PUBITEMS_REL = "data/briefs-pubitems.json"
 BODIES_REL = "data/brief-bodies.json"
 
@@ -649,7 +659,11 @@ def emit_pubitems(briefs, taken_at, out_dir):
     items, skipped = [], []
     for b in briefs:
         blog = b.get("paired_blog")
-        bid = _blog_ids().get(blog or "")
+        # The slug in properties.json and the blogspot subdomain disagree about hyphens on three
+        # blogs (die-welt-erklaert, il-mondo-spiegato, dunya-aciklandi), so the hyphen-free form
+        # is a key in _blog_ids() as well. Without this the brief was skipped as "no verified
+        # blog id" and the skip looked like a missing id rather than a spelling difference.
+        bid = _blog_ids().get(blog or "") or _blog_ids().get((blog or "").replace("-", ""))
         slug = _slugify(b.get("topic"))
         if not bid:
             skipped.append({"topic": b.get("topic"),
