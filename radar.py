@@ -369,6 +369,18 @@ def verify_brief(title, url):
                       "without JS, so the brief names no primary source. Discovery only.")}
         return False, v
     body, final_url = _article_text(url)
+    # A bot wall is not a source. Radware/Perfdrive wraps the real address in an `ssc=` parameter,
+    # and a brief whose "primary source" is a captcha page has not named a source at all.
+    if final_url and any(w in final_url for w in ("perfdrive.com", "validate.", "captcha", "cloudflare")):
+        import urllib.parse as _up
+        q = _up.parse_qs(_up.urlparse(final_url).query)
+        real = (q.get("ssc") or [None])[0]
+        if real:
+            body, final_url = _article_text(real)
+        if not body:
+            v = {"url": url, "resolved_url": real, "status": "bot_wall", "checked_at": now_utc(),
+                 "note": "the publisher answered with a bot check, so the source was not read"}
+            return False, v
     v = {"url": url, "resolved_url": final_url, "checked_at": now_utc(), "body_chars": len(body)}
     if not body:
         # A title with no number and no direction makes no claim that can be contradicted. It still
@@ -464,6 +476,86 @@ def _topic_blogs():
         for f in (x.get("fields") or []):
             out.setdefault(f, x.get("slug"))
     return out
+
+
+BLOG_IDS = {"cairoontheline": "7593695801661298221"}
+PUBITEMS_REL = "data/briefs-pubitems.json"
+BODIES_REL = "data/brief-bodies.json"
+
+
+def _real_url(u):
+    """The publisher's address, even when a bot wall wrapped it. A source list that names a captcha
+    page names nothing."""
+    if not u:
+        return u
+    if any(w in u for w in ("perfdrive.com", "validate.", "captcha")):
+        import urllib.parse as _up
+        q = _up.parse_qs(_up.urlparse(u).query)
+        return (q.get("ssc") or [u])[0]
+    return u
+
+
+def _slugify(title, limit=60):
+    t = re.sub(r"[^\w\u0600-\u06FF]+", "-", (title or "").lower()).strip("-")
+    return t[:limit].rstrip("-") or "brief"
+
+
+def emit_pubitems(briefs, taken_at, out_dir):
+    """Write the briefs in the shape the production line actually reads.
+
+    Not production.briefs: that file is for reading. The line consumes pub-items, one object per
+    brief with a fixed shape - labels as a comma string, sources as objects with a url, a body file
+    beside it, and a numeric blog id as text. Two of those broke publishing twice today.
+    """
+    bodies = {}
+    try:
+        bodies = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), BODIES_REL),
+                                encoding="utf-8"))
+    except Exception:
+        bodies = {}
+    root = os.environ.get("RADAR_REPO_ROOT") or os.getcwd()
+    items, skipped = [], []
+    for b in briefs:
+        blog = b.get("paired_blog")
+        bid = BLOG_IDS.get(blog or "")
+        slug = _slugify(b.get("topic"))
+        if not bid:
+            skipped.append({"topic": b.get("topic"), "reason": "no blog id for %r" % blog})
+            continue
+        _entry = bodies.get(b.get("topic")) or bodies.get(slug)
+        if isinstance(_entry, dict):
+            slug = _entry.get("slug") or slug
+            body = _entry.get("body")
+        else:
+            body = _entry
+        if not body:
+            skipped.append({"topic": b.get("topic"), "reason": "no body written for slug %r" % slug})
+            continue
+        body_rel = "briefs/%s.md" % slug
+        items.append({
+            "title": b.get("topic"),
+            "blog_id": bid,
+            "body_file": body_rel,
+            "labels": "أخبار, القاهرة" if blog == "cairoontheline" else "أخبار",
+            "sources": [{"url": _real_url((b.get("verification") or {}).get("resolved_url")
+                                          or b.get("source_url") or "")}],
+            "state": "queued",
+            "priority": int(round(10 - (b.get("rank") or 1))),
+            "slug": slug,
+        })
+        p = os.path.join(root, body_rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(body)
+    _pi = os.path.join(root, PUBITEMS_REL)
+    os.makedirs(os.path.dirname(_pi), exist_ok=True)
+    with open(_pi, "w", encoding="utf-8") as f:
+        json.dump({"generated_at": taken_at, "count": len(items), "items": items,
+                   "skipped": skipped,
+                   "note": ("pub-items shape: labels is a comma string, sources is a list of objects "
+                            "with a url, blog_id is a numeric string, body_file is relative to the "
+                            "repo root")}, f, ensure_ascii=False, indent=1)
+    return items, skipped
 
 
 def _feed_stats(rows):
@@ -966,6 +1058,8 @@ def main():
                 "radar_taken_at": taken_at, "verification": v3, "needs_review": False,
                 "primary_source": (v3 or {}).get("resolved_url"),
             })
+    _items, _skipped = emit_pubitems(briefs, taken_at, a.out)
+    print("pub-items: %d emitted, %d skipped" % (len(_items), len(_skipped)))
     with open(os.path.join(a.out, "production-queue.json"), "w", encoding="utf-8") as f:
         json.dump({"schema": "radar-production-queue/1", "taken_at": taken_at,
                    "rule": ("the highest row this pass that has a channel, in the brief shape the "
