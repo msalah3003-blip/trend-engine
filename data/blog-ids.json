@@ -1,0 +1,205 @@
+{
+ "schema": "blog-ids/1",
+ "checked_at": "2026-12-18T10:50Z",
+ "note": "id from the production line's file; verified against the blog's own public feed, which carries tag:blogger.com,1999:blog-<id>",
+ "blogs": {
+  "3yadatmasr": {
+   "id": "2084567760247580500",
+   "source": "production line file 2026-12-18",
+   "verified": false
+  },
+  "9amazon": {
+   "id": "4315008145767000412",
+   "source": "production line file 2026-12-18",
+   "verified": true,
+   "feed_id": "4315008145767000412"
+  },
+  "alamaq-albihar": {
+   "id": "1745344211586808720",
+   "source": "production line file 2026-12-18",
+   "verified": true,
+   "feed_id": "1745344211586808720"
+  },
+  "arabeytak": {
+   "id": "6484728193588251962",
+   "source": "production line file 2026-12-18",
+   "verified": false
+  },
+  "arabic-animal-world-ar": {
+   "id": "6361569385449727691",
+   "source": "production line file 2026-12-18",
+   "verified": true,
+   "feed_id": "6361569385449727691"
+  },
+  "architecture-engineer": {
+   "id": "3850560225419331561",
+   "source": "production line file 2026-12-18",
+   "verified": true,
+   "feed_id": "3850560225419331561"
+  },
+  "asasyat-albarmaga": {
+   "id": "5504587127578840683",
+   "source": "production line file 2026-12-18",
+   "verified": false
+  },
+  "balkona-khadra": {
+   "id": "1137479404861493010",
+   "source": "production line file 2026-12-18",
+   "verified": false
+  },
+  "bazaker-sah": {
+   "id": "7200391870014246184",
+   "source": "production line file 2026-12-18",
+   "verified": false
+  },
+  "cairoontheline": {
+   "id": "7593695801661298221",
+   "source": "production line file 2026-12-18",
+   "verified": true,
+   "feed_id": "7593695801661298221"
+  },
+  "dalil-alashum": {
+   "id": "9135932100095827162",
+   "source": "production line file 2026-12-18",
+   "verified": false
+  },
+  "diewelterklaert": {
+   "id": "6333887384705894211",
+   "source": "production line file 2026-12-18",
+   "verified": false
+  },
+  "dunyaaciklandi": {
+   "id": "2043913059046843224",
+   "source": "production line file 2026-12-18",
+   "verified": false
+  },
+  "english-bel-arabiyy": {
+   "id": "8391099258529039504",
+   "source": "production line file 2026-12-18",
+   "verified": true,
+   "feed_id": "8391099258529039504"
+  },
+  "englizy-kol-yom": {
+   "id": "4114744135355307458",
+   "source": "production line file 2026-12-18",
+   "verified": false
+  },
+  "flosk-bebasata": {
+   "id": "5941168882991306783",
+   "source": "production line file 2026-12-18",
+   "verified": false
+  },
+  "ghumood-wa-alghaz": {
+   "id": "2147166148032038973",
+   "source": "production line file 2026-12-18",
+   "verified": true,
+   "feed_id": "2147166148032038973"
+  },
+  "hekayat-alnojoom": {
+   "id": "6929438655400090468",
+   "source": "production line file 2026-12-18",
+   "verified": true,
+   "feed_id": "6929438655400090468"
+  },
+  "ielts-toefl-guide": {
+   "id": "8808327813857805006",
+   "source": "production line file 2026-12-18",
+   "verified": false
+  },
+  "ilmondospiegato": {
+   "id": "9015024484418733916",
+   "source": "production line file 2026-12-18",
+   "verified": false
+  },
+  "lemondeexplique": {
+   "id": "3367715567284256052",
+   "source": "production line file 2026-12-18",
+   "verified": true,
+   "feed_id": "3367715567284256052"
+  },
+  "lisan-exams": {
+   "id": "2329053366304948695",
+   "source": "production line file 2026-12-18",
+   "verified": false
+  },
+  "little-hearts-world-tv": {
+   "id": "2589185073511675319",
+   "source": "production line file 2026-12-18",
+   "verified": true,
+   "feed_id": "2589185073511675319"
+  },
+  "matbakh-elbait": {
+   "id": "854367119600637259",
+   "source": "production line file 2026-12-18",
+   "verified": false
+  },
+  "mostaqbal-alalam": {
+   "id": "2819222408994257423",
+   "source": "production line file 2026-12-18",
+   "verified": true,
+   "feed_id": "2819222408994257423"
+  },
+  "nusuk-codes": {
+   "id": "373682940505675762",
+   "source": "production line file 2026-12-18",
+   "verified": false
+  },
+  "oneworld-explained": {
+   "id": "873777757357169173",
+   "source": "production line file 2026-12-18",
+   "verified": false
+  },
+  "sallaha-bnafsak": {
+   "id": "2675480476496009118",
+   "source": "production line file 2026-12-18",
+   "verified": false
+  },
+  "sekainosetsumei": {
+   "id": "6762032654579196137",
+   "source": "production line file 2026-12-18",
+   "verified": true,
+   "feed_id": "6762032654579196137"
+  },
+  "sharh-bebasata": {
+   "id": "4419449302261418404",
+   "source": "production line file 2026-12-18",
+   "verified": true,
+   "feed_id": "4419449302261418404"
+  },
+  "shoghl-masr": {
+   "id": "5205468560361064920",
+   "source": "production line file 2026-12-18",
+   "verified": false
+  },
+  "simple-science-explained": {
+   "id": "2074623326651057520",
+   "source": "production line file 2026-12-18",
+   "verified": true,
+   "feed_id": "2074623326651057520"
+  },
+  "tarikh-hadarat": {
+   "id": "3462865577720685331",
+   "source": "production line file 2026-12-18",
+   "verified": true,
+   "feed_id": "3462865577720685331"
+  },
+  "ulum-basita-science": {
+   "id": "1486100004760637732",
+   "source": "production line file 2026-12-18",
+   "verified": true,
+   "feed_id": "1486100004760637732"
+  },
+  "ummundoexplicado": {
+   "id": "357664679639574503",
+   "source": "production line file 2026-12-18",
+   "verified": true,
+   "feed_id": "357664679639574503"
+  },
+  "unmundoexplicado": {
+   "id": "6072969363011358071",
+   "source": "production line file 2026-12-18",
+   "verified": true,
+   "feed_id": "6072969363011358071"
+  }
+ }
+}

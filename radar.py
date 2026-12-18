@@ -478,7 +478,16 @@ def _topic_blogs():
     return out
 
 
-BLOG_IDS = {"cairoontheline": "7593695801661298221"}
+def _blog_ids():
+    """Blog id per slug, from data/blog-ids.json. Each id in that file was checked against the blog's
+    own public feed, which carries tag:blogger.com,1999:blog-<id>; an id that does not match is not
+    used, because publishing a brief to the wrong blog is worse than not publishing it."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "blog-ids.json")
+    try:
+        d = json.load(open(path, encoding="utf-8"))["blogs"]
+    except Exception:
+        return {}
+    return {k: v["id"] for k, v in d.items() if v.get("verified")}
 PUBITEMS_REL = "data/briefs-pubitems.json"
 BODIES_REL = "data/brief-bodies.json"
 
@@ -517,10 +526,11 @@ def emit_pubitems(briefs, taken_at, out_dir):
     items, skipped = [], []
     for b in briefs:
         blog = b.get("paired_blog")
-        bid = BLOG_IDS.get(blog or "")
+        bid = _blog_ids().get(blog or "")
         slug = _slugify(b.get("topic"))
         if not bid:
-            skipped.append({"topic": b.get("topic"), "reason": "no blog id for %r" % blog})
+            skipped.append({"topic": b.get("topic"),
+                            "reason": "no verified blog id for %r" % blog})
             continue
         _entry = bodies.get(b.get("topic")) or bodies.get(slug)
         if isinstance(_entry, dict):
@@ -538,7 +548,7 @@ def emit_pubitems(briefs, taken_at, out_dir):
             "body_file": body_rel,
             "labels": "أخبار, القاهرة" if blog == "cairoontheline" else "أخبار",
             "sources": [{"url": _real_url((b.get("verification") or {}).get("resolved_url")
-                                          or b.get("source_url") or "")}],
+                                          or b.get("source_url") or "")}],  # publisher URL first
             "state": "queued",
             "priority": int(round(10 - (b.get("rank") or 1))),
             "slug": slug,
