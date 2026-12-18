@@ -97,3 +97,46 @@ Every item from a general news feed is filed under politics and routed to the ne
 the feed declares a field and the headline may not carry two keywords. A science story from a news
 feed therefore lands on the news channel. It is not the wrong channel, but it is not precise, and the
 fix is the engine's own field classifier rather than a longer word list.
+
+## A source address with an Arabic path (added 2026-12-18)
+
+Two science briefs were refused all morning as "no verified facts with quotes", and the sources were
+blamed for blocking us. They were not blocking. The address was
+`https://www.dw.com/ar/<arabic-slug>/a-80258833`, and `urllib` raises `UnicodeEncodeError` on a raw
+non-ASCII URL, so the body came back empty, the title made no numeric claim, the check passed with no
+facts, and the delivery step dropped the brief. Measured on the same address: 0 characters raw, 8,677
+characters once quoted.
+
+`_fetch()` now percent-encodes before the request, and a failed fetch records its reason in
+`_FETCH_ERRORS`, which travels into `verification.fetch_error`. "Unreadable" is a claim about the
+publisher and it has to be true.
+
+When a source really cannot be read, the story's other addresses from the same snapshot are tried in
+order (`verification.primary.read_via` names the one that answered). A captcha page is still never a
+verification; a readable second publisher of the same story is.
+
+## A field with no blog (added 2026-12-18)
+
+`fields` in `data/properties.json` are derived from what a property publishes, so a field nobody
+publishes under had no blog and every story in it stood: nature, health and sport in one snapshot,
+with nature carrying the engine's highest topic weight (1.00). `field_fallbacks` in the same file
+declares a routing for such a field, and `_topic_blogs()` applies it after the derived map:
+
+| field | blog | why |
+|---|---|---|
+| nature | ulum-basita-science | climate, rainforest and flood pieces already live there |
+| health | 3yadatmasr | a health blog with a verified id but no index entry yet |
+| sport | none | arqam-el-match and efham-elkora answer 404; a new blog is the owner's decision |
+
+A fallback is a routing decision, not a claim about the blog's subject, and it is recorded with the
+date it was made. It does not widen `BLOG_RELEVANCE`: cairoontheline keeps its city guard.
+
+## Committing to this repository (added 2026-12-18)
+
+The GitHub publishing token is not mounted in the agent sandbox; the path named in older briefs
+(`/home/sandbox/.vault/github-publishing-token-.../password`) does not exist there. Commits are made
+through the signed-in GitHub session in the cloud browser: open
+`https://github.com/msalah3003-blip/trend-engine/upload/<branch>`, upload the changed file, set the
+commit summary, commit to `main`, then confirm the commit through the contents API
+(`/repos/.../contents/<path>?ref=main`) because `raw.githubusercontent.com` can serve a copy minutes
+old. Do not go looking for a token file that is not there.
