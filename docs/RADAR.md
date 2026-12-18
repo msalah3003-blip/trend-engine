@@ -169,3 +169,24 @@ as unverified and the brief proceeds, because a network hiccup must not stop the
 **Keeping the map honest.** Every entry in `field_fallbacks` carries `reviewed`. An entry older than
 the last rename is not evidence. The check is one read per target per pass, and the queue says which
 name it saw.
+
+## A field with no channel is a work list, not a gap (added 2026-12-18)
+
+The owner's order on 2026-12-18 is a wave of new channels: technology, culture, history, breaking
+news, live, sport, engineering, education, devices and cars and planes, war, energy, trends. A field
+that has no channel today is therefore the thing that wave exists for, and every pass hands the list
+over rather than calling it a shortage.
+
+`channel_demand` in `production-queue.json` and in `briefs-pubitems.json` carries, per field with no
+channel: how many stories are waiting in it, the three highest-priority titles, the blog that keeps
+publishing it in the meantime (`keeps_publishing_via_blog`), and why it has no channel.
+
+`no_target` carries the stories that have neither a channel nor a blog, with their numbers and their
+URL, up to twenty-five a pass. A story that cannot be published is still written down: "we had
+nowhere to put it" is a fact about the estate, and a fact about the estate can be fixed. A story with
+no field at all is labelled as unclassified rather than as a missing channel, because those are two
+different jobs.
+
+`channel_drift` lists every channel whose live name no longer matches the recorded one, with the
+fields withheld from it. The check runs on every pass, cached for thirty minutes, so a channel created
+or renamed this afternoon is picked up by the next pass without anyone issuing an order.
