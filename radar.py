@@ -1524,7 +1524,39 @@ def main():
     # The delivery file's shape is a contract with a consumer I do not control, and a shape change is
     # the kind of break that reads as "no candidates" on the other side. So the capacity numbers
     # travel in their own file, and the delivery file keeps the five keys it always had.
+    # How long a brief has been waiting, measured rather than remembered. A brief that sits in the
+    # delivery file while its blog publishes something else is the quiet failure: nobody is refusing
+    # it, it is just not being picked up. The owner's rule on 2026-12-18: a brief waiting on one blog
+    # for more than three hours is named out loud.
+    state_p = os.path.join(a.out, "delivery-state.json")
+    prev_state = {}
+    try:
+        prev_state = json.load(open(state_p, encoding="utf-8")).get("briefs") or {}
+    except Exception:
+        prev_state = {}
+    now_state, waiting = {}, []
+    for it in _items:
+        slug = it.get("slug") or ""
+        rec = prev_state.get(slug) or {"queued_since": taken_at}
+        now_state[slug] = {"queued_since": rec.get("queued_since"), "blog_id": it.get("blog_id"),
+                           "title": it.get("title")}
+        try:
+            since = datetime.datetime.fromisoformat(str(rec["queued_since"]).replace("Z", "+00:00"))
+            mins = round((datetime.datetime.now(timezone.utc) - since).total_seconds() / 60.0)
+        except Exception:
+            mins = 0
+        waiting.append({"slug": slug, "blog_id": it.get("blog_id"), "title": it.get("title"),
+                        "queued_since": rec.get("queued_since"), "minutes_waiting": mins})
+    with open(state_p, "w", encoding="utf-8") as f:
+        json.dump({"updated_at": taken_at, "briefs": now_state}, f, ensure_ascii=False, indent=1)
+    waiting.sort(key=lambda w: -(w["minutes_waiting"] or 0))
+    for w in waiting:
+        if (w.get("minutes_waiting") or 0) > 180:
+            print("::warning title=Brief waiting more than three hours::%s (%s) has been queued since "
+                  "%s, %d minutes, and has not been published"
+                  % (w["slug"], w["blog_id"], w["queued_since"], w["minutes_waiting"]))
     capacity = {"schema": "radar-capacity/1", "generated_at": taken_at,
+                "briefs_waiting": waiting,
                 "channel_demand": channel_demand, "channel_drift": _drift,
                 "channels_checked_at": _ch_at, "no_target": no_target,
                 "note": ("what the estate can carry this pass: fields with no channel (a work list), "
