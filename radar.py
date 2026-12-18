@@ -412,22 +412,40 @@ def verify_brief(title, url):
 # A blog that already has a subject is not a dumping ground. cairoontheline is a Cairo street and
 # infrastructure blog that now also carries news, so a news brief may enter it only when it touches
 # the city, the country or how people move through it. Everything else stays standing.
+# The owner's narrowing on 2026-12-18: "مصر" alone is too wide. An Egyptian doctor treating tumours
+# is not about the city or about getting around it, and a street blog is not the place for it. A
+# strong term is required; "مصر" or "egypt" on its own never qualifies.
 BLOG_RELEVANCE = {
-    "cairoontheline": ("القاهرة", "مصر", "المترو", "مترو", "شارع", "أسفلت", "الطرق", "النقل",
-                       "المواصلات", "الإسكان", "العقارات", "المحافظات", "حي ", "أحياء",
-                       "cairo", "egypt", "metro", "street", "transport", "housing"),
+    "cairoontheline": {
+        "strong": ("القاهرة", "الجيزة", "الإسكندرية", "المحافظات", "المترو", "مترو", "القطار",
+                   "الأتوبيس", "الشارع", "شارع", "الطريق", "الطرق", "المرور", "النقل",
+                   "المواصلات", "الإسكان", "الأحياء", "أحياء", "الإيجار", "العقارات",
+                   "cairo", "metro", "transport", "housing", "street", "traffic"),
+        "weak": ("مصر", "egypt"),
+        # The blog is a city blog, so a place has to be named. "حكم على وزير النقل الألماني" matched
+        # النقل and is not about Cairo at all; a transport word without a place is not this blog.
+        "place": ("القاهرة", "الجيزة", "الإسكندرية", "المحافظات", "cairo", "giza", "alexandria"),
+    },
 }
 
 
 def _blog_fits(blog, title):
-    kws = BLOG_RELEVANCE.get(blog)
-    if not kws:
+    rule = BLOG_RELEVANCE.get(blog)
+    if not rule:
         return True, None
     low = (title or "").lower()
-    hit = [k for k in kws if k.lower() in low]
-    if hit:
-        return True, hit[0]
-    return False, "not about the city, the country or how people move through it"
+    place = [k for k in rule.get("place", ()) if k.lower() in low]
+    strong = [k for k in rule["strong"] if k.lower() in low]
+    if strong and place:
+        return True, "%s + %s" % (place[0], strong[0])
+    if strong and not place:
+        return False, ("%r is a transport word but no place is named, and this is a city blog"
+                       % strong[0])
+    weak = [k for k in rule["weak"] if k.lower() in low]
+    if weak:
+        return False, ("only %r matched, and the country name alone is not the blog's subject"
+                       % weak[0])
+    return False, "not about the city or how people move through it"
 
 
 def _topic_blogs():

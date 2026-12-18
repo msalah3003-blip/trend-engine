@@ -294,6 +294,9 @@ def open_slot(payload, ledger_path=os.path.join(DATA, "published.json")):
                         "lang": "ar", "angle": _rb.get("angle_ar"),
                         "story_words": consume.story_words(_rb.get("topic"), _rb.get("topic_ar")),
                         "source": "radar"}
+        _rb = dict(_rb)
+        _rb["blog"] = _rb.get("paired_blog")          # the key the production line reads
+        _rb["route_to"] = _rb["channel"].get("name")
         prod["briefs"] = [_rb]
         prod["briefs_considered"] = considered
         prod["briefs_all_count"] = 1
@@ -429,6 +432,8 @@ def _inject_radar(prod, payload, slot_topic=None):
         prod["radar"] = {"injected": 0, "reason": "brief has no channel; not routed"}
         return
     b = dict(b)
+    b["blog"] = b.get("paired_blog")                  # the key the production line reads
+    b["route_to"] = b["channel"].get("name")
     b["source"] = "radar"
     b["radar_taken_at"] = q.get("taken_at")
     prod.setdefault("briefs", []).append(b)
