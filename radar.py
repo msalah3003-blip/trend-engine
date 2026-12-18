@@ -917,11 +917,29 @@ def channel_state(out_dir, ttl_minutes=30):
                 live = _youtube_name(h)
             except Exception:
                 live = None
-            seen[h] = {"recorded": rec, "live": live, "fields": c.get("fields") or [],
-                       "identity": ("unknown" if not live
-                                    else ("unchanged" if live.strip() == (rec or "").strip()
-                                          else ("religious" if any(w in live for w in RELIGIOUS_WORDS)
-                                                else "changed")))}
+            # A rename is sticky. The read is served from whichever edge answers, and on
+            # 2026-12-18 two vantage points read the same handle as two different names within
+            # fifteen minutes: the channel had become 'الإيمان والغيب' and one runner still saw
+            # 'مستقبل العالم'. A single read that disagrees with what has already been seen cannot
+            # clear a drift; only a person editing the registry can.
+            prior = seen.get(h) or {}
+            names = list(prior.get("names_seen") or [])
+            if live and live not in names:
+                names.append(live)
+            names = names[-6:]
+            registry_identity = c.get("identity")
+            identity = "unknown" if not live else (
+                "unchanged" if live.strip() == (rec or "").strip() else
+                ("religious" if any(w in live for w in RELIGIOUS_WORDS) else "changed"))
+            drifted_names = [n for n in names if n.strip() != (rec or "").strip()]
+            if registry_identity in ("religious", "changed"):
+                identity = registry_identity
+            elif drifted_names and identity == "unchanged":
+                identity = ("religious" if any(any(w in n for w in RELIGIOUS_WORDS) for n in drifted_names)
+                            else "changed")
+            seen[h] = {"recorded": rec, "live": live, "names_seen": names,
+                       "fields": c.get("fields") or [], "identity": identity,
+                       "registry_identity": registry_identity}
         stamp = now_utc()
         try:
             with open(cache_p, "w", encoding="utf-8") as f:
