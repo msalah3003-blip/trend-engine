@@ -547,18 +547,31 @@ def _blog_fits(blog, title):
 def _topic_blogs():
     """Topic -> the blog that can actually carry it. A channel without a blog is a brief with
     nowhere to go: the 07:11 brief routed to القاهرة على الخط, whose topic has no blog in the
-    estate, and nothing could be published from it."""
+    estate, and nothing could be published from it.
+
+    Two layers, in order. First the fields a property publishes, which is what the index derives.
+    Then `field_fallbacks`, a declared mapping for a field no property publishes under: nature is the
+    engine's top priority at weight 1.00 and had no blog at all, so every nature story stood on a
+    channel that does not exist. The fallback is declared in the index and not in `fields`, because
+    fields are derived from what a property publishes and a declared field would be rewritten by the
+    next derivation.
+    """
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "properties.json")
     out = {}
     try:
-        props = json.load(open(path, encoding="utf-8"))["properties"]
+        doc = json.load(open(path, encoding="utf-8"))
     except Exception:
         return out
+    props = doc.get("properties") or []
     for x in (props.values() if isinstance(props, dict) else props):
         if x.get("kind") != "blog":
             continue
         for f in (x.get("fields") or []):
             out.setdefault(f, x.get("slug"))
+    for f, rule in (doc.get("field_fallbacks") or {}).items():
+        blog = rule.get("blog") if isinstance(rule, dict) else rule
+        if blog and f not in out:
+            out[f] = blog
     return out
 
 
