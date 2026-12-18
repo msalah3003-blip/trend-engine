@@ -732,6 +732,11 @@ def extract_facts(body, url, limit=5):
             continue
         if re.search(r"(picture alliance|Getty Images|/dpa/|/أ\.ف\.ب|/رويترز|image:)\s*$", sent[:120]):
             continue
+        # A page's own scaffolding is not the article. DW prints "You need to enable JavaScript to
+        # run this app." at the top of the body, and with the URL fix that line started travelling
+        # as a fact: a sentence that exists on every page of the site says nothing about this story.
+        if re.search(r"(enable JavaScript|تفعيل جافا|JavaScript to run)", sent, re.I):
+            continue
         out.append({"claim": sent[:140], "quote": sent, "source": url})
         if len(out) >= limit:
             break
@@ -1417,6 +1422,10 @@ def main():
                 cand["signal"], cand["spread"], cand["status"]),
             "source_languages": cand.get("langs") or [],
             "paired_blog": _blogs.get(cand.get("topic") or ""),
+            # The queue said paired_blog and the production line read blog, which cost a brief on
+            # 2026-12-18. Both keys now carry the same slug, so whichever name a consumer reads
+            # finds the answer and nothing has to guess.
+            "blog": _blogs.get(cand.get("topic") or ""),
             "basis": "radar priority %.2f = topic weight %.2f x spread %d x status %s" % (
                 cand.get("priority") or 0, cand.get("priority_basis") or 0, cand["spread"], cand["status"]),
             "channel": ({"status": "existing", "name": chans[0], "id": None}
@@ -1511,11 +1520,18 @@ def main():
                  for st in sorted(stories, key=lambda x: -(x.get("priority") or 0))
                  if not _eff_ch.get(st.get("topic_guess") or "")
                  and not _blogs.get(st.get("topic_guess") or "")][:25]
-    _items, _skipped = emit_pubitems(briefs, taken_at, a.out,
-                                     {"channel_demand": channel_demand,
-                                      "channel_drift": _drift,
-                                      "channels_checked_at": _ch_at,
-                                      "no_target": no_target})
+    _items, _skipped = emit_pubitems(briefs, taken_at, a.out)
+    # The delivery file's shape is a contract with a consumer I do not control, and a shape change is
+    # the kind of break that reads as "no candidates" on the other side. So the capacity numbers
+    # travel in their own file, and the delivery file keeps the five keys it always had.
+    capacity = {"schema": "radar-capacity/1", "generated_at": taken_at,
+                "channel_demand": channel_demand, "channel_drift": _drift,
+                "channels_checked_at": _ch_at, "no_target": no_target,
+                "note": ("what the estate can carry this pass: fields with no channel (a work list), "
+                         "channels whose live name no longer matches the recorded one, and the stories "
+                         "that have neither a channel nor a blog")}
+    with open(os.path.join(a.out, "capacity.json"), "w", encoding="utf-8") as f:
+        json.dump(capacity, f, ensure_ascii=False, indent=1)
     print("pub-items: %d emitted, %d skipped" % (len(_items), len(_skipped)))
     with open(os.path.join(a.out, "production-queue.json"), "w", encoding="utf-8") as f:
         json.dump({"schema": "radar-production-queue/1", "taken_at": taken_at,
@@ -1523,8 +1539,6 @@ def main():
                             "production line takes. Empty when no row is routable: a standing row is "
                             "never sent to production and never rerouted to the nearest channel."),
                    "briefs": briefs, "standing": standing, "rejected": rejected,
-                   "channel_demand": channel_demand, "channel_drift": _drift,
-                   "channels_checked_at": _ch_at, "no_target": no_target,
                    "no_routable_row": (not briefs)}, f, ensure_ascii=False, indent=1)
     with open(ledger_p, "a", encoding="utf-8") as f:
         f.write(json.dumps({
