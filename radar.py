@@ -755,7 +755,7 @@ def _slugify(title, limit=60):
     return t[:limit].rstrip("-") or "brief"
 
 
-def emit_pubitems(briefs, taken_at, out_dir):
+def emit_pubitems(briefs, taken_at, out_dir, extra=None):
     """Write the briefs in the shape the production line actually reads.
 
     Not production.briefs: that file is for reading. The line consumes pub-items, one object per
@@ -836,12 +836,15 @@ def emit_pubitems(briefs, taken_at, out_dir):
                 f.write(body)
     _pi = os.path.join(root, PUBITEMS_REL)
     os.makedirs(os.path.dirname(_pi), exist_ok=True)
+    doc = {"generated_at": taken_at, "count": len(items), "items": items,
+           "skipped": skipped,
+           "note": ("pub-items shape: labels is a comma string, sources is a list of objects "
+                    "with a url, blog_id is a numeric string, body_file is relative to the "
+                    "repo root")}
+    if extra:
+        doc.update(extra)
     with open(_pi, "w", encoding="utf-8") as f:
-        json.dump({"generated_at": taken_at, "count": len(items), "items": items,
-                   "skipped": skipped,
-                   "note": ("pub-items shape: labels is a comma string, sources is a list of objects "
-                            "with a url, blog_id is a numeric string, body_file is relative to the "
-                            "repo root")}, f, ensure_ascii=False, indent=1)
+        json.dump(doc, f, ensure_ascii=False, indent=1)
     return items, skipped
 
 
@@ -859,6 +862,81 @@ def _feed_stats(rows):
         if p and (f["newest"] is None or p > f["newest"]):
             f["newest"] = p
     return sorted(out.values(), key=lambda x: -x["items"])
+
+
+def _youtube_name(handle):
+    """The channel's name as its own page shows it right now."""
+    req = urllib.request.Request("https://www.youtube.com/%s" % handle,
+                                 headers={"User-Agent": UA, "Accept-Language": "ar,en"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        html = r.read().decode("utf-8", "replace")
+    m = re.search(r'<meta property="og:title" content="([^"]*)"', html)
+    return m.group(1) if m else None
+
+
+def channel_state(out_dir, ttl_minutes=30):
+    """Which fields still have a channel that carries them, read from the channels themselves.
+
+    The registry (data/channels.json) records a name per handle, and on 2026-12-18 eight of those
+    names changed in one afternoon: @Mostaqbal3alam became a religious channel while still listing
+    money, and a gold-price trend went out on it. So the pass reads every handle's live name and a
+    channel whose name no longer matches its recorded one carries no field, whatever the registry
+    says. The answer is cached for half an hour, because a name does not change every eight minutes
+    and seventeen page reads per pass is a cost with no return.
+
+    Returns (effective field -> handle, drift list, checked_at).
+    """
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "channels.json")
+    try:
+        doc = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return {}, [], None
+    cache_p = os.path.join(out_dir, "channels-live.json")
+    cached = {}
+    try:
+        cached = json.load(open(cache_p, encoding="utf-8"))
+    except Exception:
+        cached = {}
+    stamp = cached.get("checked_at")
+    fresh = False
+    if stamp:
+        try:
+            age = (datetime.datetime.now(datetime.timezone.utc)
+                   - datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00"))).total_seconds() / 60.0
+            fresh = age < ttl_minutes
+        except Exception:
+            fresh = False
+    seen = cached.get("channels") or {}
+    if not fresh:
+        for c in doc.get("channels") or []:
+            h = (c.get("handle") or "").strip()
+            if not h.startswith("@"):
+                continue
+            rec = c.get("name")
+            try:
+                live = _youtube_name(h)
+            except Exception:
+                live = None
+            seen[h] = {"recorded": rec, "live": live, "fields": c.get("fields") or [],
+                       "identity": ("unknown" if not live
+                                    else ("unchanged" if live.strip() == (rec or "").strip()
+                                          else ("religious" if any(w in live for w in RELIGIOUS_WORDS)
+                                                else "changed")))}
+        stamp = now_utc()
+        try:
+            with open(cache_p, "w", encoding="utf-8") as f:
+                json.dump({"checked_at": stamp, "channels": seen}, f, ensure_ascii=False, indent=1)
+        except Exception:
+            pass
+    effective, drift = {}, []
+    for h, row in seen.items():
+        if row.get("identity") != "unchanged":
+            drift.append({"handle": h, "recorded": row.get("recorded"), "live": row.get("live"),
+                          "identity": row.get("identity"), "fields_withheld": row.get("fields") or []})
+            continue
+        for f in row.get("fields") or []:
+            effective.setdefault(f, h)
+    return effective, drift, stamp
 
 
 def main():
@@ -1379,7 +1457,47 @@ def main():
                 "facts": (v3 or {}).get("facts") or [],
                 "primary_source": (v3 or {}).get("resolved_url"),
             })
-    _items, _skipped = emit_pubitems(briefs, taken_at, a.out)
+    # The fields with no channel are a work list, not a gap. The owner's order of 2026-12-18 is a
+    # wave of new channels (technology, culture, history, breaking, live, sport, engineering,
+    # education, devices and cars and planes, war, energy, trends), so a field with no channel is
+    # what that wave is for. Every pass hands the list over with the stories waiting in it, and a
+    # field that does have a blog keeps publishing there in the meantime so the trend is not lost.
+    _eff_ch, _drift, _ch_at = channel_state(a.out)
+    _by_field = {}
+    for st in stories:
+        _by_field.setdefault(st.get("topic_guess") or "", []).append(st)
+    channel_demand = []
+    for f, rows_f in _by_field.items():
+        if not f or f in _eff_ch:
+            continue
+        blog = _blogs.get(f)
+        channel_demand.append({
+            "field": f,
+            "stories_waiting": len(rows_f),
+            "channel": None,
+            "blog": blog,
+            "keeps_publishing_via_blog": bool(blog),
+            "top": [{"title": r["title"], "priority": r.get("priority")}
+                    for r in sorted(rows_f, key=lambda x: -(x.get("priority") or 0))[:3]],
+            "why": "no channel carries this field whose live name still matches the name recorded for it",
+        })
+    channel_demand.sort(key=lambda d: -d["stories_waiting"])
+    # A story whose field has neither a channel nor a blog is still a story somebody saw. It is
+    # written down with its numbers instead of vanishing between the snapshot and the queue: "we had
+    # nowhere to put it" is a fact about the estate, and the estate can be fixed.
+    no_target = [{"title": st["title"], "field": st.get("topic_guess") or None,
+                  "priority": st.get("priority"), "spread": st.get("spread"),
+                  "first_seen": st.get("first_seen"), "url": st.get("first_url"),
+                  "why": ("the story was not classified into any field, so no target could be chosen"
+                          if not st.get("topic_guess") else "no channel and no blog for this field")}
+                 for st in sorted(stories, key=lambda x: -(x.get("priority") or 0))
+                 if not _eff_ch.get(st.get("topic_guess") or "")
+                 and not _blogs.get(st.get("topic_guess") or "")][:25]
+    _items, _skipped = emit_pubitems(briefs, taken_at, a.out,
+                                     {"channel_demand": channel_demand,
+                                      "channel_drift": _drift,
+                                      "channels_checked_at": _ch_at,
+                                      "no_target": no_target})
     print("pub-items: %d emitted, %d skipped" % (len(_items), len(_skipped)))
     with open(os.path.join(a.out, "production-queue.json"), "w", encoding="utf-8") as f:
         json.dump({"schema": "radar-production-queue/1", "taken_at": taken_at,
@@ -1387,6 +1505,8 @@ def main():
                             "production line takes. Empty when no row is routable: a standing row is "
                             "never sent to production and never rerouted to the nearest channel."),
                    "briefs": briefs, "standing": standing, "rejected": rejected,
+                   "channel_demand": channel_demand, "channel_drift": _drift,
+                   "channels_checked_at": _ch_at, "no_target": no_target,
                    "no_routable_row": (not briefs)}, f, ensure_ascii=False, indent=1)
     with open(ledger_p, "a", encoding="utf-8") as f:
         f.write(json.dumps({
