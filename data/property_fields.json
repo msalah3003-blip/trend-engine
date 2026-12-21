@@ -44,9 +44,10 @@
   "akhbar": {
    "fields": [
     "politics",
-    "money"
+    "money",
+    "sport"
    ],
-   "basis": "posts: five-line news on the Gulf, Yemen, economy, dollar, rates",
+   "basis": "posts: five-line news on the Gulf, Yemen, economy, dollar, rates; sport added 2026-12-21: sport is a publishing lane on أخبار بخمسة أسطر, so the field needs a home",
    "source": "posts",
    "titles_read": 22
   },
@@ -385,6 +386,31 @@
    "basis": "no posts read: a portfolio page, not a blog",
    "source": "posts",
    "titles_read": 22
+  },
+  "arabeytak": {
+   "fields": [
+    "cars"
+   ],
+   "basis": "declared 2026-12-21: car upkeep in Arabic (oil change interval, part numbers, maintenance a driver checks himself). No post titles were read for this entry, so the source is the property's own subject line, not its posts.",
+   "source": "declared",
+   "titles_read": 0
+  },
+  "sallaha-bnafsak": {
+   "fields": [
+    "home"
+   ],
+   "basis": "declared 2026-12-21: repairing things at home safely (water heater, loose tile, when to call a technician). Source is the property's own subject line, not its posts.",
+   "source": "declared",
+   "titles_read": 0
+  },
+  "bazaker-sah": {
+   "fields": [
+    "education"
+   ],
+   "basis": "declared 2026-12-21: how to study (interleaved practice, handwriting vs typing, mind maps). Source is the property's own subject line, not its posts.",
+   "source": "declared",
+   "titles_read": 0
   }
- }
+ },
+ "note_2026_12_21": "Three properties were missing from this table entirely (arabeytak, sallaha-bnafsak, bazaker-sah), so every education, home and cars item came back needs_new_site with a null target while the blogs that own those subjects existed. Added by the GitHub agent on 2026-12-21, with source=declared rather than posts: their post titles were not read, so the basis is each property's own subject line."
 }
