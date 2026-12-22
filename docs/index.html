@@ -1,8 +1,9 @@
+<!-- dashboard-template · source of truth for the served page -->
 <!--
-  نبض الترند - لوحة محرك التريندات.
-  الصفحة دي مكتوبة بإيد، مش مولّدة: trends.py فيها render_dashboard() لسه بيكتب الصفحة القديمة
-  (جدول واحد + عنوانين). لو حد شغّل arabic_run.py من ريبو trend-engine، الملف ده هيتكتب فوقه -
-  رجّعه من git. الصفحة بتقرا الملف الحقيقي على https://msalah3003-blip.github.io/data/trends/latest.json
+  نبض الترند - لوحة محرك التريندات. ده الملف الأصلي (source of truth) للصفحة.
+  trends.render_dashboard() بيقرا الملف ده ويكتبه في docs/index.html مع كل دورة، فالصفحة بتتولد
+  من نفسها ومفيش نسخة تانية تتكتب فوقها. عدّل هنا، مش في docs/index.html.
+  الصفحة بتقرا الملف الحقيقي على https://msalah3003-blip.github.io/data/trends/latest.json
   ومعاه history.json، وكل قسم مكتوب جنبه من أي مسار في الملف جاله الرقم.
 -->
 <!doctype html>
