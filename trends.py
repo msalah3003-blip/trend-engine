@@ -4887,6 +4887,47 @@ def _published_counts(ledger):
     return counts
 
 
+def _not_in_line(built, line):
+    """Every ranked row that did not reach the publishing line, with the rule that kept it out.
+
+    2026-12-22: the handoff listed what went downstream and nothing listed what did not. A reader - the
+    news desk, another agent, a person - saw an absence and had to guess whether a story had been
+    dropped or never fetched at all. Measured on the 20:54Z feed: 38 ranked rows, 15 on the line, and a
+    NASA story at 40.6 with two Arabic publishers was absent from both the line and any dropped list,
+    because it was excluded as political on one word (عسكري) and recorded only in a separate
+    excluded_political block. A row is now accounted for exactly once: on the line, or here with the
+    rule that kept it out and the reason the rule fired.
+    """
+    on = {r.get("title") for r in line}
+    out = []
+    for b in built:
+        if b.get("title") in on:
+            continue
+        taken = b.get("taken") or {}
+        fit = b.get("fit") or {}
+        route = b.get("route_to") or fit.get("route_to")
+        if taken:
+            reason = "taken"
+            detail = taken.get("reason") or ("already published on %s" % taken.get("blog"))
+        elif route in ("excluded_political", "excluded"):
+            reason = "excluded_political"
+            detail = fit.get("basis") or b.get("niche_reason") or "kept out by the political rule"
+        elif b.get("needs_new_site") or route == "needs a new property":
+            reason = "no_home"
+            detail = b.get("niche_reason") or "no property in the index covers this subject"
+        elif not (b.get("target_blog") or b.get("suggested_property")):
+            reason = "no_target"
+            detail = "the niche pass named no property for it"
+        else:
+            reason = "below_the_line"
+            detail = ("rank %s is outside the shared top-20 line and below any property floor"
+                      % b.get("rank"))
+        out.append({"title": b.get("title"), "title_ar": b.get("title_ar"), "field": b.get("field"),
+                    "score": b.get("score"), "rank": b.get("rank"), "reason": reason,
+                    "detail": detail, "source_url": b.get("source_url")})
+    return out
+
+
 def _publishing_line(built, ledger, index_path="data/properties.json"):
     """The publishing handoff: the shared top of the list, plus a property still building its first
     posts.
@@ -8532,6 +8573,10 @@ def main():
     except Exception as e:  # noqa: BLE001
         log.fail("audience_map", "audience map", AUDIENCE_PATH, e)
         aud = {"count": 0, "generated_at": None, "error": str(e)}
+    # the line first, then everything that did not reach it, so the two lists are built from one pass
+    pub_line = _publishing_line(built, published_ledger)
+    dropped_rows = _not_in_line(built, pub_line)
+
     payload = {
         "engine": {"name": "trend-engine", "version": "1.0", "repo": "https://github.com/msalah3003-blip/trend-engine",
                    "dashboard": "https://msalah3003-blip.github.io/trend-engine/",
@@ -8623,7 +8668,13 @@ def main():
         "changes": {"new_entries": new_entries[:25], "movers": movers[:15],
                     "new_source_failures": len(new_failures), "previous_run": prev.get("generated_at")},
         "handoff": {
-            "publishing_line": _publishing_line(built, published_ledger),
+            "publishing_line": pub_line,
+            "dropped": dropped_rows,
+            "reconciliation": {
+                "ranked": len(built), "on_the_line": len(pub_line), "dropped": len(dropped_rows),
+                "note": "every ranked row is in exactly one of these two lists; a row that is in "
+                        "neither is a bug, not a choice. dropped[].reason names the rule: taken, "
+                        "excluded_political, no_home, no_target, below_the_line."},
             "demand_list": demand_list(built, items, log),
             "needs_new_property": [{"title": b["title"], "field": b["field"], "score": b["score"],
                                     "route_to": b.get("route_to"), "angle": b["unused_angle"],
