@@ -98,9 +98,30 @@ def find(payload, cluster):
 
 def apply(payload, res):
     ho = payload.setdefault("handoff", {})
+    # 2026-12-22: a site proposal is an idea for a subject with NO home. The proposal clusters are
+    # built per field, so they also caught rows that already have a route (a deals story produced by
+    # 9amazon's own beat feed) and a row the engine excluded as political. Those are not site ideas,
+    # and carrying them here is how one row ended up marked "needs a new site" with a target blog in
+    # the same payload. The row is the source of truth for whether it has a home.
+    rows = {}
+    for key in ("items", "niche_first", "watchlist"):
+        for it in payload.get(key) or []:
+            if isinstance(it, dict) and it.get("title"):
+                rows.setdefault(it["title"], it)
+
+    def routable(it):
+        row = rows.get(it.get("title")) or {}
+        if row.get("target_blog"):
+            return False
+        if row.get("route_to") in ("excluded_political", "excluded"):
+            return False
+        return True
+
     lines = []
     for p in res["proposals"]:
         for it in p["items"]:
+            if not routable(it):
+                continue
             lines.append({"title": it["title"], "score": it["score"], "field": p["field"], "new_site": p["name_hint"],
                           "condition": p["condition"], "niche_reason": p["niche_reason"], "shared_terms": p.get("shared_terms"),
                           # the page the story came from, so a new-site proposal can be checked
@@ -115,7 +136,7 @@ def apply(payload, res):
         {"title": t.get("title"), "title_ar": t.get("title_ar"), "field": t.get("field"), "score": t.get("score"),
          "home_blog": t.get("target_blog"), "route_to": t.get("route_to"), "niche_reason": t.get("niche_reason")}
         for t in (payload.get("niches") or {}).get("capped_topics") or []]
-    titles = {it["title"] for p in res["proposals"] for it in p["items"]}
+    titles = {l["title"] for l in lines}
     for key in ("items", "niche_first"):
         for it in payload.get(key) or []:
             if it.get("title") in titles:

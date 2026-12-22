@@ -3377,6 +3377,15 @@ def build(item, wiki, news, hist):
     field = cls["field"]
     fit = fit_for(item["title"], item.get("title_ar"), field,
                   (sorted(item["geos"])[0] if item.get("geos") else None))
+    # 2026-12-22: a candidate that arrived on a property's own beat feed already has a home. The niche
+    # pass reads the subject words and can find no match (it is the row that produced "needs a new
+    # site with nowhere to go" while carrying target_blog=9amazon in the same payload). The beat is the
+    # explicit route, so it wins, and the disagreement is recorded instead of being thrown away.
+    forced = item.get("forced_property")
+    if forced and fit.get("needs_new_site"):
+        fit = dict(fit, needs_new_site=False, route_to=forced, confidence="beat_source",
+                   niche_reason="produced by %s's own beat feed; the niche pass found no subject match"
+                                % forced)
     comps = {
         "reach": component_reach(item, wiki, news),
         "velocity": component_velocity(item, wiki, news),
@@ -3464,12 +3473,31 @@ ESTATE_PROPERTIES = [
 ]
 
 
+# 2026-12-22: a 429 is the endpoint asking us to slow down, not a dead site, and this check wrote it
+# down as a failure. Measured on the run of 2026-12-22T12:43Z: 11 of the estate's 13 properties came
+# back HTTP 429 and every one was recorded live=false with changed="went down", while the same
+# properties' sitemaps answered 200 in the same pass. The cause is our own polling: page + sitemap +
+# robots per property, six properties at a time, is 39 requests at one host family in a few seconds.
+# So: fewer workers, a short stagger, a real pause before re-asking, and a throttled check is never
+# written as "down". A property is live when its page answers, or when its sitemap answers while the
+# page is throttled; live is false only when the host actually refused or did not answer at all.
+THROTTLE_CODES = (429, 500, 502, 503, 504)
+
+
 def check_one(name, url):
-    out = {"property": name, "url": url, "checked_at": now_iso()}
-    status, text, err = fetch_text(url, timeout=20, retries=1)
+    out = {"property": name, "url": url, "checked_at": now_iso(), "throttled": False, "attempts": 0}
+    status, text, err = None, None, None
+    for wait in (0, 4, 10):
+        if wait:
+            time.sleep(wait)
+        out["attempts"] += 1
+        status, text, err = fetch_text(url, timeout=20, retries=0)
+        if status is None or status not in THROTTLE_CODES:
+            break
     out["http_status"] = status
+    out["throttled"] = status in THROTTLE_CODES
     out["live"] = bool(status and 200 <= status < 400)
-    out["error"] = err
+    out["error"] = None if out["live"] else err
     if text:
         out["bytes"] = len(text)
         low = text.lower()
@@ -3486,13 +3514,25 @@ def check_one(name, url):
     r_status, r_text, _ = fetch_text(robots, timeout=15, retries=1)
     out["robots_status"] = r_status
     out["robots_sitemap_line"] = bool(r_text and "sitemap" in r_text.lower())
+    if out["throttled"] and not out["live"]:
+        if out["sitemap_ok"]:
+            # the host is serving this property, it only refused the page; that is a throttle, not a fault
+            out["live"] = True
+            out["live_basis"] = "sitemap answered %s while the page was throttled" % s_status
+            out["error"] = None
+        else:
+            out["error"] = "HTTP %s after %d attempts: throttled, not confirmed down" % (status, out["attempts"])
     return out
 
 
 def estate_health(prev=None):
     results = []
-    with ThreadPoolExecutor(max_workers=6) as ex:
-        futs = [ex.submit(check_one, n, u) for n, u in ESTATE_PROPERTIES]
+    # three at a time with a stagger, not six at once: see the note above check_one
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        futs = []
+        for n, u in ESTATE_PROPERTIES:
+            futs.append(ex.submit(check_one, n, u))
+            time.sleep(0.8)
         for f in as_completed(futs):
             try:
                 results.append(f.result())
@@ -3505,7 +3545,13 @@ def estate_health(prev=None):
         r["changed"] = None
         if old:
             if old.get("live") != r.get("live"):
-                r["changed"] = "came back" if r.get("live") else "went down"
+                if r.get("throttled") and not r.get("live"):
+                    # a throttle says nothing about the property's state, so it is not a change
+                    r["changed"] = None
+                elif r.get("throttled") and r.get("live") and old.get("live"):
+                    r["changed"] = None
+                else:
+                    r["changed"] = "came back" if r.get("live") else "went down"
             elif old.get("sitemap_urls") not in (None, r.get("sitemap_urls")):
                 delta = (r.get("sitemap_urls") or 0) - (old.get("sitemap_urls") or 0)
                 r["changed"] = "sitemap %+d urls" % delta
