@@ -536,8 +536,8 @@ function estate(d) {
     return '<div class="prop ' + cls + '"><div class="pn"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.property) + '</a>' + pill + '</div>' +
       '<div class="pd"><span>الصفحة: <b>' + (r.http_status || '—') + '</b></span>' +
       '<span>خريطة الموقع: <b>' + (r.sitemap_status || '—') + '</b>' + (r.sitemap_ok ? ' ✓ ' + num(r.sitemap_urls) + ' رابط' : '') + '</span>' +
-      (r.live && throttled ? '<span style="color:var(--warn)">الصفحة ردّت 429 وخريطة الموقع ردّت ' + (r.sitemap_status || '') + '، فالموقع حي</span>' : '') +
       (r.changed ? '<span style="color:var(--warn)">' + esc(r.changed) + '</span>' : '') + '</div>' +
+      (r.live && throttled ? '<div class="pd" style="display:block;color:var(--warn)">الصفحة ردّت 429، وخريطة الموقع ردّت ' + (r.sitemap_status || '') + '، فالموقع حي</div>' : '') +
       (r.error && !throttled ? '<div class="pd" style="color:var(--bad)">' + esc(r.error) + '</div>' : '') + '</div>';
   }).join('');
 }
