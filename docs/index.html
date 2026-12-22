@@ -508,10 +508,14 @@ function published(d) {
     kpi(num(c.blogs_checked) + (c.blogs_failed ? ' <span style="font-size:13px;color:var(--bad)">(' + c.blogs_failed + ' فشل)</span>' : ''), 'مدونة اتفحصت', c.blogs_failed ? 'warn' : 'ok', 'i-globe')
   ].join('');
   const rows = c.recent || [];
-  $('published').innerHTML = rows.length ? '<table><tr><th>الموضوع اللي بعتناه</th><th>المدونة</th><th>البوست المنشور</th><th>نُشر</th><th>اتطابق على</th></tr>' +
-    rows.map(r => '<tr><td>' + esc((r.topic || '').slice(0, 80)) + '</td><td>' + esc(r.blog) + '</td>' +
-      '<td><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc((r.post || '').slice(0, 60)) + '</a></td>' +
-      '<td class="num">' + esc((r.published || '').slice(0, 10)) + '</td><td>' + esc((r.matched_on || []).join('، ')) + '</td></tr>').join('') + '</table>'
+  const show = rows.slice(0, 40);
+  $('published').innerHTML = rows.length ? '<table><tr><th>الموضوع اللي بعتناه</th><th>المجال</th><th>المدونة</th><th>البوست المنشور</th><th>نُشر</th><th>اتطابق على</th></tr>' +
+    show.map(r => '<tr><td>' + esc((r.topic || '').slice(0, 80)) + '</td><td>' + tag(r.field || '—', r.field_source === 'engine' ? 'own' : '') + '</td>' +
+      '<td>' + esc(r.blog) + '</td>' +
+      '<td><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc((r.post || '').slice(0, 55)) + '</a></td>' +
+      '<td class="num">' + esc((r.published || '').slice(0, 10)) + '</td><td>' + esc((r.matched_on || []).join('، ')) + '</td></tr>').join('') + '</table>' +
+      '<p class="note">السجل بيحمل ' + num(rows.length) + ' موضوع مأخوذ، وده اللي بتقراه المدونات عشان تطابق بوستاتها. المعروض هنا أول ' + show.length + '. ' +
+      'اللي جنبه علامة خضرا مجال جاي من المحرك نفسه وقت التوجيه، والباقي اتصنّف وقت التسليم.</p>'
     : '<p class="note">مفيش مطابقات في آخر دورة.</p>';
 }
 
