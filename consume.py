@@ -422,7 +422,10 @@ def taken(built, log=None, limit=40, now=None):
         on = m["distinctive"] + [w for w in m["shared_words"] if w not in m["distinctive"]][:2]
         story_id = m["post"]["url"]
         age = published_age_days(m["post"]["published"], ref)
-        row = {"topic": b["title"], "score": b["score"], "blog": slug, "story_id": story_id,
+        # 2026-12-22: the field the engine routed this topic under. It used to die here, and every
+        # consumer downstream (the blogs' category filters, for one) had to guess it from the title.
+        row = {"topic": b["title"], "field": b.get("field"), "fields": b.get("fields"),
+               "score": b["score"], "blog": slug, "story_id": story_id,
                "story_words": story_words(b["title"], b.get("title_ar"), rare),
                "lang": b.get("lang") or lang_of(b),
                "post": m["post"]["title"], "url": story_id,

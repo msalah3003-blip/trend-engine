@@ -2520,6 +2520,41 @@ def drop_recent_titles(items, ledger, days=TITLE_HASH_DAYS):
                   "blocked": len(blocked), "examples": blocked[:12]}
 
 
+def consumption_recent(consumption, ledger, limit=300):
+    """Every taken topic with the field it was taken under, newest first.
+
+    2026-12-22: this window was five entries and carried no field. A blog matching its own back
+    catalogue could reach at most five posts and had to guess each one's field from its title, so the
+    engine's own judgement about what a story is died at the handoff. The join key downstream is the
+    published post's URL, so every entry carries it; the field comes from the routing pass, and an
+    older ledger entry that predates this change is classified once here and says so.
+    """
+    rows, seen = [], set()
+
+    def key(r):
+        return (re.sub(r"\s+", " ", (r.get("topic") or "")).strip(), r.get("url") or r.get("story_id") or "")
+
+    for r in (consumption.get("matches") or []) + ((ledger or {}).get("taken") or []):
+        k = key(r)
+        if k in seen:
+            continue
+        seen.add(k)
+        field = r.get("field")
+        source = "engine"
+        if not field:
+            try:
+                field = classify(r.get("topic") or "")["field"]
+                source = "classified_at_handoff"
+            except Exception:  # noqa: BLE001
+                field, source = None, "unknown"
+        rows.append({"topic": r.get("topic"), "field": field, "field_source": source,
+                     "fields": r.get("fields"), "blog": r.get("blog"), "post": r.get("post"),
+                     "url": r.get("url") or r.get("story_id"), "published": r.get("published"),
+                     "age_days": r.get("age_days"), "matched_on": r.get("matched_on"),
+                     "score": r.get("score"), "lang": r.get("lang")})
+    return rows[:limit]
+
+
 def update_ledger(result, data_dir="data", keep=400):
     """Keep what has been taken across runs, so a topic stays taken after it leaves the feed."""
     path = ledger_path(data_dir)
@@ -8601,7 +8636,8 @@ def main():
                         "posts_seen": consumption.get("posts_seen", 0),
                         "matched_this_run": consumption.get("matched", 0),
                         "taken_total": published_ledger.get("count", 0),
-                        "recent": consumption.get("matches", [])[:5],
+                        "recent": consumption_recent(consumption, published_ledger),
+                        "recent_window": "every taken topic the ledger holds (up to 300), newest first, each with the field it was routed under and the URL it was published at",
                         "note": "A topic is taken when a post on its blog shares two distinctive "
                                 "words or a two-word phrase with it. Taken topics stay out of "
                                 "handoff.publishing_line and stay in the ledger across runs."},
