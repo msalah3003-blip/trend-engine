@@ -3784,18 +3784,33 @@ JSON feed: <a href="https://msalah3003-blip.github.io/data/trends/latest.json">d
 <script>__JS__</script></body></html>"""
 
 
-def render_dashboard(payload):
-    stats = ('<span class="chip">topics <b>%d</b></span><span class="chip">sources ok <b>%d</b></span>'
-             '<span class="chip bad">failed <b>%d</b></span>' % (
-                 payload["run"]["topics_measured"], payload["coverage"]["sources_ok"],
-                 payload["coverage"]["sources_failed"]))
-    weights = ", ".join("%s %s" % (k, v) for k, v in payload["config"]["weights"].items())
-    return (HTML.replace("__CSS__", CSS).replace("__JS__", JS)
-            .replace("__GEN__", payload["generated_at"])
-            .replace("__LEAD__", "<b>leading</b>%s" % (payload["run"].get("lead") or ""))
-            .replace("__STATS__", stats)
-            .replace("__WEIGHTS__", weights)
-            .replace("__FORMULA__", payload["config"]["formula"]))
+DASHBOARD_TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", "dashboard.html")
+DASHBOARD_SENTINEL = '<section class="sec" id="s-topics">'
+
+
+def render_dashboard(payload=None):
+    """The dashboard is a page the run reproduces, not a page somebody edited.
+
+    2026-12-22: this function used to assemble a single-table page from the payload, and the page that
+    actually got read had been written by hand over the top of it - so the next run would have silently
+    replaced the good page with the old one. The markup now lives in templates/dashboard.html and the
+    page reads the published feed itself; the run's only job is to put that file where Pages serves it.
+    A missing or wrong template raises instead of writing an older page, because a silent downgrade is
+    the one failure nobody notices until it is the only thing on the screen.
+    """
+    try:
+        with open(DASHBOARD_TEMPLATE, encoding="utf-8") as f:
+            html = f.read()
+    except FileNotFoundError:
+        raise RuntimeError("templates/dashboard.html is missing: refusing to write an older dashboard")
+    if DASHBOARD_SENTINEL not in html:
+        raise RuntimeError("templates/dashboard.html is not the dashboard (its topics section is missing)")
+    stamp = ((payload or {}).get("generated_at") or "")
+    if stamp:
+        html = html.replace("<!-- dashboard-template · source of truth for the served page -->",
+                            "<!-- dashboard-template · rendered for the run of %s -->" % stamp, 1)
+    return html
+
 
 # ==================== run.py ====================
 import json

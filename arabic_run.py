@@ -685,26 +685,13 @@ def stamp_first_seen(payload, topics_path=os.path.join(DATA, "topics.json")):
 
 
 def dashboard(payload):
-    """The engine's own page, with the Arabic line added to each card."""
-    html = trends.render_dashboard(payload)
-    html = html.replace(".t{font-weight:600;font-size:16px}",
-                        ".t{font-weight:600;font-size:16px}\n.tar{font-size:15px;line-height:1.8;"
-                        "margin-top:3px;color:#dbe6f2}")
-    old = "esc(it.title)+'</div>'"
-    new = (old + "+(it.title_ar&&it.title_ar!==it.title?'<div class=\"tar\" dir=\"rtl\">'"
-                  "+esc(it.title_ar)+'</div>':'')")
-    html = html.replace(old, new, 1)
-    old2 = "+'<p class=\"note\"><b>Angle not taken:</b> '+esc(it.unused_angle||'n/a')+'</p>'"
-    new2 = (old2 + "+'<p class=\"note\" dir=\"rtl\"><b>الزاوية غير المطروحة:</b> '+esc(it.angle_ar||'')+'</p>'"
-                   "+'<p class=\"note\" dir=\"rtl\"><b>لماذا يناسب:</b> '+esc(it.fit_ar||'')+'</p>'")
-    html = html.replace(old2, new2)
-    # No fallback: the dashboard reads the one published feed. A second address that can go stale
-    # without anyone noticing is how a reader is shown last night's run; the template's own error
-    # path reports a failed read instead.
-    html = html.replace("fetch('./data/latest.json')",
-                        "fetch('" + PUB_FEED + "',{cache:'no-store'})", 1)
-    return html
+    """The page the run reproduces.
 
+    2026-12-22: this used to string-patch the old generated page to add an Arabic title line. The page
+    now owns its own markup in templates/dashboard.html (see trends.render_dashboard), so there is
+    nothing left to patch here - and nothing that a run can silently undo.
+    """
+    return trends.render_dashboard(payload)
 
 def write(path, text):
     with open(path, "w") as f:
