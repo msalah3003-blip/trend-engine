@@ -393,7 +393,7 @@ FIELDS = {
                "euro", "interest rate", "fed ", "bank", "loan", "salary", "tax", "invest", "earnings",
                "ipo", "recession", "tariff", "oil price", "economy", "gdp", "budget"],
         "ar": ["سهم", "بورصة", "بيتكوين", "عملة رقمية", "ذهب", "دولار", "يورو", "فائدة", "بنك", "قرض",
-               "راتب", "ضرائب", "استثمار", "تضخم", "اقتصاد", "نفط", "ميزانية"],
+               "راتب", "ضرائب", "استثمار", "تضخم", "اقتصاد", "نفط", "ميزانية", "البيانات المالية", "الإفصاح", "أرباح", "إيرادات", "المالية"],
         "owned": None, "new_site": "money-ar", "angle_gap": "a calculator or table that answers one money question",
     },
     "business": {
@@ -2998,6 +2998,18 @@ def classify(title, context=""):
     # A tie is not a coin toss between a competition and a figure of speech: "enters Champions
     # League history" is a football story that uses the word history, not a history story. When a
     # sport word is in the line and something else ties with it, the sport word is the subject.
+    # A bare "تاريخ" followed by a digit is a date, not history: a bank's disclosure
+    # date was filed history at rank 2 because of it. When تاريخ is the only history word
+    # and a digit follows it, the history hit goes.
+    if hits:
+        _hist = [h for h in hits if h["field"] == "history"]
+        if len(_hist) == 1 and {str(w).strip("*") for w in _hist[0]["hits"]} == {"تاريخ"} \
+                and re.search("تاريخ\\s*[\\d\\u0660-\\u0669]", t_low):
+            hits = [h for h in hits if h["field"] != "history"]
+            if not hits:
+                return {"field": "general", "fields": [],
+                        "basis": "the history word was a date (a digit follows it), not a subject",
+                        "confidence": 0.0, "all": []}
     hits.sort(key=lambda h: (-h["points"], 0 if h["field"] == "sport" else 1, h["field"]))
     # A holiday name is a date, not a subject. The supermoon row was filed cars by a keyword defect,
     # and fixing that alone made it religion - which is worse, because religion is a field the
