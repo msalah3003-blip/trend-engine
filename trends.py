@@ -3778,7 +3778,7 @@ JSON feed: <a href="https://msalah3003-blip.github.io/data/trends/latest.json">d
 <div id="ow-network" style="max-width:1000px;margin:36px auto 18px;padding:20px 18px 0;border-top:1px solid rgba(128,128,128,.32);text-align:center;font-size:15px;line-height:1.9;direction:rtl">
 <div style="font-weight:700;font-size:17px">عالم واحد</div>
 <div style="font-size:12px;letter-spacing:.14em;opacity:.65;margin-top:2px">ONE WORLD</div>
-<div style="margin-top:10px;opacity:.85"><a href="https://msalah3003-blip.github.io/">كل المواقع</a> · <a href="https://msalah3003-blip.github.io/about/">من نحن</a> · <a href="https://msalah3003-blip.github.io/#channels">القنوات</a> · <a href="https://msalah3003-blip.github.io/#blogs">المدونات</a></div>
+<div style="margin-top:10px;opacity:.85"><a href="https://msalah3003-blip.github.io/book/all-channels.html">كل المواقع والقنوات</a> · <a href="https://msalah3003-blip.github.io/about/">من نحن</a></div>
 <div style="margin-top:8px;font-size:13px;opacity:.6">مواقع وقنوات تشرح العلوم والتاريخ والقصص واللغة والتقنية ببساطة، وكل رقم فيه مصدره.</div>
 </div>
 <script>__JS__</script></body></html>"""
