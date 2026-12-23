@@ -1336,6 +1336,15 @@ def google_news(log, hl, gl, ceid, label):
     return out
 
 
+# A field whose every property is parked is not a field that needs a news query. weather is declared
+# by eleven properties and not one of them is a weather desk: seven are the same science explainer in
+# seven languages, three are sites that do not publish news, one is a video channel. The query brought
+# 56 items a pass and every one of them entered scoring with no destination, so it is dropped here
+# rather than left to look like coverage. The weather that is worth explaining (why lightning happens)
+# arrives on the science query that already has a property behind it.
+FIELD_NEWS_SKIP = {"weather"}
+
+
 def field_news(log, field):
     """One Google News query per field, instead of one per property.
 
@@ -2002,6 +2011,8 @@ def discover(log, workers=10):
             jobs.append(ex.submit(google_news, log, hl, gl, ceid, label))
         # 2026-12-23: one query per field, not one per property (see field_news)
         for field in sorted(FIELDS):
+            if field in FIELD_NEWS_SKIP:
+                continue
             jobs.append(ex.submit(field_news, log, field))
         # A property with no match terms used to disappear in silence: property_news returned an empty
         # list and logged nothing, so four of the estate's blogs sat in the index unqueried and
