@@ -2003,6 +2003,13 @@ def discover(log, workers=10):
         # 2026-12-23: one query per field, not one per property (see field_news)
         for field in sorted(FIELDS):
             jobs.append(ex.submit(field_news, log, field))
+        # A property with no match terms used to disappear in silence: property_news returned an empty
+        # list and logged nothing, so four of the estate's blogs sat in the index unqueried and
+        # unroutable with no trace anywhere. They are named here every run until they are wired.
+        for prop in (load_property_list() or []):
+            if not (prop.get("match_terms") or []):
+                log.fail("seeds_%s" % prop.get("slug"), "Property without seeds: %s" % prop.get("slug"),
+                         prop.get("url") or "", "no match_terms in data/properties.json", None)
         cache = _feed_cache()
         for slug, label, url, lang in NICHE_FEEDS:
             jobs.append(ex.submit(niche_feed, log, slug, label, url, lang, cache))
@@ -2820,6 +2827,28 @@ def governance_subject(title):
     return False, None
 
 
+LOCAL_BODIES = ("محافظ", "المحافظ", "محافظة", "مديرية", "الوحدة المحلية", "مجلس المدينة",
+                "رئيس الحي", "حي ", "مجلس المحافظة")
+LOCAL_EVENTS = ("يشهد", "افتتح", "افتتحت", "تفقد", "أعلن", "أعلنت", "قرر", "قررت", "شهد",
+                "كرّم", "كرّمت", "بحث", "ناقش", "التقى", "عقد")
+
+
+def local_governance_subject(title):
+    """Whether a story is a local-government event, which has no property and no reader here.
+
+    2026-12-23: «محافظ الدقهلية يشهد إبداعات أطفال الروضة في تجسيد تاريخ مصر» was filed history and
+    would have been published as one. It is neither history nor any other field: it is a governor's
+    event. The engine has no local desk, so the honest answer is that this row has no destination -
+    it leaves the feed and says why, instead of sitting in whichever field knew one of its words.
+    """
+    t = _pol_norm(title or "")
+    body = [w for w in LOCAL_BODIES if w and _word_hit(w, t)]
+    event = [w for w in LOCAL_EVENTS if w and _word_hit(w, t)]
+    if body and event:
+        return True, "local government event: %s + %s" % (", ".join(body[:2]), ", ".join(event[:2]))
+    return False, None
+
+
 def political_subject(title, field=None):
     """Whether a subject belongs to politics, armed conflict or religion, and on what evidence."""
     t = _pol_norm(title)
@@ -3157,6 +3186,11 @@ def fit_for(title, title_ar=None, field=None, market=None):
     A topic with no niche is not fitted to anything the estate owns: it is marked as needing a new
     property, which in practice means nobody publishes it.
     """
+    loc, why_loc = local_governance_subject(title)
+    if loc:
+        return {"score": None, "property": None, "properties": [], "route_to": "excluded_local",
+                "confidence": "local_governance", "needs_new_site": False,
+                "basis": "no local desk on the estate: %s" % why_loc}
     pol, why_pol = political_subject(title, field)
     if pol:
         # the exclusion has to sit at the routing step, not only on the list: a niche pass that reads
@@ -4986,6 +5020,9 @@ def _not_in_line(built, line):
         if taken:
             reason = "taken"
             detail = taken.get("reason") or ("already published on %s" % taken.get("blog"))
+        elif route == "excluded_local":
+            reason = "excluded_local"
+            detail = fit.get("basis") or "a local-government event with no desk on the estate"
         elif route in ("excluded_political", "excluded"):
             reason = "excluded_political"
             detail = fit.get("basis") or b.get("niche_reason") or "kept out by the political rule"
