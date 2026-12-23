@@ -3477,7 +3477,7 @@ def component_angle(g, field, news):
                           "detail": {"sample": heads[:8]}}]}
 
 
-def component_language(g, wiki, news):
+def component_language(g, wiki, news, title=None, title_ar=None):
     ar_views = sum((w.get("views_24h") or 0) for l, w in (wiki or {}).items() if l == "ar")
     other = sum((w.get("views_24h") or 0) for l, w in (wiki or {}).items() if l != "ar")
     ev = []
@@ -3491,11 +3491,25 @@ def component_language(g, wiki, news):
     if ar_share is None and not ar_editions:
         return {"score": None, "basis": "no language split measured", "raw": {}, "evidence": ev}
     score = 0.0
+    # 2026-12-23: counting Arabic trend lists was a stand-in that read as a verdict. A political story
+    # with no Wikipedia split and one Arabic edition scored 33.3 - which looks like "only a third of the
+    # audience wants this" and actually means "we found one list". When no audience split was measured
+    # and the story itself is written in Arabic, the story's own language is the measurement: this
+    # estate publishes Arabic, so an Arabic topic is not a partial match for it.
+    _arabic_topic = bool(title and is_arabic(title)) or bool(title_ar)
     if ar_share is not None:
         score = linear_score(ar_share, 0.05, 0.6)
+        _basis = "share of measured audience reading it in Arabic"
+    elif _arabic_topic:
+        score = 100.0
+        _basis = ("the story is written in Arabic and no audience split was measured, so the story's "
+                  "own language is the measurement")
     elif ar_editions:
         score = linear_score(ar_editions, 0, 3)
-    return {"score": round(score, 1), "basis": "share of measured audience reading it in Arabic",
+        _basis = "share of measured audience reading it in Arabic"
+    else:
+        _basis = "no language split measured"
+    return {"score": round(score, 1), "basis": _basis,
             "raw": {"ar_views_24h": ar_views, "other_views_24h": other, "ar_share": ar_share,
                     "arabic_trend_lists": ar_editions}, "evidence": ev}
 
@@ -3620,7 +3634,7 @@ def build(item, wiki, news, hist):
         "competition": component_competition(item, news),
         "angle": component_angle(item, field, news),
         "fit": {"score": fit["score"], "basis": fit["basis"], "raw": fit, "evidence": []},
-        "language": component_language(item, wiki, news),
+        "language": component_language(item, wiki, news, item.get("title"), item.get("title_ar")),
     }
     comps["sustained"] = component_sustained(hist, comps["velocity"]["score"])
     total_w, acc, used = 0.0, 0.0, []
