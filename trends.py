@@ -3262,7 +3262,12 @@ def fit_for(title, title_ar=None, field=None, market=None):
         # or it is excluded exactly as before. One desk, by name, so the rule is readable: akhbar.
         desk = _politics_desk()
         if desk:
-            return {"score": None, "property": desk["slug"], "properties": [desk["slug"]],
+            # A named desk whose own subject carries the field is at least as good a fit as a niche
+            # match on subject words, and it is scored like one. Leaving it None cost the political
+            # row the whole fit component (weight 0.07) while every other row was scored on it: the
+            # row was ranked below the line by a component that was empty because of the route, not
+            # because the fit was weak.
+            return {"score": 70.0, "property": desk["slug"], "properties": [desk["slug"]],
                     "route_to": desk["slug"], "confidence": "political_desk",
                     "needs_new_site": False,
                     "basis": "political story: %s is the only desk that carries it (%s)"
