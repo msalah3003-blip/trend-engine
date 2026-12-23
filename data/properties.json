@@ -91,13 +91,12 @@
     "شات جي بي تي",
     "ai tools arabic"
    ],
-   "floor": 32,
-   "floor_until_posts": 10,
    "fields": [
     "ai"
    ],
    "fields_source": "index",
-   "fields_basis": "index page: ten AI tool pages (ChatGPT, Claude, ...) with Arabic notes"
+   "fields_basis": "index page: ten AI tool pages (ChatGPT, Claude, ...) with Arabic notes",
+   "floor_note": "2026-12-23: the per-property floor (32 until 10 posts) was removed. It sent AI news to a property whose own not_for excludes AI news, model research, prompt collections and AI company finances, and it took 27 of 73 publishing-line slots in six feeds (37%). thikaa is routed like every other property: the shared top-20 line."
   },
   {
    "slug": "awraq",
