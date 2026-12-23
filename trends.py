@@ -3212,6 +3212,35 @@ def load_property_list():
         return None
 
 
+# The only property that carries a political story. akhbar is the news desk: "the day's news in five
+# lines a story". The other two rows in the index that declare politics do not carry it - cairoontheline
+# is Cairo transport and riyadh-moves is Riyadh transport, and politics in their fields is a description
+# error, not an invitation: a political story on a metro blog is wrong editorially even when a word
+# matches. If akhbar ever leaves the index, political stories go back to excluded_political rather than
+# spreading across the estate.
+POLITICS_DESKS = ("akhbar",)
+POLITICS_DESK_REFUSED = ("cairoontheline", "riyadh-moves")
+
+
+def _politics_desk():
+    """The news desk row from the index, whatever kind of row it is.
+
+    akhbar is in UTILITY, so it is deliberately absent from blog_niches: a utility page is not a
+    routing target. It is still the desk the operator named for political stories, so it is read
+    from the index by name instead of through the niche list. If it is missing, political stories
+    have no destination and say so.
+    """
+    for row in (load_property_list() or []):
+        if row.get("slug") in POLITICS_DESK_REFUSED:
+            # named in the index as carrying politics, refused here: their subject is transport
+            continue
+        if row.get("slug") in POLITICS_DESKS:
+            return {"slug": row.get("slug"), "name": row.get("name"), "url": row.get("url"),
+                    "lang": (row.get("lang_code") or "ar")[:2],
+                    "fields": list(row.get("fields") or [])}
+    return None
+
+
 def fit_for(title, title_ar=None, field=None, market=None):
     """Fit is the niche verdict: which blog the estate already publishes could carry this topic.
 
@@ -3226,11 +3255,25 @@ def fit_for(title, title_ar=None, field=None, market=None):
                 "basis": "no local desk on the estate: %s" % why_loc}
     pol, why_pol = political_subject(title, field)
     if pol:
-        # the exclusion has to sit at the routing step, not only on the list: a niche pass that reads
-        # subject words can still send a political topic to a science channel
+        # 2026-12-23: the political filter is off, but the routing is not open. The operator took the
+        # filter off so the news desk can publish politics - not so every blog can. A political story
+        # used to be excluded at this step because a niche pass that reads subject words will happily
+        # send it to a science channel; with the exclusion gone the same story needs a named desk,
+        # or it is excluded exactly as before. One desk, by name, so the rule is readable: akhbar.
+        desk = _politics_desk()
+        if desk:
+            return {"score": None, "property": desk["slug"], "properties": [desk["slug"]],
+                    "route_to": desk["slug"], "confidence": "political_desk",
+                    "needs_new_site": False,
+                    "basis": "political story: %s is the only desk that carries it (%s)"
+                             % (desk["slug"], why_pol),
+                    "matched_terms": [], "vetoed": [], "widened_subject": None, "market": None,
+                    "niche": None, "niche_reason": "political story routed to the news desk",
+                    "gate": None}
         return {"score": None, "property": None, "properties": [], "route_to": "excluded_political",
                 "confidence": "political", "needs_new_site": False,
-                "basis": "kept out of the channel suggestions: %s" % why_pol}
+                "basis": "no news desk in the index, so this political story has no destination: %s"
+                         % why_pol}
     r = niche_fit(title, title_ar, field)
     n = r.get("niche")
     if not n:
