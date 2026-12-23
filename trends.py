@@ -409,7 +409,14 @@ FIELDS = {
                "liverpool", "arsenal", "chelsea", "messi", "ronaldo", "salah", "nba", "nfl", "f1",
                "olympic", "world cup", "afcon", "tennis", "boxing", "ufc", "coach", "transfer"],
         "ar": ["مباراة", "الدوري", "كأس", "هدف", "كرة القدم", "برشلونة", "ريال مدريد", "ناد", "لاعب", "لاعبين", "فريق", "منتخب", "مدرب", "ملعب", "مهاجم", "حارس", "انتقال اللاعب", "ليفربول",
-               "الأهلي", "الزمالك", "منتخب", "صلاح", "ميسي", "رونالدو", "أولمبياد", "مدرب", "انتقال"],
+               "الأهلي", "الزمالك", "منتخب", "صلاح", "ميسي", "رونالدو", "أولمبياد", "مدرب", "انتقال",
+               # 2026-12-23: the clubs and competitions a headline names without ever saying "match".
+               # «صراع الأرقام.. إنتر يطارد عرش يوفنتوس» was filed history because "تاريخ" was the only
+               # word in it that any field knew.
+               "إنتر", "يوفنتوس", "مانشستر", "لاوتارو", "السوبر الإيطالي", "دوري أبطال", "بايرن",
+               "باريس سان جيرمان", "تشيلسي", "توتنهام", "أرسنال", "دورتموند", "ميлан", "روما", "نابولي",
+               "الدوري الإنجليزي", "الدوري الإسباني", "الدوري المصري", "هاتريك", "ركلات الترجيح",
+               "الملاعب", "الانتقالات"],
         "owned": None, "new_site": "sport-ar", "angle_gap": "the tactical or number-based read, not the recap",
     },
     "entertainment": {
@@ -486,9 +493,12 @@ FIELDS = {
         "angle_gap": "one creature or one place, with what was actually observed",
     },
     "history": {
-        "en": ["history", "ancient", "empire", "war", "civilization", "pharaoh", "roman", "ottoman",
+        # 2026-12-23: "war"/"حرب" came out of history. A war story is politics, and with the word here
+        # every conflict story was filed as history: on the 20:54Z feed history held a war, a football
+        # match, a religious authority and a governor's event, and sport read zero.
+        "en": ["history", "ancient", "empire", "civilization", "pharaoh", "roman", "ottoman",
                "archaeolog", "museum", "artifact", "tomb", "excavat", "century", "medieval"],
-        "ar": ["تاريخ", "قديم", "إمبراطورية", "حرب", "حضارة", "فرعون", "رومان", "عثماني", "آثار",
+        "ar": ["تاريخ", "قديم", "إمبراطورية", "حضارة", "فرعون", "رومان", "عثماني", "آثار",
                "متحف", "مقبرة", "تنقيب", "قرن", "العصور الوسطى",
                # the words a history piece is told with: «مسلة حمورابي تباع في مزاد» was filed general
                # and left the history channel with no row at all
@@ -514,7 +524,10 @@ FIELDS = {
     "ar": ["انتخابات", "رئيس", "وزير", "برلمان", "حكومة", "حرب", "هدنة", "عقوبات", "احتجاج",
                "معاهدة", "قمة", "تصويت", "قانون", "سياسة", "سياسي", "النواب", "اليونيسف", "يونيسف",
                "الأمم المتحدة", "حقوق الإنسان", "المجلس القومي", "الحكومة", "مجلس الوزراء",
-               "غزة", "قطاع غزة", "الضفة", "السودان", "لبنان", "سوريا", "اليمن"],
+               "غزة", "قطاع غزة", "الضفة", "السودان", "لبنان", "سوريا", "اليمن",
+               # 2026-12-23: local government. A governor opening a kindergarten is not history and not
+               # a home-repair story; it is the same local-governance family the political rule excludes.
+               "محافظ", "المحافظة", "مديرية", "الوحدة المحلية", "مجلس المدينة"],
         "owned": None, "angle_gap": "what changes for a household, not the statement",
         "excluded_from_channels": True,
     },
@@ -537,7 +550,9 @@ FIELDS = {
     "religion": {
         "en": ["ramadan", "eid", "hajj", "umrah", "mosque", "quran", "prayer", "fatwa", "islamic",
                "christmas", "church", "pilgrim"],
-        "ar": ["رمضان", "عيد", "حج", "عمرة", "مسجد", "قرآن", "صلاة", "فتوى", "إسلامي", "كنيسة", "ميلاد"],
+        "ar": ["رمضان", "عيد", "حج", "عمرة", "مسجد", "قرآن", "صلاة", "فتوى", "إسلامي", "كنيسة", "ميلاد",
+               # 2026-12-23: an institutional religious story carries the body, not the word "religion"
+               "الأزهر", "وكيل الأزهر", "شيخ الأزهر", "المشيخة", "دار الإفتاء", "مفتي", "الكنيسة", "البابا"],
         "owned": "ghumood-wa-alghaz", "angle_gap": "the practice explained with its source",
     },
 }
@@ -1321,7 +1336,68 @@ def google_news(log, hl, gl, ceid, label):
     return out
 
 
+def field_news(log, field):
+    """One Google News query per field, instead of one per property.
+
+    2026-12-23: this replaced property_news as the way Arabic coverage enters the feed. That function
+    ran one query per property - 57 of 180 sources, 3414 of 6193 raw items - seeded by each property's
+    own match terms. Nothing was looping back from our own sites (the endpoints are news.google.com
+    searches), but the effect was the same shape: five AI properties meant five near-identical AI
+    queries, and no query at all for health, travel, food or sport. One query per field keeps the
+    Arabic input and makes the field mix follow the fields the estate publishes, not how many
+    properties it happens to have in each one.
+    """
+    words = [w for w in (FIELDS.get(field, {}).get("ar") or []) if w][:2]
+    if not words:
+        return []
+    query = " OR ".join('"%s"' % w for w in words)
+    sid = "fnews_%s" % field
+    url = "https://news.google.com/rss/search?q=%s&hl=ar&gl=EG&ceid=EG:ar" % urllib.parse.quote(query)
+    status, text, err = fetch_text(url)
+    if err:
+        log.fail(sid, "Field news: %s" % field, url, err, status)
+        return []
+    try:
+        root = ET.fromstring(text.encode("utf-8"))
+    except Exception as e:  # noqa: BLE001
+        log.fail(sid, "Field news: %s" % field, url, "xml parse: %s" % e, status)
+        return []
+    out, dropped_old, undated, newest_hours = [], 0, 0, None
+    now = datetime.now(timezone.utc)
+    items = list(root.iter("item"))
+    for rank, item in enumerate(items, 1):
+        raw = strip_tags(item.findtext("title") or "")
+        outlet = ""
+        if " - " in raw:
+            raw, outlet = raw.rsplit(" - ", 1)
+        when = _item_time(item)
+        if when is None:
+            undated += 1
+        else:
+            age = (now - when).total_seconds() / 3600.0
+            newest_hours = age if newest_hours is None else min(newest_hours, age)
+            if age > PROPERTY_NEWS_MAX_AGE_HOURS:
+                dropped_old += 1
+                continue
+        c = _cand(raw, lang="ar", geo="EG", source=sid, endpoint=url,
+                  signal={"kind": "field_news", "field": field, "rank": rank, "outlet": outlet,
+                          "pub_date": item.findtext("pubDate"),
+                          "published_at": when.isoformat() if when else None,
+                          "link": (item.findtext("link") or "").strip()})
+        if c:
+            out.append(c)
+    AGE_DROPS[sid] = {"source": sid, "outlet": "Google News search for %s" % field, "lang": "ar",
+                      "endpoint": url, "fetched_at": now.isoformat().replace("+00:00", "Z"),
+                      "items_in_feed": len(items), "kept": len(out),
+                      "dropped_older_than_limit": dropped_old, "undated": undated,
+                      "newest_hours": round(newest_hours, 1) if newest_hours is not None else None}
+    log.ok(sid, "Field news: %s" % field, url, len(out), dropped_old, status)
+    return out
+
+
 def property_news(log, prop):
+    """Superseded 2026-12-23 by field_news; kept only so an older caller fails loudly, not silently."""
+
     """Search Google News for one property's own subject, so each site gets a topic list of its own."""
     slug = prop.get("slug")
     seeds = [t for t in (prop.get("match_terms") or []) if t]
@@ -1924,8 +2000,9 @@ def discover(log, workers=10):
             jobs.append(ex.submit(google_trends, log, g))
         for hl, gl, ceid, label in GNEWS_EDITIONS:
             jobs.append(ex.submit(google_news, log, hl, gl, ceid, label))
-        for prop in (load_property_list() or []):
-            jobs.append(ex.submit(property_news, log, prop))
+        # 2026-12-23: one query per field, not one per property (see field_news)
+        for field in sorted(FIELDS):
+            jobs.append(ex.submit(field_news, log, field))
         cache = _feed_cache()
         for slug, label, url, lang in NICHE_FEEDS:
             jobs.append(ex.submit(niche_feed, log, slug, label, url, lang, cache))
@@ -3996,7 +4073,7 @@ def property_rows(built):
 # A desk feed's item link is the publisher's own article page, so it belongs here. It was missing,
 # and that one omission is why every row in the estate carried the search feed as its address and no
 # article at all: the Arabic desks were fetched, their links were known, and they were thrown away.
-LEAD_SIGNAL_KINDS = ("world_feed", "property_news", "gnews_edition", "niche_feed")
+LEAD_SIGNAL_KINDS = ("world_feed", "field_news", "property_news", "gnews_edition", "niche_feed")
 LEAD_CAP = 60
 LEAD_MAX_CHARS = 700
 LEAD_UA = {"User-Agent": "trend-engine/1.0 (+https://msalah3003-blip.github.io/)"}
