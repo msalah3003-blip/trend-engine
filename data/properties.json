@@ -1716,14 +1716,12 @@
    "subject": "Growing things on a balcony: what survives in a small pot, how often to water it, and what to do in an Egyptian summer.",
    "not_for": "landscaping projects, farm-scale agriculture, or plant shopping lists.",
    "match_terms": [
-    "زراعة",
-    "نباتات",
     "بلكونة",
-    "شتلات",
-    "ري",
-    "تربة",
     "زراعة منزلية",
-    "نبات"
+    "نبات منزلي",
+    "شتلات",
+    "أصص",
+    "تربة"
    ],
    "fields": [
     "nature",
