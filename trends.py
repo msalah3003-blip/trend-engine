@@ -3970,6 +3970,57 @@ def pre_rank(items):
     return sorted(items, key=key, reverse=True)
 
 
+def served_fields(index_path="data/properties.json"):
+    """The fields some property on the estate actually covers.
+
+    A field with no property behind it has no destination, so a topic in it has no place in the
+    feed, and the field quota below must not reserve a seat for it: three seats held for food or
+    sport would be three seats taken from a field that publishes.
+    """
+    out = set()
+    for n in blog_niches(index_path):
+        for f in (n.get("fields") or []):
+            if f:
+                out.add(f)
+    return out
+
+
+def quota_pick(rows, budget, per_field=3, served=None, title_of=lambda r: r.get("title")):
+    """Fill a budget from a ranked list, with at most per_field rows per served field first.
+
+    The estate used to get its field spread by accident: every property ran its own news search, so
+    every property arrived with its own rows and took its own place. One news search per field
+    removed that accident along with the duplication, and the shared score then filled the whole
+    list from the two or three fields whose stories score highest. The quota is the guarantee the
+    accident was providing: each served field gets its own seats before the global order fills the
+    rest, and the global order still decides who takes them.
+    """
+    chosen, seen, per = [], set(), {}
+    for r in rows:
+        f = r.get("field") or "general"
+        if served is not None and f not in served:
+            continue
+        if per.get(f, 0) >= per_field:
+            continue
+        t = title_of(r)
+        if t in seen:
+            continue
+        chosen.append(r)
+        seen.add(t)
+        per[f] = per.get(f, 0) + 1
+        if len(chosen) >= budget:
+            return chosen, per
+    for r in rows:
+        t = title_of(r)
+        if t in seen:
+            continue
+        chosen.append(r)
+        seen.add(t)
+        if len(chosen) >= budget:
+            break
+    return chosen, per
+
+
 def cap_by_blog(built, cap=8):
     """No single blog may take more than `cap` places in the feed. The overflow is kept in the file
     marked capped rather than dropped: a pile-up on one subject is the signal that the estate needs
@@ -8418,7 +8469,9 @@ def main():
     pool_stats = {"candidates": len(items), "fitted": pool_fitted, "excluded": pool_excluded,
                   "errors": pool_errors, "broad_seed": pool_broad}
     ranked = pre_rank(items)
-    measure_set = ranked[:90]
+    # A quota per served field before the global order fills the list: see quota_pick.
+    _served = served_fields()
+    measure_set, quota_counts = quota_pick(ranked, 90, per_field=3, served=_served)
     # A property's own candidates get measured even when general trending is quiet on its subject,
     # so every site's dynamic strip can show a topic list instead of only run numbers.
     seen_titles = {it["title"] for it in measure_set}
@@ -8470,7 +8523,10 @@ def main():
     # yet, so it never reached the top 55, then was held back for having no news. They get their
     # own news budget, best first-pass score first, so a candidate that scored can be judged on
     # its coverage instead of being dropped for lacking it.
-    news_titles = {f["title"] for f in first[:55]}
+    # The same quota governs the news budget. Without it a quota seat that reached the scoring
+    # pass still died at the news gate, because only the global top 55 ever got a news read.
+    _news_rows, _ = quota_pick(first, 55, per_field=3, served=_served)
+    news_titles = {f["title"] for f in _news_rows}
     rescued_titles = {it["title"] for it in measure_set[90:]}
     news_extra = [f["title"] for f in first[55:] if f["title"] in rescued_titles][:NEWS_EXTRA_BUDGET]
     news_titles.update(news_extra)
@@ -8722,6 +8778,14 @@ def main():
         "gdelt": gdelt_reads,
         "items": built[:60],
         "properties": property_rows(built),
+        "field_quota": {
+            "note": "seats reserved per served field before the global order fills the list. A field "
+                    "no property covers gets no seat: it has no destination on the estate.",
+            "per_field": 3, "measure_budget": 90, "news_budget": 55,
+            "served_fields": sorted(_served),
+            "seats_used": {f: c for f, c in sorted(quota_counts.items()) if c},
+            "fields_in_measure_set": len({it.get("field") for it in measure_set}),
+            "unserved_fields": sorted({str(it.get("field")) for it in ranked} - _served)},
         "niches": niche_rows(built, capped_topics,
                              dict(pool_stats, excluded_ranked=sum(
                                  1 for b in watch if b.get("excluded_reason")))),
