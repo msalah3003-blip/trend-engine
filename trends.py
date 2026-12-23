@@ -3996,7 +3996,24 @@ def served_fields(index_path="data/properties.json"):
     return out
 
 
-def quota_pick(rows, budget, per_field=3, served=None, title_of=lambda r: r.get("title")):
+@lru_cache(maxsize=40000)
+def candidate_field(title, title_ar=None):
+    """A candidate's field before it is scored.
+
+    The quota has to know a candidate's field while it is still a raw candidate. The scored row
+    carries "field", but scoring happens after the list is chosen, so a quota that read r["field"]
+    found nothing on every row, filled its budget in the plain global order and reported zero seats:
+    it looked installed and did nothing. The field is read here with the same classifier build()
+    uses, so the seat a candidate takes is the field it will be published under.
+    """
+    try:
+        return (classify(title, title_ar or "") or {}).get("field")
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def quota_pick(rows, budget, per_field=3, served=None, title_of=lambda r: r.get("title"),
+               field_of=None):
     """Fill a budget from a ranked list, with at most per_field rows per served field first.
 
     The estate used to get its field spread by accident: every property ran its own news search, so
@@ -4006,9 +4023,10 @@ def quota_pick(rows, budget, per_field=3, served=None, title_of=lambda r: r.get(
     accident was providing: each served field gets its own seats before the global order fills the
     rest, and the global order still decides who takes them.
     """
+    field_of = field_of or (lambda r: r.get("field"))
     chosen, seen, per = [], set(), {}
     for r in rows:
-        f = r.get("field") or "general"
+        f = field_of(r) or "general"
         if served is not None and f not in served:
             continue
         if per.get(f, 0) >= per_field:
@@ -8482,7 +8500,9 @@ def main():
     ranked = pre_rank(items)
     # A quota per served field before the global order fills the list: see quota_pick.
     _served = served_fields()
-    measure_set, quota_counts = quota_pick(ranked, 90, per_field=3, served=_served)
+    _field_of = lambda r: r.get("field") or candidate_field(r.get("title"), r.get("title_ar"))
+    measure_set, quota_counts = quota_pick(ranked, 90, per_field=3, served=_served,
+                                           field_of=_field_of)
     # A property's own candidates get measured even when general trending is quiet on its subject,
     # so every site's dynamic strip can show a topic list instead of only run numbers.
     seen_titles = {it["title"] for it in measure_set}
@@ -8536,7 +8556,7 @@ def main():
     # its coverage instead of being dropped for lacking it.
     # The same quota governs the news budget. Without it a quota seat that reached the scoring
     # pass still died at the news gate, because only the global top 55 ever got a news read.
-    _news_rows, _ = quota_pick(first, 55, per_field=3, served=_served)
+    _news_rows, _ = quota_pick(first, 55, per_field=3, served=_served, field_of=_field_of)
     news_titles = {f["title"] for f in _news_rows}
     rescued_titles = {it["title"] for it in measure_set[90:]}
     news_extra = [f["title"] for f in first[55:] if f["title"] in rescued_titles][:NEWS_EXTRA_BUDGET]
@@ -8795,8 +8815,9 @@ def main():
             "per_field": 3, "measure_budget": 90, "news_budget": 55,
             "served_fields": sorted(_served),
             "seats_used": {f: c for f, c in sorted(quota_counts.items()) if c},
-            "fields_in_measure_set": len({it.get("field") for it in measure_set}),
-            "unserved_fields": sorted({str(it.get("field")) for it in ranked} - _served)},
+            "fields_in_measure_set": len({f for f in (_field_of(it) for it in measure_set) if f}),
+            "fields_in_measure_set_list": sorted({f for f in (_field_of(it) for it in measure_set) if f}),
+            "unserved_fields": sorted({f for f in (_field_of(it) for it in ranked) if f and f not in _served})},
         "niches": niche_rows(built, capped_topics,
                              dict(pool_stats, excluded_ranked=sum(
                                  1 for b in watch if b.get("excluded_reason")))),
