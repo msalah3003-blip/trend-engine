@@ -1678,6 +1678,110 @@
    "fields": [],
    "fields_source": "the site's own index page: «مواصلات القاهرة والتنقل»",
    "fields_basis": "no fields on purpose: this row exists so the site appears in the directory, and it never takes a route"
+  },
+  {
+   "slug": "asasyat-albarmaga",
+   "name": "أساسيات البرمجة (asasyat-albarmaga)",
+   "url": "https://asasyat-albarmaga.blogspot.com",
+   "kind": "blog",
+   "language": "العربية",
+   "lang_code": "ar",
+   "subject": "Programming from zero in Arabic: one concept per post, the code in the page, and the mistake everyone makes first.",
+   "not_for": "framework news, release notes, or a course that needs an account.",
+   "match_terms": [
+    "برمجة",
+    "تعلم البرمجة",
+    "لغة برمجة",
+    "بايثون",
+    "جافاسكريبت",
+    "كود",
+    "html",
+    "css",
+    "دالة",
+    "مصفوفة"
+   ],
+   "fields": [
+    "tech"
+   ],
+   "fields_source": "subject",
+   "fields_basis": "2026-12-23: verified Blogger id 5504587127578840683, page answers 200"
+  },
+  {
+   "slug": "balkona-khadra",
+   "name": "بلكونة خضرا (balkona-khadra)",
+   "url": "https://balkona-khadra.blogspot.com",
+   "kind": "blog",
+   "language": "العربية",
+   "lang_code": "ar",
+   "subject": "Growing things on a balcony: what survives in a small pot, how often to water it, and what to do in an Egyptian summer.",
+   "not_for": "landscaping projects, farm-scale agriculture, or plant shopping lists.",
+   "match_terms": [
+    "زراعة",
+    "نباتات",
+    "بلكونة",
+    "شتلات",
+    "ري",
+    "تربة",
+    "زراعة منزلية",
+    "نبات"
+   ],
+   "fields": [
+    "nature",
+    "home"
+   ],
+   "fields_source": "subject",
+   "fields_basis": "2026-12-23: verified Blogger id 1137479404861493010, page answers 200"
+  },
+  {
+   "slug": "nusuk-codes",
+   "name": "أكواد نسك (nusuk-codes)",
+   "url": "https://nusuk-codes.blogspot.com",
+   "kind": "blog",
+   "language": "العربية",
+   "lang_code": "ar",
+   "subject": "Umrah through the Nusuk app: which code, where it goes, what each refusal means, and what to do next.",
+   "not_for": "Hajj packages, travel agency offers, or religious rulings.",
+   "match_terms": [
+    "نسك",
+    "عمرة",
+    "تصريح عمرة",
+    "حجز عمرة",
+    "تأشيرة عمرة",
+    "الحرم",
+    "مكة",
+    "المدينة"
+   ],
+   "fields": [
+    "travel",
+    "religion"
+   ],
+   "fields_source": "subject",
+   "fields_basis": "2026-12-23: verified Blogger id 373682940505675762, page answers 200"
+  },
+  {
+   "slug": "flosk-bebasata",
+   "name": "فلوسك ببساطة (flosk-bebasata)",
+   "url": "https://flosk-bebasata.blogspot.com",
+   "kind": "blog",
+   "language": "العربية",
+   "lang_code": "ar",
+   "subject": "Personal money in plain Arabic: a budget that survives the month, what a loan really costs, and how to save on an Egyptian salary.",
+   "not_for": "stock picking, crypto tips, or investment advice.",
+   "match_terms": [
+    "فلوس",
+    "ميزانية",
+    "ادخار",
+    "مصاريف",
+    "قرض",
+    "توفير",
+    "راتب",
+    "مصروف"
+   ],
+   "fields": [
+    "money"
+   ],
+   "fields_source": "subject",
+   "fields_basis": "2026-12-23: verified Blogger id 5941168882991306783, page answers 200"
   }
  ],
  "fields_note": "fields are derived from what each property publishes (data/property_fields.json), not declared",
