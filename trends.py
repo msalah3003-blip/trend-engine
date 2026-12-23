@@ -2841,7 +2841,8 @@ def governance_subject(title):
 LOCAL_BODIES = ("محافظ", "المحافظ", "محافظة", "مديرية", "الوحدة المحلية", "مجلس المدينة",
                 "رئيس الحي", "حي ", "مجلس المحافظة")
 LOCAL_EVENTS = ("يشهد", "افتتح", "افتتحت", "تفقد", "أعلن", "أعلنت", "قرر", "قررت", "شهد",
-                "كرّم", "كرّمت", "بحث", "ناقش", "التقى", "عقد")
+                "كرّم", "كرّمت", "بحث", "ناقش", "التقى", "عقد",
+                "تسويات", "ندوات", "ندوة", "قوافل", "حملات", "حملة", "معرض", "مبادرة")
 
 
 def local_governance_subject(title):
@@ -2917,8 +2918,13 @@ def _term_hit(term, text):
     if not arabic and len(term) <= 3:
         # Latin three-letter terms match inside longer words far more than they name a subject: the
         # cars term "ev" hit "review" and filed a phone review as a car story, and "car" sits inside
-        # "career". A short Latin term has to start a word.
-        return re.search(r"(?<![0-9a-z])" + re.escape(term), text) is not None
+        # "career". A short Latin term has to start a word - and, since 2026-12-23, has to end one
+        # too, allowing only a plural. "ev" starting a word was still enough to file «Christmas Eve
+        # supermoon» as cars: "eve" begins with "ev". A short term now matches itself or its plural
+        # and nothing else, so "car" still reaches "cars" and "ev" no longer reaches "eve", "even",
+        # "every" or "event".
+        return re.search(r"(?<![0-9a-z])" + re.escape(term) + r"(?:s|es)?(?![0-9a-z])",
+                         text) is not None
     return term in text
 
 
@@ -2993,6 +2999,22 @@ def classify(title, context=""):
     # League history" is a football story that uses the word history, not a history story. When a
     # sport word is in the line and something else ties with it, the sport word is the subject.
     hits.sort(key=lambda h: (-h["points"], 0 if h["field"] == "sport" else 1, h["field"]))
+    # A holiday name is a date, not a subject. The supermoon row was filed cars by a keyword defect,
+    # and fixing that alone made it religion - which is worse, because religion is a field the
+    # operator took off the source, so a moon story would leave the feed entirely. When religion
+    # rests on an occasion word alone and the line names something in the sky, the sky is the story.
+    OCCASION_ONLY = {"عيد", "ميلاد", "christmas", "eid", "رمضان", "ramadan", "احتفالات", "احتفال"}
+    SKY_SUBJECT = ("قمر", "بدر", "خسوف", "كسوف", "شهاب", "نيزك", "moon", "supermoon", "eclipse",
+                   "meteor", "lunar")
+    if hits and hits[0]["field"] == "religion":
+        _rel = [h for h in hits if h["field"] == "religion"][0]
+        _rel_words = {str(w).strip("*").lower() for w in _rel["hits"]}
+        if _rel_words and _rel_words <= OCCASION_ONLY and any(_term_hit(w, t_low) for w in SKY_SUBJECT):
+            hits = [h for h in hits if h["field"] != "religion"]
+            if not hits:
+                return {"field": "general", "fields": [],
+                        "basis": "religion rested on a holiday name and the subject is in the sky",
+                        "confidence": 0.0, "all": []}
     if hits and hits[0]["field"] == "space":
         sp = hits[0]
         weak = [h.strip("*").lower() for h in sp["hits"] if h.strip("*").lower() in SPACE_AMBIGUOUS]
@@ -8617,6 +8639,18 @@ def main():
         }
         b["seed_guard"] = guard
         reason = None
+        # A local-government event is read before the political veto, not after it. «حصاد مديريات
+        # العمل بالمحافظات» carries «المحافظات», the veto takes it as politics, and the row left
+        # under the political reason - so the local route existed in the code and never fired once.
+        # The two are different things: a local event has no desk here, a political story has a
+        # field. Read the narrow one first and the row says which it was.
+        _loc, _loc_why = local_governance_subject(b["title"])
+        if _loc:
+            b["excluded_reason"] = "excluded_local"
+            b["not_ranked_because"] = _loc_why
+            b["fit"] = {"route_to": "excluded_local", "basis": _loc_why}
+            watch.append(b)
+            continue
         v = veto(b["title"], b.get("title_ar"), b["field"])
         if v:
             b["excluded_reason"] = v
