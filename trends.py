@@ -20,6 +20,13 @@ import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FuturesTimeout
+
+# The two paths every other path in this module is built from. They lived at line 4041, and the
+# dashboard rebuild moved the block that held them: the module then raised NameError at import, and
+# every scheduled run failed inside "Run the engine" for hours while the gate job reported green.
+# Defined next to the imports, where no later edit can move them out from under a use.
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(ROOT, "data")
 from datetime import datetime, timedelta, timezone
 
 
