@@ -35,7 +35,7 @@ from datetime import datetime, timedelta, timezone
 
 
 # ==================== core.py ====================
-import gzip, hashlib, io, json, os, re, threading, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import gzip, hashlib, html, io, json, os, re, threading, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -4452,6 +4452,68 @@ def _resolve_gnews_once(link, budget):
         return None
 
 
+BING_RESOLVED = {}
+BING_BUDGET = [40]
+_bing_lock = threading.Lock()
+
+
+def _bing_news_urls(query, count=10, lang="ar", cc="eg"):
+    """Bing News results for one query, as (title, url) pairs with Bing's wrapper unwrapped."""
+    q = urllib.parse.quote(query)
+    url = ("https://www.bing.com/news/search?q=%s&format=RSS&setlang=%s&cc=%s&count=%d"
+           % (q, lang, cc, count))
+    status, text, err = fetch_text(url, timeout=15, retries=1)
+    if err or not text:
+        return []
+    out = []
+    for raw in re.findall(r"(?is)<item>(.*?)</item>", text):
+        t = re.search(r"(?is)<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", raw)
+        l = re.search(r"(?is)<link>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</link>", raw)
+        if not (t and l):
+            continue
+        link = html.unescape(l.group(1).strip())
+        m = re.search(r"[?&]url=([^&]+)", link)
+        if m:
+            link = urllib.parse.unquote(m.group(1))
+        if _usable_link(link) and not is_gnews(link):
+            out.append((strip_tags(html.unescape(t.group(1).strip())), link))
+    return out
+
+
+def resolve_via_bing(title, budget=None):
+    """The article address for a headline, from Bing News, when Google's redirect will not resolve.
+
+    Google serves its article page to the runner in a shape the resolver cannot read: the same
+    links resolve from another host in 0.2s each, and 41 of 41 failed inside the runner. Bing News
+    answers a headline query with the publisher's own address inside its apiclick wrapper, and the
+    hub's site line already uses that endpoint from the same runner. The match has to be the same
+    headline - a similar one is a different story, and a wrong URL is worse than no URL - so the
+    titles have to share most of their words, not just a name.
+    """
+    if not title or title in BING_RESOLVED:
+        return BING_RESOLVED.get(title)
+    budget = BING_BUDGET if budget is None else budget
+    with _bing_lock:
+        if budget[0] <= 0:
+            return None
+        budget[0] -= 1
+    want = set(norm(title).split())
+    if len(want) < 3:
+        return None
+    best = None
+    for t, link in _bing_news_urls(title):
+        got = set(norm(t).split())
+        if not got:
+            continue
+        overlap = len(want & got) / float(len(want | got))
+        if overlap >= 0.6 and (best is None or overlap > best[0]):
+            best = (overlap, link)
+    if best:
+        BING_RESOLVED[title] = best[1]
+        return best[1]
+    return None
+
+
 def lead_links(g):
     """Article URLs behind a candidate, best first.
 
@@ -4529,6 +4591,10 @@ def source_url(g):
             continue
         if is_gnews(link):
             resolved = resolve_gnews(link, budget=SRC_RESOLVE_BUDGET)
+            if not resolved:
+                # Google's own route is the first choice and it is the one the runner cannot take.
+                # Bing is the second route, and it answers from the same runner.
+                resolved = resolve_via_bing(g.get("title"))
             if resolved:
                 return {"source_url": resolved, "source_url_kind": "article_unverified"}
             # It would not resolve from here. Saying "unresolved" and keeping the redirect beside it
@@ -4725,11 +4791,19 @@ def lead_pass(log, built, cap=LEAD_CAP, workers=6):
         for c in cands[:3]:
             link = c["link"]
             if c.get("needs_resolve") or is_gnews(link):
-                link = resolve_gnews(link)
-                if not link:
-                    tried.append("unresolvable_google_news")
-                    continue
-                c = dict(c, link=link, kind="google_news_resolved")
+                resolved = resolve_gnews(link)
+                if resolved:
+                    c = dict(c, link=resolved, kind="google_news_resolved")
+                else:
+                    # The runner cannot read Google's article page; Bing answers from the same runner.
+                    # Without this the whole lead pass starves on a pass where the redirects fail:
+                    # 11 of 58 candidates got a lead on the 22:24Z pass, against 36 of 51 before.
+                    resolved = resolve_via_bing(b.get("title"))
+                    if not resolved:
+                        tried.append("unresolvable_google_news")
+                        continue
+                    c = dict(c, link=resolved, kind="bing_resolved")
+                link = c["link"]
             host = urllib.parse.urlsplit(link).netloc or "?"
             with walled_lock:
                 known = walled.get(host)
