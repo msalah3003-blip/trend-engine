@@ -27,6 +27,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as
 # Defined next to the imports, where no later edit can move them out from under a use.
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data")
+# DOCS was defined beside ROOT and DATA and went missing with them. The pass ran for twenty
+# minutes, reached its last write, and died there: "NameError: name 'DOCS' is not defined" at
+# trends.py line 9109. One missing path at the end of a run costs the whole run.
+DOCS = os.path.join(ROOT, "docs")
 from datetime import datetime, timedelta, timezone
 
 
