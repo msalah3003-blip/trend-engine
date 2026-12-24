@@ -103,6 +103,36 @@ def _throttle(url):
         time.sleep(slot - now)
 
 
+# One publishing cycle is twenty minutes (the cron in the hub's trends.yml). A single missed cycle is
+# a quiet minute; two in a row is a stopped clock. 45 minutes lets one late fire through and alarms on
+# the second, which is the same deadline the hub's status.json carries (MAX_EXPECTED_AGE_MINUTES=120 is
+# the six-hour build's limit, not this feed's).
+FEED_CADENCE_MINUTES = 20
+FEED_LATE_AFTER_MINUTES = 45
+
+
+def feed_health(generated_at, sources_ok, sources_failed, topics):
+    """The feed's own deadline and whether this pass was whole, for whoever reads it."""
+    try:
+        t = datetime.fromisoformat(str(generated_at).replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=timezone.utc)
+        nxt = (t + timedelta(minutes=FEED_LATE_AFTER_MINUTES)).isoformat().replace("+00:00", "Z")
+    except Exception:  # noqa: BLE001
+        nxt = None
+    return {"generated_at": generated_at,
+            "cadence_minutes": FEED_CADENCE_MINUTES,
+            "late_after_minutes": FEED_LATE_AFTER_MINUTES,
+            "next_expected_by": nxt,
+            "sources_ok": sources_ok, "sources_failed": sources_failed,
+            "complete": bool(sources_ok) and not sources_failed,
+            "topics": topics,
+            "note": ("generated_at is when this payload was produced. next_expected_by is the moment "
+                     "the feed has missed more than one cycle: past it, a consumer should treat the "
+                     "feed as late and say so. complete is false when any source failed this pass, "
+                     "whatever the stamp says.")}
+
+
 def now_iso():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
@@ -2028,10 +2058,16 @@ def discover(log, workers=10):
         # A property with no match terms used to disappear in silence: property_news returned an empty
         # list and logged nothing, so four of the estate's blogs sat in the index unqueried and
         # unroutable with no trace anywhere. They are named here every run until they are wired.
-        for prop in (load_property_list() or []):
-            if not (prop.get("match_terms") or []):
-                log.fail("seeds_%s" % prop.get("slug"), "Property without seeds: %s" % prop.get("slug"),
-                         prop.get("url") or "", "no match_terms in data/properties.json", None)
+        #
+        # 2026-12-25: one row, not one per property. The run now reads the estate's own registry of
+        # 116 properties instead of the engine's drifted copy of 68, and 41 of the 47 it had never
+        # seen carry no seeds. Forty-one failure rows a pass would bury the failures that matter, so
+        # the list is one row that names them all: the fact is kept, the flood is not.
+        unseeded = [p.get("slug") for p in (load_property_list() or [])
+                    if not (p.get("match_terms") or [])]
+        if unseeded:
+            log.fail("seeds", "%d properties in the registry carry no seeds" % len(unseeded),
+                     "data/properties.json", ", ".join(unseeded), None)
         cache = _feed_cache()
         for slug, label, url, lang in NICHE_FEEDS:
             jobs.append(ex.submit(niche_feed, log, slug, label, url, lang, cache))
@@ -4467,16 +4503,31 @@ def source_url(g):
     news.google.com redirect, which returns the News app shell with no recoverable address. When no
     article link exists, the endpoint of the feed that produced the headline is the honest answer,
     and source_url_kind says "feed" so a feed address is never read as an article page.
+
+    2026-12-25: a news.google.com address is never published as a row's source_url. It is a redirect,
+    not an article: a reader cannot cite it, the site drops it, and the 13 rows carrying one in the
+    21:36Z feed were rows whose story had a publisher address all along - every one of them resolved
+    on the first try when this was measured. The redirect is resolved here, and when it will not
+    resolve the row falls back to the feed endpoint rather than to a link that leads back to Google.
     """
     lead = g.get("lead_source") or {}
     read = bool((g.get("lead") or "").strip()) and not lead.get("error")
     if read and _usable_link(lead.get("link")):
         return {"source_url": lead["link"], "source_url_kind": "article"}
-    links = lead_links(g)
-    if links:
-        # a publisher link we never read a paragraph from is a candidate address, not an article:
-        # calling it an article would put an unchecked page in front of a reader
-        return {"source_url": links[0]["link"], "source_url_kind": "article_unverified"}
+    # a link the lead pass resolved is a publisher address; we read no paragraph from it, so it is a
+    # candidate address rather than a verified article
+    if _usable_link(lead.get("link")) and not is_gnews(lead.get("link")):
+        return {"source_url": lead["link"], "source_url_kind": "article_unverified"}
+    for cand in lead_links(g)[:3]:
+        link = cand.get("link")
+        if not link:
+            continue
+        if is_gnews(link):
+            resolved = resolve_gnews(link)
+            if resolved:
+                return {"source_url": resolved, "source_url_kind": "article_unverified"}
+            continue
+        return {"source_url": link, "source_url_kind": "article_unverified"}
     for d in g.get("discovery") or []:
         if d.get("endpoint"):
             return {"source_url": d["endpoint"], "source_url_kind": "feed"}
@@ -4505,6 +4556,63 @@ def lead_from_html(page, limit=LEAD_MAX_CHARS):
     m = re.search(r"""(?is)<meta[^>]+name=["']description["'][^>]+content=["']([^"']{60,})""", page)
     if m:
         return strip_tags(m.group(1))[:limit]
+    return None
+
+
+# The article page's own publication date, when it states one. The feed's pubDate is the outlet's
+# date for a story it wrote, and Google's index time for one it only linked to; the page is the
+# publisher's own statement, so it is the date a reader can check. Order: schema.org datePublished,
+# then article:published_time, then the first <time datetime>. dateModified is never used: an edit
+# is not a publication.
+DATE_RX = (
+    re.compile(r'"datePublished"\s*:\s*"([^"]+)"'),
+    re.compile(r"""(?is)<meta[^>]+property=["']article:published_time["'][^>]+content=["']([^"']+)"""),
+    re.compile(r"""(?is)<meta[^>]+content=["']([^"']+)["'][^>]+property=["']article:published_time"""),
+    re.compile(r"""(?is)<time[^>]+datetime=["']([^"']+)"""),
+)
+
+
+def parse_any_dt(text):
+    """A date from a page, or None. Accepts the shapes publishers actually print."""
+    t = (text or "").strip()
+    if not t or len(t) < 8:
+        return None
+    t = t.replace("Z", "+00:00")
+    t = re.sub(r"\s+", " ", t)
+    for shape in ("%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M:%S%z",
+                  "%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M%z", "%Y-%m-%d"):
+        try:
+            dt = datetime.strptime(t[:len(datetime.now().strftime(shape))], shape)
+            return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt
+        except Exception:  # noqa: BLE001
+            continue
+    try:
+        dt = datetime.fromisoformat(t)
+        return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def page_published(page, now=None):
+    """The page's own published date as an ISO string, or None when it states none we can trust.
+
+    A date in the future by more than six hours, or older than thirty days, is a template default
+    or a "last updated" stamp rather than this story's publication, and is refused: a wrong date
+    is worse than a missing one, because the site ages the row with it.
+    """
+    if not page:
+        return None
+    now = now or datetime.now(timezone.utc)
+    for rx in DATE_RX:
+        for m in rx.finditer(page[:400000]):
+            dt = parse_any_dt(m.group(1))
+            if not dt:
+                continue
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            age_h = (now - dt).total_seconds() / 3600.0
+            if -6 <= age_h <= 24 * 30:
+                return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
     return None
 
 
@@ -4557,17 +4665,22 @@ def fetch_lead(link, variants=()):
     the paragraph has to share two words with one of the story's wordings, or the lead is reported as
     unverified rather than passed on: a wrong paragraph would make the guard call the wrong topic a
     duplicate, which is worse than having no paragraph at all.
+
+    The page's own published date comes back with the lead, because this is the only place in a pass
+    where the article page is read: taking it here costs no extra request, and a date read from the
+    publisher's own markup is the one the feed can hand the site as verified.
     """
     status, text, err = fetch_text(link, timeout=20, retries=1, extra_headers=LEAD_UA)
     if err:
-        return None, err, status
+        return None, err, status, None
+    pub = page_published(text)
     lead = lead_from_html(text)
     if not lead:
-        return None, "no article paragraph on the page", status
+        return None, "no article paragraph on the page", status, pub
     pt = page_title(text)
     if variants and not any(_shares(pt, v) or _shares(lead, v) for v in variants):
-        return None, "page does not look like this story (title: %s)" % (pt[:70] or "none"), status
-    return lead, None, status
+        return None, "page does not look like this story (title: %s)" % (pt[:70] or "none"), status, pub
+    return lead, None, status, pub
 
 
 # How long the whole lead batch may take. A request has its own 25s timeout and two retries; this is the
@@ -4614,9 +4727,9 @@ def lead_pass(log, built, cap=LEAD_CAP, workers=6):
             if known:
                 tried.append("not retried: %s answered %s earlier in this pass" % (host, known))
                 continue
-            lead, err, status = fetch_lead(link, _title_variants(b))
+            lead, err, status, pub = fetch_lead(link, _title_variants(b))
             if lead:
-                return b["title"], lead, None, c, status
+                return b["title"], lead, None, c, status, pub
             if status in (401, 403):
                 with walled_lock:
                     walled[host] = status
@@ -4624,7 +4737,7 @@ def lead_pass(log, built, cap=LEAD_CAP, workers=6):
                 continue
             tried.append(err or "no lead")
             break
-        return b["title"], None, "; ".join(tried) or "no lead", src, None
+        return b["title"], None, "; ".join(tried) or "no lead", src, None, None
 
     got = {}
     # A deadline on the whole batch, not just on each request. On 2026-12-12 a pass sat in this
@@ -4636,10 +4749,10 @@ def lead_pass(log, built, cap=LEAD_CAP, workers=6):
         try:
             for f in as_completed(futs, timeout=LEAD_BATCH_DEADLINE):
                 try:
-                    title, lead, err, src, status = f.result()
+                    title, lead, err, src, status, pub = f.result()
                     got[title] = {"lead": lead, "link": src["link"], "kind": src["kind"],
                                   "outlet": src.get("outlet"), "fetched_at": now_iso(),
-                                  "error": err, "http_status": status}
+                                  "error": err, "http_status": status, "published_at": pub}
                 except Exception as e:  # noqa: BLE001
                     log.fail("lead_fetch", "lead paragraph", "-", e)
         except FuturesTimeout:
@@ -4654,7 +4767,8 @@ def lead_pass(log, built, cap=LEAD_CAP, workers=6):
                                     "error": "no resolvable article link (%s)" % link_state(b)}
         b["lead"] = r.get("lead")
         b["lead_source"] = {"link": r.get("link"), "kind": r.get("kind"), "outlet": r.get("outlet"),
-                            "fetched_at": r.get("fetched_at"), "error": r.get("error")}
+                            "fetched_at": r.get("fetched_at"), "error": r.get("error"),
+                            "published_at": r.get("published_at")}
         rows.append({"title": b["title"], "link": r.get("link"), "kind": r.get("kind"),
                      "link_state": link_state(b), "got": bool(r.get("lead")),
                      "error": r.get("error")})
@@ -8870,11 +8984,17 @@ def main():
     pub_line = _publishing_line(built, published_ledger)
     dropped_rows = _not_in_line(built, pub_line)
 
+    gen_at = now_iso()
     payload = {
         "engine": {"name": "trend-engine", "version": "1.0", "repo": "https://github.com/msalah3003-blip/trend-engine",
                    "dashboard": "https://msalah3003-blip.github.io/trend-engine/",
                    "feed": "https://msalah3003-blip.github.io/trend-engine/data/latest.json"},
-        "generated_at": now_iso(),
+        "generated_at": gen_at,
+        # Whether the feed itself is late, said in the feed rather than left to a reader to work out.
+        # An age written at publish time is always zero and reads as healthy forever, so what is
+        # published is the deadline: next_expected_by is the stamp plus one missed cycle. A consumer
+        # compares its own clock to that and never subtracts two timestamps of unknown meaning.
+        "feed_health": feed_health(gen_at, len(ok_sources), len(failed_sources), len(built)),
         "window_hours": 24,
         "run": {"duration_seconds": round(time.time() - t_start, 1), "topics_measured": len(built),
                 "candidates_seen": len(items), "raw_items": len(cands),

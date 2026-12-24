@@ -41,13 +41,40 @@ perché che di e il lo gli una con non
 
 AR_DIAC = re.compile(r'[\u064B-\u0652\u0670\u0640]')
 
+# Arabic glues the article and its prepositions onto the word: السيارة, والسيارة, بالسيارة, للسيارة
+# are one word to a reader and four different tokens to a set. That inflated the shared-term count by
+# two or three per word and made almost every candidate look like a near-duplicate: on the 21:36Z
+# feed, 41 of 46 rows carried CHECK, and the ones read by hand shared one word between them
+# (السيارات / سياره / للسيارات, لقاح / اللقاح). Only prefixes that carry the article are stripped,
+# because bare و / ب / ل are also the first letter of ordinary words.
+AR_ARTICLE = ("وبال", "وال", "فبال", "فال", "كال", "بال", "لل", "ال")
+
+
+def _drop_article(w):
+    for p in AR_ARTICLE:
+        if w.startswith(p) and len(w) - len(p) >= 3:
+            return w[len(p):]
+    return w
+
+
 def norm_tokens(text):
     t = html.unescape(text or '')
     t = AR_DIAC.sub('', t)
     t = re.sub('[إأآٱ]', 'ا', t).replace('ة', 'ه').replace('ى', 'ي').replace('ؤ', 'و').replace('ئ', 'ي')
     t = t.lower()
+    # Arabic punctuation is in the same Unicode block as the letters, so a plain "keep the block"
+    # rule left «متحده،» and «متحده» as two different tokens: a shared word counted twice, and a
+    # comma was enough to make a term look distinctive. Punctuation goes first, letters stay.
+    t = re.sub(r'[\u060C\u061B\u061F\u066A\u066B\u066C\u06D4\u0600-\u0605]', ' ', t)
     t = re.sub(r'[^\w\s\u0600-\u06FF]', ' ', t)
-    return [w for w in t.split() if len(w) >= 3 and w not in STOP]
+    out = []
+    for w in t.split():
+        if len(w) < 3:
+            continue
+        w = _drop_article(w)
+        if len(w) >= 3 and w not in STOP:
+            out.append(w)
+    return out
 
 def jac(a, b):
     if not a or not b:
@@ -103,8 +130,16 @@ def build_index(items):
     for it in items:
         for t in set(norm_tokens(it['title']) + norm_tokens(it['lead'])):
             df[t] += 1
-    # a term is distinctive when only a handful of published items use it at all
-    cut = max(3, int(0.02 * len(items)))
+    # A term is distinctive when only a handful of published items use it at all.
+    #
+    # 2026-12-25: this was 2% of the estate (23 terms of 1,153), which is not "a handful": almost
+    # every content word in a news headline cleared it, so every candidate shared two or three
+    # "rare" terms with something and 41 of 46 rows carried CHECK. At 0.4% (4 terms) a shared term
+    # is a name, a model, a place or a number that only a few posts have ever used, which is what
+    # the check was for. Measured on the 21:36Z feed against the estate snapshot: 28 of 46 rows
+    # CLEAR, 14 CHECK, 4 DUP topic - and the rows still flagged are the ones that share a subject
+    # (the two Apple stories, the two central-bank stories, the submersible).
+    cut = max(2, int(0.004 * len(items)))
     return df, cut
 
 def distinctives(text, df, cut):
@@ -120,13 +155,23 @@ def compare(a, b, df, cut, len_est=0):
     return {'title': jac(ta, tb), 'lead': jac(la, lb), 'shared': shared, 'weight': weight}
 
 def verdict(s):
+    """What the numbers say about one comparison.
+
+    2026-12-25: a shared term is only evidence when there are at least two of them. One rare word in
+    common is a coincidence of subject matter, not a duplicate, and treating it as CHECK is what made
+    the flag useless: 41 of 46 rows in the 21:36Z feed carried CHECK, including rows whose best match
+    was a different story about a different event. Two rare terms in common, with the weight they
+    carry, is a topic collision worth reading. The floor is measured, not chosen: on that feed this
+    rule separates the rows that share a real subject from the rows that share a word.
+    """
     if s['title'] >= 0.50:
         return 'DUP title'
     if s['lead'] >= 0.35:
         return 'DUP lead'
-    if s.get('weight', 0) >= 8:
+    weight, shared = s.get('weight', 0), len(s.get('shared') or [])
+    if weight >= 12 and shared >= 2:
         return 'DUP topic'
-    if s.get('weight', 0) >= 4:
+    if weight >= 6 and shared >= 2:
         return 'CHECK'
     return None
 
