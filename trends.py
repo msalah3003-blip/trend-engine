@@ -4389,6 +4389,11 @@ def _age_hours(stamp):
 # cannot be resolved this way is named unresolvable_google_news rather than reported as a network fault.
 GNEWS_RESOLVED = {}
 GNEWS_RESOLVE_BUDGET = [100]
+# The lead pass spends the budget above on the first sixty candidates it tries. source_url runs after
+# it, for the rows that will actually be published, so it gets its own: on the 22:24Z pass the shared
+# budget was gone by the time source_url asked, and forty rows fell through to the feed endpoint while
+# every one of their links resolved on the first try from another host.
+SRC_RESOLVE_BUDGET = [150]
 
 
 def is_gnews(link):
@@ -4523,10 +4528,16 @@ def source_url(g):
         if not link:
             continue
         if is_gnews(link):
-            resolved = resolve_gnews(link)
+            resolved = resolve_gnews(link, budget=SRC_RESOLVE_BUDGET)
             if resolved:
                 return {"source_url": resolved, "source_url_kind": "article_unverified"}
-            continue
+            # It would not resolve from here. Saying "unresolved" and keeping the redirect beside it
+            # is honest and still useful: the redirect is not a citation, but it is the one pointer
+            # back to the story, and a reader can follow it. The feed endpoint is a worse answer for
+            # this case - it is the search that found the headline, not anything about the story.
+            return {"source_url": None, "source_url_kind": "unresolved_google_news",
+                    "source_redirect": link}
+        continue
         return {"source_url": link, "source_url_kind": "article_unverified"}
     for d in g.get("discovery") or []:
         if d.get("endpoint"):

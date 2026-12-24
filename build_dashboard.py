@@ -164,6 +164,8 @@ def source_link(row):
     """
     u = row.get("source_url")
     if not u:
+        if row.get("source_redirect"):
+            return ' <span class="tag" title="%s">مصدر: تحويل جوجل</span>' % esc(row["source_redirect"])
         return ""
     if (row.get("source_url_kind") or "") == "feed":
         return ' <span class="tag" title="%s">مصدر: خلاصة</span>' % esc(u)
