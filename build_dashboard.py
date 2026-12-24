@@ -154,6 +154,22 @@ def pick_title(it):
     return head_or_marked(it.get("title_ar"), it.get("title"))
 
 
+def source_link(row):
+    """The row's source as a link only when it is the story itself.
+
+    2026-12-25: a row whose source_url_kind is "feed" carries the address of the feed its headline
+    came from, not the article. The tables drew it as an article link anyway, so a reader who
+    clicked it landed on an RSS document and had no way to tell that from the story. It is a tag
+    now, and the row still says where it came from without pretending to be a citation.
+    """
+    u = row.get("source_url")
+    if not u:
+        return ""
+    if (row.get("source_url_kind") or "") == "feed":
+        return ' <span class="tag" title="%s">مصدر: خلاصة</span>' % esc(u)
+    return ' <a href="%s" target="_blank" rel="noopener nofollow">↗</a>' % esc(u)
+
+
 def plain_title(it):
     """Plain text title for attributes and search haystacks."""
     ar = (it.get("title_ar") or "").strip()
@@ -468,6 +484,23 @@ def alerts_view(payload):
     return out
 
 
+def published_label(it):
+    """Which date the feed is carrying, in words the operator can act on."""
+    src = (it.get("published_at_source") or "").strip()
+    checked = it.get("published_at_checked")
+    if src == "article_page":
+        return "صفحة الخبر (متحقَّق منها)"
+    if src == "feed_pubdate":
+        return "تاريخ الخلاصة" + ("" if checked else " (الصفحة ما اتقريتش)")
+    if src == "page":
+        return "صفحة الخبر"
+    if src == "url":
+        return "التاريخ من العنوان"
+    if not src and not it.get("published_at"):
+        return "مفيش تاريخ منشور"
+    return src or "—"
+
+
 def detail_payload(rows):
     """The per-topic tables the page loads only when a row is opened."""
     out = {}
@@ -494,7 +527,10 @@ def detail_payload(rows):
                       "conf": it.get("route_confidence") or "",
                       "why": it.get("niche_reason") or "",
                       "angle": it.get("unused_angle") or "",
-                      "first_seen": ((it.get("history") or {}).get("first_seen") or "")},
+                      "first_seen": ((it.get("history") or {}).get("first_seen") or ""),
+                      # the date the site ages this row by, and whether a page was read to get it
+                      "published": it.get("published_at") or "",
+                      "published_from": published_label(it)},
             "also": [plain_title(x) for x in row["also"]],
         }
     return out
@@ -788,7 +824,7 @@ def sec_routing(payload, rows):
             body += ('<tr><td class="num">%s</td><td>%s%s</td><td>%s</td><td>%s</td></tr>' % (
                 esc(str(r.get("rank") or "")),
                 pick_title({"title_ar": r.get("title_ar"), "title": r.get("title")}),
-                (' <a href="%s" target="_blank" rel="noopener nofollow">↗</a>' % esc(r["source_url"])) if r.get("source_url") else "",
+                source_link(r),
                 esc(str(r.get("target_blog") or r.get("property") or "—")),
                 esc(str(r.get("niche_reason") or r.get("route_confidence") or ""))))
         body += "</table>"
@@ -826,7 +862,7 @@ def sec_routing(payload, rows):
                             '<td><span class="tag">%s</span>%s</td></tr>' % (
                                 esc(str(x.get("rank") or "")),
                                 pick_title({"title_ar": x.get("title_ar"), "title": x.get("title")}),
-                                (' <a href="%s" target="_blank" rel="noopener nofollow">↗</a>' % esc(x["source_url"])) if x.get("source_url") else "",
+                                source_link(x),
                                 esc(str(x.get("field") or "")), one(x.get("score")),
                                 esc(CONDITION_AR.get(x.get("reason"), x.get("reason") or "—")),
                                 ('<span class="ev en" dir="ltr">%s</span>' % esc(str(x.get("detail") or "")[:80])) if x.get("detail") else "")

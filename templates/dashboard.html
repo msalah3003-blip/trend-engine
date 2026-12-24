@@ -467,6 +467,8 @@ footer{color:var(--dim);font-size:12px;padding:26px 0 40px;border-top:1px solid 
       ['الثقة', route.conf || '—'],
       ['السبب', route.why || '—'],
       ['الزاوية غير المطروحة', route.angle || '—'],
+      ['تاريخ النشر', route.published || '—'],
+      ['التاريخ ده من فين', route.published_from || '—'],
       ['أول ما اتشاف', route.first_seen || '—']
     ].map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
     var ev = (d.evidence || []).map(function (e) {
