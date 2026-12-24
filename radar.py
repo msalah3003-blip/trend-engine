@@ -100,6 +100,13 @@ SITE_FEEDS = [
     ("archaeology", "https://www.archaeology.org/rss", "en"),
     ("sciencedaily-animals", "https://www.sciencedaily.com/rss/plants_animals.xml", "en"),
     ("dezeen", "https://www.dezeen.com/feed/", "en"),
+    # Religion, tried against this runner's own User-Agent on 2026-12-24: religionnews.com,
+    # religiondispatches.org and english.alarabiya.net all answer 403 to it, vaticannews.va answers
+    # 200 with 50 dated items, so that is the one that goes in. Al Jazeera English is added as a
+    # general source, not a religion one: it carries religion coverage, but filing everything from it
+    # under religion would be the "every news feed is politics" mistake in a new coat.
+    ("vaticannews", "https://www.vaticannews.va/en.rss.xml", "en"),
+    ("aljazeera-en", "https://www.aljazeera.com/xml/rss/all.xml", "en"),
     ("nature", "https://www.nature.com/nature.rss", "en"),
     ("arabnews", "https://www.arabnews.com/rss.xml", "en"),
     # The only Arabic science feed that answered with real items on 2026-12-18 (15 items).
@@ -114,7 +121,7 @@ SITE_FIELD = {"bbc": "politics", "bbc-ar": "politics", "dw-ar": "politics", "fra
               "sciencedaily": "science", "nature": "science", "dw-ar-sci": "science",
               "verge": "tech", "variety": "entertainment",
               "archaeology": "history", "sciencedaily-animals": "nature",
-              "dezeen": "home",
+              "dezeen": "home", "vaticannews": "religion",
               "hn": "tech"}
 
 STOP = set("""a an the and or of in on at to for from with by is are was were be been this that these those
