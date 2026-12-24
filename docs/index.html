@@ -1,10 +1,13 @@
 <!-- dashboard-template · source of truth for the served page -->
 <!--
-  نبض الترند - لوحة محرك التريندات. ده الملف الأصلي (source of truth) للصفحة.
-  trends.render_dashboard() بيقرا الملف ده ويكتبه في docs/index.html مع كل دورة، فالصفحة بتتولد
-  من نفسها ومفيش نسخة تانية تتكتب فوقها. عدّل هنا، مش في docs/index.html.
-  الصفحة بتقرا الملف الحقيقي على https://msalah3003-blip.github.io/data/trends/latest.json
-  ومعاه history.json، وكل قسم مكتوب جنبه من أي مسار في الملف جاله الرقم.
+  نبض الترند - لوحة محرك التريندات.
+
+  القالب ده هيكل الصفحة: التصميم والأيقونات وسلوك الصفحة. الأقسام نفسها بتتحسب في البناء:
+  build_dashboard.py بيقرا آخر دورة ويكتب مكان كل علامة TE:SECTION القسم بتاعها، فالملف ده لوحده
+  مش صفحة كاملة. لو اتنسخ في docs/index.html من غير البناء، الصفحة بتقول إنها ما اتولدتش بدل ما
+  تعرض أرقام قديمة أو تقرا الملف الكبير في المتصفح.
+
+  عدّل هنا (التصميم والسلوك)، وعدّل build_dashboard.py (الأرقام والجداول).
 -->
 <!doctype html>
 <html lang="ar" dir="rtl">
@@ -134,6 +137,38 @@ footer{color:var(--dim);font-size:12px;padding:26px 0 40px;border-top:1px solid 
 .ow{max-width:1000px;margin:30px auto 10px;padding:18px 16px 0;border-top:1px solid rgba(128,128,128,.3);text-align:center;font-size:14px;line-height:1.9}
 .hidden{display:none!important}
 </style>
+<style>
+/* additions: the review panel, honest untranslated rows, and focus states on the clickable chips */
+.kpi .sub{font-size:14px;color:var(--dim);font-weight:400}
+.kpi .sub.bad{color:var(--bad)}
+.untr{display:block;font-size:15px;line-height:1.5;color:#dbe6f2}
+.tar.en{font-size:12px;color:var(--dim);margin-top:4px;line-height:1.5}
+.ev.en{display:block;color:var(--dim);font-size:11px;margin-top:3px;direction:ltr;text-align:left}
+.item .row:hover{background:#1a222c}
+.item .row:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.chip[role=button]:focus-visible,label.tg:focus-within{outline:2px solid var(--blue);outline-offset:1px}
+.detail .lazy{color:var(--dim)}
+#s-quality table td:last-child{color:var(--dim);font-size:12px}
+#s-quality .q-rows th:nth-child(1){width:4%}
+#s-quality .q-rows th:nth-child(2){width:30%}
+#s-quality .q-rows th:nth-child(3){width:9%}
+#s-quality .q-rows th:nth-child(4){width:13%}
+#s-quality .q-rows th:nth-child(5){width:6%}
+#s-quality .q-rows th:nth-child(6){width:12%}
+#s-quality .q-rows th:nth-child(7){width:26%}
+#s-quality .q-rules th:nth-child(1){width:16%}
+#s-quality .q-rules th:nth-child(2){width:20%}
+#s-quality .q-rules th:nth-child(3){width:12%}
+#s-quality .q-rules th:nth-child(4){width:52%}
+/* phone: the run stamp repeats the line under the header, so the header keeps one chip */
+@media(max-width:560px){#gen{display:none}.topbar{gap:8px}.brand{font-size:15px}}
+.lazy-sec{opacity:.85}
+.lazy-sec .note{color:var(--dim)}
+.stale{margin:14px 0 0;padding:12px 14px;border:1px solid #5a4413;background:#1d1608;border-radius:12px;color:#e8d9b0;font-size:14px;line-height:1.8}
+.stale b{color:#fff}
+.stale.bad{border-color:#5a2222;background:#1d0d0d;color:#f0c9c9}
+.stale .act{color:var(--dim);font-size:12.5px;display:block;margin-top:4px}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -153,18 +188,18 @@ footer{color:var(--dim);font-size:12px;padding:26px 0 40px;border-top:1px solid 
 <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 17a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
 </defs></svg>
-
 <header class="top"><div class="wrap">
  <div class="topbar">
   <div class="brand"><svg><use href="#i-pulse"/></svg><span>نبض الترند <small>TREND ENGINE</small></span></div>
-  <span class="chip static" id="age">—</span>
-  <span class="chip static" id="gen">—</span>
+  <span class="chip static" id="age" data-gen="2026-12-24T13:25:19Z">عمر الأرقام قبل 21 دقيقة</span>
+  <span class="chip static" id="gen">دورة 24 ديسمبر 15:25 (القاهرة)</span>
  </div>
  <nav class="toc">
   <a href="#s-summary"><svg><use href="#i-grid"/></svg>الخلاصة</a>
   <a href="#s-history"><svg><use href="#i-chart"/></svg>التاريخ</a>
-  <a href="#s-alerts"><svg><use href="#i-bell"/></svg>التنبيهات <b id="n-alerts"></b></a>
-  <a href="#s-topics"><svg><use href="#i-list"/></svg>المواضيع <b id="n-topics"></b></a>
+  <a href="#s-alerts"><svg><use href="#i-bell"/></svg>التنبيهات <b id="n-alerts">22</b></a>
+  <a href="#s-topics"><svg><use href="#i-list"/></svg>المواضيع <b id="n-topics">47</b></a>
+  <a href="#s-quality"><svg><use href="#i-alert"/></svg>مراجعة التصنيف</a>
   <a href="#s-routing"><svg><use href="#i-route"/></svg>إلى أين يذهب</a>
   <a href="#s-published"><svg><use href="#i-check"/></svg>المنشور</a>
   <a href="#s-estate"><svg><use href="#i-globe"/></svg>المواقع</a>
@@ -175,495 +210,26 @@ footer{color:var(--dim);font-size:12px;padding:26px 0 40px;border-top:1px solid 
  </nav>
 </div></header>
 
-<main class="wrap">
-<div id="boot" class="note">بيقرا ملف التشغيل من <code>data/trends/latest.json</code> …</div>
+<main class="wrap" id="page" data-built="1" data-gen="2026-12-24T13:25:19Z" data-detail="data/trends/topics-detail.json">
+<div id="unbuilt" class="note" hidden style="border:1px solid #5a4413;border-radius:10px;padding:10px 12px;color:var(--warn)">
+ الصفحة دي لسه ما اتولدتش: القوالب فيها بيانات فاضية. شغّل <code>python3 build_dashboard.py</code> عشان تتكتب
+ من آخر دورة. الصفحة بتتولد في البناء، ومفيش JSON بيتقري في المتصفح.
+</div>
+<div id="notice" class="note">متولدة من دورة <b>24 ديسمبر 15:25 (القاهرة)</b> — الصفحة كلها HTML جاهز: مفيش ملف تشغيل بيتقري في المتصفح، والتفاصيل بتتحمّل لما تفتح صف.</div>
+<div id="stale" class="stale" hidden></div>
 
-<section class="sec" id="s-summary" style="margin-top:14px">
- <div class="sechead"><h2><svg><use href="#i-grid"/></svg>الخلاصة في ٣ سطور</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json</a></span></div>
- <div class="summary" id="summary"><p class="note">…</p></div>
- <div class="kpis" id="kpis"></div>
-</section>
-
-<section class="sec" id="s-history">
- <div class="sechead"><h2><svg><use href="#i-chart"/></svg>التاريخ: كل دورة اتسجلت</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/history.json">history.json</a></span></div>
- <p class="lede" id="history-line">…</p>
- <svg class="spark" id="spark" viewBox="0 0 720 110" preserveAspectRatio="none"></svg>
- <div id="history-bars" class="chips" style="margin-top:8px"></div>
-</section>
-
-<section class="sec" id="s-alerts">
- <div class="sechead"><h2><svg><use href="#i-bell"/></svg>التنبيهات</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → alerts</a></span></div>
- <div class="chips" id="alert-filters" style="margin-bottom:6px"></div>
- <div id="alerts"></div>
-</section>
-
-<section class="sec" id="s-topics">
- <div class="sechead"><h2><svg><use href="#i-list"/></svg>المواضيع المرتّبة</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → items</a></span></div>
- <div class="bar">
-  <input type="search" id="q" placeholder="دوّر على موضوع… (عربي أو إنجليزي)">
-  <select id="prop"><option value="">كل المواقع</option></select>
-  <label class="tg"><input type="checkbox" id="f-new"> بلا بيت</label>
-  <label class="tg"><input type="checkbox" id="f-taken"> مأخوذ</label>
- </div>
- <div class="chips" id="fields"></div>
- <div class="note" id="count"></div>
- <div id="stage"></div>
-</section>
-
-<section class="sec" id="s-routing">
- <div class="sechead"><h2><svg><use href="#i-route"/></svg>إلى أين يذهب كل موضوع</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → handoff</a></span></div>
- <div class="split">
-  <div><h3>خط النشر: موضوع ← مدونة ← سبب التوجيه</h3><div id="routing"></div></div>
-  <div><h3>المواقع وتوزيع المواضيع عليها</h3><div id="prop-table"></div></div>
- </div>
- <h3>كل صف وين راح: الطابور ولا مسجّل بره</h3>
- <div class="chips" id="drop-counts" style="margin-bottom:8px"></div>
- <div id="dropped"></div>
-</section>
-
-<section class="sec" id="s-published">
- <div class="sechead"><h2><svg><use href="#i-check"/></svg>اللي اتنشر فعلًا</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → consumption</a></span></div>
- <div class="kpis" id="pub-kpis" style="margin-bottom:10px"></div>
- <div id="published"></div>
-</section>
-
-<section class="sec" id="s-estate">
- <div class="sechead"><h2><svg><use href="#i-globe"/></svg>صحة المواقع</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → estate</a></span></div>
- <div class="chips" id="estate-summary" style="margin-bottom:8px"></div>
- <div class="estate" id="estate"></div>
- <p class="note">المُقيَّد (429) مش ميت: الموقع بيردّ «استنى شوية» لما نسأله كتير. الحالة دي بتتسجل لوحدها عشان ما تتقراش كتعطّل.</p>
-</section>
-
-<section class="sec" id="s-sources">
- <div class="sechead"><h2><svg><use href="#i-server"/></svg>صحة المصادر</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → sources / failures</a></span></div>
- <div class="split">
-  <div><h3>اللي فشل في آخر دورة</h3><div id="failures"></div></div>
-  <div><h3>الطلبات المرفوضة (429) بحسب الموقع</h3><div id="t429"></div></div>
- </div>
- <h3>كل المصادر</h3><div class="srclist" id="srclist"></div>
-</section>
-
-<section class="sec" id="s-production">
- <div class="sechead"><h2><svg><use href="#i-clap"/></svg>خط الإنتاج</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → production</a></span></div>
- <div id="production"></div>
-</section>
-
-<section class="sec" id="s-newsites">
- <div class="sechead"><h2><svg><use href="#i-plus"/></svg>مواضيع بلا بيت</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → handoff.needs_new_property</a></span></div>
- <div id="newsites"></div>
-</section>
-
-<section class="sec" id="s-method">
- <div class="sechead"><h2><svg><use href="#i-book"/></svg>إزاي تُقرأ الأرقام</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → config</a></span></div>
- <div id="method"></div>
-</section>
-</main>
-<script>
-const FEED = 'https://msalah3003-blip.github.io/data/trends/latest.json';
-const HIST = 'https://msalah3003-blip.github.io/data/trends/history.json';
-const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const num = n => (n == null || isNaN(n)) ? '—' : Number(n).toLocaleString('en-US');
-const one = n => (n == null || isNaN(n)) ? '—' : (Math.round(n * 10) / 10).toLocaleString('en-US');
-const pct = (a, b) => (!b ? '—' : Math.round(100 * a / b) + '%');
-const sc = s => s >= 60 ? '' : s >= 40 ? 'mid' : 'low';
-function ago(iso) {
-  if (!iso) return '—';
-  const t = Date.parse(iso); if (isNaN(t)) return '—';
-  const m = Math.round((Date.now() - t) / 60000);
-  if (m < 1) return 'الآن';
-  if (m < 60) return 'قبل ' + m + ' دقيقة';
-  const h = Math.round(m / 60);
-  if (h < 48) return 'قبل ' + h + ' ساعة';
-  return 'قبل ' + Math.round(h / 24) + ' يوم';
-}
-const fmtDate = iso => { if (!iso) return '—'; const d = new Date(iso); if (isNaN(d)) return '—';
-  return d.toLocaleString('ar-EG', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' }) + ' (القاهرة)'; };
-function tag(txt, cls) { return '<span class="tag ' + (cls || '') + '">' + esc(txt) + '</span>'; }
-function kpi(v, l, cls, icon) { return '<div class="kpi ' + (cls || '') + '"><div class="v">' + v + '</div><div class="l">' + (icon ? '<svg><use href="#' + icon + '"/></svg>' : '') + esc(l) + '</div></div>'; }
-
-let D = null, field = null, prop = '', q = '', onlyNew = false, onlyTaken = false;
-
-fetch(FEED, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
-  D = d; $('boot').classList.add('hidden');
-  try { summary(d); } catch (e) { $('summary').innerHTML = '<p class="note">الخلاصة مش راضية تترسم: ' + esc(e.message) + '</p>'; }
-  try { history(); } catch (e) {}
-  try { alerts(d); } catch (e) {}
-  try { topics(d); } catch (e) { $('stage').innerHTML = '<p class="note">المواضيع مش راضية تترسم: ' + esc(e.message) + '</p>'; }
-  try { routing(d); } catch (e) {}
-  try { published(d); } catch (e) {}
-  try { estate(d); } catch (e) {}
-  try { sources(d); } catch (e) {}
-  try { production(d); } catch (e) {}
-  try { newsites(d); } catch (e) {}
-  try { method(d); } catch (e) {}
-  try { schema(d); } catch (e) {}
-}).catch(e => {
-  $('boot').innerHTML = 'تعذّر قراءة ملف التشغيل (' + esc(e.message) + '). الصفحة نفسها شغالة، لكن الأرقام بتيجي من ' +
-    '<a href="' + FEED + '">latest.json</a> — لو الملف ده واقف، الصفحة هتفضل فاضية وده مش عطل في الصفحة.';
-});
-
-function summary(d) {
-  const r = d.run || {}, cov = d.coverage || {}, items = d.items || [];
-  $('gen').textContent = 'دورة ' + fmtDate(d.generated_at);
-  const ageMin = d.generated_at ? Math.round((Date.now() - Date.parse(d.generated_at)) / 60000) : null;
-  const ageEl = $('age');
-  if (ageMin == null) { ageEl.textContent = 'وقت الدورة غير معروف'; }
-  else {
-    ageEl.textContent = 'عمر الأرقام ' + (ageMin < 60 ? ageMin + ' دقيقة' : Math.round(ageMin / 60) + ' ساعة');
-    ageEl.className = 'chip static' + (ageMin > 180 ? ' bad' : ageMin > 60 ? ' warn' : '');
-    ageEl.style.color = ageMin > 180 ? 'var(--bad)' : ageMin > 60 ? 'var(--warn)' : 'var(--acc)';
-  }
-  const top = items.slice(0, 3);
-  const est = d.estate || [];
-  const estLive = est.filter(x => x.live).length, estThr = est.filter(x => !x.live && x.http_status === 429).length;
-  const home = items.filter(x => x.target_blog && !x.needs_new_site).length;
-  const homeless = items.filter(x => x.needs_new_site).length;
-  const taken = (d.consumption || {}).taken_total;
-  const lines = [];
-  lines.push('<p><b>اللي طالع دلوقتي:</b> ' + (top.length ? top.map((t, i) =>
-    (i + 1) + '. ' + esc(t.title_ar || t.title) + ' <b>' + one(t.score) + '</b> <span class="tag">' + esc(t.field) + '</span>').join(' &nbsp;·&nbsp; ') : 'مفيش صفوف في آخر دورة') + '</p>');
-  lines.push('<p><b>رايح فين:</b> ' + num(home) + ' موضوع ليه بيت على موقع من مواقعنا، و' + num(homeless) +
-    ' ليهمش. ' + (taken != null ? 'و' + num(taken) + ' موضوع اتأكدنا إنه اتنشر فعلًا على مدونة.' : '') + '</p>');
-  lines.push('<p><b>إيه اللي اتكسر:</b> ' + num(cov.sources_failed) + ' مصدر من ' + num((cov.sources_ok || 0) + (cov.sources_failed || 0)) + ' مش رادّ، ' +
-    num(r.http_429) + ' طلب اترفض بـ 429، و' + num(est.length - estLive - estThr) + ' موقع مش رادّ (' + num(estThr) + ' منهم مقيَّد مش ميت). ' +
-    'الدورة خدت ' + num(Math.round(r.duration_seconds || 0)) + ' ثانية وقرأت ' + num(r.candidates_seen) + ' مرشح.</p>');
-  $('summary').innerHTML = lines.join('');
-  $('n-alerts').textContent = (d.alerts || []).length;
-  $('n-topics').textContent = items.length;
-  $('kpis').innerHTML = [
-    kpi(num(r.topics_measured), 'موضوع متقاس', 'blue', 'i-list'),
-    kpi(num(r.candidates_seen), 'مرشح اتقرا', '', 'i-grid'),
-    kpi(num(r.raw_items), 'خبر خام', '', 'i-server'),
-    kpi(num(cov.sources_ok) + '<span style="font-size:14px;color:var(--dim)">/' + num((cov.sources_ok || 0) + (cov.sources_failed || 0)) + '</span>', 'مصدر شغال', 'ok', 'i-server'),
-    kpi(num(r.http_429), 'طلب مرفوض 429', 'warn', 'i-clock'),
-    kpi(num(estLive) + '<span style="font-size:14px;color:var(--dim)">/' + num(est.length) + '</span>', 'موقع شغال', estLive === est.length ? 'ok' : 'warn', 'i-globe'),
-    kpi(num(taken), 'موضوع اتنشر', 'ok', 'i-check'),
-    kpi(num(Math.round(r.duration_seconds || 0)) + '<span style="font-size:13px;color:var(--dim)"> ث</span>', 'مدة الدورة', '', 'i-clock')
-  ].join('');
-}
-
-function history() {
-  fetch(HIST, { cache: 'no-store' }).then(r => r.json()).then(h => {
-    const runs = (h.runs || []).slice().sort((a, b) => a.generated_at < b.generated_at ? -1 : 1);
-    if (!runs.length) { $('history-line').textContent = 'مفيش سجل دورات لسه.'; return; }
-    const last = runs.slice(-60);
-    const byDay = {};
-    runs.forEach(r => { const k = r.generated_at.slice(0, 10); byDay[k] = (byDay[k] || 0) + 1; });
-    const days = Object.keys(byDay).sort().slice(-10);
-    const today = runs[runs.length - 1];
-    $('history-line').innerHTML = 'السجل فيه <b>' + num(runs.length) + '</b> دورة من ' + esc(runs[0].generated_at.slice(0, 10)) +
-      ' لِـ ' + esc(today.generated_at.slice(0, 10)) + '. آخر دورة: <b>' + fmtDate(today.generated_at) + '</b> وفيها ' + num(today.items) + ' موضوع. ' +
-      'لو الفرق بين دورتين كبر، الترند بيوصل متأخر — والخط ده هو اللي بيوريك كده قبل أي حاجة تانية.';
-    const W = 720, H = 110, pad = 4;
-    const maxI = Math.max.apply(null, last.map(x => x.items || 0)) || 1;
-    const pts = last.map((x, i) => {
-      const px = pad + i * (W - 2 * pad) / Math.max(1, last.length - 1);
-      const py = H - 14 - (H - 28) * ((x.items || 0) / maxI);
-      return [px, py];
-    });
-    const path = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
-    const area = path + ' L' + pts[pts.length - 1][0].toFixed(1) + ' ' + (H - 12) + ' L' + pts[0][0].toFixed(1) + ' ' + (H - 12) + ' Z';
-    $('spark').innerHTML = '<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58a6ff" stop-opacity=".35"/><stop offset="1" stop-color="#58a6ff" stop-opacity="0"/></linearGradient></defs>' +
-      '<path d="' + area + '" fill="url(#g1)"/><path d="' + path + '" fill="none" stroke="#58a6ff" stroke-width="1.8"/>' +
-      '';
-    $('history-bars').innerHTML = '<span class="chip static">أعلى عدد مواضيع في دورة <b>' + maxI + '</b></span>' +
-      '<span class="chip static">آخر دورة <b>' + esc(last[last.length - 1].generated_at.slice(5, 16).replace('T', ' ')) + ' UTC</b></span>' +
-      days.map(k => '<span class="chip static">' + esc(k.slice(5)) + ' <b>' + byDay[k] + '</b> دورة</span>').join('');
-  }).catch(() => { $('history-line').textContent = 'سجل الدورات (history.json) مش مقروء دلوقتي، فالشكل التاريخي متوقف.'; });
-}
-
-function alerts(d) {
-  const all = d.alerts || [];
-  const levels = { all: all.length, warn: 0, info: 0 };
-  all.forEach(a => { if (levels[a.level] != null) levels[a.level]++; });
-  $('alert-filters').innerHTML = ['all', 'warn', 'info'].map(k =>
-    '<span class="chip' + (k === 'all' ? ' on' : '') + '" data-lv="' + k + '">' + (k === 'all' ? 'الكل' : k === 'warn' ? 'تحذير' : 'معلومة') + ' <b>' + levels[k] + '</b></span>').join('');
-  const draw = lv => {
-    const rows = all.filter(a => lv === 'all' || a.level === lv);
-    $('alerts').innerHTML = rows.length ? rows.map(a => '<div class="alert ' + (a.level === 'warn' ? 'warn' : 'info') + '">' +
-      '<svg class="ic"><use href="#' + (a.level === 'warn' ? 'i-alert' : 'i-info') + '"/></svg>' +
-      '<div><span>' + esc(a.message) + '</span>' + (a.evidence ? '<span class="ev">الدليل: ' + esc(String(a.evidence)).slice(0, 220) + '</span>' : '') +
-      '<span class="ev">نوع: ' + esc(a.kind) + '</span></div></div>').join('') : '<p class="note">مفيش تنبيهات في آخر دورة.</p>';
-  };
-  draw('all');
-  $('alert-filters').querySelectorAll('[data-lv]').forEach(el => el.onclick = () => {
-    $('alert-filters').querySelectorAll('[data-lv]').forEach(x => x.classList.remove('on'));
-    el.classList.add('on'); draw(el.dataset.lv);
-  });
-}
-</script>
-<script>
-const COMP_ORDER = ['reach','sustained','velocity','volume','competition','angle','fit','language'];
-const COMP_AR = { reach:'الوصول', sustained:'الاستمرار', velocity:'السرعة', volume:'الحجم', competition:'المنافسة', angle:'الزاوية', fit:'الملاءمة', language:'اللغة' };
-
-function topics(d) {
-  const items = d.items || [];
-  const fields = Object.entries((d.coverage || {}).fields || {}).sort((a, b) => b[1] - a[1]);
-  $('fields').innerHTML = '<span class="chip on" data-f="">كل المجالات <b>' + items.length + '</b></span>' +
-    fields.map(([f, n]) => '<span class="chip" data-f="' + esc(f) + '">' + esc(f) + ' <b>' + n + '</b></span>').join('');
-  const props = {};
-  items.forEach(it => { if (it.target_blog) props[it.target_blog] = (props[it.target_blog] || 0) + 1; });
-  (d.properties && d.properties.rows || []).forEach(r => { if (r.topic_count) props[r.slug] = Math.max(props[r.slug] || 0, r.topic_count); });
-  $('prop').innerHTML = '<option value="">كل المواقع</option>' + Object.keys(props).sort((a, b) => props[b] - props[a])
-    .map(p => '<option value="' + esc(p) + '">' + esc(p) + ' (' + props[p] + ')</option>').join('');
-  $('fields').querySelectorAll('[data-f]').forEach(el => el.onclick = () => {
-    field = el.dataset.f || null;
-    $('fields').querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', (x.dataset.f || null) === field));
-    draw();
-  });
-  $('q').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); };
-  $('prop').onchange = e => { prop = e.target.value; draw(); };
-  $('f-new').onchange = e => { onlyNew = e.target.checked; draw(); };
-  $('f-taken').onchange = e => { onlyTaken = e.target.checked; draw(); };
-
-  function draw() {
-    const rows = items.filter(it => {
-      if (field && it.field !== field && !(it.fields || []).includes(field)) return false;
-      if (prop && it.target_blog !== prop) return false;
-      if (onlyNew && !it.needs_new_site) return false;
-      if (onlyTaken && !it.taken) return false;
-      if (q) {
-        const hay = [it.title, it.title_ar, it.field, it.target_blog, it.route_to, (it.fields || []).join(' ')].join(' ').toLowerCase();
-        if (hay.indexOf(q) < 0) return false;
-      }
-      return true;
-    });
-    $('count').textContent = rows.length + ' من ' + items.length + ' موضوع' + (field ? ' · مجال ' + field : '') + (prop ? ' · موقع ' + prop : '');
-    $('stage').innerHTML = rows.length ? rows.map(card).join('') : '<p class="note">مفيش موضوع مطابق للفلتر ده. شيل فلتر أو غيّره.</p>';
-    $('stage').querySelectorAll('.row').forEach(r => r.onclick = () => r.parentNode.classList.toggle('open'));
-  }
-  draw();
-}
-
-function card(it) {
-  const c = it.components || {};
-  const mini = COMP_ORDER.map(k => {
-    const v = c[k] && c[k].score;
-    return '<i title="' + COMP_AR[k] + ' ' + (v == null ? 'غير مقيس' : v) + '"><b style="width:' + (v == null ? 0 : Math.max(0, Math.min(100, v))) + '%"></b></i>';
-  }).join('');
-  const tags = [tag(it.field, 'b')];
-  if (it.target_blog) tags.push(tag('→ ' + it.target_blog, 'own'));
-  if (it.needs_new_site) tags.push(tag('بلا بيت', 'new'));
-  if (it.taken) tags.push(tag('مأخوذ · ' + (it.taken.blog || ''), 'bad'));
-  if (it.route_confidence) tags.push(tag(it.route_confidence));
-  if (it.pattern && it.pattern !== 'unknown') tags.push(tag(it.pattern));
-  (it.geographies || []).slice(0, 4).forEach(g => tags.push(tag(g)));
-  (it.languages || []).slice(0, 3).forEach(l => tags.push(tag(l)));
-  const dc = it.dupcheck || {};
-  if (dc.verdict) tags.push(tag('تكرار: ' + dc.verdict, dc.verdict === 'CLEAR' ? 'own' : 'new'));
-  const comps = COMP_ORDER.map(k => {
-    const x = c[k] || {};
-    return '<tr><td>' + COMP_AR[k] + '</td><td class="num">' + (x.score == null ? '—' : one(x.score)) + '</td><td>' + esc(x.basis || '') + '</td></tr>';
-  }).join('');
-  let ev = [];
-  COMP_ORDER.forEach(k => { ((c[k] || {}).evidence || []).forEach(e => { if (e && e.endpoint) ev.push(e); }); });
-  const evrows = ev.slice(0, 10).map(e => '<tr><td>' + esc(e.metric) + '</td><td class="num">' + esc(String(e.value)) + '</td>' +
-    '<td class="en"><a href="' + esc(e.endpoint) + '" target="_blank" rel="noopener nofollow">المصدر</a></td><td class="num">' + esc((e.fetched_at || '').slice(0, 16).replace('T', ' ')) + '</td></tr>').join('');
-  const sl = it.signal_layer;
-  return '<div class="item"><div class="row">' +
-    '<div class="rank">#' + it.rank + '</div><div class="score ' + sc(it.score) + '">' + one(it.score) + '</div>' +
-    '<div><div class="t" dir="auto">' + esc(it.title) + '</div>' +
-    (it.title_ar && it.title_ar !== it.title ? '<div class="tar" dir="rtl">' + esc(it.title_ar) + '</div>' : '') +
-    '<div class="meta">' + tags.join('') + '</div><div class="mini">' + mini + '</div></div></div>' +
-    '<div class="detail"><div class="grid2"><div>' +
-    '<h3>ليه الدرجة دي</h3><table><tr><th>المكوّن</th><th>الدرجة</th><th>على إيه</th></tr>' + comps + '</table>' +
-    (it.explain && it.explain.length ? '<p class="note">' + esc(it.explain.join(' · ')) + '</p>' : '') +
-    '</div><div>' +
-    '<h3>التوجيه</h3><table><tr><th>البند</th><th>القيمة</th></tr>' +
-    '<tr><td>الموقع</td><td>' + esc(it.target_blog || '—') + '</td></tr>' +
-    '<tr><td>الطريق</td><td>' + esc(it.route_to || '—') + '</td></tr>' +
-    '<tr><td>الثقة</td><td>' + esc(it.route_confidence || '—') + '</td></tr>' +
-    '<tr><td>السبب</td><td>' + esc(it.niche_reason || '—') + '</td></tr>' +
-    (sl ? '<tr><td>حكم الإشارة</td><td>' + esc(sl.verdict) + '</td></tr>' : '') +
-    '<tr><td>الزاوية غير المطروحة</td><td>' + esc(it.unused_angle || '—') + '</td></tr>' +
-    '<tr><td>أول ما اتشاف</td><td class="num">' + esc((it.history && it.history.first_seen) || '—') + '</td></tr>' +
-    '</table>' +
-    (it.source_url ? '<p class="note"><a href="' + esc(it.source_url) + '" target="_blank" rel="noopener nofollow">الخبر الأصلي</a>' + (it.source_url_kind ? ' · ' + esc(it.source_url_kind) : '') + '</p>' : '') +
-    '</div></div>' +
-    (evrows ? '<h3>مصادر الأرقام</h3><table><tr><th>المقياس</th><th>القيمة</th><th>المصدر</th><th>اتقرا</th></tr>' + evrows + '</table>' : '') +
-    '</div></div>';
-}
-</script>
-<script>
-function routing(d) {
-  const ho = d.handoff || {};
-  const line = ho.publishing_line || [];
-  $('routing').innerHTML = line.length ? '<table><tr><th>#</th><th>الموضوع</th><th>المدونة</th><th>السبب</th></tr>' +
-    line.map(r => '<tr><td class="num">' + (r.rank || '') + '</td><td>' + esc(r.title_ar || r.title) +
-      (r.source_url ? ' <a href="' + esc(r.source_url) + '" target="_blank" rel="noopener nofollow">↗</a>' : '') + '</td>' +
-      '<td>' + esc(r.target_blog || r.property || '—') + '</td><td>' + esc(r.niche_reason || r.route_confidence || '') + '</td></tr>').join('') + '</table>'
-    : '<p class="note">مفيش صفوف في خط النشر.</p>';
-  const rows = ((d.properties || {}).rows || []);
-  const withT = rows.filter(r => r.topic_count > 0).sort((a, b) => b.topic_count - a.topic_count);
-  const without = rows.filter(r => !r.topic_count);
-  const rec = ho.reconciliation || {};
-  const drop = ho.dropped || [];
-  if (drop.length || rec.ranked) {
-    const reasons = { taken: 'مأخوذ', excluded_political: 'مستبعد سياسيًا', no_home: 'بلا بيت', no_target: 'مفيش موقع', below_the_line: 'تحت خط العشرين' };
-    const cnt = {};
-    drop.forEach(x => { cnt[x.reason] = (cnt[x.reason] || 0) + 1; });
-    $('drop-counts').innerHTML = '<span class="chip static">مرتّب <b>' + num(rec.ranked) + '</b></span>' +
-      '<span class="chip static" style="color:var(--acc)">في الطابور <b>' + num(rec.on_the_line) + '</b></span>' +
-      Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).map(k => '<span class="chip static">' + esc(reasons[k] || k) + ' <b>' + cnt[k] + '</b></span>').join('');
-    $('dropped').innerHTML = drop.length ? '<table><tr><th>#</th><th>الموضوع</th><th>المجال</th><th>الدرجة</th><th>السبب</th></tr>' +
-      drop.map(x => '<tr><td class="num">' + (x.rank || '') + '</td><td dir="auto">' + esc((x.title_ar || x.title || '').slice(0, 95)) +
-        (x.source_url ? ' <a href="' + esc(x.source_url) + '" target="_blank" rel="noopener nofollow">↗</a>' : '') + '</td>' +
-        '<td>' + esc(x.field || '') + '</td><td class="num">' + one(x.score) + '</td>' +
-        '<td><span class="tag">' + esc(reasons[x.reason] || x.reason) + '</span> <span style="color:var(--dim);font-size:11.5px">' + esc((x.detail || '').slice(0, 80)) + '</span></td></tr>').join('') + '</table>'
-      : '<p class="note">كل الصفوف المرتّبة دخلت الطابور في الدورة دي.</p>';
-    $('dropped').insertAdjacentHTML('beforeend', '<p class="note">القاعدة: كل صف مرتّب موجود في قايمة واحدة بس — الطابور أو اللي هنا. لو صف اختفى من الاتنين، ده باج مش اختيار.</p>');
-  }
-  $('prop-table').innerHTML = '<table><tr><th>الموقع</th><th>الموضوع</th><th>مواضيع</th><th>أعلى موضوع</th></tr>' +
-    withT.concat(without).slice(0, 26).map(r => '<tr><td>' + esc(r.slug) + '</td><td>' + esc((r.subject || '').slice(0, 70)) + '</td>' +
-      '<td class="num">' + r.topic_count + '</td><td>' + (r.topics && r.topics.length ? esc(r.topics[0].title_ar || r.topics[0].title).slice(0, 70) + ' (' + one(r.topics[0].score) + ')' : '—') + '</td></tr>').join('') + '</table>' +
-    '<p class="note">' + withT.length + ' موقع من ' + rows.length + ' عليه مواضيع في آخر دورة. الفاضي مش عطل: معناه مفيش حاجة في الدورة دي طلعت من مجاله.</p>';
-}
-
-function published(d) {
-  const c = d.consumption || {};
-  $('pub-kpis').innerHTML = [
-    kpi(num(c.taken_total), 'موضوع اتأكد إنه اتنشر', 'ok', 'i-check'),
-    kpi(num(c.matched_this_run), 'اتطابق في آخر دورة', '', 'i-list'),
-    kpi(num(c.posts_seen), 'بوست اتقرا', '', 'i-server'),
-    kpi(num(c.blogs_checked) + (c.blogs_failed ? ' <span style="font-size:13px;color:var(--bad)">(' + c.blogs_failed + ' فشل)</span>' : ''), 'مدونة اتفحصت', c.blogs_failed ? 'warn' : 'ok', 'i-globe')
-  ].join('');
-  const rows = c.recent || [];
-  const show = rows.slice(0, 40);
-  $('published').innerHTML = rows.length ? '<table><tr><th>الموضوع اللي بعتناه</th><th>المجال</th><th>المدونة</th><th>البوست المنشور</th><th>نُشر</th><th>اتطابق على</th></tr>' +
-    show.map(r => '<tr><td>' + esc((r.topic || '').slice(0, 80)) + '</td><td>' + tag(r.field || '—', r.field_source === 'engine' ? 'own' : '') + '</td>' +
-      '<td>' + esc(r.blog) + '</td>' +
-      '<td><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc((r.post || '').slice(0, 55)) + '</a></td>' +
-      '<td class="num">' + esc((r.published || '').slice(0, 10)) + '</td><td>' + esc((r.matched_on || []).join('، ')) + '</td></tr>').join('') + '</table>' +
-      '<p class="note">السجل بيحمل ' + num(rows.length) + ' موضوع مأخوذ، وده اللي بتقراه المدونات عشان تطابق بوستاتها. المعروض هنا أول ' + show.length + '. ' +
-      'اللي جنبه علامة خضرا مجال جاي من المحرك نفسه وقت التوجيه، والباقي اتصنّف وقت التسليم.</p>'
-    : '<p class="note">مفيش مطابقات في آخر دورة.</p>';
-}
-
-function estate(d) {
-  const rows = (d.estate || []);
-  const thrOf = r => r.throttled === true || r.http_status === 429 || /429/.test(String(r.error || ''));
-  const live = rows.filter(r => r.live).length;
-  const thr = rows.filter(thrOf).length;
-  const down = rows.filter(r => !r.live && !thrOf(r)).length;
-  $('estate-summary').innerHTML = '<span class="chip static" style="color:var(--acc)">شغال <b>' + live + '</b></span>' +
-    '<span class="chip static" style="color:var(--warn)">ردّوا 429 <b>' + thr + '</b> (منهم ' + rows.filter(r => r.live && thrOf(r)).length + ' حي)</span>' +
-    '<span class="chip static" style="color:var(--bad)">مش رادّ <b>' + down + '</b></span>' +
-    '<span class="chip static">الإجمالي <b>' + rows.length + '</b></span>';
-  $('estate').innerHTML = rows.map(r => {
-    const throttled = thrOf(r);
-    const cls = r.live ? (throttled ? 'thr' : '') : throttled ? 'thr' : 'bad';
-    const pill = r.live && throttled ? '<span class="pill ok">شغال · 429</span>' : r.live ? '<span class="pill ok">شغال</span>' : throttled ? '<span class="pill thr">مقيَّد 429</span>' : '<span class="pill bad">مش رادّ</span>';
-    return '<div class="prop ' + cls + '"><div class="pn"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.property) + '</a>' + pill + '</div>' +
-      '<div class="pd"><span>الصفحة: <b>' + (r.http_status || '—') + '</b></span>' +
-      '<span>خريطة الموقع: <b>' + (r.sitemap_status || '—') + '</b>' + (r.sitemap_ok ? ' ✓ ' + num(r.sitemap_urls) + ' رابط' : '') + '</span>' +
-      (r.changed ? '<span style="color:var(--warn)">' + esc(r.changed) + '</span>' : '') + '</div>' +
-      (r.live && throttled ? '<div class="pd" style="display:block;color:var(--warn)">الصفحة ردّت 429، وخريطة الموقع ردّت ' + (r.sitemap_status || '') + '، فالموقع حي</div>' : '') +
-      (r.error && !throttled ? '<div class="pd" style="color:var(--bad)">' + esc(r.error) + '</div>' : '') + '</div>';
-  }).join('');
-}
-
-function sources(d) {
-  const fails = d.failures || [];
-  $('failures').innerHTML = fails.length ? '<table><tr><th>المصدر</th><th>الخطأ</th><th>اتجرّب</th></tr>' +
-    fails.map(f => '<tr><td><a href="' + esc(f.endpoint) + '" target="_blank" rel="noopener nofollow">' + esc(f.name) + '</a></td>' +
-      '<td class="num">' + esc(f.error) + '</td><td class="num">' + esc((f.attempted_at || '').slice(11, 16)) + ' UTC</td></tr>').join('') + '</table>'
-    : '<p class="note">كل المصادر ردّت في آخر دورة.</p>';
-  const h429 = (d.run || {}).http_429_by_host || {};
-  const keys = Object.keys(h429).sort((a, b) => h429[b] - h429[a]);
-  $('t429').innerHTML = keys.length ? '<table><tr><th>الموقع</th><th>مرات الرفض</th></tr>' +
-    keys.map(k => '<tr><td class="en">' + esc(k) + '</td><td class="num">' + h429[k] + '</td></tr>').join('') + '</table>' +
-    '<p class="note">429 معناها «ابطّأ» مش «مات». إحنا بنحسبها في الصحة، وبنفصلها عن الفشل الحقيقي.</p>'
-    : '<p class="note">مفيش رفض 429 في آخر دورة.</p>';
-  const src = d.sources || [];
-  $('srclist').innerHTML = src.map(s => '<span class="' + (s.status === 'ok' ? '' : 'f') + '" title="' + esc(s.name + ' · ' + (s.status === 'ok' ? s.items + ' خبر' : (s.error || 'فشل'))) + '">' + esc(s.name) + '</span>').join('');
-}
-
-function production(d) {
-  const p = d.production || {};
-  const slot = p.slot || {};
-  const briefs = p.briefs || [];
-  const capped = p.capped_stories || [];
-  const tg = d.title_gate || {}, td = d.title_dedupe || {};
-  let h = '<div class="kpis">' +
-    kpi(num(briefs.length), 'بريف جاهز', briefs.length ? 'ok' : '', 'i-clap') +
-    kpi(num(capped.length), 'موضوع مستني مكان', capped.length ? 'warn' : '', 'i-list') +
-    kpi(num(td.blocked), 'عنوان متكرر اتمنع', '', 'i-bell') +
-    kpi(num(tg.dropped), 'عنوان ناقص اتشال', '', 'i-alert') +
-    '</div>';
-  if (slot.topic) {
-    h += '<h3>الاختيار الآلي للدورة</h3><div class="prop"><div class="pn"><span dir="auto">' + esc(slot.topic) + '</span><span class="pill ok">' + one(slot.score) + '</span></div>' +
-      '<div class="pd"><span>المدونة: <b>' + esc(slot.blog || '—') + '</b></span><span>اتشاف: ' + num(slot.considered) + '</span>' +
-      '<span>اتخطّى: ' + num(slot.skipped) + '</span><span>آخر ميعاد: ' + esc((slot.deadline || '').slice(11, 16)) + ' UTC</span></div></div>';
-  }
-  if (briefs.length) {
-    h += '<h3>البريفات</h3>' + briefs.map(b => '<div class="prop" style="margin-bottom:8px"><div class="pn"><span dir="auto">' + esc(b.topic_ar || b.topic) + '</span><span class="pill">' + esc(b.format || '') + '</span></div>' +
-      '<div class="pd"><span>المدونة: <b>' + esc(b.blog || b.paired_blog || '—') + '</b></span><span>المجال: ' + esc(b.field || '') + '</span><span>الدرجة: ' + one(b.score) + '</span></div>' +
-      '<div class="pd"><span>الزاوية: ' + esc(b.angle_ar || b.angle || '') + '</span></div>' +
-      (b.source_url ? '<div class="pd"><a href="' + esc(b.source_url) + '" target="_blank" rel="noopener nofollow">المصدر</a></div>' : '') + '</div>').join('');
-  }
-  if (capped.length) {
-    h += '<h3>مواضيع جاهزة ومدونتها وصلت سقفها</h3><table><tr><th>الموضوع</th><th>المجال</th><th>الموقع</th><th>الدرجة</th></tr>' +
-      capped.slice(0, 10).map(c => '<tr><td>' + esc((c.title_ar || c.title || '').slice(0, 80)) + '</td><td>' + esc(c.field || '') + '</td><td>' + esc(c.home_blog || c.route_to || '—') + '</td><td class="num">' + one(c.score) + '</td></tr>').join('') + '</table>' +
-      '<p class="note">السقف مش رفض للموضوع: معناه المدونة استلمت نصيبها في الدورة دي، والموضوع مستني دورة تانية أو موقع تاني.</p>';
-  }
-  $('production').innerHTML = h;
-}
-
-function newsites(d) {
-  const ho = d.handoff || {}, sl = d.signal_layer || {}, npf = d.new_property_filter || {};
-  const rows = ho.needs_new_property || [];
-  const noHome = sl.topic_without_home || [];
-  let h = '<p class="note">' + esc(sl.coverage || '') + '</p>';
-  if (noHome.length) {
-    h += '<h3>موضوع حقيقي ومفيش موقع بيغطيه</h3><table><tr><th>الموضوع</th><th>المجال</th><th>السؤال اللي بيتفتح</th></tr>' +
-      noHome.map(r => '<tr><td dir="auto">' + esc(r.title) + '</td><td>' + esc(r.field) + '</td><td>' + esc(r.question || '') + '</td></tr>').join('') + '</table>';
-  }
-  if (rows.length) {
-    h += '<h3>مرشحين لموقع جديد (من نفس الدورة)</h3><table><tr><th>الموضوع</th><th>المجال</th><th>الدرجة</th><th>السبب</th></tr>' +
-      rows.slice(0, 12).map(r => '<tr><td dir="auto">' + esc((r.title || '').slice(0, 90)) + '</td><td>' + esc(r.field || '') + '</td>' +
-        '<td class="num">' + one(r.score) + '</td><td>' + esc((r.niche_reason || r.condition || '').slice(0, 110)) + '</td></tr>').join('') + '</table>';
-  }
-  h += '<p class="note">فلتر الموقع الجديد بيشيل الخبر اليومي: ' + num(npf.count) + ' موضوع في آخر دورة اتشال من اقتراح موقع جديد لأنه خبر يوم واحد مش موضوع يتكتب عنه باستمرار (مفيش سؤال «ليه» أو «إزاي» ومفيش صفحة موسوعة).</p>';
-  $('newsites').innerHTML = h;
-}
-
-function method(d) {
-  const cfg = d.config || {}, w = cfg.weights || {};
-  const rows = COMP_ORDER.filter(k => w[k] != null).map(k => '<tr><td>' + COMP_AR[k] + '</td><td class="num">' + w[k] + '</td></tr>').join('');
-  const r = d.run || {};
-  $('method').innerHTML = '<div class="split"><div><h3>الأوزان</h3><table><tr><th>المكوّن</th><th>الوزن</th></tr>' + rows + '</table>' +
-    '<p class="note">' + esc(cfg.formula || '') + '</p></div><div>' +
-    '<h3>آخر دورة بالتفصيل</h3><table><tr><th>البند</th><th>القيمة</th></tr>' +
-    '<tr><td>الدورة السابقة</td><td class="num">' + esc(r.previous_run || '—') + '</td></tr>' +
-    '<tr><td>مدة الدورة</td><td class="num">' + num(Math.round(r.duration_seconds || 0)) + ' ث</td></tr>' +
-    '<tr><td>مرشحين اتقروا</td><td class="num">' + num(r.candidates_seen) + '</td></tr>' +
-    '<tr><td>خبر خام</td><td class="num">' + num(r.raw_items) + '</td></tr>' +
-    '<tr><td>مواضيع بعد الدمج</td><td class="num">' + num(r.topics_measured) + '</td></tr>' +
-    (r.story_merge ? '<tr><td>دمج نفس الخبر بين اللغات</td><td class="num">' + num(r.story_merge.groups_merged) + ' مجموعة (' + num(r.story_merge.rows_before) + ' → ' + num(r.story_merge.rows_after) + ')</td></tr>' : '') +
-    (r.translation ? '<tr><td>ترجمة</td><td class="num">' + num(r.translation.translated) + ' من ' + num(r.translation.requested) + ' (' + num(r.translation.from_cache) + ' من الكاش)</td></tr>' : '') +
-    '<tr><td>طلبات 429</td><td class="num">' + num(r.http_429) + '</td></tr>' +
-    '</table><p class="note">كل رقم في الصفحة دي بيجي من ملف التشغيل مباشرة، وبجانب كل موضوع في التفاصيل فيه جدول «مصادر الأرقام» بنهاية كل مكوّن ووقت قراءته.</p>' +
-    '</div></div>';
-}
-
-function schema(d) {
-  const items = (d.items || []).slice(0, 15);
-  const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'أعلى الموضوعات في نبض الترند',
-    itemListOrder: 'https://schema.org/ItemListOrderDescending', numberOfItems: items.length,
-    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.title_ar || it.title,
-      url: it.source_url || 'https://msalah3003-blip.github.io/trend-engine/' })) };
-  const s = document.createElement('script');
-  s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld);
-  document.head.appendChild(s);
-}
-</script>
-
-<div class="wrap">
-<div class="ad-slot ad-slot-a" data-ad-slot="a" style="text-align:center;margin:18px 0;overflow:hidden"><script>
-  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
+<section class="sec" id="s-summary" style="margin-top:14px"><div class="sechead"><h2><svg><use href="#i-grid"/></svg>الخلاصة في ٣ سطور</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json</a></span></div><div class="summary"><p><b>اللي طالع دلوقتي:</b> 1. <span dir="rtl">رئيس مياه القليوبية يكرم محمد الأقطش لتتويجه ببرونزية رفع الأثقال البارالمبية</span> <b>53.6</b> <span class="tag ">home</span> &nbsp;·&nbsp; 2. <span dir="rtl">مؤسس &quot;أمازون&quot; يخطط لإطلاق تطبيق للذكاء الاصطناعي لمساعدة الآباء في تربية الأطفال</span> <b>51.6</b> <span class="tag ">kids</span> &nbsp;·&nbsp; 3. <span dir="rtl">لماذا يعيد جي بي مورجان ترتيب أولوياته بسبب الذكاء الاصطناعي؟</span> <b>50.8</b> <span class="tag ">ai</span></p><p><b>رايح فين:</b> 39 موضوع ليه بيت على موقع من مواقعنا، و8 ليهمش. و40 موضوع اتأكدنا إنه اتنشر فعلًا على مدونة.</p><p><b>إيه اللي اتكسر:</b> 10 مصدر من 150 مش رادّ، 25 طلب اترفض بـ 429، و0 موقع مش رادّ (0 منهم مقيَّد مش ميت). الدورة خدت 370 ثانية وقرأت 4,118 مرشح.</p></div><div class="kpis"><div class="kpi blue"><div class="v">53</div><div class="l"><svg><use href="#i-list"/></svg>موضوع متقاس</div></div><div class="kpi "><div class="v">4,118</div><div class="l"><svg><use href="#i-grid"/></svg>مرشح اتقرا</div></div><div class="kpi "><div class="v">4,463</div><div class="l"><svg><use href="#i-server"/></svg>خبر خام</div></div><div class="kpi ok"><div class="v">140<span class="sub">/150</span></div><div class="l"><svg><use href="#i-server"/></svg>مصدر شغال</div></div><div class="kpi warn"><div class="v">25</div><div class="l"><svg><use href="#i-clock"/></svg>طلب مرفوض 429</div></div><div class="kpi ok"><div class="v">13<span class="sub">/13</span></div><div class="l"><svg><use href="#i-globe"/></svg>موقع شغال</div></div><div class="kpi ok"><div class="v">40</div><div class="l"><svg><use href="#i-check"/></svg>موضوع اتنشر</div></div><div class="kpi "><div class="v">370<span class="sub"> ث</span></div><div class="l"><svg><use href="#i-clock"/></svg>مدة الدورة</div></div></div></section>
+<section class="sec" id="s-history"><div class="sechead"><h2><svg><use href="#i-chart"/></svg>التاريخ: كل دورة اتسجلت</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/history.json">history.json</a></span></div><p class="lede">السجل فيه <b>168</b> دورة من 2026-12-13 لِـ 2026-12-24. آخر دورة: <b>24 ديسمبر 15:25 (القاهرة)</b> وفيها <b>47</b> موضوع.</p><svg class="spark" viewBox="0 0 720 110" preserveAspectRatio="none" role="img" aria-label="عدد المواضيع في كل دورة"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58a6ff" stop-opacity=".35"/><stop offset="1" stop-color="#58a6ff" stop-opacity="0"/></linearGradient></defs><path d="M4.0 25.7 L16.1 24.0 L28.1 25.7 L40.2 29.1 L52.3 29.1 L64.3 34.1 L76.4 37.4 L88.5 34.1 L100.5 29.1 L112.6 29.1 L124.7 30.7 L136.7 32.4 L148.8 27.4 L160.9 32.4 L172.9 34.1 L185.0 29.1 L197.1 32.4 L209.2 29.1 L221.2 32.4 L233.3 32.4 L245.4 32.4 L257.4 37.4 L269.5 39.1 L281.6 42.4 L293.6 42.4 L305.7 42.4 L317.8 40.8 L329.8 40.8 L341.9 42.4 L354.0 40.8 L366.0 42.4 L378.1 37.4 L390.2 39.1 L402.2 49.1 L414.3 47.5 L426.4 75.9 L438.4 50.8 L450.5 49.1 L462.6 45.8 L474.6 45.8 L486.7 75.9 L498.8 67.6 L510.8 20.7 L522.9 24.0 L535.0 19.0 L547.1 19.0 L559.1 27.4 L571.2 19.0 L583.3 19.0 L595.3 19.0 L607.4 15.7 L619.5 17.3 L631.5 17.3 L643.6 20.7 L655.7 17.3 L667.7 24.0 L679.8 17.3 L691.9 14.0 L703.9 14.0 L716.0 17.3 L716.0 98 L4.0 98 Z" fill="url(#g1)"/><path d="M4.0 25.7 L16.1 24.0 L28.1 25.7 L40.2 29.1 L52.3 29.1 L64.3 34.1 L76.4 37.4 L88.5 34.1 L100.5 29.1 L112.6 29.1 L124.7 30.7 L136.7 32.4 L148.8 27.4 L160.9 32.4 L172.9 34.1 L185.0 29.1 L197.1 32.4 L209.2 29.1 L221.2 32.4 L233.3 32.4 L245.4 32.4 L257.4 37.4 L269.5 39.1 L281.6 42.4 L293.6 42.4 L305.7 42.4 L317.8 40.8 L329.8 40.8 L341.9 42.4 L354.0 40.8 L366.0 42.4 L378.1 37.4 L390.2 39.1 L402.2 49.1 L414.3 47.5 L426.4 75.9 L438.4 50.8 L450.5 49.1 L462.6 45.8 L474.6 45.8 L486.7 75.9 L498.8 67.6 L510.8 20.7 L522.9 24.0 L535.0 19.0 L547.1 19.0 L559.1 27.4 L571.2 19.0 L583.3 19.0 L595.3 19.0 L607.4 15.7 L619.5 17.3 L631.5 17.3 L643.6 20.7 L655.7 17.3 L667.7 24.0 L679.8 17.3 L691.9 14.0 L703.9 14.0 L716.0 17.3" fill="none" stroke="#58a6ff" stroke-width="1.8"/></svg><div class="chips" style="margin-top:8px"><span class="chip static">أعلى عدد مواضيع في دورة <b>49</b></span><span class="chip static">آخر دورة <b>12-24 13:25 UTC</b></span><span class="chip static">12-15 <b>23</b> دورة</span><span class="chip static">12-16 <b>19</b> دورة</span><span class="chip static">12-17 <b>8</b> دورة</span><span class="chip static">12-18 <b>10</b> دورة</span><span class="chip static">12-19 <b>5</b> دورة</span><span class="chip static">12-20 <b>4</b> دورة</span><span class="chip static">12-21 <b>5</b> دورة</span><span class="chip static">12-22 <b>16</b> دورة</span><span class="chip static">12-23 <b>26</b> دورة</span><span class="chip static">12-24 <b>10</b> دورة</span></div></section>
+<section class="sec" id="s-alerts"><div class="sechead"><h2><svg><use href="#i-bell"/></svg>التنبيهات</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → alerts</a></span></div><div class="chips" id="alert-filters" style="margin-bottom:6px"><span class="chip on" data-lv="all" role="button" tabindex="0">الكل <b>22</b></span><span class="chip" data-lv="warn" role="button" tabindex="0">تحذير <b>5</b></span><span class="chip" data-lv="info" role="button" tabindex="0">معلومة <b>17</b></span></div><div id="alerts"><div class="alert info" data-lv="info"><svg class="ic"><use href="#i-info"/></svg><div><span>دخل الترتيب في المركز #1 (home): رئيس مياه القليوبية يكرم محمد الأقطش لتتويجه ببرونزية رفع الأثقال البارالمبية</span><span class="ev">الدليل: items where rank = 1 in data/latest.json</span><span class="ev">نوع: new_entry</span></div></div><div class="alert info" data-lv="info"><svg class="ic"><use href="#i-info"/></svg><div><span>دخل الترتيب في المركز #2 (kids): مؤسس &quot;أمازون&quot; يخطط لإطلاق تطبيق للذكاء الاصطناعي لمساعدة الآباء في تربية الأطفال</span><span class="ev">الدليل: items where rank = 2 in data/latest.json</span><span class="ev">نوع: new_entry</span></div></div><div class="alert info" data-lv="info"><svg class="ic"><use href="#i-info"/></svg><div><span>دخل الترتيب في المركز #3 (ai): لماذا يعيد جي بي مورجان ترتيب أولوياته بسبب الذكاء الاصطناعي؟</span><span class="ev">الدليل: items where rank = 3 in data/latest.json</span><span class="ev">نوع: new_entry</span></div></div><div class="alert info" data-lv="info"><svg class="ic"><use href="#i-info"/></svg><div><span>دخل الترتيب في المركز #4 (ai): المركزي الياباني يربط وتيرة رفع الفائدة بتطورات الذكاء الاصطناعي</span><span class="ev">الدليل: items where rank = 4 in data/latest.json</span><span class="ev">نوع: new_entry</span></div></div><div class="alert info" data-lv="info"><svg class="ic"><use href="#i-info"/></svg><div><span>دخل الترتيب في المركز #5 (money): البنك الأهلي يجمع كبار خبراء الذكاء الاصطناعي وقيادات القطاع المصرفي في مؤتمر NBE Smart Bank Conference</span><span class="ev">الدليل: items where rank = 5 in data/latest.json</span><span class="ev">نوع: new_entry</span></div></div><div class="alert warn" data-lv="warn"><svg class="ic"><use href="#i-alert"/></svg><div><span>موقع من غير كلمات مفتاحية في data/properties.json: simple-science stopped answering: no match_terms in data/properties.json</span><span class="ev">الدليل: https://msalah3003-blip.github.io/simple-science/</span><span class="ev">نوع: source_down</span></div></div><div class="alert warn" data-lv="warn"><svg class="ic"><use href="#i-alert"/></svg><div><span>موقع من غير كلمات مفتاحية في data/properties.json: shop stopped answering: no match_terms in data/properties.json</span><span class="ev">الدليل: https://msalah3003-blip.github.io/shop/</span><span class="ev">نوع: source_down</span></div></div><div class="alert warn" data-lv="warn"><svg class="ic"><use href="#i-alert"/></svg><div><span>موقع من غير كلمات مفتاحية في data/properties.json: portfolio stopped answering: no match_terms in data/properties.json</span><span class="ev">الدليل: https://msalah3003-blip.github.io/portfolio/</span><span class="ev">نوع: source_down</span></div></div><div class="alert warn" data-lv="warn"><svg class="ic"><use href="#i-alert"/></svg><div><span>موقع من غير كلمات مفتاحية في data/properties.json: water-atlas stopped answering: no match_terms in data/properties.json</span><span class="ev">الدليل: https://msalah3003-blip.github.io/water-atlas/</span><span class="ev">نوع: source_down</span></div></div><div class="alert warn" data-lv="warn"><svg class="ic"><use href="#i-alert"/></svg><div><span>موقع من غير كلمات مفتاحية في data/properties.json: deep-depths stopped answering: no match_terms in data/properties.json</span><span class="ev">الدليل: https://msalah3003-blip.github.io/deep-depths/</span><span class="ev">نوع: source_down</span></div></div><div class="alert info" data-lv="info"><svg class="ic"><use href="#i-info"/></svg><div><span>arabic-animal-world خريطة الموقع زادت 36 رابط</span><span class="ev">الدليل: https://arabic-animal-world-ar.blogspot.com/sitemap.xml</span><span class="ev">نوع: property_change</span></div></div><div class="alert info" data-lv="info"><svg class="ic"><use href="#i-info"/></svg><div><span>architecture-engineer خريطة الموقع زادت 33 رابط</span><span class="ev">الدليل: https://architecture-engineer.blogspot.com/sitemap.xml</span><span class="ev">نوع: property_change</span></div></div><div class="alert info" data-lv="info"><svg class="ic"><use href="#i-info"/></svg><div><span>english-bel-arabiyy خريطة الموقع زادت 24 رابط</span><span class="ev">الدليل: https://english-bel-arabiyy.blogspot.com/sitemap.xml</span><span class="ev">نوع: property_change</span></div></div><div class="alert info" data-lv="info"><svg class="ic"><use href="#i-info"/></svg><div><span>history-civilizations خريطة الموقع زادت 33 رابط</span><span class="ev">الدليل: https://tarikh-hadarat.blogspot.com/sitemap.xml</span><span class="ev">نوع: property_change</span></div></div><div class="alert info" data-lv="info"><svg class="ic"><use href="#i-info"/></svg><div><span>hub خريطة الموقع زادت 939 رابط</span><span class="ev">الدليل: https://msalah3003-blip.github.io/sitemap.xml</span><span class="ev">نوع: property_change</span></div></div><div class="alert info" data-lv="info"><svg class="ic"><use href="#i-info"/></svg><div><span>little-hearts-world خريطة الموقع زادت 12 رابط</span><span class="ev">الدليل: https://little-hearts-world-tv.blogspot.com/sitemap.xml</span><span class="ev">نوع: property_change</span></div></div><div class="alert info" data-lv="info"><svg class="ic"><use href="#i-info"/></svg><div><span>mostaqbal-alalam خريطة الموقع زادت 28 رابط</span><span class="ev">الدليل: https://mostaqbal-alalam.blogspot.com/sitemap.xml</span><span class="ev">نوع: property_change</span></div></div><div class="alert info" data-lv="info"><svg class="ic"><use href="#i-info"/></svg><div><span>oneworld-explained خريطة الموقع زادت 1 رابط</span><span class="ev">الدليل: https://oneworldbyai.wordpress.com/sitemap.xml</span><span class="ev">نوع: property_change</span></div></div><div class="alert info" data-lv="info"><svg class="ic"><use href="#i-info"/></svg><div><span>sharh-bebasata خريطة الموقع زادت 13 رابط</span><span class="ev">الدليل: https://sharh-bebasata.blogspot.com/sitemap.xml</span><span class="ev">نوع: property_change</span></div></div><div class="alert info" data-lv="info"><svg class="ic"><use href="#i-info"/></svg><div><span>simple-science-explained خريطة الموقع زادت 12 رابط</span><span class="ev">الدليل: https://simple-science-explained.blogspot.com/sitemap.xml</span><span class="ev">نوع: property_change</span></div></div><div class="alert info" data-lv="info"><svg class="ic"><use href="#i-info"/></svg><div><span>star-stories خريطة الموقع زادت 7 رابط</span><span class="ev">الدليل: https://hekayat-alnojoom.blogspot.com/sitemap.xml</span><span class="ev">نوع: property_change</span></div></div><div class="alert info" data-lv="info"><svg class="ic"><use href="#i-info"/></svg><div><span>ulum-basita-science خريطة الموقع زادت 32 رابط</span><span class="ev">الدليل: https://ulum-basita-science.blogspot.com/sitemap.xml</span><span class="ev">نوع: property_change</span></div></div></div></section>
+<section class="sec" id="s-topics"><div class="sechead"><h2><svg><use href="#i-list"/></svg>المواضيع المرتّبة</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → items</a></span></div><div class="bar"><input type="search" id="q" placeholder="دوّر على موضوع… (عربي أو إنجليزي)" aria-label="بحث"><select id="prop" aria-label="كل المواقع"><option value="">كل المواقع</option><option value="mostaqbal-alalam">mostaqbal-alalam (8)</option><option value="little-hearts-world-tv">little-hearts-world-tv (5)</option><option value="tarikh-hadarat">tarikh-hadarat (5)</option><option value="atlas-water">atlas-water (4)</option><option value="architecture-engineer">architecture-engineer (4)</option><option value="akhbar">akhbar (3)</option><option value="thughrat">thughrat (3)</option><option value="ghumood-wa-alghaz">ghumood-wa-alghaz (3)</option><option value="hekayat-alnojoom">hekayat-alnojoom (2)</option><option value="oneworld-explained">oneworld-explained (2)</option><option value="unmundoexplicado">unmundoexplicado (1)</option><option value="sharh-bebasata">sharh-bebasata (1)</option><option value="cairoontheline">cairoontheline (1)</option><option value="alaamaq">alaamaq (1)</option><option value="ulum-basita-science">ulum-basita-science (1)</option><option value="arabic-animal-world-ar">arabic-animal-world-ar (1)</option><option value="simple-science-explained">simple-science-explained (1)</option><option value="ashum">ashum (1)</option></select><label class="tg"><input type="checkbox" id="f-new"> بلا بيت</label><label class="tg"><input type="checkbox" id="f-taken"> مأخوذ</label></div><div class="chips" id="fields"><span class="chip on" data-f="" role="button" tabindex="0">كل المجالات <b>47</b></span><span class="chip" data-f="entertainment" role="button" tabindex="0">entertainment <b>4</b></span><span class="chip" data-f="science" role="button" tabindex="0">science <b>4</b></span><span class="chip" data-f="ai" role="button" tabindex="0">ai <b>3</b></span><span class="chip" data-f="business" role="button" tabindex="0">business <b>3</b></span><span class="chip" data-f="education" role="button" tabindex="0">education <b>3</b></span><span class="chip" data-f="engineering" role="button" tabindex="0">engineering <b>3</b></span><span class="chip" data-f="geography" role="button" tabindex="0">geography <b>3</b></span><span class="chip" data-f="health" role="button" tabindex="0">health <b>3</b></span><span class="chip" data-f="history" role="button" tabindex="0">history <b>3</b></span><span class="chip" data-f="home" role="button" tabindex="0">home <b>3</b></span><span class="chip" data-f="kids" role="button" tabindex="0">kids <b>3</b></span><span class="chip" data-f="money" role="button" tabindex="0">money <b>3</b></span><span class="chip" data-f="mystery" role="button" tabindex="0">mystery <b>3</b></span><span class="chip" data-f="tech" role="button" tabindex="0">tech <b>3</b></span><span class="chip" data-f="travel" role="button" tabindex="0">travel <b>3</b></span><span class="chip" data-f="nature" role="button" tabindex="0">nature <b>2</b></span><span class="chip" data-f="politics" role="button" tabindex="0">politics <b>2</b></span><span class="chip" data-f="weather" role="button" tabindex="0">weather <b>2</b></span></div><div class="note" id="count">47 من 47 موضوع · افتح أي صف تشوف الدرجة من إيه</div><div id="stage"><div class="item" data-slug="رئيس-مياه-القليوبية-يكرم-محمد-الأقطش-لتتويجه-ببرونزية-رفع-ال" data-f="home home nature politics" data-blog="atlas-water" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#1</div><div class="score mid">53.6</div><div><div class="t"><span dir="rtl">رئيس مياه القليوبية يكرم محمد الأقطش لتتويجه ببرونزية رفع الأثقال البارالمبية</span></div><div class="meta"><span class="tag b">home</span><span class="tag own">→ atlas-water</span><span class="tag ">index_seed_terms</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 9"><b style="width:9%"></b></i><i title="الاستمرار 45"><b style="width:45%"></b></i><i title="السرعة 98.3"><b style="width:98%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 93.3"><b style="width:93%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 60"><b style="width:60%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="رئيس-مياه-القليوبية-يكرم-محمد-الأقطش-لتتويجه-ببرونزية-رفع-ال"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="مؤسس-أمازون-يخطط-لإطلاق-تطبيق-للذكاء-الاصطناعي-لمساعدة-الآبا" data-f="kids kids ai tech" data-blog="little-hearts-world-tv" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#2</div><div class="score mid">51.6</div><div><div class="t"><span dir="rtl">مؤسس &quot;أمازون&quot; يخطط لإطلاق تطبيق للذكاء الاصطناعي لمساعدة الآباء في تربية الأطفال</span></div><div class="meta"><span class="tag b">kids</span><span class="tag own">→ little-hearts-world-tv</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 12.8"><b style="width:13%"></b></i><i title="الاستمرار 45.5"><b style="width:46%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 90"><b style="width:90%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 100"><b style="width:100%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="مؤسس-أمازون-يخطط-لإطلاق-تطبيق-للذكاء-الاصطناعي-لمساعدة-الآبا"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="لماذا-يعيد-جي-بي-مورجان-ترتيب-أولوياته-بسبب-الذكاء-الاصطناعي" data-f="ai ai" data-blog="mostaqbal-alalam" data-new="0" data-taken="1"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#3</div><div class="score mid">50.8</div><div><div class="t"><span dir="rtl">لماذا يعيد جي بي مورجان ترتيب أولوياته بسبب الذكاء الاصطناعي؟</span></div><div class="meta"><span class="tag b">ai</span><span class="tag own">→ mostaqbal-alalam</span><span class="tag bad">مأخوذ · mostaqbal-alalam</span><span class="tag ">index_seed_terms</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 12.5"><b style="width:12%"></b></i><i title="الاستمرار 45"><b style="width:45%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 92.1"><b style="width:92%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 90"><b style="width:90%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="لماذا-يعيد-جي-بي-مورجان-ترتيب-أولوياته-بسبب-الذكاء-الاصطناعي"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="المركزي-الياباني-يربط-وتيرة-رفع-الفائدة-بتطورات-الذكاء-الاصط" data-f="ai ai money" data-blog="mostaqbal-alalam" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#4</div><div class="score mid">50.4</div><div><div class="t"><span dir="rtl">المركزي الياباني يربط وتيرة رفع الفائدة بتطورات الذكاء الاصطناعي</span></div><div class="meta"><span class="tag b">ai</span><span class="tag own">→ mostaqbal-alalam</span><span class="tag ">index_seed_terms</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 19.4"><b style="width:19%"></b></i><i title="الاستمرار 45"><b style="width:45%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 67.2"><b style="width:67%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 90"><b style="width:90%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="المركزي-الياباني-يربط-وتيرة-رفع-الفائدة-بتطورات-الذكاء-الاصط"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="البنك-الأهلي-يجمع-كبار-خبراء-الذكاء-الاصطناعي-وقيادات-القطاع" data-f="money money sport ai" data-blog="mostaqbal-alalam" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#5</div><div class="score mid">50</div><div><div class="t"><span dir="rtl">البنك الأهلي يجمع كبار خبراء الذكاء الاصطناعي وقيادات القطاع المصرفي في مؤتمر NBE Smart Bank Conference</span></div><div class="meta"><span class="tag b">money</span><span class="tag own">→ mostaqbal-alalam</span><span class="tag ">index_seed_terms</span><span class="tag ">rising</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 9"><b style="width:9%"></b></i><i title="الاستمرار 56"><b style="width:56%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 94.8"><b style="width:95%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 65"><b style="width:65%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="البنك-الأهلي-يجمع-كبار-خبراء-الذكاء-الاصطناعي-وقيادات-القطاع"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="حين-تنطفئ-الحضانات-أطفال-غزة-يدفعون-ثمن-حصار-الوقود" data-f="politics politics" data-blog="akhbar" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#6</div><div class="score mid">49.3</div><div><div class="t"><span dir="rtl">حين تنطفئ الحضانات.. أطفال غزة يدفعون ثمن حصار الوقود</span></div><div class="meta"><span class="tag b">politics</span><span class="tag own">→ akhbar</span><span class="tag ">political_desk</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 14.1"><b style="width:14%"></b></i><i title="الاستمرار 45"><b style="width:45%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 89.2"><b style="width:89%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 70"><b style="width:70%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="حين-تنطفئ-الحضانات-أطفال-غزة-يدفعون-ثمن-حصار-الوقود"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="وفد-أكاديمي-من-جامعة-لويفيل-الأمريكية-يستعرض-فرص-الدراسة-وال" data-f="education education engineering science" data-blog="" data-new="1" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#7</div><div class="score mid">47.8</div><div><div class="t"><span dir="rtl">وفد أكاديمي من جامعة لويفيل الأمريكية يستعرض فرص الدراسة والمنح الدولية بـ«هندسة الإسكندرية»</span></div><div class="meta"><span class="tag b">education</span><span class="tag new">بلا بيت</span><span class="tag ">campus_guard</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 8.1"><b style="width:8%"></b></i><i title="الاستمرار 49.4"><b style="width:49%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 95.4"><b style="width:95%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 60"><b style="width:60%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="وفد-أكاديمي-من-جامعة-لويفيل-الأمريكية-يستعرض-فرص-الدراسة-وال"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="آبل-تحذر-قراصنة-ربما-استغلوا-ثغرة-أمنية-في-هواتف-آيفون-لتنفي" data-f="tech tech" data-blog="thughrat" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#8</div><div class="score mid">47.8</div><div><div class="t"><span dir="rtl">«آبل» تحذر: قراصنة ربما استغلوا ثغرة أمنية في هواتف «آيفون» لتنفيذ هجمات متطورة</span></div><div class="meta"><span class="tag b">tech</span><span class="tag own">→ thughrat</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 8.1"><b style="width:8%"></b></i><i title="الاستمرار 41.6"><b style="width:42%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 95.4"><b style="width:95%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 80"><b style="width:80%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="آبل-تحذر-قراصنة-ربما-استغلوا-ثغرة-أمنية-في-هواتف-آيفون-لتنفي"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="تحديث-آيفون-الجديد-يفاجئ-المستخدمين-مزايا-غير-مسبوقة-فى-الذك" data-f="tech tech" data-blog="mostaqbal-alalam" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#9</div><div class="score mid">47.7</div><div><div class="t"><span dir="rtl">تحديث آيفون الجديد يفاجئ المستخدمين.. مزايا غير مسبوقة فى الذكاء الاصطناعى</span></div><div class="meta"><span class="tag b">tech</span><span class="tag own">→ mostaqbal-alalam</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 8.1"><b style="width:8%"></b></i><i title="الاستمرار 41.5"><b style="width:42%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 94.7"><b style="width:95%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 80"><b style="width:80%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="تحديث-آيفون-الجديد-يفاجئ-المستخدمين-مزايا-غير-مسبوقة-فى-الذك"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="لغز-التلاميذ-التونسيين-في-لندن-الشرطة-تبحث-عن-6-مفقودين-بعد" data-f="mystery mystery kids" data-blog="ghumood-wa-alghaz" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#10</div><div class="score mid">47.5</div><div><div class="t"><span dir="rtl">لغز التلاميذ التونسيين في لندن.. الشرطة تبحث عن 6 مفقودين بعد اختفاء 12 تلميذا</span></div><div class="meta"><span class="tag b">mystery</span><span class="tag own">→ ghumood-wa-alghaz</span><span class="tag ">engine_lexicon</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 9.8"><b style="width:10%"></b></i><i title="الاستمرار 38.4"><b style="width:38%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 93.5"><b style="width:94%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 80"><b style="width:80%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="لغز-التلاميذ-التونسيين-في-لندن-الشرطة-تبحث-عن-6-مفقودين-بعد"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="إدارة-ترمب-تقترح-دعما-للأزواج-بدل-مالي-عن-رعاية-الأطفال-في-ا" data-f="home home" data-blog="" data-new="1" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#11</div><div class="score mid">47.3</div><div><div class="t"><span dir="rtl">إدارة ترمب تقترح دعمًا للأزواج.. بدل مالي عن رعاية الأطفال في المنزل | التلفزيون العربي</span></div><div class="meta"><span class="tag b">home</span><span class="tag new">بلا بيت</span><span class="tag ">no_niche</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 14.6"><b style="width:15%"></b></i><i title="الاستمرار 45.1"><b style="width:45%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 87.2"><b style="width:87%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة غير مقيس"><b style="width:0%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="إدارة-ترمب-تقترح-دعما-للأزواج-بدل-مالي-عن-رعاية-الأطفال-في-ا"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="لغز-اختفاء-سفير-تنزاني-سابق-أمنستي-تتحرك-لكشف-مصيره-ضمن-حملة" data-f="mystery mystery health" data-blog="ghumood-wa-alghaz" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#12</div><div class="score mid">47.3</div><div><div class="t"><span dir="rtl">لغز اختفاء سفير تنزاني سابق.. أمنستي تتحرك لكشف مصيره ضمن حملة عالمية</span></div><div class="meta"><span class="tag b">mystery</span><span class="tag own">→ ghumood-wa-alghaz</span><span class="tag ">engine_lexicon</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 22"><b style="width:22%"></b></i><i title="الاستمرار 45.2"><b style="width:45%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 40.9"><b style="width:41%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 80"><b style="width:80%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="لغز-اختفاء-سفير-تنزاني-سابق-أمنستي-تتحرك-لكشف-مصيره-ضمن-حملة"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="un-destello-en-el-espacio-revela-una-prueba-nuclear-de-china" data-f="science science" data-blog="unmundoexplicado" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#13</div><div class="score mid">47.2</div><div><div class="t"><span dir="rtl">وميض في الفضاء يكشف عن تجربة نووية صينية: تمكنت ناسا من تصوير الانفجار عن طريق الخطأ قبل 58 عامًا</span></div><div class="meta"><span class="tag b">science</span><span class="tag own">→ unmundoexplicado</span><span class="tag ">index_seed_terms</span><span class="tag new">تكرار: CHECK</span><span class="tag ">ES</span><span class="tag ">es</span></div><div class="mini"><i title="الوصول 5"><b style="width:5%"></b></i><i title="الاستمرار 45"><b style="width:45%"></b></i><i title="السرعة 94.6"><b style="width:95%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 50"><b style="width:50%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 100"><b style="width:100%"></b></i><i title="اللغة غير مقيس"><b style="width:0%"></b></i></div></div></div><div class="detail" data-slug="un-destello-en-el-espacio-revela-una-prueba-nuclear-de-china"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="أستاذ-هندسة-ب-القومي-لبحوث-المياه-مصر-تتوسع-في-الحلول-الطبيع" data-f="engineering engineering geography home" data-blog="architecture-engineer" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#14</div><div class="score mid">46.9</div><div><div class="t"><span dir="rtl">أستاذ هندسة بـ«القومي لبحوث المياه»: مصر تتوسع في الحلول الطبيعية لحماية شواطئ دلتا النيل</span></div><div class="meta"><span class="tag b">engineering</span><span class="tag own">→ architecture-engineer</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 10.5"><b style="width:10%"></b></i><i title="الاستمرار 39.5"><b style="width:40%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 91.4"><b style="width:91%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 70"><b style="width:70%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="أستاذ-هندسة-ب-القومي-لبحوث-المياه-مصر-تتوسع-في-الحلول-الطبيع"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="ألتمان-يدعو-الحكومة-الأميركية-إلى-إنشاء-هيئة-لتنظيم-الذكاء-ا" data-f="politics politics ai" data-blog="akhbar" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#15</div><div class="score mid">46</div><div><div class="t"><span dir="rtl">ألتمان يدعو الحكومة الأميركية إلى إنشاء هيئة لتنظيم الذكاء الاصطناعي</span></div><div class="meta"><span class="tag b">politics</span><span class="tag own">→ akhbar</span><span class="tag ">political_desk</span><span class="tag ">flat</span><span class="tag new">تكرار: TAKEN</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 15.7"><b style="width:16%"></b></i><i title="الاستمرار 36.4"><b style="width:36%"></b></i><i title="السرعة 52.8"><b style="width:53%"></b></i><i title="الحجم 36.6"><b style="width:37%"></b></i><i title="المنافسة 72.3"><b style="width:72%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 70"><b style="width:70%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="ألتمان-يدعو-الحكومة-الأميركية-إلى-إنشاء-هيئة-لتنظيم-الذكاء-ا"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="خريطة-الأسعار-اليوم-انخفاض-المكرونة-السويسي-وارتفاع-البطاطس" data-f="geography geography money" data-blog="sharh-bebasata" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#16</div><div class="score mid">45.6</div><div><div class="t"><span dir="rtl">خريطة الأسعار اليوم: انخفاض المكرونة السويسي وارتفاع البطاطس والذهب</span></div><div class="meta"><span class="tag b">geography</span><span class="tag own">→ sharh-bebasata</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 8.1"><b style="width:8%"></b></i><i title="الاستمرار 39.3"><b style="width:39%"></b></i><i title="السرعة 55.7"><b style="width:56%"></b></i><i title="الحجم 16.2"><b style="width:16%"></b></i><i title="المنافسة 96.9"><b style="width:97%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 75"><b style="width:75%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="خريطة-الأسعار-اليوم-انخفاض-المكرونة-السويسي-وارتفاع-البطاطس"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="رئيس-جامعة-المنوفية-يصدر-قرارين-بتكليف-وكيل-كلية-التربية-ورئ" data-f="education education health kids" data-blog="" data-new="1" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#17</div><div class="score mid">45.1</div><div><div class="t"><span dir="rtl">رئيس جامعة المنوفية يصدر قرارين بتكليف وكيل كلية التربية ورئيس قسم جراحة المخ بالطب</span></div><div class="meta"><span class="tag b">education</span><span class="tag new">بلا بيت</span><span class="tag ">campus_guard</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 9"><b style="width:9%"></b></i><i title="الاستمرار 30.6"><b style="width:31%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 94.8"><b style="width:95%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 75"><b style="width:75%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="رئيس-جامعة-المنوفية-يصدر-قرارين-بتكليف-وكيل-كلية-التربية-ورئ"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="لقاح-تجريبي-يحمي-من-سرطان-المعدة-نتائج-مبشرة" data-f="health health science" data-blog="" data-new="1" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#18</div><div class="score mid">45</div><div><div class="t"><span dir="rtl">لقاح تجريبي يحمي من سرطان المعدة.. نتائج مبشرة</span></div><div class="meta"><span class="tag b">health</span><span class="tag new">بلا بيت</span><span class="tag ">no_niche</span><span class="tag new">تكرار: CHECK</span><span class="tag ">AE</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 6.8"><b style="width:7%"></b></i><i title="الاستمرار 45"><b style="width:45%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 96"><b style="width:96%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة غير مقيس"><b style="width:0%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="لقاح-تجريبي-يحمي-من-سرطان-المعدة-نتائج-مبشرة"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="طيران-ناس-الأقل-شكاوى-في-نوفمبر" data-f="travel travel" data-blog="cairoontheline" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#19</div><div class="score mid">44.4</div><div><div class="t"><span dir="rtl">طيران ناس الأقل شكاوى في نوفمبر</span></div><div class="meta"><span class="tag b">travel</span><span class="tag own">→ cairoontheline</span><span class="tag ">index_seed_terms</span><span class="tag ">rising</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 17.8"><b style="width:18%"></b></i><i title="الاستمرار 47.7"><b style="width:48%"></b></i><i title="السرعة 45.4"><b style="width:45%"></b></i><i title="الحجم 0"><b style="width:0%"></b></i><i title="المنافسة 67.3"><b style="width:67%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 70"><b style="width:70%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="طيران-ناس-الأقل-شكاوى-في-نوفمبر"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="50-تحت-الصفر-لا-توقف-مسير-أطفال-نحو-الروضة" data-f="kids kids" data-blog="little-hearts-world-tv" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#20</div><div class="score mid">44.3</div><div><div class="t"><span dir="rtl">50 تحت الصفر لا توقف مسير أطفال نحو الروضة</span></div><div class="meta"><span class="tag b">kids</span><span class="tag own">→ little-hearts-world-tv</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 6.8"><b style="width:7%"></b></i><i title="الاستمرار 44.1"><b style="width:44%"></b></i><i title="السرعة 53.4"><b style="width:53%"></b></i><i title="الحجم 0"><b style="width:0%"></b></i><i title="المنافسة 97.5"><b style="width:98%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 72.5"><b style="width:72%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="50-تحت-الصفر-لا-توقف-مسير-أطفال-نحو-الروضة"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="الذكاء-الاصطناعي-يدخل-حسابات-الفائدة-بنك-اليابان-يترقب-التضخ" data-f="money money ai" data-blog="mostaqbal-alalam" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#21</div><div class="score mid">43.5</div><div><div class="t"><span dir="rtl">الذكاء الاصطناعي يدخل حسابات الفائدة.. بنك اليابان يترقب التضخم</span></div><div class="meta"><span class="tag b">money</span><span class="tag own">→ mostaqbal-alalam</span><span class="tag ">index_seed_terms</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 20.6"><b style="width:21%"></b></i><i title="الاستمرار 45"><b style="width:45%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 34.8"><b style="width:35%"></b></i><i title="الزاوية 66.7"><b style="width:67%"></b></i><i title="الملاءمة 90"><b style="width:90%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="الذكاء-الاصطناعي-يدخل-حسابات-الفائدة-بنك-اليابان-يترقب-التضخ"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="إعلان-شركة-الخریف-لتقنية-المياه-والطاقة-عن-ترسية-عقد-تشغيل-و" data-f="business business home nature" data-blog="atlas-water" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#22</div><div class="score mid">43.1</div><div><div class="t"><span dir="rtl">إعلان شركة الخریف لتقنية المياه والطاقة عن ترسية عقد تشغيل وصيانة شبكات المياه وشبكات الصرف الصحي بمدينة الدمام مع شركة المياه الوطنية</span></div><div class="meta"><span class="tag b">business</span><span class="tag own">→ atlas-water</span><span class="tag ">index_seed_terms</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 12"><b style="width:12%"></b></i><i title="الاستمرار 45"><b style="width:45%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 93.4"><b style="width:93%"></b></i><i title="الزاوية 50"><b style="width:50%"></b></i><i title="الملاءمة 60"><b style="width:60%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="إعلان-شركة-الخریف-لتقنية-المياه-والطاقة-عن-ترسية-عقد-تشغيل-و"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="لأول-مرة-في-تاريخها-الأمم-المتحدة-تعين-أمينا-عاما-مؤقتا" data-f="history history politics" data-blog="tarikh-hadarat" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#23</div><div class="score mid">41.3</div><div><div class="t"><span dir="rtl">لأول مرة في تاريخها.. الأمم المتحدة تعين أميناً عاماً مؤقتاً</span></div><div class="meta"><span class="tag b">history</span><span class="tag own">→ tarikh-hadarat</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">SA</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 19.4"><b style="width:19%"></b></i><i title="الاستمرار 35.1"><b style="width:35%"></b></i><i title="السرعة 45.8"><b style="width:46%"></b></i><i title="الحجم 2.3"><b style="width:2%"></b></i><i title="المنافسة 41.7"><b style="width:42%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 85"><b style="width:85%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="لأول-مرة-في-تاريخها-الأمم-المتحدة-تعين-أمينا-عاما-مؤقتا"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="jarvis-غطاء-جديد-لهواتف-آيفون-مزود-بمساعد-ذكاء-اصطناعي" data-f="ai ai tech" data-blog="mostaqbal-alalam" data-new="0" data-taken="1"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#24</div><div class="score mid">41.3</div><div><div class="t"><span dir="rtl">Jarvis.. غطاء جديد لهواتف آيفون مزود بمساعد ذكاء اصطناعي</span></div><div class="meta"><span class="tag b">ai</span><span class="tag own">→ mostaqbal-alalam</span><span class="tag bad">مأخوذ · mostaqbal-alalam</span><span class="tag ">index_seed_terms</span><span class="tag new">تكرار: TAKEN</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 2.1"><b style="width:2%"></b></i><i title="الاستمرار 45"><b style="width:45%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 50"><b style="width:50%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 90"><b style="width:90%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="jarvis-غطاء-جديد-لهواتف-آيفون-مزود-بمساعد-ذكاء-اصطناعي"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="من-الجفاف-إلى-الفيضان-كيف-تبدلت-خريطة-المياه-في-سوريا-خلال-2" data-f="weather weather geography home" data-blog="atlas-water" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#25</div><div class="score mid">40.7</div><div><div class="t"><span dir="rtl">من الجفاف إلى الفيضان.. كيف تبدّلت خريطة المياه في سوريا خلال 2026؟</span></div><div class="meta"><span class="tag b">weather</span><span class="tag own">→ atlas-water</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 11.6"><b style="width:12%"></b></i><i title="الاستمرار 35"><b style="width:35%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 93.2"><b style="width:93%"></b></i><i title="الزاوية 50"><b style="width:50%"></b></i><i title="الملاءمة 60"><b style="width:60%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="من-الجفاف-إلى-الفيضان-كيف-تبدلت-خريطة-المياه-في-سوريا-خلال-2"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="مركز-الملك-سلمان-يضخ-220-ألف-لتر-من-المياه-لإغاثة-سكان-غزة" data-f="home home nature politics" data-blog="akhbar" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#26</div><div class="score mid">40.6</div><div><div class="t"><span dir="rtl">مركز الملك سلمان يضخ 220 ألف لتر من المياه لإغاثة سكان غزة</span></div><div class="meta"><span class="tag b">home</span><span class="tag own">→ akhbar</span><span class="tag ">political_desk</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">AE</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 13.8"><b style="width:14%"></b></i><i title="الاستمرار 30.8"><b style="width:31%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 86"><b style="width:86%"></b></i><i title="الزاوية 50"><b style="width:50%"></b></i><i title="الملاءمة 70"><b style="width:70%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="مركز-الملك-سلمان-يضخ-220-ألف-لتر-من-المياه-لإغاثة-سكان-غزة"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="طيران-الإمارات-تحظر-نقل-الطائرات-المسيرة-إلى-بكين" data-f="travel travel" data-blog="mostaqbal-alalam" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#27</div><div class="score mid">40.5</div><div><div class="t"><span dir="rtl">طيران الإمارات تحظر نقل الطائرات المسيّرة إلى بكين</span></div><div class="meta"><span class="tag b">travel</span><span class="tag own">→ mostaqbal-alalam</span><span class="tag ">index_seed_terms</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 11.1"><b style="width:11%"></b></i><i title="الاستمرار 45"><b style="width:45%"></b></i><i title="السرعة 54.4"><b style="width:54%"></b></i><i title="الحجم 0"><b style="width:0%"></b></i><i title="المنافسة 91.6"><b style="width:92%"></b></i><i title="الزاوية 50"><b style="width:50%"></b></i><i title="الملاءمة 60"><b style="width:60%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="طيران-الإمارات-تحظر-نقل-الطائرات-المسيرة-إلى-بكين"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="لغز-اختفاء-طفلين-في-المريوطية-بعد-العثور-على-جثة-شقيق-أحدهما" data-f="mystery mystery" data-blog="ghumood-wa-alghaz" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#28</div><div class="score low">39.8</div><div><div class="t"><span dir="rtl">لغز اختفاء طفلين في المريوطية بعد العثور على جثة شقيق أحدهما.. فيديو</span></div><div class="meta"><span class="tag b">mystery</span><span class="tag own">→ ghumood-wa-alghaz</span><span class="tag ">engine_lexicon</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 5"><b style="width:5%"></b></i><i title="الاستمرار 37.1"><b style="width:37%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 50"><b style="width:50%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 80"><b style="width:80%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="لغز-اختفاء-طفلين-في-المريوطية-بعد-العثور-على-جثة-شقيق-أحدهما"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="لقاح-الفيروس-المخلوي-يعمل-على-تقليل-تنويم-مرضى-تصلب-الشرايين" data-f="health health science" data-blog="" data-new="1" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#29</div><div class="score low">39.6</div><div><div class="t"><span dir="rtl">لقاح الفيروس المخلوي يعمل على تقليل تنويم مرضى تصلب الشرايين</span></div><div class="meta"><span class="tag b">health</span><span class="tag new">بلا بيت</span><span class="tag ">no_niche</span><span class="tag new">تكرار: CHECK</span><span class="tag ">SA</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 12"><b style="width:12%"></b></i><i title="الاستمرار 45"><b style="width:45%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 93.4"><b style="width:93%"></b></i><i title="الزاوية 33.3"><b style="width:33%"></b></i><i title="الملاءمة غير مقيس"><b style="width:0%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="لقاح-الفيروس-المخلوي-يعمل-على-تقليل-تنويم-مرضى-تصلب-الشرايين"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="هندسة-الوعي-47-استراتيجية-قرى-بوتيمكين-أعلى-سارية-وأطول-برج" data-f="engineering engineering" data-blog="architecture-engineer" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#30</div><div class="score low">39.2</div><div><div class="t"><span dir="rtl">هندسة الوعي (47): استراتيجية قرى بوتيمكين.. أعلى سارية وأطول برج أيقوني</span></div><div class="meta"><span class="tag b">engineering</span><span class="tag own">→ architecture-engineer</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 2.1"><b style="width:2%"></b></i><i title="الاستمرار 37.4"><b style="width:37%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 50"><b style="width:50%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 85"><b style="width:85%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="هندسة-الوعي-47-استراتيجية-قرى-بوتيمكين-أعلى-سارية-وأطول-برج"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="انتشلوا-850-كرة-من-قاع-المحيط-ماذا-كشف-تحليل-اثنتين-منها؟" data-f="nature nature" data-blog="alaamaq" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#31</div><div class="score low">39</div><div><div class="t"><span dir="rtl">انتشلوا 850 كرة من قاع المحيط.. ماذا كشف تحليل اثنتين منها؟</span></div><div class="meta"><span class="tag b">nature</span><span class="tag own">→ alaamaq</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">AE</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 2.1"><b style="width:2%"></b></i><i title="الاستمرار 42.6"><b style="width:43%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 50"><b style="width:50%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 70"><b style="width:70%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="انتشلوا-850-كرة-من-قاع-المحيط-ماذا-كشف-تحليل-اثنتين-منها؟"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="بالصور-آخر-وأكبر-قمر-عملاق-في-2026-يضيء-سماء-الليل-حول-العال" data-f="science science" data-blog="hekayat-alnojoom" data-new="0" data-taken="1"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#32</div><div class="score low">38.7</div><div><div class="t"><span dir="rtl">بالصور: آخر وأكبر &quot;قمر عملاق&quot; في 2026 يضيء سماء الليل حول العالم</span></div><div class="meta"><span class="tag b">science</span><span class="tag own">→ hekayat-alnojoom</span><span class="tag bad">مأخوذ · hekayat-alnojoom</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 18.8"><b style="width:19%"></b></i><i title="الاستمرار 37.8"><b style="width:38%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 52.3"><b style="width:52%"></b></i><i title="الزاوية 50"><b style="width:50%"></b></i><i title="الملاءمة 100"><b style="width:100%"></b></i><i title="اللغة غير مقيس"><b style="width:0%"></b></i></div></div></div><div class="detail" data-slug="بالصور-آخر-وأكبر-قمر-عملاق-في-2026-يضيء-سماء-الليل-حول-العال"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="مجمع-الشارقة-للفضاء-ينظم-مخيم-حالة-الفضاء-الشتوي-ل-40-ناشئا" data-f="science science" data-blog="ulum-basita-science" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#33</div><div class="score low">38.7</div><div><div class="t"><span dir="rtl">مجمع الشارقة للفضاء ينظم مخيم &quot;حالة الفضاء الشتوي&quot; لـ 40 ناشئاً</span></div><div class="meta"><span class="tag b">science</span><span class="tag own">→ ulum-basita-science</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">AE</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 5"><b style="width:5%"></b></i><i title="الاستمرار 36"><b style="width:36%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 50"><b style="width:50%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 70"><b style="width:70%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="مجمع-الشارقة-للفضاء-ينظم-مخيم-حالة-الفضاء-الشتوي-ل-40-ناشئا"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="مسلسل-عن-تاريخ-نظام-المرضعات-يحصد-الجوائز-في-مهرجانين" data-f="entertainment entertainment health history" data-blog="tarikh-hadarat" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#34</div><div class="score low">38.6</div><div><div class="t"><span dir="rtl">مسلسل عن تاريخ (نظام المرضعات) يحصد الجوائز في مهرجانين</span></div><div class="meta"><span class="tag b">entertainment</span><span class="tag own">→ tarikh-hadarat</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 2.1"><b style="width:2%"></b></i><i title="الاستمرار 38.6"><b style="width:39%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 50"><b style="width:50%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 75"><b style="width:75%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="مسلسل-عن-تاريخ-نظام-المرضعات-يحصد-الجوائز-في-مهرجانين"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="أطفال-مركز-تنمية-الأسرة-والطفل-بدمسنا-يحصدون-المركز-الثالث-ب" data-f="kids kids" data-blog="little-hearts-world-tv" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#35</div><div class="score low">38.6</div><div><div class="t"><span dir="rtl">أطفال مركز تنمية الأسرة والطفل بدمسنا يحصدون المركز الثالث باحتفالية يوم الطفولة</span></div><div class="meta"><span class="tag b">kids</span><span class="tag own">→ little-hearts-world-tv</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 13.5"><b style="width:14%"></b></i><i title="الاستمرار 41.8"><b style="width:42%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 89.6"><b style="width:90%"></b></i><i title="الزاوية 0"><b style="width:0%"></b></i><i title="الملاءمة 72.5"><b style="width:72%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="أطفال-مركز-تنمية-الأسرة-والطفل-بدمسنا-يحصدون-المركز-الثالث-ب"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="من-بلاغات-أولياء-الأمور-لحبل-المشنقة-رحلة-قضية-أطفال-مدرسة-س" data-f="education education kids travel" data-blog="" data-new="1" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#36</div><div class="score low">38.5</div><div><div class="t"><span dir="rtl">من بلاغات أولياء الأمور لحبل المشنقة.. رحلة قضية أطفال مدرسة سيدز إلى الإعدام</span></div><div class="meta"><span class="tag b">education</span><span class="tag new">بلا بيت</span><span class="tag ">campus_guard</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 5"><b style="width:5%"></b></i><i title="الاستمرار 37.9"><b style="width:38%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 50"><b style="width:50%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 62.5"><b style="width:62%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="من-بلاغات-أولياء-الأمور-لحبل-المشنقة-رحلة-قضية-أطفال-مدرسة-س"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="venezuela-s-devastating-earthquake-doublet-in-june-unleashed" data-f="weather weather" data-blog="oneworld-explained" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#37</div><div class="score low">38.3</div><div><div class="t"><span dir="rtl">كشفت لقطات كاميرات المراقبة أن الزلزال &quot;المزدوج&quot; المدمر في فنزويلا في يونيو أطلق العنان لواحدة من أقوى &quot;النبضات القاتلة&quot; التي سُجّلت على الإطلاق</span></div><div class="meta"><span class="tag b">weather</span><span class="tag own">→ oneworld-explained</span><span class="tag ">engine_lexicon</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">en</span></div><div class="mini"><i title="الوصول 17.2"><b style="width:17%"></b></i><i title="الاستمرار 38.3"><b style="width:38%"></b></i><i title="السرعة 0"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 80"><b style="width:80%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 70"><b style="width:70%"></b></i><i title="اللغة غير مقيس"><b style="width:0%"></b></i></div></div></div><div class="detail" data-slug="venezuela-s-devastating-earthquake-doublet-in-june-unleashed"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="شركة-big-scrappers-تدشن-مقابر-لدفن-الحيوانات-الأليفة-على-طري" data-f="business business" data-blog="arabic-animal-world-ar" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#38</div><div class="score low">37.8</div><div><div class="t"><span dir="rtl">شركة «Big Scrappers» تدشن مقابر لدفن الحيوانات الأليفة على طريق الفيوم</span></div><div class="meta"><span class="tag b">business</span><span class="tag own">→ arabic-animal-world-ar</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 2.1"><b style="width:2%"></b></i><i title="الاستمرار 29.4"><b style="width:29%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 50"><b style="width:50%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 90"><b style="width:90%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="شركة-big-scrappers-تدشن-مقابر-لدفن-الحيوانات-الأليفة-على-طري"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="1500-غرفة-فندقية-جديدة-وتطوير-التاريخية-باستثمارات-ترسم-خريط" data-f="geography geography history money" data-blog="tarikh-hadarat" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#39</div><div class="score low">37.6</div><div><div class="t"><span dir="rtl">1500 غرفة فندقية جديدة وتطوير التاريخية باستثمارات ترسم خريطة الضيافة بمصر</span></div><div class="meta"><span class="tag b">geography</span><span class="tag own">→ tarikh-hadarat</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 5"><b style="width:5%"></b></i><i title="الاستمرار 29.1"><b style="width:29%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 50"><b style="width:50%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 75"><b style="width:75%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="1500-غرفة-فندقية-جديدة-وتطوير-التاريخية-باستثمارات-ترسم-خريط"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="كوبا-نظرة-تاريخية-من-أزمة-الصواريخ-إلى-الثورة-وصراع-يشبه-ب-د" data-f="history history" data-blog="tarikh-hadarat" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#40</div><div class="score low">37.3</div><div><div class="t"><span dir="rtl">كوبا.. نظرة تاريخية من أزمة الصواريخ إلى الثورة وصراع يشبّه بـ&quot;داوود وجالوت&quot; مع أمريكا</span></div><div class="meta"><span class="tag b">history</span><span class="tag own">→ tarikh-hadarat</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">AE</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 2.1"><b style="width:2%"></b></i><i title="الاستمرار 29.1"><b style="width:29%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 50"><b style="width:50%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 85"><b style="width:85%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="كوبا-نظرة-تاريخية-من-أزمة-الصواريخ-إلى-الثورة-وصراع-يشبه-ب-د"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="حجز-المتهمين-باستغلال-10-أطفال-في-التسول-وبيع-السلع-بالقاهرة" data-f="travel travel religion" data-blog="" data-new="1" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#41</div><div class="score low">37.3</div><div><div class="t"><span dir="rtl">حجز المتهمين باستغلال 10 أطفال في التسول وبيع السلع بالقاهرة</span></div><div class="meta"><span class="tag b">travel</span><span class="tag new">بلا بيت</span><span class="tag ">no_niche</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 12.5"><b style="width:12%"></b></i><i title="الاستمرار 30.5"><b style="width:30%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 87.6"><b style="width:88%"></b></i><i title="الزاوية 50"><b style="width:50%"></b></i><i title="الملاءمة غير مقيس"><b style="width:0%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="حجز-المتهمين-باستغلال-10-أطفال-في-التسول-وبيع-السلع-بالقاهرة"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="nasa-s-hubble-peers-into-a-dazzling-ocean-of-stars-where-hid" data-f="nature nature science" data-blog="oneworld-explained" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#42</div><div class="score low">37.3</div><div><div class="t"><span dir="rtl">يتفحص تلسكوب هابل التابع لناسا محيطًا مبهرًا من النجوم حيث قد تكمن عوالم خفية</span></div><div class="meta"><span class="tag b">nature</span><span class="tag own">→ oneworld-explained</span><span class="tag ">engine_lexicon</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">en</span></div><div class="mini"><i title="الوصول 8.1"><b style="width:8%"></b></i><i title="الاستمرار 38.6"><b style="width:39%"></b></i><i title="السرعة 0"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 96.2"><b style="width:96%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 75"><b style="width:75%"></b></i><i title="اللغة غير مقيس"><b style="width:0%"></b></i></div></div></div><div class="detail" data-slug="nasa-s-hubble-peers-into-a-dazzling-ocean-of-stars-where-hid"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="الهجمات-السيبرانية-تبقي-بنوك-آسيا-في-حالة-تأهب-خلال-موسم-الع" data-f="entertainment entertainment" data-blog="thughrat" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#43</div><div class="score low">36.9</div><div><div class="t"><span dir="rtl">الهجمات السيبرانية تبقي بنوك آسيا في حالة تأهب خلال موسم العطلات</span></div><div class="meta"><span class="tag b">entertainment</span><span class="tag own">→ thughrat</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 2.1"><b style="width:2%"></b></i><i title="الاستمرار 37.1"><b style="width:37%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 50"><b style="width:50%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة 60"><b style="width:60%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="الهجمات-السيبرانية-تبقي-بنوك-آسيا-في-حالة-تأهب-خلال-موسم-الع"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="الطاقة-والنفوذ-واشنطن-تعيد-هندسة-توازنات-شرق-المتوسط" data-f="engineering engineering science" data-blog="architecture-engineer" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#44</div><div class="score low">35.7</div><div><div class="t"><span dir="rtl">الطاقة والنفوذ: واشنطن تعيد هندسة توازنات شرق المتوسط</span></div><div class="meta"><span class="tag b">engineering</span><span class="tag own">→ architecture-engineer</span><span class="tag ">index_seed_terms</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 13.8"><b style="width:14%"></b></i><i title="الاستمرار 43.7"><b style="width:44%"></b></i><i title="السرعة 45.4"><b style="width:45%"></b></i><i title="الحجم 0"><b style="width:0%"></b></i><i title="المنافسة 80.8"><b style="width:81%"></b></i><i title="الزاوية 0"><b style="width:0%"></b></i><i title="الملاءمة 70"><b style="width:70%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="الطاقة-والنفوذ-واشنطن-تعيد-هندسة-توازنات-شرق-المتوسط"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="انهيار-الحضارة-الغربية-الكابوس-الذي-تتخيله-السينما-ويحققه-ال" data-f="history history" data-blog="tarikh-hadarat" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#45</div><div class="score low">35.2</div><div><div class="t"><span dir="rtl">انهيار الحضارة الغربية.. الكابوس الذي تتخيله السينما ويحققه الواقع</span></div><div class="meta"><span class="tag b">history</span><span class="tag own">→ tarikh-hadarat</span><span class="tag ">index_seed_terms</span><span class="tag ">fading</span><span class="tag new">تكرار: CHECK</span><span class="tag ">EG</span><span class="tag ">ar</span></div><div class="mini"><i title="الوصول 19.9"><b style="width:20%"></b></i><i title="الاستمرار 25.6"><b style="width:26%"></b></i><i title="السرعة غير مقيس"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 62.3"><b style="width:62%"></b></i><i title="الزاوية 0"><b style="width:0%"></b></i><i title="الملاءمة 85"><b style="width:85%"></b></i><i title="اللغة 100"><b style="width:100%"></b></i></div></div></div><div class="detail" data-slug="انهيار-الحضارة-الغربية-الكابوس-الذي-تتخيله-السينما-ويحققه-ال"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-seaso" data-f="entertainment entertainment science travel" data-blog="simple-science-explained" data-new="0" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#46</div><div class="score low">34</div><div><div class="t"><span dir="rtl">مدونة كيوريوسيتي، الأيام المريخية 5111-5124: استمتعنا بهذا الموسم من الأعياد على سطح المريخ</span></div><div class="meta"><span class="tag b">entertainment</span><span class="tag own">→ simple-science-explained</span><span class="tag ">beat_source</span><span class="tag ">flat</span><span class="tag own">تكرار: CLEAR</span><span class="tag ">en</span></div><div class="mini"><i title="الوصول 12"><b style="width:12%"></b></i><i title="الاستمرار 33.8"><b style="width:34%"></b></i><i title="السرعة 0"><b style="width:0%"></b></i><i title="الحجم غير مقيس"><b style="width:0%"></b></i><i title="المنافسة 92.7"><b style="width:93%"></b></i><i title="الزاوية 100"><b style="width:100%"></b></i><i title="الملاءمة غير مقيس"><b style="width:0%"></b></i><i title="اللغة غير مقيس"><b style="width:0%"></b></i></div></div></div><div class="detail" data-slug="curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-seaso"><p class="note lazy">بيقرا التفاصيل…</p></div></div><div class="item" data-slug="joe-russo-says-avengers-doomsday-is-a-kids-movie-and-marvel" data-f="entertainment entertainment" data-blog="" data-new="1" data-taken="0"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="rank">#47</div><div class="score low">33.3</div><div><div class="t"><span dir="rtl">جو روسو يقول إن &quot;أفينجرز: يوم القيامة&quot; فيلم للأطفال، ومعجبو مارفل لا يستقبلون ذلك جيدًا</span></div><div class="meta"><span class="tag b">entertainment</span><span class="tag new">بلا بيت</span><span class="tag ">no_niche</span><span class="tag ">flat</span><span class="tag new">تكرار: CHECK</span><span class="tag ">IN</span><span class="tag ">US</span><span class="tag ">en</span></div><div class="mini"><i title="الوصول 28.5"><b style="width:28%"></b></i><i title="الاستمرار 42"><b style="width:42%"></b></i><i title="السرعة 33.3"><b style="width:33%"></b></i><i title="الحجم 100"><b style="width:100%"></b></i><i title="المنافسة 23.3"><b style="width:23%"></b></i><i title="الزاوية 0"><b style="width:0%"></b></i><i title="الملاءمة غير مقيس"><b style="width:0%"></b></i><i title="اللغة 0"><b style="width:0%"></b></i></div></div></div><div class="detail" data-slug="joe-russo-says-avengers-doomsday-is-a-kids-movie-and-marvel"><p class="note lazy">بيقرا التفاصيل…</p></div></div></div></section>
+<section class="sec lazy-sec" id="s-quality" data-src="data/trends/sections/quality.html"><div class="sechead"><h2><svg><use href="#i-alert"/></svg>مراجعة التصنيف والترجمة</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → classification / title_gate</a></span></div><p class="note">القسم ده بيتحمّل لما تقرب منه — الصفحة بتفتح من غير ما تستناه.</p></section>
+<section class="sec lazy-sec" id="s-routing" data-src="data/trends/sections/routing.html"><div class="sechead"><h2><svg><use href="#i-route"/></svg>إلى أين يذهب كل موضوع</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → handoff</a></span></div><p class="note">القسم ده بيتحمّل لما تقرب منه — الصفحة بتفتح من غير ما تستناه.</p></section>
+<section class="sec lazy-sec" id="s-published" data-src="data/trends/sections/published.html"><div class="sechead"><h2><svg><use href="#i-check"/></svg>اللي اتنشر فعلًا</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → consumption</a></span></div><p class="note">القسم ده بيتحمّل لما تقرب منه — الصفحة بتفتح من غير ما تستناه.</p></section>
+<section class="sec lazy-sec" id="s-estate" data-src="data/trends/sections/estate.html"><div class="sechead"><h2><svg><use href="#i-globe"/></svg>صحة المواقع</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → estate</a></span></div><p class="note">القسم ده بيتحمّل لما تقرب منه — الصفحة بتفتح من غير ما تستناه.</p></section>
+<section class="sec lazy-sec" id="s-sources" data-src="data/trends/sections/sources.html"><div class="sechead"><h2><svg><use href="#i-server"/></svg>صحة المصادر</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → sources / failures</a></span></div><p class="note">القسم ده بيتحمّل لما تقرب منه — الصفحة بتفتح من غير ما تستناه.</p></section>
+<section class="sec lazy-sec" id="s-production" data-src="data/trends/sections/production.html"><div class="sechead"><h2><svg><use href="#i-clap"/></svg>خط الإنتاج</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → production</a></span></div><p class="note">القسم ده بيتحمّل لما تقرب منه — الصفحة بتفتح من غير ما تستناه.</p></section>
+<section class="sec lazy-sec" id="s-newsites" data-src="data/trends/sections/newsites.html"><div class="sechead"><h2><svg><use href="#i-plus"/></svg>مواضيع بلا بيت</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → handoff.needs_new_property</a></span></div><p class="note">القسم ده بيتحمّل لما تقرب منه — الصفحة بتفتح من غير ما تستناه.</p></section>
+<section class="sec lazy-sec" id="s-method" data-src="data/trends/sections/method.html"><div class="sechead"><h2><svg><use href="#i-book"/></svg>إزاي تُقرأ الأرقام</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → config</a></span></div><p class="note">القسم ده بيتحمّل لما تقرب منه — الصفحة بتفتح من غير ما تستناه.</p></section>
 
 <section data-ow-sub="intro" class="ow-subscribe" dir="rtl" style="margin:34px 0;padding:32px 22px 28px;background:#14161A;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center">
  <p style="margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p>
@@ -674,17 +240,287 @@ function schema(d) {
 
 <footer class="wrap" style="text-align:center">
  <p style="margin:0 0 6px">محرك التريندات · نسخة ١٫٠ — بيشتغل على GitHub Actions، والبيانات بتتكتب في الريبو نفسه.</p>
+ <p style="margin:0 0 6px">الصفحة دي متولدة في البناء من آخر دورة: مفيش ملف تشغيل بيتقري في المتصفح، والتفاصيل الثقيلة بتتحمّل لما تفتح صف.</p>
  <p style="margin:0 0 6px">الملف الخام: <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json</a> ·
  السجل: <a href="https://msalah3003-blip.github.io/data/trends/history.json">history.json</a> ·
  الكود: <a href="https://github.com/msalah3003-blip/trend-engine">trend-engine</a></p>
  <p style="margin:0">المصدر اللي ما بتردّش بيتكتب فاشل، ما بيتحطّش مكان اللي ناقص.</p>
 </footer>
-</div>
+</main>
 <div id="ow-network" style="max-width:1000px;margin:26px auto 18px;padding:18px 16px 0;border-top:1px solid rgba(128,128,128,.3);text-align:center;font-size:14px;line-height:1.9;direction:rtl">
 <div style="font-weight:700;font-size:16px">عالم واحد</div>
 <div style="font-size:11.5px;letter-spacing:.14em;opacity:.65;margin-top:2px">ONE WORLD</div>
-<div style="margin-top:9px;opacity:.85"><a href="https://msalah3003-blip.github.io/book/all-channels.html">كل المواقع والقنوات</a> · <a href="https://msalah3003-blip.github.io/about/">من نحن</a> · <a href="https://msalah3003-blip.github.io/trends/">نبض الترند</a></div>
+<div style="margin-top:9px;opacity:.85"><a href="https://msalah3003-blip.github.io/book/all-channels.html">كل المواقع والقنوات</a> · <a href="https://msalah3003-blip.github.io/about/">من نحن</a></div>
 </div>
 <script src="/ow-rand.js" defer></script>
+
+<script>
+/* Page behaviour only. No feed is parsed here: the sections are already in the HTML.
+   The one network call is data/trends/topics-detail.json, and it happens the first time a row is
+   opened, not on load. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var page = $('page');
+  if (!page) return;
+  var built = page.getAttribute('data-built') === '1';
+  if (!built) { var u = $('unbuilt'); if (u) u.hidden = false; return; }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function one(n) {
+    if (n === null || n === undefined || n === '' || isNaN(n)) return '—';
+    var v = Math.round(Number(n) * 10) / 10;
+    return v % 1 === 0 ? String(v) : v.toFixed(1);
+  }
+  function num(n) {
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    return Number(n).toLocaleString('en-US');
+  }
+  function ago(iso) {
+    var t = Date.parse(iso);
+    if (isNaN(t)) return '—';
+    var m = Math.round((Date.now() - t) / 60000);
+    if (m < 1) return 'الآن';
+    if (m < 60) return 'قبل ' + m + ' دقيقة';
+    var h = Math.round(m / 60);
+    if (h < 48) return 'قبل ' + h + ' ساعة';
+    return 'قبل ' + Math.round(h / 24) + ' يوم';
+  }
+
+  /* header age: computed when the page is opened, not when it was built */
+  var gen = page.getAttribute('data-gen') || '';
+  var ageEl = $('age');
+  if (ageEl && gen) {
+    ageEl.setAttribute('data-gen', gen);
+    var mins = Math.round((Date.now() - Date.parse(gen)) / 60000);
+    ageEl.textContent = 'عمر الأرقام ' + (mins < 60 ? mins + ' دقيقة' :
+      (mins < 2880 ? Math.round(mins / 60) + ' ساعة' : Math.round(mins / 1440) + ' يوم'));
+    ageEl.style.color = mins > 180 ? 'var(--bad)' : mins > 60 ? 'var(--warn)' : 'var(--acc)';
+  }
+
+  /* Staleness and a failed run are said out loud, above everything else.
+     A dashboard read at a glance must not look confident on numbers it knows are old. */
+  var staleEl = $('stale');
+  if (staleEl && gen) {
+    var ageMin = Math.round((Date.now() - Date.parse(gen)) / 60000);
+    var hours = Math.round(ageMin / 6) / 10;
+    var incomplete = page.getAttribute('data-incomplete') === '1';
+    var msg = '';
+    if (incomplete) {
+      msg = '<b>الدورة اللي الصفحة دي متولدة منها ما كملتش.</b> المحرك سجّل الدورة ناقصة، ' +
+        'فالأرقام هنا ممكن تكون أقل من الحقيقة — اقراها على إنها ناقصة، مش على إنها اللحظة. ' +
+        '<span class="act">الوقت اللي فوق هو وقت الدورة، مش وقت القراية.</span>';
+      staleEl.className = 'stale bad';
+    } else if (ageMin >= 360) {
+      msg = '<b>الأرقام وقفت.</b> آخر دورة على الصفحة دي بقالها ' + hours + ' ساعة. ' +
+        'معنى كده إن البناء ما اشتغلش من ساعتها، مش إن مفيش حاجة بتحصل في العالم. ' +
+        '<span class="act">شوف آخر تشغيل لـ dashboard.yml — لو أحمر، دي هي المشكلة.</span>';
+      staleEl.className = 'stale bad';
+    } else if (ageMin >= 120) {
+      msg = '<b>الأرقام دي متأخرة.</b> آخر دورة بقالها ' + hours + ' ساعة، والدورة بتشتغل كل ساعة. ' +
+        'اقراها على إنها آخر حاجة وصلت، مش اللحظة.';
+      staleEl.className = 'stale';
+    }
+    if (msg) {
+      staleEl.hidden = false;
+      staleEl.innerHTML = msg;
+    }
+  }
+
+  /* alerts: level filter over the rows already in the page */
+  var af = $('alert-filters');
+  if (af) {
+    af.addEventListener('click', function (e) {
+      var chip = e.target.closest('[data-lv]');
+      if (!chip) return;
+      var lv = chip.getAttribute('data-lv');
+      Array.prototype.forEach.call(af.querySelectorAll('[data-lv]'), function (x) {
+        x.classList.toggle('on', x === chip);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('#alerts .alert'), function (a) {
+        a.style.display = (lv === 'all' || a.getAttribute('data-lv') === lv) ? '' : 'none';
+      });
+    });
+  }
+
+  /* topics: field, property, flags, search - all over rows that are already here */
+  var stage = $('stage');
+  if (stage) {
+    var state = { field: '', prop: '', q: '', fresh: false, taken: false };
+    var rows = Array.prototype.slice.call(stage.querySelectorAll('.item'));
+    var countEl = $('count');
+    var fieldsEl = $('fields');
+    var qEl = $('q');
+    var propEl = $('prop');
+    var fNew = $('f-new');
+    var fTaken = $('f-taken');
+    var hay = rows.map(function (r) { return (r.textContent || '').toLowerCase(); });
+
+    function draw() {
+      var shown = 0;
+      rows.forEach(function (r, i) {
+        var ok = true;
+        if (state.field && (' ' + (r.getAttribute('data-f') || '') + ' ').indexOf(' ' + state.field + ' ') < 0) ok = false;
+        if (ok && state.prop && r.getAttribute('data-blog') !== state.prop) ok = false;
+        if (ok && state.fresh && r.getAttribute('data-new') !== '1') ok = false;
+        if (ok && state.taken && r.getAttribute('data-taken') !== '1') ok = false;
+        if (ok && state.q && hay[i].indexOf(state.q) < 0) ok = false;
+        r.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      if (countEl) {
+        countEl.textContent = shown + ' من ' + rows.length + ' موضوع' +
+          (state.field ? ' · مجال ' + state.field : '') +
+          (state.prop ? ' · موقع ' + state.prop : '') +
+          (state.q ? ' · بحث: ' + state.q : '');
+      }
+    }
+    if (fieldsEl) {
+      fieldsEl.addEventListener('click', function (e) {
+        var chip = e.target.closest('[data-f]');
+        if (!chip) return;
+        state.field = chip.getAttribute('data-f') || '';
+        Array.prototype.forEach.call(fieldsEl.querySelectorAll('[data-f]'), function (x) {
+          x.classList.toggle('on', x === chip);
+        });
+        draw();
+      });
+    }
+    if (qEl) qEl.addEventListener('input', function () { state.q = this.value.trim().toLowerCase(); draw(); });
+    if (propEl) propEl.addEventListener('change', function () { state.prop = this.value; draw(); });
+    if (fNew) fNew.addEventListener('change', function () { state.fresh = this.checked; draw(); });
+    if (fTaken) fTaken.addEventListener('change', function () { state.taken = this.checked; draw(); });
+  }
+
+  /* below-the-fold sections: rendered at build time, fetched when they come near the viewport */
+  var lazySecs = Array.prototype.slice.call(document.querySelectorAll('.lazy-sec'));
+  function loadSection(el) {
+    if (el.getAttribute('data-loaded')) return;
+    el.setAttribute('data-loaded', 'loading');
+    var src = el.getAttribute('data-src');
+    fetch(src, { cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (html) {
+      var box = document.createElement('div');
+      box.innerHTML = html;
+      var node = box.firstElementChild;
+      if (node) { node.setAttribute('data-loaded', '1'); el.parentNode.replaceChild(node, el); }
+    }).catch(function (e) {
+      el.setAttribute('data-loaded', 'failed');
+      var p = el.querySelector('.note');
+      if (p) p.innerHTML = 'القسم ده مش راضي يتحمّل (' + esc(e.message) + '). ' +
+        '<a href="' + esc(src) + '">افتح الملف نفسه</a> — الصفحة والأقسام التانية شغالة.';
+    });
+  }
+  if (lazySecs.length) {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { io.unobserve(en.target); loadSection(en.target); }
+        });
+      }, { rootMargin: '600px 0px' });
+      lazySecs.forEach(function (el) { io.observe(el); });
+    } else {
+      lazySecs.forEach(loadSection);
+    }
+    /* a nav click on a section that has not loaded yet loads it first */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#s-"]');
+      if (!a) return;
+      var el = document.querySelector(a.getAttribute('href'));
+      if (el && el.classList.contains('lazy-sec')) loadSection(el);
+    });
+  }
+
+  /* per-topic detail: one small file, fetched on the first open, then cached */
+  var detailUrl = page.getAttribute('data-detail') || 'data/trends/topics-detail.json';
+  var detailPromise = null;
+  var COMP_AR = {
+    reach: 'الوصول', sustained: 'الاستمرار', velocity: 'السرعة', volume: 'الحجم',
+    competition: 'المنافسة', angle: 'الزاوية', fit: 'الملاءمة', language: 'اللغة'
+  };
+  var ORDER = ['reach', 'sustained', 'velocity', 'volume', 'competition', 'angle', 'fit', 'language'];
+
+  function loadDetail() {
+    if (!detailPromise) {
+      detailPromise = fetch(detailUrl, { cache: 'force-cache' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .catch(function (e) { detailPromise = null; throw e; });
+    }
+    return detailPromise;
+  }
+
+  function renderDetail(d) {
+    var comps = ORDER.map(function (k) {
+      var c = (d.comps || []).filter(function (x) { return x.k === k; })[0] || {};
+      return '<tr><td>' + COMP_AR[k] + '</td><td class="num">' + (c.score == null ? '—' : one(c.score)) +
+        '</td><td>' + esc(c.basis || '') + '</td></tr>';
+    }).join('');
+    var route = d.route || {};
+    var rows = [
+      ['الموقع', route.blog || '—'],
+      ['الطريق', route.to || '—'],
+      ['الثقة', route.conf || '—'],
+      ['السبب', route.why || '—'],
+      ['الزاوية غير المطروحة', route.angle || '—'],
+      ['أول ما اتشاف', route.first_seen || '—']
+    ].map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+    var ev = (d.evidence || []).map(function (e) {
+      return '<tr><td>' + esc(e.metric) + '</td><td class="num">' + esc(String(e.value)) + '</td>' +
+        '<td class="en"><a href="' + esc(e.endpoint) + '" target="_blank" rel="noopener nofollow">المصدر</a></td>' +
+        '<td class="num">' + esc((e.fetched_at || '').slice(0, 16).replace('T', ' ')) + '</td></tr>';
+    }).join('');
+    var html = '<div class="grid2"><div><h3>ليه الدرجة دي</h3>' +
+      '<table><tr><th>المكوّن</th><th>الدرجة</th><th>على إيه</th></tr>' + comps + '</table>' +
+      ((d.explain || []).length ? '<p class="note">' + esc(d.explain.join(' · ')) + '</p>' : '') +
+      '</div><div><h3>التوجيه</h3><table><tr><th>البند</th><th>القيمة</th></tr>' + rows + '</table>' +
+      ((d.outlets || []).length ? '<p class="note">مصادر الخبر: ' + esc(d.outlets.join('، ')) + '</p>' : '') +
+      '</div></div>' +
+      (ev ? '<h3>مصادر الأرقام</h3><table><tr><th>المقياس</th><th>القيمة</th><th>المصدر</th><th>اتقرا</th></tr>' + ev + '</table>' : '') +
+      (d.lead ? '<h3>أول الفقرة</h3><p class="note" dir="auto">' + esc(d.lead) + '</p>' : '');
+    return html;
+  }
+
+  stage = $('stage');
+  if (stage) {
+    var onOpen = function (row) {
+      var item = row.closest('.item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      row.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open) return;
+      var box = item.querySelector('.detail');
+      if (!box || box.getAttribute('data-filled') === '1') return;
+      var slug = item.getAttribute('data-slug');
+      loadDetail().then(function (all) {
+        var d = all[slug];
+        box.innerHTML = d ? renderDetail(d) : '<p class="note">مفيش تفاصيل محفوظة للصف ده في ملف الدورة.</p>';
+        box.setAttribute('data-filled', '1');
+      }).catch(function (e) {
+        box.innerHTML = '<p class="note">ملف التفاصيل مش مقروء دلوقتي (' + esc(e.message) +
+          '). الصف نفسه والأرقام اللي فوق منه من البناء، مش من الملف ده.</p>';
+      });
+    };
+    stage.addEventListener('click', function (e) {
+      var row = e.target.closest('.row');
+      if (row) onOpen(row);
+    });
+    stage.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var row = e.target.closest('.row');
+      if (row) { e.preventDefault(); onOpen(row); }
+    });
+    /* warm the detail file once the page is idle, so the first open is instant */
+    var warm = function () { loadDetail().catch(function () {}); };
+    if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 4000 });
+    else setTimeout(warm, 2500);
+  }
+})();
+
+</script>
 </body>
 </html>

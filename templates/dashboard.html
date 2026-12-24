@@ -1,10 +1,13 @@
 <!-- dashboard-template · source of truth for the served page -->
 <!--
-  نبض الترند - لوحة محرك التريندات. ده الملف الأصلي (source of truth) للصفحة.
-  trends.render_dashboard() بيقرا الملف ده ويكتبه في docs/index.html مع كل دورة، فالصفحة بتتولد
-  من نفسها ومفيش نسخة تانية تتكتب فوقها. عدّل هنا، مش في docs/index.html.
-  الصفحة بتقرا الملف الحقيقي على https://msalah3003-blip.github.io/data/trends/latest.json
-  ومعاه history.json، وكل قسم مكتوب جنبه من أي مسار في الملف جاله الرقم.
+  نبض الترند - لوحة محرك التريندات.
+
+  القالب ده هيكل الصفحة: التصميم والأيقونات وسلوك الصفحة. الأقسام نفسها بتتحسب في البناء:
+  build_dashboard.py بيقرا آخر دورة ويكتب مكان كل علامة TE:SECTION القسم بتاعها، فالملف ده لوحده
+  مش صفحة كاملة. لو اتنسخ في docs/index.html من غير البناء، الصفحة بتقول إنها ما اتولدتش بدل ما
+  تعرض أرقام قديمة أو تقرا الملف الكبير في المتصفح.
+
+  عدّل هنا (التصميم والسلوك)، وعدّل build_dashboard.py (الأرقام والجداول).
 -->
 <!doctype html>
 <html lang="ar" dir="rtl">
@@ -134,6 +137,38 @@ footer{color:var(--dim);font-size:12px;padding:26px 0 40px;border-top:1px solid 
 .ow{max-width:1000px;margin:30px auto 10px;padding:18px 16px 0;border-top:1px solid rgba(128,128,128,.3);text-align:center;font-size:14px;line-height:1.9}
 .hidden{display:none!important}
 </style>
+<style>
+/* additions: the review panel, honest untranslated rows, and focus states on the clickable chips */
+.kpi .sub{font-size:14px;color:var(--dim);font-weight:400}
+.kpi .sub.bad{color:var(--bad)}
+.untr{display:block;font-size:15px;line-height:1.5;color:#dbe6f2}
+.tar.en{font-size:12px;color:var(--dim);margin-top:4px;line-height:1.5}
+.ev.en{display:block;color:var(--dim);font-size:11px;margin-top:3px;direction:ltr;text-align:left}
+.item .row:hover{background:#1a222c}
+.item .row:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.chip[role=button]:focus-visible,label.tg:focus-within{outline:2px solid var(--blue);outline-offset:1px}
+.detail .lazy{color:var(--dim)}
+#s-quality table td:last-child{color:var(--dim);font-size:12px}
+#s-quality .q-rows th:nth-child(1){width:4%}
+#s-quality .q-rows th:nth-child(2){width:30%}
+#s-quality .q-rows th:nth-child(3){width:9%}
+#s-quality .q-rows th:nth-child(4){width:13%}
+#s-quality .q-rows th:nth-child(5){width:6%}
+#s-quality .q-rows th:nth-child(6){width:12%}
+#s-quality .q-rows th:nth-child(7){width:26%}
+#s-quality .q-rules th:nth-child(1){width:16%}
+#s-quality .q-rules th:nth-child(2){width:20%}
+#s-quality .q-rules th:nth-child(3){width:12%}
+#s-quality .q-rules th:nth-child(4){width:52%}
+/* phone: the run stamp repeats the line under the header, so the header keeps one chip */
+@media(max-width:560px){#gen{display:none}.topbar{gap:8px}.brand{font-size:15px}}
+.lazy-sec{opacity:.85}
+.lazy-sec .note{color:var(--dim)}
+.stale{margin:14px 0 0;padding:12px 14px;border:1px solid #5a4413;background:#1d1608;border-radius:12px;color:#e8d9b0;font-size:14px;line-height:1.8}
+.stale b{color:#fff}
+.stale.bad{border-color:#5a2222;background:#1d0d0d;color:#f0c9c9}
+.stale .act{color:var(--dim);font-size:12.5px;display:block;margin-top:4px}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -153,11 +188,10 @@ footer{color:var(--dim);font-size:12px;padding:26px 0 40px;border-top:1px solid 
 <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 17a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
 </defs></svg>
-
 <header class="top"><div class="wrap">
  <div class="topbar">
   <div class="brand"><svg><use href="#i-pulse"/></svg><span>نبض الترند <small>TREND ENGINE</small></span></div>
-  <span class="chip static" id="age">—</span>
+  <span class="chip static" id="age" data-gen="">—</span>
   <span class="chip static" id="gen">—</span>
  </div>
  <nav class="toc">
@@ -165,6 +199,7 @@ footer{color:var(--dim);font-size:12px;padding:26px 0 40px;border-top:1px solid 
   <a href="#s-history"><svg><use href="#i-chart"/></svg>التاريخ</a>
   <a href="#s-alerts"><svg><use href="#i-bell"/></svg>التنبيهات <b id="n-alerts"></b></a>
   <a href="#s-topics"><svg><use href="#i-list"/></svg>المواضيع <b id="n-topics"></b></a>
+  <a href="#s-quality"><svg><use href="#i-alert"/></svg>مراجعة التصنيف</a>
   <a href="#s-routing"><svg><use href="#i-route"/></svg>إلى أين يذهب</a>
   <a href="#s-published"><svg><use href="#i-check"/></svg>المنشور</a>
   <a href="#s-estate"><svg><use href="#i-globe"/></svg>المواقع</a>
@@ -175,495 +210,26 @@ footer{color:var(--dim);font-size:12px;padding:26px 0 40px;border-top:1px solid 
  </nav>
 </div></header>
 
-<main class="wrap">
-<div id="boot" class="note">بيقرا ملف التشغيل من <code>data/trends/latest.json</code> …</div>
+<main class="wrap" id="page" data-built="0" data-gen="" data-detail="data/trends/topics-detail.json">
+<div id="unbuilt" class="note" hidden style="border:1px solid #5a4413;border-radius:10px;padding:10px 12px;color:var(--warn)">
+ الصفحة دي لسه ما اتولدتش: القوالب فيها بيانات فاضية. شغّل <code>python3 build_dashboard.py</code> عشان تتكتب
+ من آخر دورة. الصفحة بتتولد في البناء، ومفيش JSON بيتقري في المتصفح.
+</div>
+<div id="notice" class="note"></div>
+<div id="stale" class="stale" hidden></div>
 
-<section class="sec" id="s-summary" style="margin-top:14px">
- <div class="sechead"><h2><svg><use href="#i-grid"/></svg>الخلاصة في ٣ سطور</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json</a></span></div>
- <div class="summary" id="summary"><p class="note">…</p></div>
- <div class="kpis" id="kpis"></div>
-</section>
-
-<section class="sec" id="s-history">
- <div class="sechead"><h2><svg><use href="#i-chart"/></svg>التاريخ: كل دورة اتسجلت</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/history.json">history.json</a></span></div>
- <p class="lede" id="history-line">…</p>
- <svg class="spark" id="spark" viewBox="0 0 720 110" preserveAspectRatio="none"></svg>
- <div id="history-bars" class="chips" style="margin-top:8px"></div>
-</section>
-
-<section class="sec" id="s-alerts">
- <div class="sechead"><h2><svg><use href="#i-bell"/></svg>التنبيهات</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → alerts</a></span></div>
- <div class="chips" id="alert-filters" style="margin-bottom:6px"></div>
- <div id="alerts"></div>
-</section>
-
-<section class="sec" id="s-topics">
- <div class="sechead"><h2><svg><use href="#i-list"/></svg>المواضيع المرتّبة</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → items</a></span></div>
- <div class="bar">
-  <input type="search" id="q" placeholder="دوّر على موضوع… (عربي أو إنجليزي)">
-  <select id="prop"><option value="">كل المواقع</option></select>
-  <label class="tg"><input type="checkbox" id="f-new"> بلا بيت</label>
-  <label class="tg"><input type="checkbox" id="f-taken"> مأخوذ</label>
- </div>
- <div class="chips" id="fields"></div>
- <div class="note" id="count"></div>
- <div id="stage"></div>
-</section>
-
-<section class="sec" id="s-routing">
- <div class="sechead"><h2><svg><use href="#i-route"/></svg>إلى أين يذهب كل موضوع</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → handoff</a></span></div>
- <div class="split">
-  <div><h3>خط النشر: موضوع ← مدونة ← سبب التوجيه</h3><div id="routing"></div></div>
-  <div><h3>المواقع وتوزيع المواضيع عليها</h3><div id="prop-table"></div></div>
- </div>
- <h3>كل صف وين راح: الطابور ولا مسجّل بره</h3>
- <div class="chips" id="drop-counts" style="margin-bottom:8px"></div>
- <div id="dropped"></div>
-</section>
-
-<section class="sec" id="s-published">
- <div class="sechead"><h2><svg><use href="#i-check"/></svg>اللي اتنشر فعلًا</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → consumption</a></span></div>
- <div class="kpis" id="pub-kpis" style="margin-bottom:10px"></div>
- <div id="published"></div>
-</section>
-
-<section class="sec" id="s-estate">
- <div class="sechead"><h2><svg><use href="#i-globe"/></svg>صحة المواقع</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → estate</a></span></div>
- <div class="chips" id="estate-summary" style="margin-bottom:8px"></div>
- <div class="estate" id="estate"></div>
- <p class="note">المُقيَّد (429) مش ميت: الموقع بيردّ «استنى شوية» لما نسأله كتير. الحالة دي بتتسجل لوحدها عشان ما تتقراش كتعطّل.</p>
-</section>
-
-<section class="sec" id="s-sources">
- <div class="sechead"><h2><svg><use href="#i-server"/></svg>صحة المصادر</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → sources / failures</a></span></div>
- <div class="split">
-  <div><h3>اللي فشل في آخر دورة</h3><div id="failures"></div></div>
-  <div><h3>الطلبات المرفوضة (429) بحسب الموقع</h3><div id="t429"></div></div>
- </div>
- <h3>كل المصادر</h3><div class="srclist" id="srclist"></div>
-</section>
-
-<section class="sec" id="s-production">
- <div class="sechead"><h2><svg><use href="#i-clap"/></svg>خط الإنتاج</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → production</a></span></div>
- <div id="production"></div>
-</section>
-
-<section class="sec" id="s-newsites">
- <div class="sechead"><h2><svg><use href="#i-plus"/></svg>مواضيع بلا بيت</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → handoff.needs_new_property</a></span></div>
- <div id="newsites"></div>
-</section>
-
-<section class="sec" id="s-method">
- <div class="sechead"><h2><svg><use href="#i-book"/></svg>إزاي تُقرأ الأرقام</h2><span class="src">من <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json → config</a></span></div>
- <div id="method"></div>
-</section>
-</main>
-<script>
-const FEED = 'https://msalah3003-blip.github.io/data/trends/latest.json';
-const HIST = 'https://msalah3003-blip.github.io/data/trends/history.json';
-const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const num = n => (n == null || isNaN(n)) ? '—' : Number(n).toLocaleString('en-US');
-const one = n => (n == null || isNaN(n)) ? '—' : (Math.round(n * 10) / 10).toLocaleString('en-US');
-const pct = (a, b) => (!b ? '—' : Math.round(100 * a / b) + '%');
-const sc = s => s >= 60 ? '' : s >= 40 ? 'mid' : 'low';
-function ago(iso) {
-  if (!iso) return '—';
-  const t = Date.parse(iso); if (isNaN(t)) return '—';
-  const m = Math.round((Date.now() - t) / 60000);
-  if (m < 1) return 'الآن';
-  if (m < 60) return 'قبل ' + m + ' دقيقة';
-  const h = Math.round(m / 60);
-  if (h < 48) return 'قبل ' + h + ' ساعة';
-  return 'قبل ' + Math.round(h / 24) + ' يوم';
-}
-const fmtDate = iso => { if (!iso) return '—'; const d = new Date(iso); if (isNaN(d)) return '—';
-  return d.toLocaleString('ar-EG', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' }) + ' (القاهرة)'; };
-function tag(txt, cls) { return '<span class="tag ' + (cls || '') + '">' + esc(txt) + '</span>'; }
-function kpi(v, l, cls, icon) { return '<div class="kpi ' + (cls || '') + '"><div class="v">' + v + '</div><div class="l">' + (icon ? '<svg><use href="#' + icon + '"/></svg>' : '') + esc(l) + '</div></div>'; }
-
-let D = null, field = null, prop = '', q = '', onlyNew = false, onlyTaken = false;
-
-fetch(FEED, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
-  D = d; $('boot').classList.add('hidden');
-  try { summary(d); } catch (e) { $('summary').innerHTML = '<p class="note">الخلاصة مش راضية تترسم: ' + esc(e.message) + '</p>'; }
-  try { history(); } catch (e) {}
-  try { alerts(d); } catch (e) {}
-  try { topics(d); } catch (e) { $('stage').innerHTML = '<p class="note">المواضيع مش راضية تترسم: ' + esc(e.message) + '</p>'; }
-  try { routing(d); } catch (e) {}
-  try { published(d); } catch (e) {}
-  try { estate(d); } catch (e) {}
-  try { sources(d); } catch (e) {}
-  try { production(d); } catch (e) {}
-  try { newsites(d); } catch (e) {}
-  try { method(d); } catch (e) {}
-  try { schema(d); } catch (e) {}
-}).catch(e => {
-  $('boot').innerHTML = 'تعذّر قراءة ملف التشغيل (' + esc(e.message) + '). الصفحة نفسها شغالة، لكن الأرقام بتيجي من ' +
-    '<a href="' + FEED + '">latest.json</a> — لو الملف ده واقف، الصفحة هتفضل فاضية وده مش عطل في الصفحة.';
-});
-
-function summary(d) {
-  const r = d.run || {}, cov = d.coverage || {}, items = d.items || [];
-  $('gen').textContent = 'دورة ' + fmtDate(d.generated_at);
-  const ageMin = d.generated_at ? Math.round((Date.now() - Date.parse(d.generated_at)) / 60000) : null;
-  const ageEl = $('age');
-  if (ageMin == null) { ageEl.textContent = 'وقت الدورة غير معروف'; }
-  else {
-    ageEl.textContent = 'عمر الأرقام ' + (ageMin < 60 ? ageMin + ' دقيقة' : Math.round(ageMin / 60) + ' ساعة');
-    ageEl.className = 'chip static' + (ageMin > 180 ? ' bad' : ageMin > 60 ? ' warn' : '');
-    ageEl.style.color = ageMin > 180 ? 'var(--bad)' : ageMin > 60 ? 'var(--warn)' : 'var(--acc)';
-  }
-  const top = items.slice(0, 3);
-  const est = d.estate || [];
-  const estLive = est.filter(x => x.live).length, estThr = est.filter(x => !x.live && x.http_status === 429).length;
-  const home = items.filter(x => x.target_blog && !x.needs_new_site).length;
-  const homeless = items.filter(x => x.needs_new_site).length;
-  const taken = (d.consumption || {}).taken_total;
-  const lines = [];
-  lines.push('<p><b>اللي طالع دلوقتي:</b> ' + (top.length ? top.map((t, i) =>
-    (i + 1) + '. ' + esc(t.title_ar || t.title) + ' <b>' + one(t.score) + '</b> <span class="tag">' + esc(t.field) + '</span>').join(' &nbsp;·&nbsp; ') : 'مفيش صفوف في آخر دورة') + '</p>');
-  lines.push('<p><b>رايح فين:</b> ' + num(home) + ' موضوع ليه بيت على موقع من مواقعنا، و' + num(homeless) +
-    ' ليهمش. ' + (taken != null ? 'و' + num(taken) + ' موضوع اتأكدنا إنه اتنشر فعلًا على مدونة.' : '') + '</p>');
-  lines.push('<p><b>إيه اللي اتكسر:</b> ' + num(cov.sources_failed) + ' مصدر من ' + num((cov.sources_ok || 0) + (cov.sources_failed || 0)) + ' مش رادّ، ' +
-    num(r.http_429) + ' طلب اترفض بـ 429، و' + num(est.length - estLive - estThr) + ' موقع مش رادّ (' + num(estThr) + ' منهم مقيَّد مش ميت). ' +
-    'الدورة خدت ' + num(Math.round(r.duration_seconds || 0)) + ' ثانية وقرأت ' + num(r.candidates_seen) + ' مرشح.</p>');
-  $('summary').innerHTML = lines.join('');
-  $('n-alerts').textContent = (d.alerts || []).length;
-  $('n-topics').textContent = items.length;
-  $('kpis').innerHTML = [
-    kpi(num(r.topics_measured), 'موضوع متقاس', 'blue', 'i-list'),
-    kpi(num(r.candidates_seen), 'مرشح اتقرا', '', 'i-grid'),
-    kpi(num(r.raw_items), 'خبر خام', '', 'i-server'),
-    kpi(num(cov.sources_ok) + '<span style="font-size:14px;color:var(--dim)">/' + num((cov.sources_ok || 0) + (cov.sources_failed || 0)) + '</span>', 'مصدر شغال', 'ok', 'i-server'),
-    kpi(num(r.http_429), 'طلب مرفوض 429', 'warn', 'i-clock'),
-    kpi(num(estLive) + '<span style="font-size:14px;color:var(--dim)">/' + num(est.length) + '</span>', 'موقع شغال', estLive === est.length ? 'ok' : 'warn', 'i-globe'),
-    kpi(num(taken), 'موضوع اتنشر', 'ok', 'i-check'),
-    kpi(num(Math.round(r.duration_seconds || 0)) + '<span style="font-size:13px;color:var(--dim)"> ث</span>', 'مدة الدورة', '', 'i-clock')
-  ].join('');
-}
-
-function history() {
-  fetch(HIST, { cache: 'no-store' }).then(r => r.json()).then(h => {
-    const runs = (h.runs || []).slice().sort((a, b) => a.generated_at < b.generated_at ? -1 : 1);
-    if (!runs.length) { $('history-line').textContent = 'مفيش سجل دورات لسه.'; return; }
-    const last = runs.slice(-60);
-    const byDay = {};
-    runs.forEach(r => { const k = r.generated_at.slice(0, 10); byDay[k] = (byDay[k] || 0) + 1; });
-    const days = Object.keys(byDay).sort().slice(-10);
-    const today = runs[runs.length - 1];
-    $('history-line').innerHTML = 'السجل فيه <b>' + num(runs.length) + '</b> دورة من ' + esc(runs[0].generated_at.slice(0, 10)) +
-      ' لِـ ' + esc(today.generated_at.slice(0, 10)) + '. آخر دورة: <b>' + fmtDate(today.generated_at) + '</b> وفيها ' + num(today.items) + ' موضوع. ' +
-      'لو الفرق بين دورتين كبر، الترند بيوصل متأخر — والخط ده هو اللي بيوريك كده قبل أي حاجة تانية.';
-    const W = 720, H = 110, pad = 4;
-    const maxI = Math.max.apply(null, last.map(x => x.items || 0)) || 1;
-    const pts = last.map((x, i) => {
-      const px = pad + i * (W - 2 * pad) / Math.max(1, last.length - 1);
-      const py = H - 14 - (H - 28) * ((x.items || 0) / maxI);
-      return [px, py];
-    });
-    const path = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
-    const area = path + ' L' + pts[pts.length - 1][0].toFixed(1) + ' ' + (H - 12) + ' L' + pts[0][0].toFixed(1) + ' ' + (H - 12) + ' Z';
-    $('spark').innerHTML = '<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58a6ff" stop-opacity=".35"/><stop offset="1" stop-color="#58a6ff" stop-opacity="0"/></linearGradient></defs>' +
-      '<path d="' + area + '" fill="url(#g1)"/><path d="' + path + '" fill="none" stroke="#58a6ff" stroke-width="1.8"/>' +
-      '';
-    $('history-bars').innerHTML = '<span class="chip static">أعلى عدد مواضيع في دورة <b>' + maxI + '</b></span>' +
-      '<span class="chip static">آخر دورة <b>' + esc(last[last.length - 1].generated_at.slice(5, 16).replace('T', ' ')) + ' UTC</b></span>' +
-      days.map(k => '<span class="chip static">' + esc(k.slice(5)) + ' <b>' + byDay[k] + '</b> دورة</span>').join('');
-  }).catch(() => { $('history-line').textContent = 'سجل الدورات (history.json) مش مقروء دلوقتي، فالشكل التاريخي متوقف.'; });
-}
-
-function alerts(d) {
-  const all = d.alerts || [];
-  const levels = { all: all.length, warn: 0, info: 0 };
-  all.forEach(a => { if (levels[a.level] != null) levels[a.level]++; });
-  $('alert-filters').innerHTML = ['all', 'warn', 'info'].map(k =>
-    '<span class="chip' + (k === 'all' ? ' on' : '') + '" data-lv="' + k + '">' + (k === 'all' ? 'الكل' : k === 'warn' ? 'تحذير' : 'معلومة') + ' <b>' + levels[k] + '</b></span>').join('');
-  const draw = lv => {
-    const rows = all.filter(a => lv === 'all' || a.level === lv);
-    $('alerts').innerHTML = rows.length ? rows.map(a => '<div class="alert ' + (a.level === 'warn' ? 'warn' : 'info') + '">' +
-      '<svg class="ic"><use href="#' + (a.level === 'warn' ? 'i-alert' : 'i-info') + '"/></svg>' +
-      '<div><span>' + esc(a.message) + '</span>' + (a.evidence ? '<span class="ev">الدليل: ' + esc(String(a.evidence)).slice(0, 220) + '</span>' : '') +
-      '<span class="ev">نوع: ' + esc(a.kind) + '</span></div></div>').join('') : '<p class="note">مفيش تنبيهات في آخر دورة.</p>';
-  };
-  draw('all');
-  $('alert-filters').querySelectorAll('[data-lv]').forEach(el => el.onclick = () => {
-    $('alert-filters').querySelectorAll('[data-lv]').forEach(x => x.classList.remove('on'));
-    el.classList.add('on'); draw(el.dataset.lv);
-  });
-}
-</script>
-<script>
-const COMP_ORDER = ['reach','sustained','velocity','volume','competition','angle','fit','language'];
-const COMP_AR = { reach:'الوصول', sustained:'الاستمرار', velocity:'السرعة', volume:'الحجم', competition:'المنافسة', angle:'الزاوية', fit:'الملاءمة', language:'اللغة' };
-
-function topics(d) {
-  const items = d.items || [];
-  const fields = Object.entries((d.coverage || {}).fields || {}).sort((a, b) => b[1] - a[1]);
-  $('fields').innerHTML = '<span class="chip on" data-f="">كل المجالات <b>' + items.length + '</b></span>' +
-    fields.map(([f, n]) => '<span class="chip" data-f="' + esc(f) + '">' + esc(f) + ' <b>' + n + '</b></span>').join('');
-  const props = {};
-  items.forEach(it => { if (it.target_blog) props[it.target_blog] = (props[it.target_blog] || 0) + 1; });
-  (d.properties && d.properties.rows || []).forEach(r => { if (r.topic_count) props[r.slug] = Math.max(props[r.slug] || 0, r.topic_count); });
-  $('prop').innerHTML = '<option value="">كل المواقع</option>' + Object.keys(props).sort((a, b) => props[b] - props[a])
-    .map(p => '<option value="' + esc(p) + '">' + esc(p) + ' (' + props[p] + ')</option>').join('');
-  $('fields').querySelectorAll('[data-f]').forEach(el => el.onclick = () => {
-    field = el.dataset.f || null;
-    $('fields').querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', (x.dataset.f || null) === field));
-    draw();
-  });
-  $('q').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); };
-  $('prop').onchange = e => { prop = e.target.value; draw(); };
-  $('f-new').onchange = e => { onlyNew = e.target.checked; draw(); };
-  $('f-taken').onchange = e => { onlyTaken = e.target.checked; draw(); };
-
-  function draw() {
-    const rows = items.filter(it => {
-      if (field && it.field !== field && !(it.fields || []).includes(field)) return false;
-      if (prop && it.target_blog !== prop) return false;
-      if (onlyNew && !it.needs_new_site) return false;
-      if (onlyTaken && !it.taken) return false;
-      if (q) {
-        const hay = [it.title, it.title_ar, it.field, it.target_blog, it.route_to, (it.fields || []).join(' ')].join(' ').toLowerCase();
-        if (hay.indexOf(q) < 0) return false;
-      }
-      return true;
-    });
-    $('count').textContent = rows.length + ' من ' + items.length + ' موضوع' + (field ? ' · مجال ' + field : '') + (prop ? ' · موقع ' + prop : '');
-    $('stage').innerHTML = rows.length ? rows.map(card).join('') : '<p class="note">مفيش موضوع مطابق للفلتر ده. شيل فلتر أو غيّره.</p>';
-    $('stage').querySelectorAll('.row').forEach(r => r.onclick = () => r.parentNode.classList.toggle('open'));
-  }
-  draw();
-}
-
-function card(it) {
-  const c = it.components || {};
-  const mini = COMP_ORDER.map(k => {
-    const v = c[k] && c[k].score;
-    return '<i title="' + COMP_AR[k] + ' ' + (v == null ? 'غير مقيس' : v) + '"><b style="width:' + (v == null ? 0 : Math.max(0, Math.min(100, v))) + '%"></b></i>';
-  }).join('');
-  const tags = [tag(it.field, 'b')];
-  if (it.target_blog) tags.push(tag('→ ' + it.target_blog, 'own'));
-  if (it.needs_new_site) tags.push(tag('بلا بيت', 'new'));
-  if (it.taken) tags.push(tag('مأخوذ · ' + (it.taken.blog || ''), 'bad'));
-  if (it.route_confidence) tags.push(tag(it.route_confidence));
-  if (it.pattern && it.pattern !== 'unknown') tags.push(tag(it.pattern));
-  (it.geographies || []).slice(0, 4).forEach(g => tags.push(tag(g)));
-  (it.languages || []).slice(0, 3).forEach(l => tags.push(tag(l)));
-  const dc = it.dupcheck || {};
-  if (dc.verdict) tags.push(tag('تكرار: ' + dc.verdict, dc.verdict === 'CLEAR' ? 'own' : 'new'));
-  const comps = COMP_ORDER.map(k => {
-    const x = c[k] || {};
-    return '<tr><td>' + COMP_AR[k] + '</td><td class="num">' + (x.score == null ? '—' : one(x.score)) + '</td><td>' + esc(x.basis || '') + '</td></tr>';
-  }).join('');
-  let ev = [];
-  COMP_ORDER.forEach(k => { ((c[k] || {}).evidence || []).forEach(e => { if (e && e.endpoint) ev.push(e); }); });
-  const evrows = ev.slice(0, 10).map(e => '<tr><td>' + esc(e.metric) + '</td><td class="num">' + esc(String(e.value)) + '</td>' +
-    '<td class="en"><a href="' + esc(e.endpoint) + '" target="_blank" rel="noopener nofollow">المصدر</a></td><td class="num">' + esc((e.fetched_at || '').slice(0, 16).replace('T', ' ')) + '</td></tr>').join('');
-  const sl = it.signal_layer;
-  return '<div class="item"><div class="row">' +
-    '<div class="rank">#' + it.rank + '</div><div class="score ' + sc(it.score) + '">' + one(it.score) + '</div>' +
-    '<div><div class="t" dir="auto">' + esc(it.title) + '</div>' +
-    (it.title_ar && it.title_ar !== it.title ? '<div class="tar" dir="rtl">' + esc(it.title_ar) + '</div>' : '') +
-    '<div class="meta">' + tags.join('') + '</div><div class="mini">' + mini + '</div></div></div>' +
-    '<div class="detail"><div class="grid2"><div>' +
-    '<h3>ليه الدرجة دي</h3><table><tr><th>المكوّن</th><th>الدرجة</th><th>على إيه</th></tr>' + comps + '</table>' +
-    (it.explain && it.explain.length ? '<p class="note">' + esc(it.explain.join(' · ')) + '</p>' : '') +
-    '</div><div>' +
-    '<h3>التوجيه</h3><table><tr><th>البند</th><th>القيمة</th></tr>' +
-    '<tr><td>الموقع</td><td>' + esc(it.target_blog || '—') + '</td></tr>' +
-    '<tr><td>الطريق</td><td>' + esc(it.route_to || '—') + '</td></tr>' +
-    '<tr><td>الثقة</td><td>' + esc(it.route_confidence || '—') + '</td></tr>' +
-    '<tr><td>السبب</td><td>' + esc(it.niche_reason || '—') + '</td></tr>' +
-    (sl ? '<tr><td>حكم الإشارة</td><td>' + esc(sl.verdict) + '</td></tr>' : '') +
-    '<tr><td>الزاوية غير المطروحة</td><td>' + esc(it.unused_angle || '—') + '</td></tr>' +
-    '<tr><td>أول ما اتشاف</td><td class="num">' + esc((it.history && it.history.first_seen) || '—') + '</td></tr>' +
-    '</table>' +
-    (it.source_url ? '<p class="note"><a href="' + esc(it.source_url) + '" target="_blank" rel="noopener nofollow">الخبر الأصلي</a>' + (it.source_url_kind ? ' · ' + esc(it.source_url_kind) : '') + '</p>' : '') +
-    '</div></div>' +
-    (evrows ? '<h3>مصادر الأرقام</h3><table><tr><th>المقياس</th><th>القيمة</th><th>المصدر</th><th>اتقرا</th></tr>' + evrows + '</table>' : '') +
-    '</div></div>';
-}
-</script>
-<script>
-function routing(d) {
-  const ho = d.handoff || {};
-  const line = ho.publishing_line || [];
-  $('routing').innerHTML = line.length ? '<table><tr><th>#</th><th>الموضوع</th><th>المدونة</th><th>السبب</th></tr>' +
-    line.map(r => '<tr><td class="num">' + (r.rank || '') + '</td><td>' + esc(r.title_ar || r.title) +
-      (r.source_url ? ' <a href="' + esc(r.source_url) + '" target="_blank" rel="noopener nofollow">↗</a>' : '') + '</td>' +
-      '<td>' + esc(r.target_blog || r.property || '—') + '</td><td>' + esc(r.niche_reason || r.route_confidence || '') + '</td></tr>').join('') + '</table>'
-    : '<p class="note">مفيش صفوف في خط النشر.</p>';
-  const rows = ((d.properties || {}).rows || []);
-  const withT = rows.filter(r => r.topic_count > 0).sort((a, b) => b.topic_count - a.topic_count);
-  const without = rows.filter(r => !r.topic_count);
-  const rec = ho.reconciliation || {};
-  const drop = ho.dropped || [];
-  if (drop.length || rec.ranked) {
-    const reasons = { taken: 'مأخوذ', excluded_political: 'مستبعد سياسيًا', no_home: 'بلا بيت', no_target: 'مفيش موقع', below_the_line: 'تحت خط العشرين' };
-    const cnt = {};
-    drop.forEach(x => { cnt[x.reason] = (cnt[x.reason] || 0) + 1; });
-    $('drop-counts').innerHTML = '<span class="chip static">مرتّب <b>' + num(rec.ranked) + '</b></span>' +
-      '<span class="chip static" style="color:var(--acc)">في الطابور <b>' + num(rec.on_the_line) + '</b></span>' +
-      Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).map(k => '<span class="chip static">' + esc(reasons[k] || k) + ' <b>' + cnt[k] + '</b></span>').join('');
-    $('dropped').innerHTML = drop.length ? '<table><tr><th>#</th><th>الموضوع</th><th>المجال</th><th>الدرجة</th><th>السبب</th></tr>' +
-      drop.map(x => '<tr><td class="num">' + (x.rank || '') + '</td><td dir="auto">' + esc((x.title_ar || x.title || '').slice(0, 95)) +
-        (x.source_url ? ' <a href="' + esc(x.source_url) + '" target="_blank" rel="noopener nofollow">↗</a>' : '') + '</td>' +
-        '<td>' + esc(x.field || '') + '</td><td class="num">' + one(x.score) + '</td>' +
-        '<td><span class="tag">' + esc(reasons[x.reason] || x.reason) + '</span> <span style="color:var(--dim);font-size:11.5px">' + esc((x.detail || '').slice(0, 80)) + '</span></td></tr>').join('') + '</table>'
-      : '<p class="note">كل الصفوف المرتّبة دخلت الطابور في الدورة دي.</p>';
-    $('dropped').insertAdjacentHTML('beforeend', '<p class="note">القاعدة: كل صف مرتّب موجود في قايمة واحدة بس — الطابور أو اللي هنا. لو صف اختفى من الاتنين، ده باج مش اختيار.</p>');
-  }
-  $('prop-table').innerHTML = '<table><tr><th>الموقع</th><th>الموضوع</th><th>مواضيع</th><th>أعلى موضوع</th></tr>' +
-    withT.concat(without).slice(0, 26).map(r => '<tr><td>' + esc(r.slug) + '</td><td>' + esc((r.subject || '').slice(0, 70)) + '</td>' +
-      '<td class="num">' + r.topic_count + '</td><td>' + (r.topics && r.topics.length ? esc(r.topics[0].title_ar || r.topics[0].title).slice(0, 70) + ' (' + one(r.topics[0].score) + ')' : '—') + '</td></tr>').join('') + '</table>' +
-    '<p class="note">' + withT.length + ' موقع من ' + rows.length + ' عليه مواضيع في آخر دورة. الفاضي مش عطل: معناه مفيش حاجة في الدورة دي طلعت من مجاله.</p>';
-}
-
-function published(d) {
-  const c = d.consumption || {};
-  $('pub-kpis').innerHTML = [
-    kpi(num(c.taken_total), 'موضوع اتأكد إنه اتنشر', 'ok', 'i-check'),
-    kpi(num(c.matched_this_run), 'اتطابق في آخر دورة', '', 'i-list'),
-    kpi(num(c.posts_seen), 'بوست اتقرا', '', 'i-server'),
-    kpi(num(c.blogs_checked) + (c.blogs_failed ? ' <span style="font-size:13px;color:var(--bad)">(' + c.blogs_failed + ' فشل)</span>' : ''), 'مدونة اتفحصت', c.blogs_failed ? 'warn' : 'ok', 'i-globe')
-  ].join('');
-  const rows = c.recent || [];
-  const show = rows.slice(0, 40);
-  $('published').innerHTML = rows.length ? '<table><tr><th>الموضوع اللي بعتناه</th><th>المجال</th><th>المدونة</th><th>البوست المنشور</th><th>نُشر</th><th>اتطابق على</th></tr>' +
-    show.map(r => '<tr><td>' + esc((r.topic || '').slice(0, 80)) + '</td><td>' + tag(r.field || '—', r.field_source === 'engine' ? 'own' : '') + '</td>' +
-      '<td>' + esc(r.blog) + '</td>' +
-      '<td><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc((r.post || '').slice(0, 55)) + '</a></td>' +
-      '<td class="num">' + esc((r.published || '').slice(0, 10)) + '</td><td>' + esc((r.matched_on || []).join('، ')) + '</td></tr>').join('') + '</table>' +
-      '<p class="note">السجل بيحمل ' + num(rows.length) + ' موضوع مأخوذ، وده اللي بتقراه المدونات عشان تطابق بوستاتها. المعروض هنا أول ' + show.length + '. ' +
-      'اللي جنبه علامة خضرا مجال جاي من المحرك نفسه وقت التوجيه، والباقي اتصنّف وقت التسليم.</p>'
-    : '<p class="note">مفيش مطابقات في آخر دورة.</p>';
-}
-
-function estate(d) {
-  const rows = (d.estate || []);
-  const thrOf = r => r.throttled === true || r.http_status === 429 || /429/.test(String(r.error || ''));
-  const live = rows.filter(r => r.live).length;
-  const thr = rows.filter(thrOf).length;
-  const down = rows.filter(r => !r.live && !thrOf(r)).length;
-  $('estate-summary').innerHTML = '<span class="chip static" style="color:var(--acc)">شغال <b>' + live + '</b></span>' +
-    '<span class="chip static" style="color:var(--warn)">ردّوا 429 <b>' + thr + '</b> (منهم ' + rows.filter(r => r.live && thrOf(r)).length + ' حي)</span>' +
-    '<span class="chip static" style="color:var(--bad)">مش رادّ <b>' + down + '</b></span>' +
-    '<span class="chip static">الإجمالي <b>' + rows.length + '</b></span>';
-  $('estate').innerHTML = rows.map(r => {
-    const throttled = thrOf(r);
-    const cls = r.live ? (throttled ? 'thr' : '') : throttled ? 'thr' : 'bad';
-    const pill = r.live && throttled ? '<span class="pill ok">شغال · 429</span>' : r.live ? '<span class="pill ok">شغال</span>' : throttled ? '<span class="pill thr">مقيَّد 429</span>' : '<span class="pill bad">مش رادّ</span>';
-    return '<div class="prop ' + cls + '"><div class="pn"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.property) + '</a>' + pill + '</div>' +
-      '<div class="pd"><span>الصفحة: <b>' + (r.http_status || '—') + '</b></span>' +
-      '<span>خريطة الموقع: <b>' + (r.sitemap_status || '—') + '</b>' + (r.sitemap_ok ? ' ✓ ' + num(r.sitemap_urls) + ' رابط' : '') + '</span>' +
-      (r.changed ? '<span style="color:var(--warn)">' + esc(r.changed) + '</span>' : '') + '</div>' +
-      (r.live && throttled ? '<div class="pd" style="display:block;color:var(--warn)">الصفحة ردّت 429، وخريطة الموقع ردّت ' + (r.sitemap_status || '') + '، فالموقع حي</div>' : '') +
-      (r.error && !throttled ? '<div class="pd" style="color:var(--bad)">' + esc(r.error) + '</div>' : '') + '</div>';
-  }).join('');
-}
-
-function sources(d) {
-  const fails = d.failures || [];
-  $('failures').innerHTML = fails.length ? '<table><tr><th>المصدر</th><th>الخطأ</th><th>اتجرّب</th></tr>' +
-    fails.map(f => '<tr><td><a href="' + esc(f.endpoint) + '" target="_blank" rel="noopener nofollow">' + esc(f.name) + '</a></td>' +
-      '<td class="num">' + esc(f.error) + '</td><td class="num">' + esc((f.attempted_at || '').slice(11, 16)) + ' UTC</td></tr>').join('') + '</table>'
-    : '<p class="note">كل المصادر ردّت في آخر دورة.</p>';
-  const h429 = (d.run || {}).http_429_by_host || {};
-  const keys = Object.keys(h429).sort((a, b) => h429[b] - h429[a]);
-  $('t429').innerHTML = keys.length ? '<table><tr><th>الموقع</th><th>مرات الرفض</th></tr>' +
-    keys.map(k => '<tr><td class="en">' + esc(k) + '</td><td class="num">' + h429[k] + '</td></tr>').join('') + '</table>' +
-    '<p class="note">429 معناها «ابطّأ» مش «مات». إحنا بنحسبها في الصحة، وبنفصلها عن الفشل الحقيقي.</p>'
-    : '<p class="note">مفيش رفض 429 في آخر دورة.</p>';
-  const src = d.sources || [];
-  $('srclist').innerHTML = src.map(s => '<span class="' + (s.status === 'ok' ? '' : 'f') + '" title="' + esc(s.name + ' · ' + (s.status === 'ok' ? s.items + ' خبر' : (s.error || 'فشل'))) + '">' + esc(s.name) + '</span>').join('');
-}
-
-function production(d) {
-  const p = d.production || {};
-  const slot = p.slot || {};
-  const briefs = p.briefs || [];
-  const capped = p.capped_stories || [];
-  const tg = d.title_gate || {}, td = d.title_dedupe || {};
-  let h = '<div class="kpis">' +
-    kpi(num(briefs.length), 'بريف جاهز', briefs.length ? 'ok' : '', 'i-clap') +
-    kpi(num(capped.length), 'موضوع مستني مكان', capped.length ? 'warn' : '', 'i-list') +
-    kpi(num(td.blocked), 'عنوان متكرر اتمنع', '', 'i-bell') +
-    kpi(num(tg.dropped), 'عنوان ناقص اتشال', '', 'i-alert') +
-    '</div>';
-  if (slot.topic) {
-    h += '<h3>الاختيار الآلي للدورة</h3><div class="prop"><div class="pn"><span dir="auto">' + esc(slot.topic) + '</span><span class="pill ok">' + one(slot.score) + '</span></div>' +
-      '<div class="pd"><span>المدونة: <b>' + esc(slot.blog || '—') + '</b></span><span>اتشاف: ' + num(slot.considered) + '</span>' +
-      '<span>اتخطّى: ' + num(slot.skipped) + '</span><span>آخر ميعاد: ' + esc((slot.deadline || '').slice(11, 16)) + ' UTC</span></div></div>';
-  }
-  if (briefs.length) {
-    h += '<h3>البريفات</h3>' + briefs.map(b => '<div class="prop" style="margin-bottom:8px"><div class="pn"><span dir="auto">' + esc(b.topic_ar || b.topic) + '</span><span class="pill">' + esc(b.format || '') + '</span></div>' +
-      '<div class="pd"><span>المدونة: <b>' + esc(b.blog || b.paired_blog || '—') + '</b></span><span>المجال: ' + esc(b.field || '') + '</span><span>الدرجة: ' + one(b.score) + '</span></div>' +
-      '<div class="pd"><span>الزاوية: ' + esc(b.angle_ar || b.angle || '') + '</span></div>' +
-      (b.source_url ? '<div class="pd"><a href="' + esc(b.source_url) + '" target="_blank" rel="noopener nofollow">المصدر</a></div>' : '') + '</div>').join('');
-  }
-  if (capped.length) {
-    h += '<h3>مواضيع جاهزة ومدونتها وصلت سقفها</h3><table><tr><th>الموضوع</th><th>المجال</th><th>الموقع</th><th>الدرجة</th></tr>' +
-      capped.slice(0, 10).map(c => '<tr><td>' + esc((c.title_ar || c.title || '').slice(0, 80)) + '</td><td>' + esc(c.field || '') + '</td><td>' + esc(c.home_blog || c.route_to || '—') + '</td><td class="num">' + one(c.score) + '</td></tr>').join('') + '</table>' +
-      '<p class="note">السقف مش رفض للموضوع: معناه المدونة استلمت نصيبها في الدورة دي، والموضوع مستني دورة تانية أو موقع تاني.</p>';
-  }
-  $('production').innerHTML = h;
-}
-
-function newsites(d) {
-  const ho = d.handoff || {}, sl = d.signal_layer || {}, npf = d.new_property_filter || {};
-  const rows = ho.needs_new_property || [];
-  const noHome = sl.topic_without_home || [];
-  let h = '<p class="note">' + esc(sl.coverage || '') + '</p>';
-  if (noHome.length) {
-    h += '<h3>موضوع حقيقي ومفيش موقع بيغطيه</h3><table><tr><th>الموضوع</th><th>المجال</th><th>السؤال اللي بيتفتح</th></tr>' +
-      noHome.map(r => '<tr><td dir="auto">' + esc(r.title) + '</td><td>' + esc(r.field) + '</td><td>' + esc(r.question || '') + '</td></tr>').join('') + '</table>';
-  }
-  if (rows.length) {
-    h += '<h3>مرشحين لموقع جديد (من نفس الدورة)</h3><table><tr><th>الموضوع</th><th>المجال</th><th>الدرجة</th><th>السبب</th></tr>' +
-      rows.slice(0, 12).map(r => '<tr><td dir="auto">' + esc((r.title || '').slice(0, 90)) + '</td><td>' + esc(r.field || '') + '</td>' +
-        '<td class="num">' + one(r.score) + '</td><td>' + esc((r.niche_reason || r.condition || '').slice(0, 110)) + '</td></tr>').join('') + '</table>';
-  }
-  h += '<p class="note">فلتر الموقع الجديد بيشيل الخبر اليومي: ' + num(npf.count) + ' موضوع في آخر دورة اتشال من اقتراح موقع جديد لأنه خبر يوم واحد مش موضوع يتكتب عنه باستمرار (مفيش سؤال «ليه» أو «إزاي» ومفيش صفحة موسوعة).</p>';
-  $('newsites').innerHTML = h;
-}
-
-function method(d) {
-  const cfg = d.config || {}, w = cfg.weights || {};
-  const rows = COMP_ORDER.filter(k => w[k] != null).map(k => '<tr><td>' + COMP_AR[k] + '</td><td class="num">' + w[k] + '</td></tr>').join('');
-  const r = d.run || {};
-  $('method').innerHTML = '<div class="split"><div><h3>الأوزان</h3><table><tr><th>المكوّن</th><th>الوزن</th></tr>' + rows + '</table>' +
-    '<p class="note">' + esc(cfg.formula || '') + '</p></div><div>' +
-    '<h3>آخر دورة بالتفصيل</h3><table><tr><th>البند</th><th>القيمة</th></tr>' +
-    '<tr><td>الدورة السابقة</td><td class="num">' + esc(r.previous_run || '—') + '</td></tr>' +
-    '<tr><td>مدة الدورة</td><td class="num">' + num(Math.round(r.duration_seconds || 0)) + ' ث</td></tr>' +
-    '<tr><td>مرشحين اتقروا</td><td class="num">' + num(r.candidates_seen) + '</td></tr>' +
-    '<tr><td>خبر خام</td><td class="num">' + num(r.raw_items) + '</td></tr>' +
-    '<tr><td>مواضيع بعد الدمج</td><td class="num">' + num(r.topics_measured) + '</td></tr>' +
-    (r.story_merge ? '<tr><td>دمج نفس الخبر بين اللغات</td><td class="num">' + num(r.story_merge.groups_merged) + ' مجموعة (' + num(r.story_merge.rows_before) + ' → ' + num(r.story_merge.rows_after) + ')</td></tr>' : '') +
-    (r.translation ? '<tr><td>ترجمة</td><td class="num">' + num(r.translation.translated) + ' من ' + num(r.translation.requested) + ' (' + num(r.translation.from_cache) + ' من الكاش)</td></tr>' : '') +
-    '<tr><td>طلبات 429</td><td class="num">' + num(r.http_429) + '</td></tr>' +
-    '</table><p class="note">كل رقم في الصفحة دي بيجي من ملف التشغيل مباشرة، وبجانب كل موضوع في التفاصيل فيه جدول «مصادر الأرقام» بنهاية كل مكوّن ووقت قراءته.</p>' +
-    '</div></div>';
-}
-
-function schema(d) {
-  const items = (d.items || []).slice(0, 15);
-  const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'أعلى الموضوعات في نبض الترند',
-    itemListOrder: 'https://schema.org/ItemListOrderDescending', numberOfItems: items.length,
-    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.title_ar || it.title,
-      url: it.source_url || 'https://msalah3003-blip.github.io/trend-engine/' })) };
-  const s = document.createElement('script');
-  s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld);
-  document.head.appendChild(s);
-}
-</script>
-
-<div class="wrap">
-<div class="ad-slot ad-slot-a" data-ad-slot="a" style="text-align:center;margin:18px 0;overflow:hidden"><script>
-  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
+<!--TE:SUMMARY-->
+<!--TE:HISTORY-->
+<!--TE:ALERTS-->
+<!--TE:TOPICS-->
+<!--TE:QUALITY-->
+<!--TE:ROUTING-->
+<!--TE:PUBLISHED-->
+<!--TE:ESTATE-->
+<!--TE:SOURCES-->
+<!--TE:PRODUCTION-->
+<!--TE:NEWSITES-->
+<!--TE:METHOD-->
 
 <section data-ow-sub="intro" class="ow-subscribe" dir="rtl" style="margin:34px 0;padding:32px 22px 28px;background:#14161A;border:1px solid rgba(255,255,255,.16);border-radius:20px;text-align:center">
  <p style="margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:1px;color:#F5C451">قناة على يوتيوب</p>
@@ -674,17 +240,287 @@ function schema(d) {
 
 <footer class="wrap" style="text-align:center">
  <p style="margin:0 0 6px">محرك التريندات · نسخة ١٫٠ — بيشتغل على GitHub Actions، والبيانات بتتكتب في الريبو نفسه.</p>
+ <p style="margin:0 0 6px">الصفحة دي متولدة في البناء من آخر دورة: مفيش ملف تشغيل بيتقري في المتصفح، والتفاصيل الثقيلة بتتحمّل لما تفتح صف.</p>
  <p style="margin:0 0 6px">الملف الخام: <a href="https://msalah3003-blip.github.io/data/trends/latest.json">latest.json</a> ·
  السجل: <a href="https://msalah3003-blip.github.io/data/trends/history.json">history.json</a> ·
  الكود: <a href="https://github.com/msalah3003-blip/trend-engine">trend-engine</a></p>
  <p style="margin:0">المصدر اللي ما بتردّش بيتكتب فاشل، ما بيتحطّش مكان اللي ناقص.</p>
 </footer>
-</div>
+</main>
 <div id="ow-network" style="max-width:1000px;margin:26px auto 18px;padding:18px 16px 0;border-top:1px solid rgba(128,128,128,.3);text-align:center;font-size:14px;line-height:1.9;direction:rtl">
 <div style="font-weight:700;font-size:16px">عالم واحد</div>
 <div style="font-size:11.5px;letter-spacing:.14em;opacity:.65;margin-top:2px">ONE WORLD</div>
-<div style="margin-top:9px;opacity:.85"><a href="https://msalah3003-blip.github.io/book/all-channels.html">كل المواقع والقنوات</a> · <a href="https://msalah3003-blip.github.io/about/">من نحن</a> · <a href="https://msalah3003-blip.github.io/trends/">نبض الترند</a></div>
+<div style="margin-top:9px;opacity:.85"><a href="https://msalah3003-blip.github.io/book/all-channels.html">كل المواقع والقنوات</a> · <a href="https://msalah3003-blip.github.io/about/">من نحن</a></div>
 </div>
 <script src="/ow-rand.js" defer></script>
+
+<script>
+/* Page behaviour only. No feed is parsed here: the sections are already in the HTML.
+   The one network call is data/trends/topics-detail.json, and it happens the first time a row is
+   opened, not on load. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var page = $('page');
+  if (!page) return;
+  var built = page.getAttribute('data-built') === '1';
+  if (!built) { var u = $('unbuilt'); if (u) u.hidden = false; return; }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function one(n) {
+    if (n === null || n === undefined || n === '' || isNaN(n)) return '—';
+    var v = Math.round(Number(n) * 10) / 10;
+    return v % 1 === 0 ? String(v) : v.toFixed(1);
+  }
+  function num(n) {
+    if (n === null || n === undefined || isNaN(n)) return '—';
+    return Number(n).toLocaleString('en-US');
+  }
+  function ago(iso) {
+    var t = Date.parse(iso);
+    if (isNaN(t)) return '—';
+    var m = Math.round((Date.now() - t) / 60000);
+    if (m < 1) return 'الآن';
+    if (m < 60) return 'قبل ' + m + ' دقيقة';
+    var h = Math.round(m / 60);
+    if (h < 48) return 'قبل ' + h + ' ساعة';
+    return 'قبل ' + Math.round(h / 24) + ' يوم';
+  }
+
+  /* header age: computed when the page is opened, not when it was built */
+  var gen = page.getAttribute('data-gen') || '';
+  var ageEl = $('age');
+  if (ageEl && gen) {
+    ageEl.setAttribute('data-gen', gen);
+    var mins = Math.round((Date.now() - Date.parse(gen)) / 60000);
+    ageEl.textContent = 'عمر الأرقام ' + (mins < 60 ? mins + ' دقيقة' :
+      (mins < 2880 ? Math.round(mins / 60) + ' ساعة' : Math.round(mins / 1440) + ' يوم'));
+    ageEl.style.color = mins > 180 ? 'var(--bad)' : mins > 60 ? 'var(--warn)' : 'var(--acc)';
+  }
+
+  /* Staleness and a failed run are said out loud, above everything else.
+     A dashboard read at a glance must not look confident on numbers it knows are old. */
+  var staleEl = $('stale');
+  if (staleEl && gen) {
+    var ageMin = Math.round((Date.now() - Date.parse(gen)) / 60000);
+    var hours = Math.round(ageMin / 6) / 10;
+    var incomplete = page.getAttribute('data-incomplete') === '1';
+    var msg = '';
+    if (incomplete) {
+      msg = '<b>الدورة اللي الصفحة دي متولدة منها ما كملتش.</b> المحرك سجّل الدورة ناقصة، ' +
+        'فالأرقام هنا ممكن تكون أقل من الحقيقة — اقراها على إنها ناقصة، مش على إنها اللحظة. ' +
+        '<span class="act">الوقت اللي فوق هو وقت الدورة، مش وقت القراية.</span>';
+      staleEl.className = 'stale bad';
+    } else if (ageMin >= 360) {
+      msg = '<b>الأرقام وقفت.</b> آخر دورة على الصفحة دي بقالها ' + hours + ' ساعة. ' +
+        'معنى كده إن البناء ما اشتغلش من ساعتها، مش إن مفيش حاجة بتحصل في العالم. ' +
+        '<span class="act">شوف آخر تشغيل لـ dashboard.yml — لو أحمر، دي هي المشكلة.</span>';
+      staleEl.className = 'stale bad';
+    } else if (ageMin >= 120) {
+      msg = '<b>الأرقام دي متأخرة.</b> آخر دورة بقالها ' + hours + ' ساعة، والدورة بتشتغل كل ساعة. ' +
+        'اقراها على إنها آخر حاجة وصلت، مش اللحظة.';
+      staleEl.className = 'stale';
+    }
+    if (msg) {
+      staleEl.hidden = false;
+      staleEl.innerHTML = msg;
+    }
+  }
+
+  /* alerts: level filter over the rows already in the page */
+  var af = $('alert-filters');
+  if (af) {
+    af.addEventListener('click', function (e) {
+      var chip = e.target.closest('[data-lv]');
+      if (!chip) return;
+      var lv = chip.getAttribute('data-lv');
+      Array.prototype.forEach.call(af.querySelectorAll('[data-lv]'), function (x) {
+        x.classList.toggle('on', x === chip);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('#alerts .alert'), function (a) {
+        a.style.display = (lv === 'all' || a.getAttribute('data-lv') === lv) ? '' : 'none';
+      });
+    });
+  }
+
+  /* topics: field, property, flags, search - all over rows that are already here */
+  var stage = $('stage');
+  if (stage) {
+    var state = { field: '', prop: '', q: '', fresh: false, taken: false };
+    var rows = Array.prototype.slice.call(stage.querySelectorAll('.item'));
+    var countEl = $('count');
+    var fieldsEl = $('fields');
+    var qEl = $('q');
+    var propEl = $('prop');
+    var fNew = $('f-new');
+    var fTaken = $('f-taken');
+    var hay = rows.map(function (r) { return (r.textContent || '').toLowerCase(); });
+
+    function draw() {
+      var shown = 0;
+      rows.forEach(function (r, i) {
+        var ok = true;
+        if (state.field && (' ' + (r.getAttribute('data-f') || '') + ' ').indexOf(' ' + state.field + ' ') < 0) ok = false;
+        if (ok && state.prop && r.getAttribute('data-blog') !== state.prop) ok = false;
+        if (ok && state.fresh && r.getAttribute('data-new') !== '1') ok = false;
+        if (ok && state.taken && r.getAttribute('data-taken') !== '1') ok = false;
+        if (ok && state.q && hay[i].indexOf(state.q) < 0) ok = false;
+        r.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      if (countEl) {
+        countEl.textContent = shown + ' من ' + rows.length + ' موضوع' +
+          (state.field ? ' · مجال ' + state.field : '') +
+          (state.prop ? ' · موقع ' + state.prop : '') +
+          (state.q ? ' · بحث: ' + state.q : '');
+      }
+    }
+    if (fieldsEl) {
+      fieldsEl.addEventListener('click', function (e) {
+        var chip = e.target.closest('[data-f]');
+        if (!chip) return;
+        state.field = chip.getAttribute('data-f') || '';
+        Array.prototype.forEach.call(fieldsEl.querySelectorAll('[data-f]'), function (x) {
+          x.classList.toggle('on', x === chip);
+        });
+        draw();
+      });
+    }
+    if (qEl) qEl.addEventListener('input', function () { state.q = this.value.trim().toLowerCase(); draw(); });
+    if (propEl) propEl.addEventListener('change', function () { state.prop = this.value; draw(); });
+    if (fNew) fNew.addEventListener('change', function () { state.fresh = this.checked; draw(); });
+    if (fTaken) fTaken.addEventListener('change', function () { state.taken = this.checked; draw(); });
+  }
+
+  /* below-the-fold sections: rendered at build time, fetched when they come near the viewport */
+  var lazySecs = Array.prototype.slice.call(document.querySelectorAll('.lazy-sec'));
+  function loadSection(el) {
+    if (el.getAttribute('data-loaded')) return;
+    el.setAttribute('data-loaded', 'loading');
+    var src = el.getAttribute('data-src');
+    fetch(src, { cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (html) {
+      var box = document.createElement('div');
+      box.innerHTML = html;
+      var node = box.firstElementChild;
+      if (node) { node.setAttribute('data-loaded', '1'); el.parentNode.replaceChild(node, el); }
+    }).catch(function (e) {
+      el.setAttribute('data-loaded', 'failed');
+      var p = el.querySelector('.note');
+      if (p) p.innerHTML = 'القسم ده مش راضي يتحمّل (' + esc(e.message) + '). ' +
+        '<a href="' + esc(src) + '">افتح الملف نفسه</a> — الصفحة والأقسام التانية شغالة.';
+    });
+  }
+  if (lazySecs.length) {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { io.unobserve(en.target); loadSection(en.target); }
+        });
+      }, { rootMargin: '600px 0px' });
+      lazySecs.forEach(function (el) { io.observe(el); });
+    } else {
+      lazySecs.forEach(loadSection);
+    }
+    /* a nav click on a section that has not loaded yet loads it first */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#s-"]');
+      if (!a) return;
+      var el = document.querySelector(a.getAttribute('href'));
+      if (el && el.classList.contains('lazy-sec')) loadSection(el);
+    });
+  }
+
+  /* per-topic detail: one small file, fetched on the first open, then cached */
+  var detailUrl = page.getAttribute('data-detail') || 'data/trends/topics-detail.json';
+  var detailPromise = null;
+  var COMP_AR = {
+    reach: 'الوصول', sustained: 'الاستمرار', velocity: 'السرعة', volume: 'الحجم',
+    competition: 'المنافسة', angle: 'الزاوية', fit: 'الملاءمة', language: 'اللغة'
+  };
+  var ORDER = ['reach', 'sustained', 'velocity', 'volume', 'competition', 'angle', 'fit', 'language'];
+
+  function loadDetail() {
+    if (!detailPromise) {
+      detailPromise = fetch(detailUrl, { cache: 'force-cache' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .catch(function (e) { detailPromise = null; throw e; });
+    }
+    return detailPromise;
+  }
+
+  function renderDetail(d) {
+    var comps = ORDER.map(function (k) {
+      var c = (d.comps || []).filter(function (x) { return x.k === k; })[0] || {};
+      return '<tr><td>' + COMP_AR[k] + '</td><td class="num">' + (c.score == null ? '—' : one(c.score)) +
+        '</td><td>' + esc(c.basis || '') + '</td></tr>';
+    }).join('');
+    var route = d.route || {};
+    var rows = [
+      ['الموقع', route.blog || '—'],
+      ['الطريق', route.to || '—'],
+      ['الثقة', route.conf || '—'],
+      ['السبب', route.why || '—'],
+      ['الزاوية غير المطروحة', route.angle || '—'],
+      ['أول ما اتشاف', route.first_seen || '—']
+    ].map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+    var ev = (d.evidence || []).map(function (e) {
+      return '<tr><td>' + esc(e.metric) + '</td><td class="num">' + esc(String(e.value)) + '</td>' +
+        '<td class="en"><a href="' + esc(e.endpoint) + '" target="_blank" rel="noopener nofollow">المصدر</a></td>' +
+        '<td class="num">' + esc((e.fetched_at || '').slice(0, 16).replace('T', ' ')) + '</td></tr>';
+    }).join('');
+    var html = '<div class="grid2"><div><h3>ليه الدرجة دي</h3>' +
+      '<table><tr><th>المكوّن</th><th>الدرجة</th><th>على إيه</th></tr>' + comps + '</table>' +
+      ((d.explain || []).length ? '<p class="note">' + esc(d.explain.join(' · ')) + '</p>' : '') +
+      '</div><div><h3>التوجيه</h3><table><tr><th>البند</th><th>القيمة</th></tr>' + rows + '</table>' +
+      ((d.outlets || []).length ? '<p class="note">مصادر الخبر: ' + esc(d.outlets.join('، ')) + '</p>' : '') +
+      '</div></div>' +
+      (ev ? '<h3>مصادر الأرقام</h3><table><tr><th>المقياس</th><th>القيمة</th><th>المصدر</th><th>اتقرا</th></tr>' + ev + '</table>' : '') +
+      (d.lead ? '<h3>أول الفقرة</h3><p class="note" dir="auto">' + esc(d.lead) + '</p>' : '');
+    return html;
+  }
+
+  stage = $('stage');
+  if (stage) {
+    var onOpen = function (row) {
+      var item = row.closest('.item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      row.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open) return;
+      var box = item.querySelector('.detail');
+      if (!box || box.getAttribute('data-filled') === '1') return;
+      var slug = item.getAttribute('data-slug');
+      loadDetail().then(function (all) {
+        var d = all[slug];
+        box.innerHTML = d ? renderDetail(d) : '<p class="note">مفيش تفاصيل محفوظة للصف ده في ملف الدورة.</p>';
+        box.setAttribute('data-filled', '1');
+      }).catch(function (e) {
+        box.innerHTML = '<p class="note">ملف التفاصيل مش مقروء دلوقتي (' + esc(e.message) +
+          '). الصف نفسه والأرقام اللي فوق منه من البناء، مش من الملف ده.</p>';
+      });
+    };
+    stage.addEventListener('click', function (e) {
+      var row = e.target.closest('.row');
+      if (row) onOpen(row);
+    });
+    stage.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var row = e.target.closest('.row');
+      if (row) { e.preventDefault(); onOpen(row); }
+    });
+    /* warm the detail file once the page is idle, so the first open is instant */
+    var warm = function () { loadDetail().catch(function () {}); };
+    if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 4000 });
+    else setTimeout(warm, 2500);
+  }
+})();
+
+</script>
 </body>
 </html>

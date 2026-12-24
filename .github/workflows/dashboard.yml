@@ -1,0 +1,96 @@
+name: dashboard
+
+# Rebuilds docs/index.html, the page served at https://msalah3003-blip.github.io/trend-engine/.
+#
+# Why this file exists: until now nothing rebuilt that page on a clock. The hub's hourly job runs the
+# engine and publishes the feed into its own repository, and GITHUB_TOKEN cannot write another
+# repository, so the page here only ever changed when a person dispatched the archive workflow in
+# this repo. That was fine while the page read the 2.7 MB feed in the browser on every visit: it was
+# fresh without being rebuilt. It is not fine now. The page is built, so a build has to happen.
+#
+# What runs: build_dashboard.py reads the published feed over HTTP (not data/latest.json in this
+# repo, which is an archive copy and can be weeks old) and writes docs/index.html, the section
+# fragments under docs/data/trends/sections/ and the per-topic detail file. If the feed cannot be
+# read, the build raises and nothing is committed, so the page keeps the last good build instead of
+# publishing an empty one.
+#
+# The guard: a feed that rolls back must not overwrite a newer page. The build stamps the run time
+# into the page as data-gen; if the new stamp is older than the one already in docs/index.html, this
+# job stops before the commit.
+#
+# On the cron: scheduled runs in this account have been unreliable before (the hub's notes measure
+# about four percent on some lines). The page carries its own run time at the top, so a stale page
+# says so. Dispatch this by hand when a rebuild is wanted: gh workflow run dashboard.yml --repo
+# msalah3003-blip/trend-engine
+
+on:
+  schedule:
+    - cron: "25 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dashboard
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Remember the run time of the page being served
+        id: before
+        run: |
+          stamp=$(grep -o 'data-gen="[^"]*"' docs/index.html | head -1 | sed 's/.*="//; s/"$//' || true)
+          echo "stamp=$stamp" >> "$GITHUB_OUTPUT"
+          echo "served page was built from run: ${stamp:-unknown}"
+
+      - name: Build the dashboard from the live feed
+        run: |
+          python3 build_dashboard.py \
+            --latest "" \
+            --feed-url "https://msalah3003-blip.github.io/data/trends/latest.json" \
+            --history-url "https://msalah3003-blip.github.io/data/trends/history.json" \
+            --out docs/index.html \
+            --detail docs/data/trends/topics-detail.json
+
+      - name: Refuse a build older than the page already served
+        env:
+          BEFORE: ${{ steps.before.outputs.stamp }}
+        run: |
+          python3 - "$BEFORE" <<'PY'
+          import re, sys
+          before = (sys.argv[1] or "").strip()
+          html = open("docs/index.html", encoding="utf-8").read()
+          m = re.search(r'data-gen="([^"]*)"', html)
+          after = m.group(1) if m else ""
+          print("served run:", before or "unknown", "-> new run:", after or "unknown")
+          if not after:
+              sys.exit("build wrote no run stamp: refusing to publish")
+          if before and after < before:
+              sys.exit("feed rolled back (%s older than %s): refusing to publish" % (after, before))
+          PY
+
+      - name: Commit the built page
+        run: |
+          git config user.name "trend-engine"
+          git config user.email "trend-engine@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "dashboard: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            if git push; then echo pushed; exit 0; fi
+            echo "push rejected: rebasing on the remote and retrying"
+            git pull --rebase --autostash origin main
+            sleep 5
+          done
+          echo "push failed after 3 tries" >&2
+          exit 1

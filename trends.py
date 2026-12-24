@@ -4007,43 +4007,16 @@ DASHBOARD_SENTINEL = '<section class="sec" id="s-topics">'
 
 
 def render_dashboard(payload=None):
-    """The dashboard is a page the run reproduces, not a page somebody edited.
+    """The dashboard is a page the run builds, not a template it copies.
 
-    2026-12-22: this function used to assemble a single-table page from the payload, and the page that
-    actually got read had been written by hand over the top of it - so the next run would have silently
-    replaced the good page with the old one. The markup now lives in templates/dashboard.html and the
-    page reads the published feed itself; the run's only job is to put that file where Pages serves it.
-    A missing or wrong template raises instead of writing an older page, because a silent downgrade is
-    the one failure nobody notices until it is the only thing on the screen.
+    2026-12-24: the markup moved to build_dashboard.py. The served page used to be the raw template,
+    which fetched the 2.7 MB feed in the browser on every visit; it is now built from the feed at run
+    time, with its section fragments and per-topic detail written next to it. A failed feed read
+    raises here instead of leaving an older page in place, because a silent downgrade is the one
+    failure nobody notices until it is the only thing on the screen.
     """
-    try:
-        with open(DASHBOARD_TEMPLATE, encoding="utf-8") as f:
-            html = f.read()
-    except FileNotFoundError:
-        raise RuntimeError("templates/dashboard.html is missing: refusing to write an older dashboard")
-    if DASHBOARD_SENTINEL not in html:
-        raise RuntimeError("templates/dashboard.html is not the dashboard (its topics section is missing)")
-    stamp = ((payload or {}).get("generated_at") or "")
-    if stamp:
-        html = html.replace("<!-- dashboard-template · source of truth for the served page -->",
-                            "<!-- dashboard-template · rendered for the run of %s -->" % stamp, 1)
-    return html
-
-
-# ==================== run.py ====================
-import json
-import os
-import sys
-import time
-from datetime import datetime, timezone
-
-
-ROOT = os.path.dirname(os.path.abspath(__file__))
-if os.path.basename(ROOT) == "engine":
-    ROOT = os.path.dirname(ROOT)
-DATA = os.path.join(ROOT, "data")
-DOCS = os.path.join(ROOT, "docs")
-
+    import build_dashboard
+    return build_dashboard.render_dashboard(payload)
 
 def load_json(path, default):
     try:
