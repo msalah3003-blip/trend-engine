@@ -90,6 +90,16 @@ SITE_FEEDS = [
     ("dw-ar", "https://rss.dw.com/rdf/rss-ar-all", "ar"),
     ("france24-ar", "https://www.france24.com/ar/rss", "ar"),
     ("sciencedaily", "https://www.sciencedaily.com/rss/top/science.xml", "en"),
+    # 2026-12-24: four of the six fields Mohamed named had no scoped source at all, which is the real
+    # reason they looked empty: the pass read world news, Google Trends, Google News and a handful of
+    # scoped sites, and nothing in history, animals, religion or architecture. Keyword work cannot
+    # invent a story that was never fetched. Each feed below was fetched first and counted: 10, 60,
+    # 10, 60 and 50 dated items on 2026-12-24. religionnews.com answers this runner with 403 (it
+    # answered curl with 200), so religion still has no working scoped source and that is written
+    # down rather than left as a feed that fails every pass.
+    ("archaeology", "https://www.archaeology.org/rss", "en"),
+    ("sciencedaily-animals", "https://www.sciencedaily.com/rss/plants_animals.xml", "en"),
+    ("dezeen", "https://www.dezeen.com/feed/", "en"),
     ("nature", "https://www.nature.com/nature.rss", "en"),
     ("arabnews", "https://www.arabnews.com/rss.xml", "en"),
     # The only Arabic science feed that answered with real items on 2026-12-18 (15 items).
@@ -103,6 +113,8 @@ SITE_FIELD = {"bbc": "politics", "bbc-ar": "politics", "dw-ar": "politics", "fra
               "aljazeera-ar": "politics", "skynews-ar": "politics", "arabnews": "politics",
               "sciencedaily": "science", "nature": "science", "dw-ar-sci": "science",
               "verge": "tech", "variety": "entertainment",
+              "archaeology": "history", "sciencedaily-animals": "nature",
+              "dezeen": "home",
               "hn": "tech"}
 
 STOP = set("""a an the and or of in on at to for from with by is are was were be been this that these those
@@ -879,6 +891,28 @@ def _youtube_name(handle):
     return m.group(1) if m else None
 
 
+_AR = "\u0621-\u064A\u0671-\u06D3\u0640"
+_KW_CACHE = {}
+
+
+def _kw_in(keyword, low):
+    """Is this keyword in this title, as a word?
+
+    Arabic is written without spaces inside a word, so a plain substring test is not a match:
+    "دين" is inside "مدينة", "شيخ" inside "شيخوخة" (ageing) and "المعتدين". A first version of this
+    fix filed 21 stories under religion that way, including one about ageing brains and a bank
+    raising its stake in another bank. Latin keywords keep the substring test, because "series" in
+    "tv series" is a real hit and English word boundaries would drop the compounds that matter.
+    """
+    if not any("\u0621" <= ch <= "\u064A" for ch in keyword):
+        return keyword in low
+    rx = _KW_CACHE.get(keyword)
+    if rx is None:
+        rx = re.compile("(?<![" + _AR + "])" + re.escape(keyword) + "(?![" + _AR + "])")
+        _KW_CACHE[keyword] = rx
+    return rx.search(low) is not None
+
+
 def channel_state(out_dir, ttl_minutes=30):
     """Which fields still have a channel that carries them, read from the channels themselves.
 
@@ -1130,9 +1164,19 @@ def main():
         except Exception:
             tax = {}
     for s in stories:
-        low = s["title"].lower()
-        hits = [(sum(1 for k in t["keywords"] if k in low), tid) for tid, t in tax.items()]
-        hits = [h for h in hits if h[0]]
+        # 2026-12-24: a story carries every language's title in s["titles"], but this classified on
+        # s["title"] alone. An Arabic headline was therefore tested against an English keyword list
+        # and fell into null while its English twin was classified: "رحيل عملاق هوليوود كلينت
+        # إيستوود" sat at null with spread 3 next to an entertainment row for the same death, and 58%
+        # of a pass came out null. Score every title the story carries and keep the strongest hit.
+        lows = [t.lower() for t in (s.get("titles") or []) if isinstance(t, str) and t]
+        if s["title"] and s["title"].lower() not in lows:
+            lows.append(s["title"].lower())
+        hits = []
+        for tid, t in tax.items():
+            n = max((sum(1 for k in t["keywords"] if _kw_in(k, low)) for low in lows), default=0)
+            if n:
+                hits.append((n, tid))
         tid = max(hits)[1] if hits else None
         # A title keyword alone is a weak classifier: "stray kids" is a band, not children's
         # content. The count is kept as confidence and a single hit is not enough to route.
