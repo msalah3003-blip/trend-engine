@@ -31,11 +31,10 @@ import trends
 trends.taken = consume.taken
 trends.update_ledger = consume.update_ledger
 
-# The engine's consumption pass calls a module-level helper that the single-file build drops; bind
-# it before the run so the pass can check the blogs instead of failing into a zero.
-for _name in ("_norm",):
-    if not hasattr(trends, _name):
-        setattr(trends, _name, getattr(trends, "norm", None))
+# The shim that stood here bound `_norm` to `norm` so the consumption pass would not fail. It is
+# gone: the one call site that used `_norm` now calls `norm`, which is the name the module defines.
+# A shim for a missing name hides the next missing name too, and this one was masking a real defect
+# in a file the guard below now checks on every run (undef_check.py).
 
 DATA = os.path.join(HERE, "data")
 DOCS = os.path.join(HERE, "docs")

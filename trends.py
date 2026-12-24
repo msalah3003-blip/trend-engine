@@ -8749,7 +8749,7 @@ def main():
         # When did this topic first enter our own list? A post published after that date is the
         # evidence that the line published from the feed rather than from somewhere else.
         for m in consumption.get("matches", []):
-            h = topics.get(_norm(m["topic"])) or {}
+            h = topics.get(norm(m["topic"])) or {}
             m["topic_first_seen"] = h.get("first_seen")
             m["after_first_seen"] = bool(h.get("first_seen") and m.get("published")
                                          and m["published"] >= h["first_seen"][:10])
