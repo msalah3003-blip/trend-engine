@@ -1017,11 +1017,13 @@ def main():
     ap.add_argument("--no-wikidata", action="store_true")
     ap.add_argument("--min-interval", type=int, default=8,
                     help="skip the pass if the previous snapshot is younger than this many minutes")
+    ap.add_argument("--prev-state", default=None,
+                    help="read the previous snapshot state from this file instead of <out>/state.json")
     a = ap.parse_args()
 
     os.makedirs(a.out, exist_ok=True)
     latest_p = os.path.join(a.out, "latest.json")
-    state_p = os.path.join(a.out, "state.json")
+    state_p = a.prev_state or os.path.join(a.out, "state.json")
     ledger_p = os.path.join(a.out, "ledger.jsonl")
     stories_p = os.path.join(a.out, "stories.json")
 
