@@ -1235,22 +1235,25 @@ def build(latest=None, history=None, template_path=None, out=None, detail_out=No
     if payload is None:
         raise RuntimeError("payload could not be read")
 
-    # 2026-12-25: the feed became thin. The hub now serves latest.json with items, handoff and
-    # health only, and keeps the rest - properties, dupcheck, sources, estate, coverage, consumption
-    # - in latest-full.json, because the site line wanted a small file. This page reads the payload
-    # for all of those, so on a thin feed every section below the topics renders empty: the routing
-    # table said "no rows in the publishing line" and "0 properties" on the 06:07Z build.
+    # 2026-12-25: the feed became thin. The hub serves latest.json with a reduced payload and keeps
+    # the rest - the full handoff, dupcheck, sources, estate, coverage, consumption and the untrimmed
+    # rows - in latest-full.json, because the site line wanted a small file. This page reads the
+    # payload for all of those, so on the thin file every section below the topics loses its
+    # substance: the publishing line renders "no rows" and the detail panels lose their evidence.
     #
-    # The full payload is the one this page was always built from, so when the payload in hand has
-    # no properties block it is swapped for the full one. Both come from the same origin, so this
-    # needs no new argument: latest.json -> latest-full.json, and any other URL is left alone.
-    if "properties" not in (payload or {}) and feed_url:
+    # The full payload is the one this page was always built from, so it is preferred whenever it can
+    # be read, and the URL given to the build is only the fallback. The first version of this looked
+    # for a missing "properties" block, and the thin feed grew one the next day - a slim table with no
+    # topics in it - so the swap stopped happening and the page quietly went back to rendering from
+    # thin data while its stamp stayed correct. A condition on the shape of a payload another agent
+    # owns will rot; preferring the full file and falling back does not.
+    if feed_url:
         full_url = feed_url.replace("latest.json", "latest-full.json")
         if full_url != feed_url:
             try:
                 full = load_remote(full_url)
             except Exception as e:  # noqa: BLE001 - a thin page is better than no page
-                print("warn: full payload unreadable (%s); rendering from the thin feed" % e)
+                print("warn: full payload unreadable (%s); rendering from the feed given" % e)
                 full = None
             if isinstance(full, dict) and full.get("items"):
                 payload = full
