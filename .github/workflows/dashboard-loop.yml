@@ -1,0 +1,153 @@
+name: dashboard-loop
+
+# The dashboard clock, and why it is a loop rather than a cron.
+#
+# dashboard.yml declares an hourly cron and this account's scheduled runs have been measured at
+# about four percent on some lines. On 25 Dec the page sat on data-gen 06:07:57Z for three hours
+# while the feed advanced every twenty minutes, with dashboard.yml green the whole time: nothing was
+# broken, nothing was asking. The hub solved the same problem for the engine with trends-loop.yml -
+# a run that ticks, dispatches what is due, and dispatches itself before it ends - and this is the
+# same shape for the page, in this repository, so no token outside it is needed.
+#
+# What a tick decides: read the data-gen stamp out of docs/index.html on main (the page that is
+# served), and dispatch dashboard.yml when that stamp is older than STALE_MINUTES. The stamp is the
+# feed's generated_at at build time, so a healthy hourly build keeps it under about 75 minutes; past
+# that, a build is overdue. A tick also skips when a dashboard run is already in progress, because
+# GitHub keeps one pending run per group and a second dispatch would drop the first.
+#
+# The chain is capped at 24 hops (about 44 hours). dashboard.yml keeps its cron and its manual
+# dispatch as the fallback that restarts a broken chain.
+
+on:
+  workflow_dispatch:
+    inputs:
+      hop:
+        description: "position in the chain; 0 starts a new one"
+        required: false
+        default: "0"
+  # A lottery ticket, kept because it costs nothing when it does not fire. The loop is the clock.
+  schedule:
+    - cron: "*/45 * * * *"
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: dashboard-loop
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    env:
+      TICK_SECONDS: "600"
+      RUN_MINUTES: "110"
+      MAX_HOP: "24"
+      # An hourly build with a ten-minute run keeps the stamp under 70 minutes. 75 leaves room for
+      # one late tick without a second dispatch.
+      STALE_MINUTES: "75"
+    steps:
+      - name: Tick, dispatch, repeat
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HOP: ${{ inputs.hop || '0' }}
+        run: |
+          set -uo pipefail
+          cat > /tmp/tick.py <<'PY'
+          import datetime, json, os, re, urllib.request
+
+          token = os.environ.get("GH_TOKEN") or ""
+          repo = os.environ.get("GITHUB_REPOSITORY") or ""
+          stale = float(os.environ.get("STALE_MINUTES") or 75)
+          FEED = "https://msalah3003-blip.github.io/data/trends/latest.json"
+
+
+          def call(path, accept="application/vnd.github+json"):
+              req = urllib.request.Request(
+                  "https://api.github.com/repos/%s%s" % (repo, path),
+                  headers={"Authorization": "Bearer %s" % token, "Accept": accept})
+              return urllib.request.urlopen(req, timeout=30)
+
+
+          def age_of(stamp):
+              t = datetime.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+              if t.tzinfo is None:
+                  t = t.replace(tzinfo=datetime.timezone.utc)
+              return (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 60.0
+
+
+          page_stamp, page_age, note = None, None, ""
+          try:
+              html = call("/contents/docs/index.html?ref=main", "application/vnd.github.raw").read()
+              m = re.search(rb'data-gen="([^"]*)"', html)
+              page_stamp = m.group(1).decode() if m else None
+              page_age = age_of(page_stamp) if page_stamp else None
+          except Exception as exc:  # noqa: BLE001
+              note = "cannot read the page (%s)" % type(exc).__name__
+
+          feed_stamp, feed_age = None, None
+          try:
+              req = urllib.request.Request(FEED, headers={"User-Agent": "dashboard-loop"})
+              feed_stamp = json.load(urllib.request.urlopen(req, timeout=25)).get("generated_at")
+              feed_age = age_of(feed_stamp) if feed_stamp else None
+          except Exception as exc:  # noqa: BLE001
+              note = (note + " " if note else "") + "cannot read the feed (%s)" % type(exc).__name__
+
+          busy = False
+          try:
+              runs = json.load(call("/actions/workflows/dashboard.yml/runs?per_page=5"))
+              for r in runs.get("workflow_runs") or []:
+                  if r.get("status") in ("in_progress", "queued", "pending", "waiting", "requested"):
+                      busy = True
+                      note = (note + " " if note else "") + "a dashboard run is already %s" % r.get("status")
+                      break
+          except Exception as exc:  # noqa: BLE001
+              note = (note + " " if note else "") + "cannot read the runs list (%s)" % type(exc).__name__
+
+          # A page with no stamp is not a page worth waiting for: build it.
+          go = (page_age is None or page_age >= stale) and not busy
+          print("page %s age %s min, feed %s age %s min, stale %.0f, busy %s -> %s%s"
+                % (page_stamp, ("%.1f" % page_age) if page_age is not None else "unknown",
+                   feed_stamp, ("%.1f" % feed_age) if feed_age is not None else "unknown",
+                   stale, busy, "GO" if go else "SKIP", (" (" + note + ")") if note else ""))
+          if go:
+              req = urllib.request.Request(
+                  "https://api.github.com/repos/%s/actions/workflows/dashboard.yml/dispatches" % repo,
+                  data=json.dumps({"ref": "main"}).encode(),
+                  headers={"Authorization": "Bearer %s" % token,
+                           "Accept": "application/vnd.github+json",
+                           "Content-Type": "application/json"},
+                  method="POST")
+              with urllib.request.urlopen(req, timeout=25) as r:
+                  print("dispatched dashboard.yml, http %s" % r.status)
+          PY
+          start=$(date +%s)
+          end=$(( start + RUN_MINUTES * 60 ))
+          dispatch_at=$(( end - 300 ))
+          dispatched=0
+          n=0
+          echo "hop $HOP: ticking until $(date -u -d @$end +%FT%TZ), self-dispatch after $(date -u -d @$dispatch_at +%FT%TZ)"
+          while :; do
+            n=$(( n + 1 ))
+            echo "--- tick $n at $(date -u +%FT%TZ)"
+            python3 /tmp/tick.py || echo "::warning::tick $n failed"
+            now=$(date +%s)
+            if [ "$dispatched" = 0 ] && [ "$now" -ge "$dispatch_at" ]; then
+              if [ "$HOP" -lt "$MAX_HOP" ]; then
+                code=$(curl -sS -o /tmp/dispatch.out -w '%{http_code}' -X POST \
+                  -H "Authorization: Bearer $GH_TOKEN" \
+                  -H "Accept: application/vnd.github+json" \
+                  "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/dashboard-loop.yml/dispatches" \
+                  -d "{\"ref\":\"main\",\"inputs\":{\"hop\":\"$(( HOP + 1 ))\"}}")
+                echo "self-dispatch hop $(( HOP + 1 )) answered $code"
+                cat /tmp/dispatch.out 2>/dev/null || true
+                dispatched=1
+              else
+                echo "hop $MAX_HOP reached: the chain ends here and the cron restarts it"
+                dispatched=1
+              fi
+            fi
+            sleep "$TICK_SECONDS"
+          done
