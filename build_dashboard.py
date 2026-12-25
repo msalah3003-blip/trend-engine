@@ -1235,6 +1235,26 @@ def build(latest=None, history=None, template_path=None, out=None, detail_out=No
     if payload is None:
         raise RuntimeError("payload could not be read")
 
+    # 2026-12-25: the feed became thin. The hub now serves latest.json with items, handoff and
+    # health only, and keeps the rest - properties, dupcheck, sources, estate, coverage, consumption
+    # - in latest-full.json, because the site line wanted a small file. This page reads the payload
+    # for all of those, so on a thin feed every section below the topics renders empty: the routing
+    # table said "no rows in the publishing line" and "0 properties" on the 06:07Z build.
+    #
+    # The full payload is the one this page was always built from, so when the payload in hand has
+    # no properties block it is swapped for the full one. Both come from the same origin, so this
+    # needs no new argument: latest.json -> latest-full.json, and any other URL is left alone.
+    if "properties" not in (payload or {}) and feed_url:
+        full_url = feed_url.replace("latest.json", "latest-full.json")
+        if full_url != feed_url:
+            try:
+                full = load_remote(full_url)
+            except Exception as e:  # noqa: BLE001 - a thin page is better than no page
+                print("warn: full payload unreadable (%s); rendering from the thin feed" % e)
+                full = None
+            if isinstance(full, dict) and full.get("items"):
+                payload = full
+
     if hist is None:
         hist = history
         if isinstance(hist, str) and os.path.exists(hist):
