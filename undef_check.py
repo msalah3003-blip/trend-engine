@@ -107,11 +107,22 @@ def check_file(fn):
 
 
 if __name__ == "__main__":
+    # 26 Dec, #290 on the board: a gate that reports success after reading nothing is not a clean
+    # gate, it is an unmeasured one. Handed no files, this exited 0 and said nothing - the same shape
+    # as page_exists reading inst["url"] from a producer that never wrote it. Zero inputs is failure,
+    # and the summary says what was read so the number can be checked against what was expected.
+    files = [fn for fn in sys.argv[1:] if fn]
+    if not files:
+        print("undef_check: no files given - nothing was checked, so this is a failure, not a pass")
+        sys.exit(2)
     bad = 0
-    for fn in sys.argv[1:]:
+    checked = 0
+    for fn in files:
         rows = check_file(fn)
+        checked += 1
         print("%s: %d undefined name use(s)" % (fn, len(rows)))
         for ln, path, name in rows:
             print("  line %-6d %-45s %s" % (ln, path, name))
         bad += len(rows)
+    print("undef_check: checked %d file(s), %d undefined name use(s)" % (checked, bad))
     sys.exit(1 if bad else 0)
