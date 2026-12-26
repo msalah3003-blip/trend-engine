@@ -1,7 +1,7 @@
 {
  "schema": "blog-ids/1",
- "checked_at": "2026-12-18T13:33Z",
- "note": "every id here was checked against the blog's own public feed, which carries tag:blogger.com,1999:blog-<id>; 36 of 36 matched on 2026-12-18T13:33Z. Re-check with check_blog_ids.py before trusting an id that has not been re-verified since.",
+ "checked_at": "2026-12-26T17:12Z",
+ "note": "every id here was checked against the blog's own public feed, which carries tag:blogger.com,1999:blog-<id>. check_blog_ids.py fails on any id that does not match its feed AND on any id that appears under two slugs: a duplicate id means one of the two entries is wrong, and a brief published to the wrong blog is worse than one not published.",
  "blogs": {
   "3yadatmasr": {
    "id": "2084567760247580500",
@@ -212,11 +212,12 @@
    "blog_title": "أكواد نسك"
   },
   "oneworld-explained": {
-   "id": "873777757357169173",
-   "source": "production line file 2026-12-18",
-   "verified": true,
-   "feed_id": "873777757357169173",
-   "verified_at": "2026-12-18T13:33Z",
+   "id": null,
+   "source": "checked 2026-12-26",
+   "verified": false,
+   "status": "missing",
+   "verified_at": null,
+   "verified_note": "oneworld-explained.blogspot.com returns HTTP 404 on its own feed. The id this entry used to carry (873777757357169173) belongs to thiqa-oneworld, so publishing through it would have posted to the wrong blog. No id until the blog exists and its feed is read.",
    "blog_title": "One World Explained"
   },
   "sallaha-bnafsak": {
@@ -290,6 +291,31 @@
    "feed_id": "6072969363011358071",
    "verified_at": "2026-12-18T13:33Z",
    "blog_title": "El Mundo Explicado | ONE WORLD"
+  },
+  "ala-ras-kol-daqiqa": {
+   "id": "3042302932761023030",
+   "source": "dashboard + feed 2026-12-26",
+   "verified": true,
+   "feed_id": "3042302932761023030",
+   "verified_at": "2026-12-26T17:05Z",
+   "blog_title": "على رأس كل دقيقة"
+  },
+  "iktashif-alam": {
+   "id": "5039668955351299147",
+   "source": "dashboard + feed 2026-12-26",
+   "verified": true,
+   "feed_id": "5039668955351299147",
+   "verified_at": "2026-12-26T17:05Z",
+   "blog_title": "اكتشف العالم | عالم واحد",
+   "note": "feed confirms the id; the blog has 0 published posts"
+  },
+  "thiqa-oneworld": {
+   "id": "873777757357169173",
+   "source": "dashboard + feed 2026-12-26",
+   "verified": true,
+   "feed_id": "873777757357169173",
+   "verified_at": "2026-12-26T17:05Z",
+   "blog_title": "ثِقة | عالم واحد"
   }
  }
 }

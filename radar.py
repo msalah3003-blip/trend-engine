@@ -710,9 +710,17 @@ def _blog_ids():
         d = json.load(open(path, encoding="utf-8"))["blogs"]
     except Exception:
         return {}
+    # An id that two slugs claim cannot belong to both, so it belongs to neither: publishing through
+    # it would post one property's brief into the other property's blog.
+    claims = {}
+    for k, v in d.items():
+        if v.get("verified") and v.get("id"):
+            claims.setdefault(str(v["id"]), []).append(k)
     out = {}
     for k, v in d.items():
         if not v.get("verified"):
+            continue
+        if len(claims.get(str(v.get("id")), [])) > 1:
             continue
         out[k] = v["id"]
         # properties.json writes some slugs with hyphens (die-welt-erklaert, il-mondo-spiegato,

@@ -88,8 +88,29 @@ def main():
     urls = blog_urls()
     stamp = now_utc()
     bad = []
+
+    # An id shared by two slugs is a failure on its own: only one of the two entries can be right,
+    # and the other one will publish into the wrong blog. This is caught here rather than left to
+    # the per-blog feed check, because a duplicate is wrong even when both feeds answer.
+    seen = {}
+    for slug, rec in sorted(doc["blogs"].items()):
+        sid = str(rec.get("id") or "").strip()
+        if not sid:
+            continue
+        if sid in seen:
+            print("DUPLICATE id %s: %s and %s" % (sid, seen[sid], slug))
+            bad.append({"slug": slug, "stored": sid, "feed_id": None,
+                        "why": "this id is also stored for %s" % seen[sid]})
+        else:
+            seen[sid] = slug
+
     for slug, rec in sorted(doc["blogs"].items()):
         stored = str(rec.get("id") or "")
+        if not stored:
+            # A slug with no id is a property whose blog does not exist yet. That is a known state,
+            # not a wrong id: it is reported, and it does not fail the run.
+            print("%-28s no id  %s" % (slug, rec.get("status") or "unknown"))
+            continue
         fid, title, why = feed_identity(urls.get(slug) or ("https://%s.blogspot.com/" % slug))
         ok = bool(fid) and fid == stored
         print("%-28s stored=%-20s feed=%-20s %s %s" % (slug, stored, fid or "-",
