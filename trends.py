@@ -1560,14 +1560,26 @@ NICHE_FEEDS = [
 
 # Arabic has no science or history desk with a readable feed. These general Arabic desks carry those
 # stories among everything else, so they enter through the niche filter rather than as a firehose.
+# 26 Dec, main: two candidates a cycle is not enough, and the fix is more sources rather than a lower
+# quality floor. Every URL below was measured on 26 Dec 10:00 EET with a bounded request
+# (empire-app/tools/trends-arabic-feeds.py): 200 with items. Three of the seven old entries were pointing
+# at addresses that redirect or answer with no items - aljazeera.net/rss and arabic.cnn.com/rss both
+# redirect, and Sky News Arabia was missing entirely - so the working address replaces the old one rather
+# than sitting beside it. Eleven other Arabic feeds were tried and refused (403/404/HTML); they are
+# recorded in empire-app/tools/trends-arabic-feeds.py and deliberately not added.
 ARABIC_DESKS = [
     ("DW Arabic", "https://rss.dw.com/rdf/rss-ar-all", "ar"),
     ("BBC Arabic", "https://feeds.bbci.co.uk/arabic/rss.xml", "ar"),
-    ("RT Arabic", "https://arabic.rt.com/rss/", "ar"),
+    ("RT Arabic", "https://rtarabic.com/rss/", "ar"),
     ("Arab News Arabic", "https://www.arabnews.com/rss.xml", "ar"),
-    ("CNN Arabic", "https://arabic.cnn.com/rss", "ar"),
+    ("CNN Arabic", "https://arabic.cnn.com/api/v1/rss/rss.xml", "ar"),
     ("Alhurra", "https://www.alhurra.com/rss", "ar"),
-    ("Al Jazeera", "https://www.aljazeera.net/rss", "ar"),
+    ("Al Jazeera", "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9", "ar"),
+    ("Sky News Arabia", "https://www.skynewsarabia.com/rss", "ar"),
+    ("Sputnik Arabic", "https://arabic.sputniknews.com/export/rss2/archive/index.xml", "ar"),
+    ("AJnet", "https://www.ajnet.me/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9", "ar"),
+    ("Mada Masr", "https://www.madamasr.com/feed/", "ar"),
+    ("Al-Quds Al-Arabi", "https://www.alquds.co.uk/feed/", "ar"),
 ]
 
 FEED_CACHE = os.path.join("data", "cache", "feeds.json")
