@@ -122,3 +122,23 @@ API and returns 404 from `origin/main`.
 What that buys: it can only come back if someone recreates the file, and a recreation is a new path
 that the ownership gate reverts unless it is granted. That is the durable shape - remove the thing,
 not the switch.
+
+## Known backlog: commits the ownership gate never judged (measured 2026-12-26)
+
+`gate_audit.py` in the hub repo asks, for every commit in the last 40, whether any `ownership_gate`
+run judged it. As of **2026-12-26T13:21Z** the answer was **12 unjudged of 40**, and **9 of those
+would have been findings** had the gate seen them:
+
+- clean but unjudged (3): `a621803ca`, `377edbbf0` (ala-ras publisher token pushes), `7421ea19b` (the
+  gate patch itself, pushed while the gate was disabled to get past the gate).
+- would have reported 1 problem (8): `63cf94015`, `6b3ad949c`, `60a7aa839`, `dde7310f8`,
+  `b2ee88983`, `944407246`, `b7adaf622`, `a2f4d5dc9`.
+- would have reported 2 problems (1): `a719101f3`, the Adsterra removal pushed by a token, from the
+  self-deleting workflow.
+
+Two ways a commit lands unjudged: a push made with a workflow's `GITHUB_TOKEN` does not trigger
+workflows at all, and a commit pushed while the gate is disabled is not judged either.
+
+**Policy from main, 26 Dec: leave it.** Making the gate judge token pushes is a bigger change than
+that day could carry, and the audit gives the visibility that matters. Do not build it. Touch this
+backlog only if a token push actually breaks something.
