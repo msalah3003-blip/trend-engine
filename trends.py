@@ -1583,7 +1583,12 @@ ARABIC_DESKS = [
 ]
 
 FEED_CACHE = os.path.join("data", "cache", "feeds.json")
-FEED_TTL_MIN = 240
+# 26 Dec, main: the binding constraint on a thin shortlist was freshness, not outlet count. Measured on the
+# 10:37:31Z feed: 46 items, 18 ready, 11 of them removed by the twelve-hour cutoff, 2 reaching the
+# shortlist. A desk feed cached for four hours cannot produce a story that is under twelve hours old when
+# the build runs every twenty-five minutes - the cache was longer than the window it had to fit in.
+# Lowered to one hour and made an environment variable so the workflow can set it without a code change.
+FEED_TTL_MIN = int(os.environ.get("FEED_TTL_MIN") or 60)
 
 
 def _feed_cache():
