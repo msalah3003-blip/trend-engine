@@ -120,12 +120,26 @@ def feed_health(generated_at, sources_ok, sources_failed, topics):
         nxt = (t + timedelta(minutes=FEED_LATE_AFTER_MINUTES)).isoformat().replace("+00:00", "Z")
     except Exception:  # noqa: BLE001
         nxt = None
+    # 26 Dec, #290 on the board: a gate that reports success after reading nothing is not clean, it
+    # is unmeasured. page_exists read a field its producer never wrote and said zero for two days. So
+    # every pass states what it expected, what it read, and what it verified, and a pass that was
+    # handed nothing at all says so in a field a reader cannot miss.
+    expected = int(sources_ok or 0) + int(sources_failed or 0)
+    zero_input = expected == 0
+    inputs = {"expected": expected, "read": int(sources_ok or 0), "verified": int(topics or 0),
+              "zero_input": zero_input}
+    warning = None
+    if zero_input:
+        warning = ("no source was attempted this pass: the feed was not measured, and a payload with "
+                   "no sources read is a failure to measure rather than a clean pass")
     return {"generated_at": generated_at,
             "cadence_minutes": FEED_CADENCE_MINUTES,
             "late_after_minutes": FEED_LATE_AFTER_MINUTES,
             "next_expected_by": nxt,
             "sources_ok": sources_ok, "sources_failed": sources_failed,
             "complete": bool(sources_ok) and not sources_failed,
+            "inputs": inputs,
+            "warning": warning,
             "topics": topics,
             "note": ("generated_at is when this payload was produced. next_expected_by is the moment "
                      "the feed has missed more than one cycle: past it, a consumer should treat the "
