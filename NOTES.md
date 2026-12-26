@@ -103,3 +103,22 @@ three times before anyone found it. What a person picking this up needs to know:
 - A revert is not a lost cause: the content stays in history and can be re-landed once the grant
   covers the path. Re-landing someone else's commit needs a new subject, because a subject of the
   form `[agent-<them>]` resolves the agent to them and the gate reverts it again.
+
+## `ad-strip-source.yml` was deleted, and why a disable was not enough
+
+The hub repo had `.github/workflows/ad-strip-source.yml`, which stripped ad-network code out of the
+source tree and committed the cleaned files back. Two reasons it had to go:
+
+- **It undid a decision the owner had already made the other way.** Ads stay; the owner decided that.
+  A workflow that removes them by design is not a bug to fix, it is a disagreement to escalate.
+- **It never parsed.** All 26 of its runs were "invalid workflow file" - the YAML broke at line 52 - so
+  every push of an html file produced a red run within seconds and buried the failures that mattered.
+
+Disabling it was tried first and was **not durable**: disabled at 09:18Z on 26 Dec, active again at
+10:02:37Z, two seconds after commit `e25940c24` modified the file. A workflow file that keeps being
+edited cannot be kept off by a flag, so the file was deleted (`b80abd224`). It is now `deleted` at the
+API and returns 404 from `origin/main`.
+
+What that buys: it can only come back if someone recreates the file, and a recreation is a new path
+that the ownership gate reverts unless it is granted. That is the durable shape - remove the thing,
+not the switch.
