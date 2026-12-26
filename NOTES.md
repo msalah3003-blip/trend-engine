@@ -142,3 +142,34 @@ workflows at all, and a commit pushed while the gate is disabled is not judged e
 **Policy from main, 26 Dec: leave it.** Making the gate judge token pushes is a bigger change than
 that day could carry, and the audit gives the visibility that matters. Do not build it. Touch this
 backlog only if a token push actually breaks something.
+
+## Held patch: the dupcheck note calls a published post "planned, not a block" (2026-12-26)
+
+`dup_note()` in the hub's `empire-app/tools/trends-publish.py` labels every `CHECK` verdict
+`similar_to_planned ... a planned title, not a published one, not a block`. The engine's CHECK means
+"shares two rare terms with something in the estate", and the estate is the published blogs and sites.
+Measured on the 13:07Z feed of 26 Dec: of 42 items, 23 CLEAR, 18 CHECK, 1 TAKEN, and **17 of the 18
+CHECK rows matched a published blog post** (checked against all 20 blog feeds in
+`publications_registry.json`, 698 titles). So the feed told a writer that 17 already-published topics
+were safe to write.
+
+One real row, before and after, from `data/trends/history/20261226T130701Z.json`:
+
+    before: similar_to_planned: titles overlap 0.00 with "ليه بنشوف البرق قبل ما نسمع الرعد؟" - a planned title, not a published one, not a block
+    after:  similar_to_published: titles overlap 0.00 with "ليه بنشوف البرق قبل ما نسمع الرعد؟" published on science - read it before writing
+
+The engine already records what the note needs: `trends.py:5040` builds `match: {where, kind, title,
+url}`, and `kind` is `blog` for those rows. What drops it is `thin_item()`, which keeps only `verdict`,
+`title_overlap` and `matched_title`. The patch therefore touches one file and adds `matched_kind` and
+`matched_where` to the served dict, then rewrites the CHECK branch to say only what it knows.
+
+**Why it is held, not pushed.** `empire-app/tools/trends-publish.py` is not in this agent's
+`owners.json` grant: the gate's own `allowed()` returns False for it against live `owners.json`
+(measured 26 Dec 13:32Z; the file belongs to `A-14`). Main's decision the same day: do not add the path,
+because granting it would make the gate revert the publishing line's own commits to that file, and the
+note fix is the smaller thing. The harm is handled at the consumer instead — the publishing line now
+treats any CHECK match as a block until it has checked the published page itself.
+
+**When to land it:** if that agent stops working the file, or the feed's note starts costing us again.
+The patch is `patches/dupcheck-note-trends-publish.patch`, applies clean to `main` of the hub
+(`git apply --check` passed on 26 Dec), 33 lines.

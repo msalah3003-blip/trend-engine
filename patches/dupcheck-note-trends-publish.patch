@@ -1,0 +1,33 @@
+--- a/empire-app/tools/trends-publish.py
++++ b/empire-app/tools/trends-publish.py
+@@ -950,10 +950,16 @@
+     m = dc.get("match")
+     matched = m.get("title") if isinstance(m, dict) else (m if isinstance(m, str) else None)
+     if v == "CHECK":
++        kind = (m.get("kind") if isinstance(m, dict) else None) or ""
++        where = (m.get("where") if isinstance(m, dict) else None) or ""
++        if where or kind:
++            return 'similar_to_published: titles overlap %s with "%s" published on %s - read it before writing' % (
++                ("%.2f" % ov) if ov is not None else "no number",
++                (matched or "an untitled post")[:110], where or kind)
+         if ov is None:
+-            return "similar_to_planned: the checker matched a planned title and carried no number"
+-        return 'similar_to_planned: titles overlap %.2f with "%s" - a planned title, not a published one, not a block' % (
+-            ov, (matched or "a planned title")[:110])
++            return "similar_to_a_title: the checker matched a title and carried no number"
++        return 'similar_to_a_title: titles overlap %.2f with "%s" - the checker did not record where it is published' % (
++            ov, (matched or "an unnamed title")[:110])
+     return "%s: %s" % (v.lower(), (matched or "no matched title recorded")[:110])
+ 
+ 
+@@ -1677,7 +1683,9 @@
+         m = dc.get("match")
+         o["dupcheck"] = {"verdict": dc.get("verdict"),
+                          "title_overlap": dc.get("title_overlap"),
+-                         "matched_title": (m.get("title") if isinstance(m, dict) else None)}
++                         "matched_title": (m.get("title") if isinstance(m, dict) else None),
++                         "matched_kind": (m.get("kind") if isinstance(m, dict) else None),
++                         "matched_where": (m.get("where") if isinstance(m, dict) else None)}
+     comp = o.get("components")
+     if comp:
+         o["components"] = {k: {"score": (v or {}).get("score") if isinstance(v, dict) else v}
