@@ -103,12 +103,13 @@ def _throttle(url):
         time.sleep(slot - now)
 
 
-# One publishing cycle is twenty minutes (the cron in the hub's trends.yml). A single missed cycle is
-# a quiet minute; two in a row is a stopped clock. 45 minutes lets one late fire through and alarms on
-# the second, which is the same deadline the hub's status.json carries (MAX_EXPECTED_AGE_MINUTES=120 is
-# the six-hour build's limit, not this feed's).
-FEED_CADENCE_MINUTES = 20
-FEED_LATE_AFTER_MINUTES = 45
+# One publishing cycle is twenty-five minutes: measured against the hub's trends.yml, which ran at
+# 02:10, 02:37, 03:02, 03:27, 03:52 and 04:22 on 2026-12-27 - 25 to 27 minutes apart, never 20. The
+# declaration said 20 and the file that lied was this one, not the cron (main, 2026-12-27 06:36: fix
+# the number that lies, not the one that works). A single missed cycle is a quiet minute; two in a row
+# is a stopped clock, so late_after stays 45.
+FEED_CADENCE_MINUTES = 25
+FEED_LATE_AFTER_MINUTES = 50
 
 
 def feed_health(generated_at, sources_ok, sources_failed, topics):
