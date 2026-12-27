@@ -1588,7 +1588,12 @@ FEED_CACHE = os.path.join("data", "cache", "feeds.json")
 # shortlist. A desk feed cached for four hours cannot produce a story that is under twelve hours old when
 # the build runs every twenty-five minutes - the cache was longer than the window it had to fit in.
 # Lowered to one hour and made an environment variable so the workflow can set it without a code change.
-FEED_TTL_MIN = int(os.environ.get("FEED_TTL_MIN") or 60)
+# 27 Dec, main: the pool was aging faster than it was being read - labelled_new_to_stale went 6 -> 16
+# in five cycles and eligible fell 17 -> 10, because a desk read once an hour is read after the story has
+# already been picked up elsewhere. Half an hour, with one exception: a desk that answers 429 goes back
+# to an hour on its own, because a rate limit on a news source is how a feed gets shut off.
+FEED_TTL_MIN = int(os.environ.get("FEED_TTL_MIN") or 30)
+RATE_LIMITED_TTL_MIN = 60
 
 
 def _feed_cache():
@@ -1613,13 +1618,20 @@ def niche_feed(log, slug, label, url, lang, cache):
     sid = "feed_%s_%s" % (slug, re.sub(r"[^a-z0-9]+", "_", label.lower())[:24])
     now = time.time()
     ent = cache.get(url)
-    if ent and now - float(ent.get("t") or 0) < FEED_TTL_MIN * 60:
+    ttl_min = float((ent or {}).get("ttl") or FEED_TTL_MIN)
+    if ent and now - float(ent.get("t") or 0) < ttl_min * 60:
         items, status = ent.get("items") or [], 200
         cached = True
     else:
         status, text, err = fetch_text(url)
         cached = False
         if err:
+            # a 429 is the one answer that must slow us down rather than be retried sooner
+            if status == 429:
+                cache[url] = {"t": float((ent or {}).get("t") or 0),
+                              "items": (ent or {}).get("items") or [],
+                              "ttl": RATE_LIMITED_TTL_MIN, "rate_limited_at": now}
+                _feed_cache_save(cache)
             log.fail(sid, "Feed %s (%s)" % (label, slug), url, err, status)
             return []
         items = []
