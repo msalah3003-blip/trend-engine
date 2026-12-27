@@ -460,6 +460,7 @@
     "حقائق عن الحيوانات"
    ],
    "fields": [
+    "animals",
     "science"
    ],
    "fields_source": "posts",
@@ -830,6 +831,7 @@
     "فيديو"
    ],
    "fields": [
+    "animals",
     "science"
    ],
    "fields_source": "mirror",

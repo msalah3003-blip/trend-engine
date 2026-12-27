@@ -414,6 +414,29 @@ FIELDS = {
                "جيميناي", "كوبايلوت", "ديب سيك", "ميدجورني"],
         "owned": "thikaa", "angle_gap": "hands-on: what it does in Arabic, with a worked example",
     },
+    "animals": {
+        # main's decision, 27 Dec 21:00: the animal blog had a property, a keyword list and a feed,
+        # and still received nothing, because no field in this table was "animals" - every animal
+        # story was classified science and competed for science's three quota seats against all of
+        # science news. A field the estate publishes needs to exist here or the quota cannot reserve
+        # a seat for it. Words chosen for one meaning: "فيل" is not here because it sits inside
+        # "فيلم", and "دب" because it sits inside "دبابة" and "أدب".
+        "en": ["animal", "animals", "wildlife", "species", "whale", "shark", "bird", "insect",
+               "reptile", "mammal", "predator", "extinction", "conservation", "habitat", "migration",
+               "coral", "ecosystem", "primate", "elephant", "giraffe", "lion", "tiger", "panda",
+               "penguin", "octopus", "frog", "snake", "spider", "biodiversity", "wild",
+               "gorilla", "chimpanzee", "baboon", "monkey", "eagle", "hawk", "owl", "parrot",
+               "fish", "salmon", "turtle", "lizard", "crocodile", "bee", "ant", "butterfly",
+               "bat", "wolf", "fox", "bear", "deer", "horse", "camel", "goat", "sheep", "cow"],
+        "ar": ["حيوان", "حيوانات", "كائنات", "أسماك", "الحيتان", "قرش", "طيور", "زواحف", "حشرات",
+               "ثدييات", "برمائيات", "مفترس", "انقراض", "محمية", "هجرة", "مرجان", "شعاب مرجانية",
+               "نظام بيئي", "غابة", "محيط", "أنواع مهددة", "توازن بيئي",
+               "غوريلا", "شمبانزي", "قرد", "نسر", "بومة", "ببغاء", "سمكة", "سلمون", "سلحفاة",
+               "سحلية", "تمساح", "نحلة", "نمل", "فراشة", "خفاش", "ذئب", "ثعلب", "غزال", "جمل",
+               "ماعز", "خروف", "بقرة"],
+        "owned": "arabic-animal-world-ar",
+        "angle_gap": "one animal, one behaviour, and the fact that shows it",
+    },
     "science": {
         "en": ["study", "research", "scientist", "nasa", "space", "planet", "mars", "moon", "physics",
                "chemistry", "biology", "dna", "gene", "quantum", "telescope", "asteroid", "climate",
