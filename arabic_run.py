@@ -9,6 +9,7 @@ engine's glossary, or the field alone.
 Run: python3 arabic_run.py
 """
 import datetime
+import faulthandler
 import json
 import os
 import socket
@@ -985,6 +986,16 @@ def _watchdog(path):
              (STAGES.get("entered") or ["start"])[-1],
              {"written": "written", "stale": "stale (an earlier pass's)",
               "none": "could not be written"}.get(state, state)))
+    # 2026-12-28 21:25: the ceiling named the STAGE and nothing else. "stage engine" is trends.main():
+    # a dozen thread pools and the whole source list. The pass that hung spent 300 wall seconds on 84
+    # seconds of CPU and the log could not name one request, because a call that never returns never
+    # reaches the timing that would record it. A stack dump of every thread, taken while they are still
+    # blocked, names the frame and the URL that never came back. stderr, so it survives the exit.
+    try:
+        print("STACKS: every thread at the ceiling, to stderr")
+        faulthandler.dump_traceback(all_threads=True)
+    except Exception:  # noqa: BLE001
+        pass
     # os._exit skips the flush, so every line this process printed - including the 600s warning - was
     # lost when the deadline fired. A warning nobody can read is not a warning.
     try:
@@ -1013,6 +1024,11 @@ def _on_term(signum, frame):
     state = _write_what_we_have(path, "killed by an external ceiling (SIGTERM)")
     print("SIGTERM: external ceiling, stage %s, elapsed %.0fs, payload %s"
           % ((STAGES.get("entered") or ["start"])[-1], time.time() - _T0, state))
+    try:
+        print("STACKS: every thread at the ceiling, to stderr")
+        faulthandler.dump_traceback(all_threads=True)
+    except Exception:  # noqa: BLE001
+        pass
     try:
         sys.stdout.flush()
         sys.stderr.flush()
