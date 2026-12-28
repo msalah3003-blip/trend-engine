@@ -359,11 +359,25 @@ NEWS_CACHE = {"hits": 0, "misses": 0}
 _ORIG_NEWS_ENRICH = getattr(trends, "news_enrich", None)
 
 
+def _news_cache_paths():
+    """Every place the cache may live, best first.
+
+    Written to all of them and read from the first that has it: the runner's layout is the one thing
+    this file cannot see from here, and on 2026-12-28 a single guessed path produced 126 misses and no
+    file in the repository. A path that is written where nothing commits it is the same as no cache.
+    """
+    out = []
+    for rel in (os.path.join("data", "trends", "state"), os.path.join("data", "trends")):
+        p = os.path.join(HERE, os.pardir, rel)
+        if os.path.isdir(p):
+            out.append(os.path.join(p, "news-cache.json"))
+    out.append(os.path.join(DATA, "news-cache.json"))
+    return out
+
+
 def _news_cache_path():
-    hub = os.path.join(HERE, os.pardir, "data", "trends", "state")
-    if os.path.isdir(hub):
-        return os.path.join(hub, "news-cache.json")
-    return os.path.join(DATA, "news-cache.json")
+    paths = _news_cache_paths()
+    return paths[0] if paths else os.path.join(DATA, "news-cache.json")
 
 
 def _news_key(title, lang):
@@ -371,27 +385,35 @@ def _news_key(title, lang):
 
 
 def _load_news_cache():
-    try:
-        with open(_news_cache_path()) as f:
-            got = json.load(f)
-        return got if isinstance(got, dict) else {}
-    except Exception:  # noqa: BLE001
-        return {}
+    for p in _news_cache_paths():
+        try:
+            with open(p) as f:
+                got = json.load(f)
+            if isinstance(got, dict):
+                print("news cache: read %d entries from %s" % (len(got), p))
+                return got
+        except Exception:  # noqa: BLE001
+            continue
+    print("news cache: nothing to read at %s" % ", ".join(_news_cache_paths()))
+    return {}
 
 
 def _save_news_cache(cache, now):
     keep = {k: v for k, v in cache.items()
             if isinstance(v, dict) and (now - float(v.get("at") or 0)) < NEWS_CACHE_TTL}
-    try:
-        p = _news_cache_path()
-        d = os.path.dirname(p)
-        if d and not os.path.isdir(d):
-            os.makedirs(d, exist_ok=True)
-        with open(p, "w") as f:
-            json.dump(keep, f, ensure_ascii=False)
-        print("news cache: %d entries kept of %d at %s" % (len(keep), len(cache), p))
-    except Exception as exc:  # noqa: BLE001
-        print("news cache: could not write (%s)" % exc)
+    wrote = []
+    for p in _news_cache_paths():
+        try:
+            d = os.path.dirname(p)
+            if d and not os.path.isdir(d):
+                os.makedirs(d, exist_ok=True)
+            with open(p, "w") as f:
+                json.dump(keep, f, ensure_ascii=False)
+            wrote.append(p)
+        except Exception as exc:  # noqa: BLE001
+            print("news cache: could not write %s (%s)" % (p, exc))
+    print("news cache: %d entries kept of %d, written to %s"
+          % (len(keep), len(cache), ", ".join(wrote) if wrote else "NOWHERE"))
 
 
 def _bounded_news_enrich(log, items, workers=4):
