@@ -272,6 +272,12 @@ def slowest_sources(limit=5):
                 for r in SOURCE_TIME.values()]
     rows.sort(key=lambda r: -(r["total_ms"] or 0))
     return {"news_cache_hits": NEWS_CACHE["hits"], "news_cache_misses": NEWS_CACHE["misses"],
+            # Where the cache was actually read from and written to. On 2026-12-28 a cache that wrote
+            # to a path nothing commits cost 126 misses and the only evidence was a log line; the
+            # answer belongs in the published file, where the next pass can be read against it.
+            "news_cache_read_from": NEWS_CACHE_STATE["read_from"],
+            "news_cache_wrote": list(NEWS_CACHE_STATE["wrote"]),
+            "news_cache_errors": list(NEWS_CACHE_STATE["errors"]),
             "source_calls_total": sum(int(r["calls"] or 0) for r in rows),
             "slowest_sources": rows[:limit],
             "source_wait_ms_total": round(sum(float(r["total_ms"] or 0) for r in rows), 1),
@@ -356,6 +362,7 @@ def _stale_in_html(html, payload):
 # away; DATA is the fallback for a run outside the hub.
 NEWS_CACHE_TTL = int(os.environ.get("TREND_NEWS_CACHE_TTL", str(6 * 3600)))
 NEWS_CACHE = {"hits": 0, "misses": 0}
+NEWS_CACHE_STATE = {"read_from": None, "wrote": [], "errors": []}
 _ORIG_NEWS_ENRICH = getattr(trends, "news_enrich", None)
 
 
@@ -367,10 +374,36 @@ def _news_cache_paths():
     file in the repository. A path that is written where nothing commits it is the same as no cache.
     """
     out = []
+    # trends.CACHE_DIR is the fetch cache's own directory. It is first because it is the one path a
+    # workflow can persist for this run without committing anything, and it is where the engine
+    # already knows how to write. The hub's data/trends/state comes next: it is the only candidate a
+    # run outside that mechanism gets into the repository. DATA is last, and the runner throws it away.
+    cache_dir = getattr(trends, "CACHE_DIR", None)
+    if cache_dir:
+        out.append(os.path.join(cache_dir, "news-cache.json"))
     for rel in (os.path.join("data", "trends", "state"), os.path.join("data", "trends")):
         p = os.path.join(HERE, os.pardir, rel)
         if os.path.isdir(p):
             out.append(os.path.join(p, "news-cache.json"))
+    out.append(os.path.join(DATA, "news-cache.json"))
+    return out
+
+
+def _news_cache_write_paths():
+    """Where the cache is written: every read path would leave two copies in the repository.
+
+    The cache dir, then the first hub directory that exists, then DATA. The second hub directory
+    stays a read candidate only: a pass that writes both would commit the same file twice a pass.
+    """
+    out = []
+    cache_dir = getattr(trends, "CACHE_DIR", None)
+    if cache_dir:
+        out.append(os.path.join(cache_dir, "news-cache.json"))
+    for rel in (os.path.join("data", "trends", "state"), os.path.join("data", "trends")):
+        d = os.path.join(HERE, os.pardir, rel)
+        if os.path.isdir(d):
+            out.append(os.path.join(d, "news-cache.json"))
+            break
     out.append(os.path.join(DATA, "news-cache.json"))
     return out
 
@@ -391,6 +424,7 @@ def _load_news_cache():
                 got = json.load(f)
             if isinstance(got, dict):
                 print("news cache: read %d entries from %s" % (len(got), p))
+                NEWS_CACHE_STATE["read_from"] = p
                 return got
         except Exception:  # noqa: BLE001
             continue
@@ -402,7 +436,7 @@ def _save_news_cache(cache, now):
     keep = {k: v for k, v in cache.items()
             if isinstance(v, dict) and (now - float(v.get("at") or 0)) < NEWS_CACHE_TTL}
     wrote = []
-    for p in _news_cache_paths():
+    for p in _news_cache_write_paths():
         try:
             d = os.path.dirname(p)
             if d and not os.path.isdir(d):
@@ -410,8 +444,10 @@ def _save_news_cache(cache, now):
             with open(p, "w") as f:
                 json.dump(keep, f, ensure_ascii=False)
             wrote.append(p)
+            NEWS_CACHE_STATE["wrote"].append(p)
         except Exception as exc:  # noqa: BLE001
             print("news cache: could not write %s (%s)" % (p, exc))
+            NEWS_CACHE_STATE["errors"].append("%s: %s" % (p, exc))
     print("news cache: %d entries kept of %d, written to %s"
           % (len(keep), len(cache), ", ".join(wrote) if wrote else "NOWHERE"))
 
