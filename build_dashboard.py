@@ -1206,8 +1206,18 @@ def load_json(path, default=None):
 
 
 def load_remote(url):
+    # 28 Dec: the feed is served through a CDN with max-age=600, so a build that runs inside that
+    # window can read the previous cycle and write a byte-identical page (measured: run 52206656514
+    # read generated_at 00:16:32Z at 02:03Z while the page already showed 00:16:32Z, so the commit
+    # step printed "no change" and the page looked stuck). A per-call cache key means a build never
+    # reads a copy older than the deployment it asks for. It cannot make a stalled feed fresher.
     import urllib.request
-    req = urllib.request.Request(url, headers={"User-Agent": "trend-engine-build/1.0"})
+    import time
+    sep = "&" if "?" in url else "?"
+    req = urllib.request.Request(
+        url + "%scb=%d" % (sep, int(time.time() * 1000)),
+        headers={"User-Agent": "trend-engine-build/1.0",
+                 "Cache-Control": "no-cache", "Pragma": "no-cache"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.loads(r.read().decode("utf-8"))
 
