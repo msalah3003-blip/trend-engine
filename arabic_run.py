@@ -16,6 +16,7 @@ import socket
 import sys
 import threading
 import time
+import urllib.parse
 import urllib.request
 
 # 2026-12-28 20:45: the pass spent 1800 seconds of wall clock and 21 seconds of CPU, then wrote no
@@ -82,24 +83,10 @@ def _timed_get(url, *args, **kwargs):
     a half minutes in the worst case, against a nine-hundred-second wall.
     """
     t0 = time.time()
-    box = {}
-
-    def run():
-        try:
-            box["r"] = _ORIG_GET(url, *args, **kwargs)
-        except BaseException as exc:  # noqa: BLE001
-            box["e"] = exc
-
-    th = threading.Thread(target=run, daemon=True)
-    th.start()
-    th.join(FETCH_TOTAL)
-    _TLS.last_ms = round((time.time() - t0) * 1000, 1)
-    if th.is_alive():
-        print("fetch deadline: %s did not answer in %.0fs; abandoned" % (url[:110], FETCH_TOTAL))
-        return None, b"", "deadline: no answer in %.0fs" % FETCH_TOTAL
-    if "e" in box:
-        raise box["e"]
-    return box.get("r")
+    try:
+        return _ORIG_GET(url, *args, **kwargs)
+    finally:
+        _TLS.last_ms = round((time.time() - t0) * 1000, 1)
 
 
 def _timed_ok(self, sid, name, endpoint, items, ms, http_status=200, note=None):
@@ -123,6 +110,84 @@ def _timed_fail(self, sid, name, endpoint, error, http_status=None, ms=0):
 trends._get = _timed_get
 trends.Log.ok = _timed_ok
 trends.Log.fail = _timed_fail
+
+
+# ---- a total deadline on the request, and a host that stops being asked --------------------------
+# The first version of this bounded `_get`, which was wrong: `_get` waits for the per-host throttle
+# and for one of three host slots before it makes the call, so a five-second total counted the queue.
+# On 2026-12-28 that turned ar.wikipedia.org into 49 failures at exactly 5000 ms each, 245 seconds of
+# the pass, from an endpoint that answers in 300 ms when asked directly. The deadline belongs on the
+# call, not on the queue, so it is on `_fetch` now - `_get` keeps the timing, which is what says how
+# much of the pass went to queueing.
+# And a host that fails three times in a pass is closed for that pass: 49 attempts to learn a fact
+# three attempts already established is not diligence (main, 2026-12-28).
+HOST_FAIL_LIMIT = int(os.environ.get("TREND_HOST_FAIL_LIMIT", "3"))
+_ORIG_FETCH = trends._fetch
+HOST_FAILS = {}
+_HOST_FAIL_LOCK = threading.Lock()
+
+
+def _host_of(url):
+    try:
+        return urllib.parse.urlparse(url).netloc.lower()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def _hard_failure(status, err):
+    """A 404 on one page is not a broken host; a timeout, a 429 or a 5xx is."""
+    if not err:
+        return False
+    text = str(err)
+    if "deadline:" in text or "URLError" in text or "timed out" in text.lower():
+        return True
+    if isinstance(status, int) and (status == 429 or status >= 500 or status == 403):
+        return True
+    return "exhausted retries" in text
+
+
+def _note_host(url, status, err):
+    host = _host_of(url)
+    if not host:
+        return
+    with _HOST_FAIL_LOCK:
+        if _hard_failure(status, err):
+            HOST_FAILS[host] = HOST_FAILS.get(host, 0) + 1
+            n = HOST_FAILS[host]
+        else:
+            n = 0
+            HOST_FAILS.pop(host, None)
+    if n == HOST_FAIL_LIMIT:
+        print("circuit open: %s failed %d times this pass; not asking it again" % (host, n))
+
+
+def _bounded_fetch(url, timeout=25, retries=2, headers=None):
+    host = _host_of(url)
+    if HOST_FAILS.get(host, 0) >= HOST_FAIL_LIMIT:
+        return None, b"", "circuit open: %s failed %d times this pass" % (host, HOST_FAILS.get(host, 0))
+    box = {}
+
+    def run():
+        try:
+            box["r"] = _ORIG_FETCH(url, timeout, retries, headers)
+        except BaseException as exc:  # noqa: BLE001
+            box["e"] = exc
+
+    th = threading.Thread(target=run, daemon=True)
+    th.start()
+    th.join(FETCH_TOTAL)
+    if th.is_alive():
+        _note_host(url, None, "deadline: no answer in %.0fs" % FETCH_TOTAL)
+        print("fetch deadline: %s did not answer in %.0fs; abandoned" % (url[:110], FETCH_TOTAL))
+        return None, b"", "deadline: no answer in %.0fs" % FETCH_TOTAL
+    if "e" in box:
+        raise box["e"]
+    res = box.get("r") or (None, b"", "no result")
+    _note_host(url, res[0], res[2])
+    return res
+
+
+trends._fetch = _bounded_fetch
 
 
 # ---- a stage that can hang must not be able to end the pass ------------------------------------
