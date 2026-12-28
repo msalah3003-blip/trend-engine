@@ -386,7 +386,9 @@ def _news_cache_paths():
         if os.path.isdir(p):
             out.append(os.path.join(p, "news-cache.json"))
     out.append(os.path.join(DATA, "news-cache.json"))
-    return out
+    # Absolute, with the .. resolved. A relative path in this log read as "it wrote somewhere in the
+    # repository" three times today when it had written into the checkout the runner deletes.
+    return [os.path.abspath(x) for x in out]
 
 
 def _news_cache_write_paths():
@@ -405,7 +407,7 @@ def _news_cache_write_paths():
             out.append(os.path.join(d, "news-cache.json"))
             break
     out.append(os.path.join(DATA, "news-cache.json"))
-    return out
+    return [os.path.abspath(x) for x in out]
 
 
 def _news_cache_path():
