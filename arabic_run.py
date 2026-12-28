@@ -1083,14 +1083,19 @@ def _write_what_we_have(path, reason):
     # payload is now written back stamped `stale` with the reason: a stale payload that says it is
     # stale is worth more than a page that reads 405 hours old with no explanation (main, 2026-12-28).
     _g = str(payload.get("generated_at") or "")
+    if _g and _g < _START_ISO:
+        # REVERTED 2026-12-28 20:22Z, on a live reading: stamping the older payload `stale` and writing
+        # it back let a run that produced nothing hand that payload to the publisher, and the served
+        # feed went backwards from 2026-12-28T20:02:53Z to 2026-12-25T15:39:42Z (commit 55314609,
+        # "trends: publish 2026-12-28T20:13Z"). A payload this pass did not write is not this pass's
+        # to publish, labelled or not. The attempt file already carries the reason, and the non-zero
+        # exit already makes the run red, so nothing is lost by refusing again.
+        print("what-we-have: not touching a payload written before this pass (%s); attempt record %s"
+              % (_g, "written" if wrote_attempt else "FAILED"))
+        return "none"
     run = payload.setdefault("run", {})
     run["last_attempt"] = _attempt_record(reason)
-    if _g and _g < _START_ISO:
-        payload["stale"] = True
-        payload["stale_reason"] = reason
-        payload["stale_attempted_at"] = _START_ISO
-    else:
-        payload["incomplete"] = True
+    payload["incomplete"] = True
     try:
         json.dump(payload, open(path, "w"), ensure_ascii=False)
         state = "stale" if payload.get("stale") else "written"
