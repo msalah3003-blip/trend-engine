@@ -238,6 +238,33 @@ def _cache_put(url, status, raw):
         pass
 
 
+# 2026-12-28 21:55: a host that stops answering costs the retry ladder on every call, and one stage
+# makes enough calls to spend any ceiling inside a single row: the pass of 52368331294 died at 900
+# wall seconds with 88 of CPU, blocked in suggest_probe, where 28 probes a row meet 3 attempts of a
+# 25s timeout. A per-request timeout bounds one call; it says nothing about a thousand calls to a
+# host that is not answering. Five consecutive network failures from one host now stop the calls to
+# it for the rest of the pass. A host that answers once is reset - this counts a black hole, not a
+# bad minute, and an HTTP status is an answer.
+_HOST_STREAK = {}
+HOST_BREAK_AFTER = 5
+
+
+def _host_note(url, err):
+    """Count a network failure; any HTTP status, even a 500, is the host answering."""
+    host = urllib.parse.urlparse(url).netloc
+    if err and not str(err).startswith("HTTP "):
+        _HOST_STREAK[host] = _HOST_STREAK.get(host, 0) + 1
+    else:
+        _HOST_STREAK.pop(host, None)
+
+
+def _host_open(url):
+    """(is_open, consecutive_failures) for the host this url belongs to."""
+    host = urllib.parse.urlparse(url).netloc
+    n = _HOST_STREAK.get(host, 0)
+    return (n >= HOST_BREAK_AFTER), n
+
+
 def _get(url, timeout=25, retries=2, extra_headers=None):
     headers = {"User-Agent": UA, "Accept": "*/*", "Accept-Encoding": "gzip",
                "Api-User-Agent": UA}
@@ -246,15 +273,21 @@ def _get(url, timeout=25, retries=2, extra_headers=None):
     hit = _cache_get(url)
     if hit is not None:
         return hit["status"], hit["raw"].encode("utf-8"), None
+    is_open, streak = _host_open(url)
+    if is_open:
+        return None, b"", ("circuit open: %d consecutive network failures from %s"
+                           % (streak, urllib.parse.urlparse(url).netloc))
     _throttle(url)
     _sem = _host_semaphore(urllib.parse.urlparse(url).netloc)
     if _sem is not None:
         _sem.acquire()
     try:
-        return _fetch(url, timeout, retries, headers)
+        status, raw, err = _fetch(url, timeout, retries, headers)
     finally:
         if _sem is not None:
             _sem.release()
+    _host_note(url, err)
+    return status, raw, err
 
 
 def _fetch(url, timeout, retries, headers):
@@ -5838,7 +5871,10 @@ def suggest_probe(cache, phrase, hl, gl, surface="web"):
         return dict(hit, cached=True)
     out = {"surface": surface, "locale": "%s-%s" % (hl, gl), "phrase": phrase, "endpoint": url,
            "fetched_at": now_iso(), "count": 0, "items": [], "top": None, "error": None}
-    status, data, err = fetch_json(url)
+    # 2026-12-28 21:55: 25s x 3 attempts made one unanswered probe cost 78 seconds, and this row asks
+    # 28 of them. The completion list is evidence, not the only evidence: a probe that has not answered
+    # in eight seconds is a probe with nothing to say this pass.
+    status, data, err = fetch_json(url, timeout=8, retries=0)
     if err:
         out["error"] = err
     elif not isinstance(data, list) or len(data) < 2:
