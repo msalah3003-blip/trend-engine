@@ -278,6 +278,11 @@ def slowest_sources(limit=5):
             "news_cache_read_from": NEWS_CACHE_STATE["read_from"],
             "news_cache_wrote": list(NEWS_CACHE_STATE["wrote"]),
             "news_cache_errors": list(NEWS_CACHE_STATE["errors"]),
+            # The ban guard: how many news lookups this pass made, how many it dropped after the
+            # host started answering 429, and how many 429s the host had returned when it stopped.
+            "news_calls": GNEWS_GUARD["calls"],
+            "news_skipped_after_429": GNEWS_GUARD["skipped"],
+            "gnews_429s": _gnews_429s(),
             "source_calls_total": sum(int(r["calls"] or 0) for r in rows),
             "slowest_sources": rows[:limit],
             "source_wait_ms_total": round(sum(float(r["total_ms"] or 0) for r in rows), 1),
@@ -452,6 +457,47 @@ def _save_news_cache(cache, now):
             NEWS_CACHE_STATE["errors"].append("%s: %s" % (p, exc))
     print("news cache: %d entries kept of %d, written to %s"
           % (len(keep), len(cache), ", ".join(wrote) if wrote else "NOWHERE"))
+
+
+# ---- Google News stops being asked once it starts saying 429 ----------------------------------
+# Measured on the 2026-12-28T23:04:12Z pass: 326 source calls, 98 x HTTP 429, 64 of them from
+# news.google.com, both gnews sources failed, and the pass spent its time in backoff sleeps. The
+# host breaker in this file closes a host after four rate limits, but the news lookups are made by
+# trends.gnews_search inside a four-worker pool, so a dozen are already in flight before the first
+# close lands. The lookups are wrapped here: once the host has said 429 this many times in a pass,
+# the rest of the items are skipped, not retried, and the count goes into the payload. An item that
+# was skipped is looked up next pass, and the cache makes a warm pass cost zero (main, 2026-12-28:
+# 126 calls in one run is a ban risk, not a cost).
+GNEWS_429_STOP = int(os.environ.get("TREND_GNEWS_429_STOP", "8"))
+GNEWS_GUARD = {"calls": 0, "skipped": 0, "open": True}
+_ORIG_GNEWS = getattr(trends, "gnews_search", None)
+
+
+def _gnews_429s():
+    try:
+        return int(((getattr(trends, "HTTP_429", {}) or {}).get("by_host") or {}).get("news.google.com", 0))
+    except Exception:  # noqa: BLE001
+        return 0
+
+
+def _guarded_gnews(*args, **kwargs):
+    if _ORIG_GNEWS is None:
+        return None
+    if not GNEWS_GUARD["open"]:
+        GNEWS_GUARD["skipped"] += 1
+        return None
+    if _gnews_429s() >= GNEWS_429_STOP:
+        GNEWS_GUARD["open"] = False
+        GNEWS_GUARD["skipped"] += 1
+        print("gnews: news.google.com answered 429 %d times this pass; the rest of the lookups wait "
+              "for the next pass" % _gnews_429s())
+        return None
+    GNEWS_GUARD["calls"] += 1
+    return _ORIG_GNEWS(*args, **kwargs)
+
+
+if _ORIG_GNEWS is not None:
+    trends.gnews_search = _guarded_gnews
 
 
 def _bounded_news_enrich(log, items, workers=4):
