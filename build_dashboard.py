@@ -1169,10 +1169,16 @@ def render_page(payload, history, template):
             html = html.replace(ph, sections[key])
 
     gen = payload.get("generated_at") or ""
-    # the page carries the run it was built from; the header chip and the stale banner read it
+    # the page carries the run it was built from; the header chip and the stale banner read it.
+    # A thin run also carries what the page is really showing (data-shown) and why it is thin.
+    _inc = payload.get("incomplete") or None
+    _extra = ""
+    if _inc:
+        _extra = (' data-incomplete="1" data-thin-reason="%s" data-shown="%s"'
+                  % (esc(_inc.get("reason") or ""), esc(payload.get("shown_generated_at") or "")))
     html = re.sub(r'<main class="wrap" id="page"[^>]*>',
                   '<main class="wrap" id="page" data-built="1" data-gen="%s"%s data-detail="%s">'
-                  % (esc(gen), ' data-incomplete="1"' if payload.get("incomplete") else "", DETAIL_PATH),
+                  % (esc(gen), _extra, DETAIL_PATH),
                   html, count=1)
     html = html.replace('<span class="chip static" id="age" data-gen="%s">—</span>' % esc(gen),
                         '<span class="chip static" id="age" data-gen="%s">عمر الأرقام %s</span>'
@@ -1222,6 +1228,64 @@ def history_from_snapshots(folder):
     return {"runs": runs}
 
 
+# 28 Dec, main: a thin cycle must not read as a quiet day. If a run comes back with more than
+# twenty sources failed or fewer than ten items, the page keeps the last healthy snapshot and says
+# so at the top. The thin run's own numbers never become the snapshot.
+THIN_MAX_FAILED = 20
+THIN_MIN_ITEMS = 10
+
+
+def feed_is_thin(payload):
+    fh = payload.get("feed_health") or {}
+    failed = int(fh.get("sources_failed") or 0)
+    items = len(payload.get("items") or [])
+    return (failed > THIN_MAX_FAILED or items < THIN_MIN_ITEMS), failed, items
+
+
+def last_good_path(root):
+    return os.path.join(root or ".", "data", "last-good.json")
+
+
+def apply_thin_guard(payload, root):
+    """Keep the last healthy snapshot on a thin run, and mark the page incomplete.
+
+    On a healthy run it saves the snapshot and returns the payload unchanged. On a thin run it
+    swaps in the snapshot's items and sets `incomplete`, but keeps the thin run's own
+    `generated_at` as the page stamp: the workflow refuses a build whose stamp is older than the
+    page already served, and a snapshot is always older. The snapshot's own time travels as
+    `shown_generated_at`, which the page's banner and age chip read.
+    """
+    thin, failed, items = feed_is_thin(payload)
+    path = last_good_path(root)
+    if not thin:
+        try:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({"generated_at": payload.get("generated_at"),
+                           "feed_health": payload.get("feed_health") or {},
+                           "items": payload.get("items") or []}, f, ensure_ascii=False)
+        except Exception as e:  # noqa: BLE001 - the page still renders without a snapshot
+            print("warn: could not save the last healthy snapshot (%s)" % e)
+        return payload
+
+    snap = None
+    if os.path.exists(path):
+        try:
+            snap = load_json(path)
+        except Exception as e:  # noqa: BLE001
+            print("warn: last healthy snapshot unreadable (%s)" % e)
+    out = dict(payload)
+    out["incomplete"] = {
+        "sources_failed": failed,
+        "items": items,
+        "reason": "مصادر الأخبار ما ردّتش" if failed > THIN_MAX_FAILED else "أخبار اليوم أقل من المعتاد",
+    }
+    if isinstance(snap, dict) and snap.get("items"):
+        out["shown_generated_at"] = snap.get("generated_at")
+        out["items"] = snap.get("items")
+    return out
+
+
 def build(latest=None, history=None, template_path=None, out=None, detail_out=None,
           feed_url=None, history_url=None, root=None, payload=None, hist=None):
     root = root or os.getcwd()
@@ -1257,6 +1321,8 @@ def build(latest=None, history=None, template_path=None, out=None, detail_out=No
                 full = None
             if isinstance(full, dict) and full.get("items"):
                 payload = full
+
+    payload = apply_thin_guard(payload, root)
 
     if hist is None:
         hist = history
