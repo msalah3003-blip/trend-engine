@@ -256,6 +256,57 @@ def slowest_sources(limit=5):
             "sources_counted": len(rows)}
 
 
+STALE_AFTER_MIN = int(os.environ.get("TREND_STALE_AFTER_MIN", "120"))
+STALE_STOPPED_MIN = int(os.environ.get("TREND_STALE_STOPPED_MIN", "360"))
+
+
+def _stale_notice(payload, built_at=None):
+    """The age of the numbers, said in the HTML itself and not only by the script.
+
+    The script that already says this runs in a browser. A crawler reads the HTML, and a page that
+    shows old numbers without saying they are old is indexed as a fact - and every number here
+    carries its time (main, 2026-12-28). Both, not one instead of the other: this writes the state at
+    build time, the script keeps it true afterwards.
+    """
+    try:
+        gen = str(payload.get("generated_at") or "")
+        t = datetime.datetime.fromisoformat(gen.replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=datetime.timezone.utc)
+        age_min = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 60.0
+    except Exception:  # noqa: BLE001
+        return None, None
+    hours = round(age_min / 6) / 10
+    built = (built_at or datetime.datetime.now(datetime.timezone.utc)).strftime("%Y-%m-%dT%H:%MZ")
+    stamp = ' <span class="act">وقت البناء %s · عمر الأرقام %s ساعة.</span>' % (built, hours)
+    if payload.get("incomplete"):
+        return ("stale bad",
+                "<b>الفيد ناقص النهاردة.</b> آخر دورة بقالها %s ساعة، والأرقام هنا مش اللحظة.%s"
+                % (hours, stamp))
+    if age_min >= STALE_STOPPED_MIN:
+        return ("stale bad",
+                "<b>الأرقام وقفت.</b> آخر دورة على الصفحة دي بقالها %s ساعة. "
+                "معنى كده إن البناء ما اشتغلش من ساعتها، مش إن مفيش حاجة بتحصل في العالم.%s"
+                % (hours, stamp))
+    if age_min >= STALE_AFTER_MIN:
+        return ("stale",
+                "<b>الأرقام دي متأخرة.</b> آخر دورة بقالها %s ساعة، والدورة بتشتغل كل ساعة. "
+                "اقراها على إنها آخر حاجة وصلت، مش اللحظة.%s" % (hours, stamp))
+    return None, None
+
+
+def _stale_in_html(html, payload):
+    cls, msg = _stale_notice(payload)
+    if not msg:
+        return html
+    old = '<div id="stale" class="stale" hidden></div>'
+    if old not in html:
+        print("stale: the page has no #stale placeholder; the HTML notice was not written")
+        return html
+    print("stale: page built with the age notice in the HTML (%s)" % cls)
+    return html.replace(old, '<div id="stale" class="%s">%s</div>' % (cls, msg), 1)
+
+
 def _source_wait(payload):
     """Put the answer in the payload, not only in a log nobody keeps."""
     run = payload.setdefault("run", {})
@@ -1340,7 +1391,7 @@ def main():
         if os.path.dirname(p) and os.path.isdir(os.path.dirname(p)):
             write(p, body)
     try:
-        write(os.path.join(DOCS, "index.html"), dashboard(payload))
+        write(os.path.join(DOCS, "index.html"), _stale_in_html(dashboard(payload), payload))
     except Exception as exc:  # the feed is already written; say the page failed, do not hide it
         print("dashboard not re-rendered:", exc)
     rows = (payload.get("items") or [])
