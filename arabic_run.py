@@ -40,6 +40,87 @@ import trends
 trends.taken = consume.taken
 trends.update_ledger = consume.update_ledger
 
+
+# ---- where the wall clock went, measured in the wrapper -------------------------------------
+# trends.py is the engine and stays as it is; this file runs it and adds to what it produced
+# (title_ar on every row, and now the time each source cost). The reason it lives here: on
+# 2026-12-28 a pass spent 1800 seconds of wall clock on 21 seconds of CPU and could not name the
+# source that ate the time, because every call site passed ms=0 and the payload's latency_ms read
+# zero for all of them. Owner, 2026-12-28: «اللي مالوش مقاس مش رقم» - and a guard that dies without
+# saying where it was is the same fault in another place.
+_TLS = threading.local()
+SOURCE_TIME = {}
+_SOURCE_LOCK = threading.Lock()
+_ORIG_GET = trends._get
+_ORIG_OK = trends.Log.ok
+_ORIG_FAIL = trends.Log.fail
+
+
+def _record_source(sid, name, endpoint, ms, status):
+    with _SOURCE_LOCK:
+        rec = SOURCE_TIME.setdefault(sid, {"id": sid, "name": name, "endpoint": endpoint,
+                                           "calls": 0, "total_ms": 0, "last_ms": 0,
+                                           "status": status})
+        rec["calls"] += 1
+        rec["total_ms"] = round(rec["total_ms"] + float(ms or 0), 1)
+        rec["last_ms"] = round(float(ms or 0), 1)
+        rec["status"] = status
+
+
+def _timed_get(url, *args, **kwargs):
+    """Time the whole fetch: the throttle wait and the host slot as well as the request.
+
+    A pass that spends its wall clock queueing behind its own politeness is as stuck as one waiting
+    on a socket, and only the total tells the two apart.
+    """
+    t0 = time.time()
+    try:
+        return _ORIG_GET(url, *args, **kwargs)
+    finally:
+        _TLS.last_ms = round((time.time() - t0) * 1000, 1)
+
+
+def _timed_ok(self, sid, name, endpoint, items, ms, http_status=200, note=None):
+    if not ms:
+        ms = getattr(_TLS, "last_ms", 0) or 0
+    _record_source(sid, name, endpoint, ms, "ok")
+    rec = _ORIG_OK(self, sid, name, endpoint, items, ms, http_status, note)
+    rec["ms_total"] = rec.get("ms_total", 0) + (ms or 0)
+    return rec
+
+
+def _timed_fail(self, sid, name, endpoint, error, http_status=None, ms=0):
+    if not ms:
+        ms = getattr(_TLS, "last_ms", 0) or 0
+    _record_source(sid, name, endpoint, ms, "failed")
+    rec = _ORIG_FAIL(self, sid, name, endpoint, error, http_status, ms)
+    rec["ms_total"] = rec.get("ms_total", 0) + (ms or 0)
+    return rec
+
+
+trends._get = _timed_get
+trends.Log.ok = _timed_ok
+trends.Log.fail = _timed_fail
+
+
+def slowest_sources(limit=5):
+    """The sources that cost the pass the most, in a shape that can be written anywhere."""
+    with _SOURCE_LOCK:
+        rows = [{"id": r["id"], "calls": r["calls"], "total_ms": r["total_ms"],
+                 "last_ms": r["last_ms"], "status": r["status"]}
+                for r in SOURCE_TIME.values()]
+    rows.sort(key=lambda r: -(r["total_ms"] or 0))
+    return {"slowest_sources": rows[:limit],
+            "source_wait_ms_total": round(sum(float(r["total_ms"] or 0) for r in rows), 1),
+            "sources_counted": len(rows)}
+
+
+def _source_wait(payload):
+    """Put the answer in the payload, not only in a log nobody keeps."""
+    run = payload.setdefault("run", {})
+    run.update(slowest_sources())
+    return run
+
 # The shim that stood here bound `_norm` to `norm` so the consumption pass would not fail. It is
 # gone: the one call site that used `_norm` now calls `norm`, which is the name the module defines.
 # A shim for a missing name hides the next missing name too, and this one was masking a real defect
@@ -772,40 +853,82 @@ def _boot_id():
 _BOOT_ID = _boot_id()
 
 
+def _attempt_record(reason):
+    """What this pass was doing when it stopped, in a shape that can be written anywhere.
+
+    Kept as its own function because it is written to two places: the payload when the payload is
+    this pass's, and a separate attempt file always. On 2026-12-28 a pass spent 1800 wall seconds on
+    21 seconds of CPU, wrote nothing, and left one printed line as the only record of where it died.
+    """
+    _entered = STAGES.get("entered") or []
+    rec = {
+        "attempted_at": _START_ISO,
+        "ended_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "reason": reason,
+        "deadline_seconds": PASS_DEADLINE,
+        "cpu_seconds": round(time.process_time(), 1),
+        "wall_seconds": round(time.time() - _T0, 1),
+        "incomplete_at_stage": (_entered[-1] if _entered
+                                else (STAGES["order"][-1] if STAGES["order"] else "start")),
+        "stage_entered_at": (STAGES.get("entered_at") or {}).get(_entered[-1]) if _entered else None,
+        "last_stage_ended": STAGES["order"][-1] if STAGES["order"] else None,
+        "stages": STAGES,
+        "container": {"boot_id_at_start": _BOOT_ID, "boot_id_now": _boot_id(),
+                      "restarted": bool(_BOOT_ID and _boot_id() and _BOOT_ID != _boot_id()),
+                      "pid": os.getpid()},
+    }
+    # The whole point of the record: a pass that dies at its ceiling says which sources were eating
+    # the wall clock, so the next run does not have to reproduce a 30-minute hang to learn it.
+    rec.update(slowest_sources())
+    return rec
+
+
+def _write_attempt(reason):
+    """Always write the attempt, whatever the payload on disk belongs to.
+
+    The owner's rule (2026-12-12): when a pass reaches its ceiling it writes what it has and records
+    the stage it stopped in. A guard that dies without a trace is worse than no guard: on 2026-12-28
+    the only evidence of a 30-minute death was one printed line, and the next reader had to reason
+    from a log they could not open. This file is that trace, and it is written before anything else.
+    """
+    try:
+        p = os.path.join(DATA, "last-attempt.json")
+        json.dump(_attempt_record(reason), open(p, "w"), ensure_ascii=False, indent=1)
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def _write_what_we_have(path, reason):
+    wrote_attempt = _write_attempt(reason)
     try:
         payload = json.load(open(path))
     except Exception:  # noqa: BLE001
+        print("what-we-have: no readable payload at %s; attempt record %s"
+              % (path, "written" if wrote_attempt else "FAILED"))
         return False
-    # A payload this pass never wrote is not this pass's to mark. 2026-12-12: the engine stage was killed
-    # before it wrote anything, and this function stamped `incomplete: true` on the payload already on
-    # disk, which belonged to an earlier pass - the file then read as "the last pass was incomplete"
-    # when the truth was "this pass never produced a payload".
+    # A payload this pass never wrote is not this pass's to mark as incomplete. 2026-12-12: the engine
+    # stage was killed before it wrote anything, and this function stamped `incomplete: true` on the
+    # payload already on disk, which belonged to an earlier pass - the file then read as "the last pass
+    # was incomplete" when the truth was "this pass never produced a payload".
+    # 2026-12-28: refusing to touch it was the other half of the same mistake. The refusal meant every
+    # ceiling death left the file exactly as it was, so the feed froze and nothing said why. An older
+    # payload is now written back stamped `stale` with the reason: a stale payload that says it is
+    # stale is worth more than a page that reads 405 hours old with no explanation (main, 2026-12-28).
     _g = str(payload.get("generated_at") or "")
-    if _g and _g < _START_ISO:
-        print("what-we-have: not touching a payload written before this pass (%s)" % _g)
-        return False
     run = payload.setdefault("run", {})
-    # the stage that was ENTERED last is where the pass was when it stopped; the stage that ENDED last
-    # is only where it had got to. And a container that restarted under the pass is a different fault
-    # from an engine that hung, so both are named.
-    _entered = STAGES.get("entered") or []
-    run["deadline"] = {"reason": reason, "deadline_seconds": PASS_DEADLINE,
-                       "cpu_seconds": round(time.process_time(), 1),
-                       "paused_or_idle_seconds": round((time.time() - _T0) - time.process_time(), 1),
-                       "elapsed_seconds": round(time.time() - _T0, 1),
-                       "incomplete_at_stage": (_entered[-1] if _entered
-                                               else (STAGES["order"][-1] if STAGES["order"] else "start")),
-                       "stage_entered_at": (STAGES.get("entered_at") or {}).get(_entered[-1]) if _entered else None,
-                       "last_stage_ended": STAGES["order"][-1] if STAGES["order"] else None,
-                       "container": {"boot_id_at_start": _BOOT_ID,
-                                     "boot_id_now": _boot_id(),
-                                     "restarted": bool(_BOOT_ID and _boot_id() and _BOOT_ID != _boot_id()),
-                                     "pid": os.getpid()},
-                       "stages": STAGES}
-    payload["incomplete"] = True
+    run["last_attempt"] = _attempt_record(reason)
+    if _g and _g < _START_ISO:
+        payload["stale"] = True
+        payload["stale_reason"] = reason
+        payload["stale_attempted_at"] = _START_ISO
+    else:
+        payload["incomplete"] = True
     try:
         json.dump(payload, open(path, "w"), ensure_ascii=False)
+        print("what-we-have: payload %s stamped %s (attempt record %s)"
+              % (_g or "unknown", "stale" if payload.get("stale") else "incomplete",
+                 "written" if wrote_attempt else "FAILED"))
         return True
     except Exception:  # noqa: BLE001
         return False
@@ -1013,6 +1136,9 @@ def main():
                       "standing_basis": (it.get("standing") or {}).get("basis")} for it in homeless]}
     except Exception as exc:  # noqa: BLE001
         payload.setdefault("failures", []).append({"source": "demand_signals", "error": str(exc)[:120]})
+    # The measured cost of every source, in the payload the publisher and the dashboard read: a
+    # pass that took thirty minutes says which sources took them (owner, 2026-12-28).
+    _source_wait(payload)
     body = json.dumps(payload, ensure_ascii=False, indent=1)
     # The archive copy under docs/ was retired on 2026-12-09: the served path holds a static notice
     # now, and writing it here would overwrite that notice on every run. The repo feed and its
