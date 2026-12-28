@@ -883,6 +883,22 @@ def _attempt_record(reason):
     return rec
 
 
+def _attempt_paths():
+    """Every place the attempt should land, the published one first.
+
+    Inside the hub's run this file is a clone at `.engine`, and the runner throws the clone away, so
+    an attempt written only under `.engine/data` is built and deleted in the same breath - the exact
+    silent failure the file exists to stop. The published copy under the hub's `data/trends/` is the
+    one that survives, and it needs no other agent's file to be changed (main, 2026-12-28).
+    """
+    out = []
+    hub = os.path.join(HERE, os.pardir, "data", "trends")
+    if os.path.isdir(hub):
+        out.append(os.path.join(hub, "last-attempt.json"))
+    out.append(os.path.join(DATA, "last-attempt.json"))
+    return out
+
+
 def _write_attempt(reason):
     """Always write the attempt, whatever the payload on disk belongs to.
 
@@ -891,22 +907,32 @@ def _write_attempt(reason):
     the only evidence of a 30-minute death was one printed line, and the next reader had to reason
     from a log they could not open. This file is that trace, and it is written before anything else.
     """
-    try:
-        p = os.path.join(DATA, "last-attempt.json")
-        json.dump(_attempt_record(reason), open(p, "w"), ensure_ascii=False, indent=1)
-        return True
-    except Exception:  # noqa: BLE001
-        return False
+    rec = _attempt_record(reason)
+    wrote = []
+    for p in _attempt_paths():
+        try:
+            json.dump(rec, open(p, "w"), ensure_ascii=False, indent=1)
+            wrote.append(p)
+        except Exception:  # noqa: BLE001
+            continue
+    if wrote:
+        print("attempt: %s" % ", ".join(wrote))
+    return bool(wrote)
 
 
 def _write_what_we_have(path, reason):
+    """Write what this pass has. Returns "written", "stale" or "none".
+
+    The state decides the exit code: a pass that produced no payload of its own must not exit 0,
+    because a green run with nothing published reads as working (main, 2026-12-28).
+    """
     wrote_attempt = _write_attempt(reason)
     try:
         payload = json.load(open(path))
     except Exception:  # noqa: BLE001
         print("what-we-have: no readable payload at %s; attempt record %s"
               % (path, "written" if wrote_attempt else "FAILED"))
-        return False
+        return "none"
     # A payload this pass never wrote is not this pass's to mark as incomplete. 2026-12-12: the engine
     # stage was killed before it wrote anything, and this function stamped `incomplete: true` on the
     # payload already on disk, which belonged to an earlier pass - the file then read as "the last pass
@@ -926,12 +952,13 @@ def _write_what_we_have(path, reason):
         payload["incomplete"] = True
     try:
         json.dump(payload, open(path, "w"), ensure_ascii=False)
+        state = "stale" if payload.get("stale") else "written"
         print("what-we-have: payload %s stamped %s (attempt record %s)"
               % (_g or "unknown", "stale" if payload.get("stale") else "incomplete",
                  "written" if wrote_attempt else "FAILED"))
-        return True
+        return state
     except Exception:  # noqa: BLE001
-        return False
+        return "none"
 
 
 def _watchdog(path):
@@ -952,11 +979,12 @@ def _watchdog(path):
     cpu_hit = time.process_time() >= PASS_DEADLINE
     reason = ("pass deadline %ds of CPU" % PASS_DEADLINE if cpu_hit
               else "wall ceiling %ds (cpu %.0fs)" % (WALL_CEILING, time.process_time()))
-    wrote = _write_what_we_have(path, reason)
+    state = _write_what_we_have(path, reason)
     print("DEADLINE: %s (wall %.0fs), stage %s, payload %s"
           % (reason, time.time() - _T0,
              (STAGES.get("entered") or ["start"])[-1],
-             "written" if wrote else "could not be written"))
+             {"written": "written", "stale": "stale (an earlier pass's)",
+              "none": "could not be written"}.get(state, state)))
     # os._exit skips the flush, so every line this process printed - including the 600s warning - was
     # lost when the deadline fired. A warning nobody can read is not a warning.
     try:
@@ -964,7 +992,10 @@ def _watchdog(path):
         sys.stderr.flush()
     except Exception:  # noqa: BLE001
         pass
-    os._exit(0)
+    # Exit 3, not 0: a pass that produced no payload of its own has not done its job, and a green
+    # run with a frozen feed is the failure mode this whole file is supposed to make impossible
+    # (main, 2026-12-28). A stale payload written and labelled still counts as no payload.
+    os._exit(0 if state == "written" else 3)
 
 
 _START_ISO = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -979,15 +1010,15 @@ def _on_term(signum, frame):
     was in. Now a SIGTERM writes the same record the internal deadline writes, and flushes first.
     """
     path = os.path.join(DATA, "latest.json")
-    _write_what_we_have(path, "killed by an external ceiling (SIGTERM)")
-    print("SIGTERM: external ceiling, stage %s, elapsed %.0fs, payload written"
-          % ((STAGES.get("entered") or ["start"])[-1], time.time() - _T0))
+    state = _write_what_we_have(path, "killed by an external ceiling (SIGTERM)")
+    print("SIGTERM: external ceiling, stage %s, elapsed %.0fs, payload %s"
+          % ((STAGES.get("entered") or ["start"])[-1], time.time() - _T0, state))
     try:
         sys.stdout.flush()
         sys.stderr.flush()
     except Exception:  # noqa: BLE001
         pass
-    os._exit(0)
+    os._exit(0 if state == "written" else 3)
 
 
 def main():
