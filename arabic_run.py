@@ -11,10 +11,19 @@ Run: python3 arabic_run.py
 import datetime
 import json
 import os
+import socket
 import sys
 import threading
 import time
 import urllib.request
+
+# 2026-12-28 20:45: the pass spent 1800 seconds of wall clock and 21 seconds of CPU, then wrote no
+# payload and the feed froze at 17:34Z. Every urlopen in this tree already passes timeout=20, so the
+# request that never returned was not going through one of them: a socket created without a timeout
+# blocks until the peer closes, and as_completed() waits on that worker forever. A process-wide
+# default turns any such socket into a 30-second error instead of an endless wait; explicit per-call
+# timeouts still win, so nothing that already had one changes.
+socket.setdefaulttimeout(30)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
