@@ -325,9 +325,13 @@ def _stale_in_html(html, payload):
 # The pass made 126 calls to news.google.com: news_enrich asks twice per item (English title, Arabic
 # title) over 63 items. That is not a slow source, it is an automated fingerprint on a site with no
 # official API, and a block there arrives without a warning (main, 2026-12-28). Ten items is twenty
-# calls, and the top of the list is where the ranking decides anyway. Quality first: if the served
-# list gets worse, raise this number back rather than keep the budget.
-NEWS_ENRICH_MAX = int(os.environ.get("TREND_NEWS_ENRICH_MAX", "10"))
+# calls, and the top of the list is where the ranking decides anyway. That reasoning was wrong:
+# on 2026-12-28T21:16:59Z a cap of ten items cut the calls to twenty and cut the pass from 54 topics
+# to 11, because every item past the tenth lost its news and demand component and fell below the
+# line. Quality beats speed (main, 2026-12-28), so the cap is OFF by default (0 = no cap). The lever
+# that does not cost coverage is one query per item instead of two, and that is the engine owner's
+# decision, not a switch here.
+NEWS_ENRICH_MAX = int(os.environ.get("TREND_NEWS_ENRICH_MAX", "0"))
 _ORIG_NEWS_ENRICH = getattr(trends, "news_enrich", None)
 
 
@@ -335,7 +339,7 @@ def _bounded_news_enrich(log, items, workers=4):
     if _ORIG_NEWS_ENRICH is None:
         return {}
     items = list(items or [])
-    if len(items) > NEWS_ENRICH_MAX:
+    if NEWS_ENRICH_MAX > 0 and len(items) > NEWS_ENRICH_MAX:
         print("news_enrich: %d items in, %d enriched (budget %d)"
               % (len(items), NEWS_ENRICH_MAX, NEWS_ENRICH_MAX))
         items = items[:NEWS_ENRICH_MAX]
