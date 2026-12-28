@@ -9,6 +9,7 @@ engine's glossary, or the field alone.
 Run: python3 arabic_run.py
 """
 import datetime
+import hashlib
 import faulthandler
 import json
 import os
@@ -124,6 +125,8 @@ trends.Log.fail = _timed_fail
 HOST_FAIL_LIMIT = int(os.environ.get("TREND_HOST_FAIL_LIMIT", "3"))
 _ORIG_FETCH = trends._fetch
 HOST_FAILS = {}
+RATE_LIMITED = {}
+HOST_NOT_BEFORE = {}
 _HOST_FAIL_LOCK = threading.Lock()
 
 
@@ -141,7 +144,7 @@ def _hard_failure(status, err):
     text = str(err)
     if "deadline:" in text or "URLError" in text or "timed out" in text.lower():
         return True
-    if isinstance(status, int) and (status == 429 or status >= 500 or status == 403):
+    if isinstance(status, int) and status >= 500:
         return True
     return "exhausted retries" in text
 
@@ -149,6 +152,20 @@ def _hard_failure(status, err):
 def _note_host(url, status, err):
     host = _host_of(url)
     if not host:
+        return
+    # A 429 or a 403 is the site asking us to slow down, not the site failing. It gets a real backoff
+    # (2, 4, 8, 16 seconds before the next call to that host) and closes the host only after four of
+    # them in one pass (main, 2026-12-28).
+    if isinstance(status, int) and status in (429, 403):
+        with _HOST_FAIL_LOCK:
+            n = RATE_LIMITED.get(host, 0) + 1
+            RATE_LIMITED[host] = n
+            wait = min(2 ** n, 16)
+            HOST_NOT_BEFORE[host] = time.time() + wait
+            if n >= 4:
+                HOST_FAILS[host] = HOST_FAIL_LIMIT
+        print("rate limited: %s (HTTP %s) attempt %d; next call to it waits %ds%s"
+              % (host, status, n, wait, "; host closed for this pass" if n >= 4 else ""))
         return
     with _HOST_FAIL_LOCK:
         if _hard_failure(status, err):
@@ -165,6 +182,9 @@ def _bounded_fetch(url, timeout=25, retries=2, headers=None):
     host = _host_of(url)
     if HOST_FAILS.get(host, 0) >= HOST_FAIL_LIMIT:
         return None, b"", "circuit open: %s failed %d times this pass" % (host, HOST_FAILS.get(host, 0))
+    _nb = HOST_NOT_BEFORE.get(host, 0)
+    if _nb > time.time():
+        time.sleep(min(_nb - time.time(), 16.0))
     box = {}
 
     def run():
@@ -251,7 +271,8 @@ def slowest_sources(limit=5):
                  "last_ms": r["last_ms"], "status": r["status"]}
                 for r in SOURCE_TIME.values()]
     rows.sort(key=lambda r: -(r["total_ms"] or 0))
-    return {"source_calls_total": sum(int(r["calls"] or 0) for r in rows),
+    return {"news_cache_hits": NEWS_CACHE["hits"], "news_cache_misses": NEWS_CACHE["misses"],
+            "source_calls_total": sum(int(r["calls"] or 0) for r in rows),
             "slowest_sources": rows[:limit],
             "source_wait_ms_total": round(sum(float(r["total_ms"] or 0) for r in rows), 1),
             "sources_counted": len(rows)}
@@ -301,7 +322,12 @@ def _calls_note_html(html, payload):
     n = (payload.get("run") or {}).get("source_calls_total")
     if n is None:
         return html
-    note = '<div class="note" id="calls">نداءات المصادر في الدورة دي: <b>%s</b></div>' % n
+    hits = (payload.get("run") or {}).get("news_cache_hits")
+    misses = (payload.get("run") or {}).get("news_cache_misses")
+    extra = ""
+    if hits is not None and misses is not None and (hits + misses) > 0:
+        extra = " · من الكاش: <b>%d</b> من %d" % (hits, hits + misses)
+    note = '<div class="note" id="calls">نداءات المصادر في الدورة دي: <b>%s</b>%s</div>' % (n, extra)
     marker = '<div id="stale"'
     i = html.find(marker)
     if i < 0:
@@ -321,29 +347,85 @@ def _stale_in_html(html, payload):
     return html.replace(old, '<div id="stale" class="%s">%s</div>' % (cls, msg), 1)
 
 
-# ---- a call budget for Google News ---------------------------------------------------------------
-# The pass made 126 calls to news.google.com: news_enrich asks twice per item (English title, Arabic
-# title) over 63 items. That is not a slow source, it is an automated fingerprint on a site with no
-# official API, and a block there arrives without a warning (main, 2026-12-28). Ten items is twenty
-# calls, and the top of the list is where the ranking decides anyway. That reasoning was wrong:
-# on 2026-12-28T21:16:59Z a cap of ten items cut the calls to twenty and cut the pass from 54 topics
-# to 11, because every item past the tenth lost its news and demand component and fell below the
-# line. Quality beats speed (main, 2026-12-28), so the cap is OFF by default (0 = no cap). The lever
-# that does not cost coverage is one query per item instead of two, and that is the engine owner's
-# decision, not a switch here.
-NEWS_ENRICH_MAX = int(os.environ.get("TREND_NEWS_ENRICH_MAX", "0"))
+# ---- a six-hour cache for the Google News lookups ------------------------------------------------
+# The pass asks news.google.com twice per item (English title, Arabic title) over ~63 items: 126 calls
+# in one run. Cutting the items costs coverage - a cap of ten items on 2026-12-28 took the pass from 54
+# topics to 11 - so the lever is the work, not the coverage: the same headline does not change in six
+# hours, and a headline read in an earlier pass should cost zero calls now (main, 2026-12-28).
+# The cache lives under the hub's data/trends/state/ because the runner throws the engine checkout
+# away; DATA is the fallback for a run outside the hub.
+NEWS_CACHE_TTL = int(os.environ.get("TREND_NEWS_CACHE_TTL", str(6 * 3600)))
+NEWS_CACHE = {"hits": 0, "misses": 0}
 _ORIG_NEWS_ENRICH = getattr(trends, "news_enrich", None)
 
 
+def _news_cache_path():
+    hub = os.path.join(HERE, os.pardir, "data", "trends", "state")
+    if os.path.isdir(hub):
+        return os.path.join(hub, "news-cache.json")
+    return os.path.join(DATA, "news-cache.json")
+
+
+def _news_key(title, lang):
+    return hashlib.sha1(("%s|%s" % (lang, (title or "").strip().lower())).encode("utf-8")).hexdigest()
+
+
+def _load_news_cache():
+    try:
+        with open(_news_cache_path()) as f:
+            got = json.load(f)
+        return got if isinstance(got, dict) else {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _save_news_cache(cache, now):
+    keep = {k: v for k, v in cache.items()
+            if isinstance(v, dict) and (now - float(v.get("at") or 0)) < NEWS_CACHE_TTL}
+    try:
+        p = _news_cache_path()
+        d = os.path.dirname(p)
+        if d and not os.path.isdir(d):
+            os.makedirs(d, exist_ok=True)
+        with open(p, "w") as f:
+            json.dump(keep, f, ensure_ascii=False)
+        print("news cache: %d entries kept of %d at %s" % (len(keep), len(cache), p))
+    except Exception as exc:  # noqa: BLE001
+        print("news cache: could not write (%s)" % exc)
+
+
 def _bounded_news_enrich(log, items, workers=4):
+    """Every item still gets its news check; the ones already checked cost no call."""
     if _ORIG_NEWS_ENRICH is None:
         return {}
     items = list(items or [])
-    if NEWS_ENRICH_MAX > 0 and len(items) > NEWS_ENRICH_MAX:
-        print("news_enrich: %d items in, %d enriched (budget %d)"
-              % (len(items), NEWS_ENRICH_MAX, NEWS_ENRICH_MAX))
-        items = items[:NEWS_ENRICH_MAX]
-    return _ORIG_NEWS_ENRICH(log, items, workers)
+    cache = _load_news_cache()
+    now = time.time()
+    out, todo = {}, []
+    for it in items:
+        en_k = _news_key(it.get("title"), "en")
+        ar_k = _news_key(it.get("title_ar") or it.get("title"), "ar")
+        en, ar = cache.get(en_k), cache.get(ar_k)
+        ok_en = bool(en) and (now - float(en.get("at") or 0)) < NEWS_CACHE_TTL
+        ok_ar = bool(ar) and (now - float(ar.get("at") or 0)) < NEWS_CACHE_TTL
+        NEWS_CACHE["hits"] += (1 if ok_en else 0) + (1 if ok_ar else 0)
+        NEWS_CACHE["misses"] += (0 if ok_en else 1) + (0 if ok_ar else 1)
+        if ok_en and ok_ar:
+            out[it.get("key")] = {"en": en.get("v"), "ar": ar.get("v")}
+        else:
+            todo.append(it)
+    if todo:
+        fresh = _ORIG_NEWS_ENRICH(log, todo, workers) or {}
+        for it in todo:
+            r = fresh.get(it.get("key")) or {}
+            out[it.get("key")] = r
+            for lang, title in (("en", it.get("title")), ("ar", it.get("title_ar") or it.get("title"))):
+                if r.get(lang) is not None:
+                    cache[_news_key(title, lang)] = {"at": now, "v": r.get(lang)}
+    _save_news_cache(cache, now)
+    print("news cache: hits %d, misses %d, calls this pass %d"
+          % (NEWS_CACHE["hits"], NEWS_CACHE["misses"], 2 * len(todo)))
+    return out
 
 
 if _ORIG_NEWS_ENRICH is not None:
