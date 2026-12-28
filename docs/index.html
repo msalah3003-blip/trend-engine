@@ -191,7 +191,7 @@ footer{color:var(--dim);font-size:12px;padding:26px 0 40px;border-top:1px solid 
 <header class="top"><div class="wrap">
  <div class="topbar">
   <div class="brand"><svg><use href="#i-pulse"/></svg><span>نبض الترند <small>TREND ENGINE</small></span></div>
-  <span class="chip static" id="age" data-gen="2026-12-27T23:41:42Z">عمر الأرقام قبل 22 دقيقة</span>
+  <span class="chip static" id="age" data-gen="2026-12-27T23:41:42Z">عمر الأرقام قبل 35 دقيقة</span>
   <span class="chip static" id="gen">دورة 28 ديسمبر 01:41 (القاهرة)</span>
  </div>
  <nav class="toc">
@@ -210,7 +210,7 @@ footer{color:var(--dim);font-size:12px;padding:26px 0 40px;border-top:1px solid 
  </nav>
 </div></header>
 
-<main class="wrap" id="page" data-built="1" data-gen="2026-12-27T23:41:42Z" data-detail="data/trends/topics-detail.json">
+<main class="wrap" id="page" data-built="1" data-gen="2026-12-27T23:41:42Z" data-incomplete="1" data-thin-reason="مصادر الأخبار ما ردّتش" data-shown="" data-detail="data/trends/topics-detail.json">
 <div id="unbuilt" class="note" hidden style="border:1px solid #5a4413;border-radius:10px;padding:10px 12px;color:var(--warn)">
  الصفحة دي لسه ما اتولدتش: القوالب فيها بيانات فاضية. شغّل <code>python3 build_dashboard.py</code> عشان تتكتب
  من آخر دورة. الصفحة بتتولد في البناء، ومفيش JSON بيتقري في المتصفح.
@@ -285,6 +285,11 @@ footer{color:var(--dim);font-size:12px;padding:26px 0 40px;border-top:1px solid 
 
   /* header age: computed when the page is opened, not when it was built */
   var gen = page.getAttribute('data-gen') || '';
+  /* a thin run keeps the last healthy snapshot: the age must describe the content, not the failed run */
+  if (page.getAttribute('data-incomplete') === '1') {
+    var shownGen = page.getAttribute('data-shown') || '';
+    if (shownGen) gen = shownGen;
+  }
   var ageEl = $('age');
   if (ageEl && gen) {
     ageEl.setAttribute('data-gen', gen);
@@ -303,9 +308,13 @@ footer{color:var(--dim);font-size:12px;padding:26px 0 40px;border-top:1px solid 
     var incomplete = page.getAttribute('data-incomplete') === '1';
     var msg = '';
     if (incomplete) {
-      msg = '<b>الدورة اللي الصفحة دي متولدة منها ما كملتش.</b> المحرك سجّل الدورة ناقصة، ' +
-        'فالأرقام هنا ممكن تكون أقل من الحقيقة — اقراها على إنها ناقصة، مش على إنها اللحظة. ' +
-        '<span class="act">الوقت اللي فوق هو وقت الدورة، مش وقت القراية.</span>';
+      var why = page.getAttribute('data-thin-reason') || '';
+      var shown = page.getAttribute('data-shown') || '';
+      var thinRun = page.getAttribute('data-gen') || '';
+      msg = '<b>الفيد ناقص النهاردة' + (why ? ' — السبب: ' + why : '') + '.</b> ' +
+        (shown ? 'الصفحة بتعرض آخر لقطة سليمة (' + ago(shown) + ')، ' : '') +
+        'والدورة الناقصة كانت ' + (thinRun ? ago(thinRun) : 'آخر دورة') + '. ' +
+        '<span class="act">الأرقام هنا مش اللحظة — اقراها على إنها ناقصة.</span>';
       staleEl.className = 'stale bad';
     } else if (ageMin >= 360) {
       msg = '<b>الأرقام وقفت.</b> آخر دورة على الصفحة دي بقالها ' + hours + ' ساعة. ' +
