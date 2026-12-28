@@ -83,7 +83,10 @@ jobs:
         run: |
           git config user.name "trend-engine"
           git config user.email "trend-engine@users.noreply.github.com"
+          # data/last-good.json only exists after the first healthy run; adding a missing path
+          # fails the step with 128 (measured on run 52193555723), so it is added only when there.
           git add docs
+          [ -f data/last-good.json ] && git add data/last-good.json || true
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "dashboard: $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do
@@ -94,3 +97,21 @@ jobs:
           done
           echo "push failed after 3 tries" >&2
           exit 1
+
+      # 28 Dec, main: a stalled feed must not read as a healthy build. Every run here can succeed and
+      # print "no change" while the page ages, because the build only renders what the feed holds
+      # (measured: run 52206656514 at 02:03Z rebuilt an identical page while the feed went 99 minutes
+      # without a commit). So the page's own cycle age is checked and, past the limit, the run fails
+      # with a message that names the feed as the cause. This does not fix a stalled feed; it makes
+      # the stall visible instead of green.
+      - name: Fail when the page's feed cycle is older than 90 minutes
+        if: always()
+        run: |
+          gen=$(grep -o 'data-gen="[^"]*"' docs/index.html | head -1 | sed 's/.*="//; s/"$//' || true)
+          if [ -z "$gen" ]; then echo "::error::the page carries no run stamp"; exit 1; fi
+          age=$(( ( $(date -u +%s) - $(date -u -d "$gen" +%s) ) / 60 ))
+          echo "page feed cycle: $gen, age ${age}m (limit 90)"
+          if [ "$age" -gt 90 ]; then
+            echo "::error::feed stale — the page's cycle $gen is ${age}m old (limit 90). The engine's publish is not moving; this build had nothing newer to render. Not a build or push failure (board #1403)."
+            exit 1
+          fi
