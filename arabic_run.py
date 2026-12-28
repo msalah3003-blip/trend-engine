@@ -251,7 +251,8 @@ def slowest_sources(limit=5):
                  "last_ms": r["last_ms"], "status": r["status"]}
                 for r in SOURCE_TIME.values()]
     rows.sort(key=lambda r: -(r["total_ms"] or 0))
-    return {"slowest_sources": rows[:limit],
+    return {"source_calls_total": sum(int(r["calls"] or 0) for r in rows),
+            "slowest_sources": rows[:limit],
             "source_wait_ms_total": round(sum(float(r["total_ms"] or 0) for r in rows), 1),
             "sources_counted": len(rows)}
 
@@ -295,6 +296,19 @@ def _stale_notice(payload, built_at=None):
     return None, None
 
 
+def _calls_note_html(html, payload):
+    """How many source calls this pass made, in the page: a number nobody sees is not a check."""
+    n = (payload.get("run") or {}).get("source_calls_total")
+    if n is None:
+        return html
+    note = '<div class="note" id="calls">نداءات المصادر في الدورة دي: <b>%s</b></div>' % n
+    marker = '<div id="stale"'
+    i = html.find(marker)
+    if i < 0:
+        return html
+    return html[:i] + note + "\n" + html[i:]
+
+
 def _stale_in_html(html, payload):
     cls, msg = _stale_notice(payload)
     if not msg:
@@ -305,6 +319,31 @@ def _stale_in_html(html, payload):
         return html
     print("stale: page built with the age notice in the HTML (%s)" % cls)
     return html.replace(old, '<div id="stale" class="%s">%s</div>' % (cls, msg), 1)
+
+
+# ---- a call budget for Google News ---------------------------------------------------------------
+# The pass made 126 calls to news.google.com: news_enrich asks twice per item (English title, Arabic
+# title) over 63 items. That is not a slow source, it is an automated fingerprint on a site with no
+# official API, and a block there arrives without a warning (main, 2026-12-28). Ten items is twenty
+# calls, and the top of the list is where the ranking decides anyway. Quality first: if the served
+# list gets worse, raise this number back rather than keep the budget.
+NEWS_ENRICH_MAX = int(os.environ.get("TREND_NEWS_ENRICH_MAX", "10"))
+_ORIG_NEWS_ENRICH = getattr(trends, "news_enrich", None)
+
+
+def _bounded_news_enrich(log, items, workers=4):
+    if _ORIG_NEWS_ENRICH is None:
+        return {}
+    items = list(items or [])
+    if len(items) > NEWS_ENRICH_MAX:
+        print("news_enrich: %d items in, %d enriched (budget %d)"
+              % (len(items), NEWS_ENRICH_MAX, NEWS_ENRICH_MAX))
+        items = items[:NEWS_ENRICH_MAX]
+    return _ORIG_NEWS_ENRICH(log, items, workers)
+
+
+if _ORIG_NEWS_ENRICH is not None:
+    trends.news_enrich = _bounded_news_enrich
 
 
 def _source_wait(payload):
@@ -1391,7 +1430,8 @@ def main():
         if os.path.dirname(p) and os.path.isdir(os.path.dirname(p)):
             write(p, body)
     try:
-        write(os.path.join(DOCS, "index.html"), _stale_in_html(dashboard(payload), payload))
+        _page = _stale_in_html(dashboard(payload), payload)
+        write(os.path.join(DOCS, "index.html"), _calls_note_html(_page, payload))
     except Exception as exc:  # the feed is already written; say the page failed, do not hide it
         print("dashboard not re-rendered:", exc)
     rows = (payload.get("items") or [])
