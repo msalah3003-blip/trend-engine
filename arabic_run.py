@@ -49,6 +49,7 @@ trends.update_ledger = consume.update_ledger
 # source that ate the time, because every call site passed ms=0 and the payload's latency_ms read
 # zero for all of them. Owner, 2026-12-28: «اللي مالوش مقاس مش رقم» - and a guard that dies without
 # saying where it was is the same fault in another place.
+FETCH_TOTAL = float(os.environ.get("TREND_FETCH_TOTAL", "5"))
 _TLS = threading.local()
 SOURCE_TIME = {}
 _SOURCE_LOCK = threading.Lock()
@@ -69,16 +70,36 @@ def _record_source(sid, name, endpoint, ms, status):
 
 
 def _timed_get(url, *args, **kwargs):
-    """Time the whole fetch: the throttle wait and the host slot as well as the request.
+    """Time the whole fetch, and bound it by total time rather than by each read.
 
-    A pass that spends its wall clock queueing behind its own politeness is as stuck as one waiting
-    on a socket, and only the total tells the two apart.
+    `urlopen(timeout=)` is a timeout per socket operation, not per request: a peer that trickles a
+    byte every few seconds never trips it, and the request stays open until the pass hits its ceiling.
+    That is the fault that froze the feed on 2026-12-28 - the stack at the ceiling was a plain
+    ssl.read inside suggest_probe. So every fetch now runs on its own thread with a total deadline;
+    when the deadline arrives the caller gets a normal network error and the pass carries on.
+    The thread is abandoned, not killed: it is a daemon holding one socket, and the process is short.
+    Five seconds is the owner's number (2026-12-28): ninety sources at five seconds each is seven and
+    a half minutes in the worst case, against a nine-hundred-second wall.
     """
     t0 = time.time()
-    try:
-        return _ORIG_GET(url, *args, **kwargs)
-    finally:
-        _TLS.last_ms = round((time.time() - t0) * 1000, 1)
+    box = {}
+
+    def run():
+        try:
+            box["r"] = _ORIG_GET(url, *args, **kwargs)
+        except BaseException as exc:  # noqa: BLE001
+            box["e"] = exc
+
+    th = threading.Thread(target=run, daemon=True)
+    th.start()
+    th.join(FETCH_TOTAL)
+    _TLS.last_ms = round((time.time() - t0) * 1000, 1)
+    if th.is_alive():
+        print("fetch deadline: %s did not answer in %.0fs; abandoned" % (url[:110], FETCH_TOTAL))
+        return None, b"", "deadline: no answer in %.0fs" % FETCH_TOTAL
+    if "e" in box:
+        raise box["e"]
+    return box.get("r")
 
 
 def _timed_ok(self, sid, name, endpoint, items, ms, http_status=200, note=None):
@@ -102,6 +123,60 @@ def _timed_fail(self, sid, name, endpoint, error, http_status=None, ms=0):
 trends._get = _timed_get
 trends.Log.ok = _timed_ok
 trends.Log.fail = _timed_fail
+
+
+# ---- a stage that can hang must not be able to end the pass ------------------------------------
+# 2026-12-28: the pass died at its wall ceiling inside demand_list -> suggest_probe, blocked in a TLS
+# read. urllib's timeout is per socket operation, not per request, so a peer that trickles a byte every
+# few seconds never trips it and the request stays open until the ceiling arrives. The demand list is
+# a secondary artifact and the feed is the product, so the stage is bounded and the pass carries on
+# with the last copy on disk, labelled. The per-request bound belongs in trends.py's fetch helpers;
+# this is the guard that keeps one wedged probe from costing the whole feed (main, 2026-12-28).
+DEMAND_DEADLINE = float(os.environ.get("TREND_DEMAND_DEADLINE", "240"))
+_ORIG_DEMAND = getattr(trends, "demand_list", None)
+
+
+def _last_demand(reason):
+    try:
+        with open(os.path.join(DATA, "demand_list.json")) as f:
+            prev = json.load(f)
+    except Exception:  # noqa: BLE001
+        return {"rows": [], "note": "demand list abandoned: %s, and no earlier copy on disk" % reason,
+                "abandoned": True}
+    if isinstance(prev, dict):
+        prev = dict(prev)
+        prev["stale"] = True
+        prev["stale_reason"] = reason
+        prev["abandoned"] = True
+        return prev
+    return prev
+
+
+def _bounded_demand(*args, **kwargs):
+    if _ORIG_DEMAND is None:
+        return _last_demand("this engine has no demand_list")
+    box = {}
+
+    def run():
+        try:
+            box["r"] = _ORIG_DEMAND(*args, **kwargs)
+        except BaseException as exc:  # noqa: BLE001
+            box["e"] = exc
+
+    th = threading.Thread(target=run, daemon=True)
+    th.start()
+    th.join(DEMAND_DEADLINE)
+    if th.is_alive():
+        reason = "abandoned after %.0fs without an answer" % DEMAND_DEADLINE
+        print("demand: %s; the pass continues with the copy on disk" % reason)
+        return _last_demand(reason)
+    if "e" in box:
+        raise box["e"]
+    return box.get("r")
+
+
+if _ORIG_DEMAND is not None:
+    trends.demand_list = _bounded_demand
 
 
 def slowest_sources(limit=5):
