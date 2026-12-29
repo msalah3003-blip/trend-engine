@@ -192,6 +192,11 @@ def _note_host(url, status, err):
 SLOW_CACHE_TTL = int(os.environ.get("TREND_SLOW_CACHE_TTL", str(4 * 3600)))
 SLOW_CACHE_WINDOW = int(os.environ.get("TREND_SLOW_CACHE_WINDOW", str(24 * 3600)))
 SLOW_CACHE_HITS = {"hits": 0}
+# main, 29 Dec 22:38: before the tolerance goes from four hours to eight, count what an eight-hour
+# cache would have served this pass: an entry already on disk, too old to serve at four hours, and
+# young enough to serve at eight. Counted, not argued, and by host, because a Google News answer
+# eight hours old and a Wikidata pageview eight hours old are not the same cost.
+SLOW_CACHE_NEAR = {"n": 0, "by_host": {}}
 RATE_HOSTS = {}
 RATE_HOSTS_STATE = {"read_from": None, "wrote": [], "errors": []}
 _ORIG_CACHE_GET = getattr(trends, "_cache_get", None)
@@ -270,7 +275,11 @@ def _cache_get_slow(url):
     try:
         import gzip
         p = _ORIG_CACHE_PATH(url)
-        if (time.time() - os.path.getmtime(p)) > SLOW_CACHE_TTL:
+        age = time.time() - os.path.getmtime(p)
+        if age > SLOW_CACHE_TTL:
+            if age <= 2 * SLOW_CACHE_TTL:
+                SLOW_CACHE_NEAR["n"] += 1
+                SLOW_CACHE_NEAR["by_host"][host] = SLOW_CACHE_NEAR["by_host"].get(host, 0) + 1
             return None
         with gzip.open(p, "rb") as f:
             box = json.loads(f.read().decode("utf-8"))
@@ -415,6 +424,10 @@ def slowest_sources(limit=5):
             # how many reads that saved, so the rule can be judged by a number and not by its story.
             "slow_cache_hits": SLOW_CACHE_HITS["hits"],
             "slow_cache_hosts": len(RATE_HOSTS),
+            # What an eight-hour tolerance would have served instead of asking again, by host. Zero
+            # means the longer cache buys nothing on this pass and cannot cost freshness either.
+            "slow_cache_near_8h": {"count": SLOW_CACHE_NEAR["n"],
+                                   "by_host": dict(SLOW_CACHE_NEAR["by_host"])},
             # The same lesson as the news cache, one layer up: a list that is written where nothing
             # commits it is no list. These three say where it was read, where it was written, and what
             # refused the write - in the published file, not in a log nobody keeps.

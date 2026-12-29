@@ -72,9 +72,15 @@ def _host_semaphore(host):
             sem = threading.BoundedSemaphore(limit)
             _host_sems[host] = sem
         return sem
-MIN_GAP = {"wikimedia.org": 0.35, "wikipedia.org": 0.9, "news.google.com": 0.25,
+# 2026-12-29 22:40: the 429s on the 20:18Z pass named their own hosts - wikidata 6, news.google.com 4,
+# wikimedia 1, eutils 1 - and two of those hosts had no gap at all, so a pool fired them as fast as
+# the workers could ask. main's rule (29 Dec 20:34) is a gap per host, not one global limit and not a
+# slower feed. news.google.com doubles its gap because it is the one host here whose refusal costs a
+# whole path; eutils asks for one call a second without a key, which is the rate it publishes.
+MIN_GAP = {"wikimedia.org": 0.35, "wikipedia.org": 0.9, "news.google.com": 0.5,
            "trends.google.com": 0.15, "api.gdeltproject.org": 2.0,
-           "suggestqueries.google.com": 0.2}
+           "suggestqueries.google.com": 0.2, "wikidata.org": 0.4,
+           "ncbi.nlm.nih.gov": 1.0}
 
 
 def _throttle(url):
