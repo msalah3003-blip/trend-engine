@@ -127,8 +127,22 @@ def feed_health(generated_at, sources_ok, sources_failed, topics):
     # handed nothing at all says so in a field a reader cannot miss.
     expected = int(sources_ok or 0) + int(sources_failed or 0)
     zero_input = expected == 0
-    inputs = {"expected": expected, "read": int(sources_ok or 0), "verified": int(topics or 0),
-              "zero_input": zero_input}
+    read = int(sources_ok or 0)
+    n_topics = int(topics or 0)
+    # 2026-12-29 22:35: "verified" here has been the count of TOPICS, and "expected" the count of
+    # SOURCES, so verified/expected divided a topic by a source. On the 20:18Z pass that read 43 of
+    # 150 = 29% and was taken as a share of inputs that failed verification, when 147 of 150 sources
+    # had answered. A ratio of two different things is not a low number, it is not a number. The keys
+    # stay (consumers read them) and each one now says what it counts, with the share that is real.
+    inputs = {"expected": expected, "read": read, "verified": n_topics,
+              "topics": n_topics,
+              "verified_counts": "topics",
+              "read_ratio": (round(float(read) / expected, 3) if expected else None),
+              "topics_per_source": (round(float(n_topics) / read, 3) if read else None),
+              "zero_input": zero_input,
+              "note": ("verified counts topics, expected counts sources: verified/expected is not a "
+                       "share of anything. read_ratio is the share of sources that answered this "
+                       "pass; topics_per_source is how many topics each answered source produced.")}
     warning = None
     if zero_input:
         warning = ("no source was attempted this pass: the feed was not measured, and a payload with "
