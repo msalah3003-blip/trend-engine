@@ -53,12 +53,34 @@ jobs:
           echo "stamp=$stamp" >> "$GITHUB_OUTPUT"
           echo "served page was built from run: ${stamp:-unknown}"
 
+      # 2026-12-29 (run 52452921376): the build read the feed 89 seconds after the publish commit
+      # 6142a291 (04:58:20Z) and still got the previous cycle (03:14:34Z), because the Pages CDN had
+      # not started serving the new deployment yet. The page then kept the old stamp, the commit step
+      # printed "no change", and the 90-minute guard failed the run. raw.githubusercontent.com serves
+      # the committed blob straight from git, so it cannot lag behind a push. The Pages URLs stay as
+      # the fallback when the raw read fails.
+      - name: Read the feed from the repository, not the Pages CDN
+        run: |
+          mkdir -p /tmp/feed
+          curl -fsS --max-time 30 "https://raw.githubusercontent.com/msalah3003-blip/msalah3003-blip.github.io/main/data/trends/latest.json" -o /tmp/feed/latest.json || echo "::warning::raw latest.json unreadable, falling back to the Pages URL"
+          curl -fsS --max-time 30 "https://raw.githubusercontent.com/msalah3003-blip/msalah3003-blip.github.io/main/data/trends/history.json" -o /tmp/feed/history.json || echo "::warning::raw history.json unreadable, falling back to the Pages URL"
+          python3 - <<'PY'
+          import json
+          try:
+              d = json.load(open("/tmp/feed/latest.json", encoding="utf-8"))
+              print("repo feed: generated_at %s, items %d" % (d.get("generated_at"), len(d.get("items") or [])))
+          except Exception as exc:  # noqa: BLE001
+              print("repo feed unreadable (%s) - the build will use the Pages URL" % exc)
+          PY
+
       - name: Build the dashboard from the live feed
         run: |
-          python3 build_dashboard.py \
-            --latest "" \
-            --feed-url "https://msalah3003-blip.github.io/data/trends/latest.json" \
-            --history-url "https://msalah3003-blip.github.io/data/trends/history.json" \
+          if [ -s /tmp/feed/latest.json ] && [ -s /tmp/feed/history.json ]; then
+            SRC=(--latest /tmp/feed/latest.json --history /tmp/feed/history.json)
+          else
+            SRC=(--latest "" --feed-url "https://msalah3003-blip.github.io/data/trends/latest.json" --history-url "https://msalah3003-blip.github.io/data/trends/history.json")
+          fi
+          python3 build_dashboard.py "${SRC[@]}" \
             --out docs/index.html \
             --detail docs/data/trends/topics-detail.json
 
