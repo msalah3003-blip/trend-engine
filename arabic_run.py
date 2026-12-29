@@ -275,7 +275,9 @@ def _cache_get_slow(url):
         return None
 
 
-RATE_HOSTS.update(_load_rate_hosts())
+# 2026-12-29 15:05 (main): the refusal list is loaded in main(), not here. This call ran at import,
+# and it reaches _rate_hosts_paths(), which uses DATA - defined further down the file. The result was
+# NameError before any work: every pass since b1b2389cc died in the first second, nothing published.
 if _ORIG_CACHE_GET is not None:
     trends._cache_get = _cache_get_slow
 
@@ -1573,6 +1575,8 @@ def _on_term(signum, frame):
 
 
 def main():
+    # 2026-12-29 15:05 (main): the refusal list from the last pass is read here, where DATA exists.
+    RATE_HOSTS.update(_load_rate_hosts())
     path = os.path.join(DATA, "latest.json")
     try:
         import signal
