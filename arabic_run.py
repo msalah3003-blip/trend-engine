@@ -196,28 +196,60 @@ _ORIG_CACHE_GET = getattr(trends, "_cache_get", None)
 _ORIG_CACHE_PATH = getattr(trends, "_cache_path", None)
 
 
+def _rate_hosts_paths():
+    """Where the refusal list may live, best first - the same places the news cache uses.
+
+    2026-12-29 16:30: the first version wrote it to DATA, which is the engine checkout the runner
+    throws away, so the 24-hour memory lasted exactly one pass: the pass that recorded the refusals.
+    Measured on the 14:17:24Z pass - slow_cache_hits 21 proves the rule works inside a pass, and
+    data/trends/rate-limited-hosts.json was 404 in the repository, so nothing carried over. A state
+    file that has to outlive the runner belongs where the news cache goes: the fetch cache directory
+    the workflow saves, and the hub's data/trends/state.
+    """
+    out = []
+    cache_dir = getattr(trends, "CACHE_DIR", None)
+    if cache_dir:
+        out.append(os.path.join(cache_dir, "rate-limited-hosts.json"))
+    for rel in (os.path.join("data", "trends", "state"), os.path.join("data", "trends")):
+        d = os.path.join(HERE, os.pardir, rel)
+        if os.path.isdir(d):
+            out.append(os.path.join(d, "rate-limited-hosts.json"))
+            break
+    out.append(os.path.join(DATA, "rate-limited-hosts.json"))
+    return [os.path.abspath(p) for p in out]
+
+
 def _rate_hosts_path():
-    return os.path.join(DATA, "rate-limited-hosts.json")
+    paths = _rate_hosts_paths()
+    return paths[0] if paths else os.path.join(DATA, "rate-limited-hosts.json")
 
 
 def _load_rate_hosts():
-    try:
-        with open(_rate_hosts_path()) as f:
-            got = json.load(f)
-        return {k: float(v) for k, v in (got or {}).items() if isinstance(v, (int, float))}
-    except Exception:  # noqa: BLE001
-        return {}
+    for p in _rate_hosts_paths():
+        try:
+            with open(p) as f:
+                got = json.load(f)
+            rows = {k: float(v) for k, v in (got or {}).items() if isinstance(v, (int, float))}
+            if rows:
+                print("rate hosts: %d known refusals read from %s" % (len(rows), p))
+                return rows
+        except Exception:  # noqa: BLE001
+            continue
+    return {}
 
 
 def _save_rate_hosts():
-    try:
-        os.makedirs(DATA, exist_ok=True)
-        tmp = _rate_hosts_path() + ".tmp"
-        with open(tmp, "w") as f:
-            json.dump(RATE_HOSTS, f)
-        os.replace(tmp, _rate_hosts_path())
-    except Exception as exc:  # noqa: BLE001
-        print("rate hosts: could not save the list (%s)" % exc)
+    for p in _rate_hosts_paths():
+        try:
+            d = os.path.dirname(p)
+            if d and not os.path.isdir(d):
+                os.makedirs(d, exist_ok=True)
+            tmp = p + ".tmp"
+            with open(tmp, "w") as f:
+                json.dump(RATE_HOSTS, f)
+            os.replace(tmp, p)
+        except Exception as exc:  # noqa: BLE001
+            print("rate hosts: could not write %s (%s)" % (p, exc))
 
 
 def _cache_get_slow(url):
@@ -538,11 +570,13 @@ def _save_news_cache(cache, now):
 # news.google.com, both gnews sources failed, and the pass spent its time in backoff sleeps. The
 # host breaker in this file closes a host after four rate limits, but the news lookups are made by
 # trends.gnews_search inside a four-worker pool, so a dozen are already in flight before the first
-# close lands. The lookups are wrapped here: once the host has said 429 this many times in a pass,
+# close lands. Measured 2026-12-29 14:17Z: a stop of 8 produced 12 refusals from news.google.com,
+# because four workers were in flight when the eighth landed. The stop is 4 now: the overshoot is one
+# pool, so four plus four is the ceiling, and a call that would be refused returns nothing anyway. The lookups are wrapped here: once the host has said 429 this many times in a pass,
 # the rest of the items are skipped, not retried, and the count goes into the payload. An item that
 # was skipped is looked up next pass, and the cache makes a warm pass cost zero (main, 2026-12-28:
 # 126 calls in one run is a ban risk, not a cost).
-GNEWS_429_STOP = int(os.environ.get("TREND_GNEWS_429_STOP", "8"))
+GNEWS_429_STOP = int(os.environ.get("TREND_GNEWS_429_STOP", "4"))
 GNEWS_GUARD = {"calls": 0, "skipped": 0, "open": True}
 _ORIG_GNEWS = getattr(trends, "gnews_search", None)
 
