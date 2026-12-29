@@ -164,6 +164,8 @@ def _note_host(url, status, err):
             HOST_NOT_BEFORE[host] = time.time() + wait
             if n >= 4:
                 HOST_FAILS[host] = HOST_FAIL_LIMIT
+            RATE_HOSTS[host] = time.time()
+            _save_rate_hosts()
         print("rate limited: %s (HTTP %s) attempt %d; next call to it waits %ds%s"
               % (host, status, n, wait, "; host closed for this pass" if n >= 4 else ""))
         return
@@ -176,6 +178,74 @@ def _note_host(url, status, err):
             HOST_FAILS.pop(host, None)
     if n == HOST_FAIL_LIMIT:
         print("circuit open: %s failed %d times this pass; not asking it again" % (host, n))
+
+
+# ---- a host that refuses a rate is read from cache longer, not asked again ----------------------
+# 2026-12-29 13:30 (main): a 429 is a refusal, and the answer to it is fewer requests, not more
+# retries and not a slower feed. The measured 429s are not news: wikidata, wikimedia, nasa.gov and the
+# estate's own blogs answer 429 and do not change every 45 minutes, so re-reading them every pass buys
+# nothing and spends the rate. A host that has said 429 in the last day is served from the fetch cache
+# for four hours instead of the half hour every other source gets. The feed's cadence is untouched:
+# slowing the feed to 90 minutes would break the owner's 60-minute target to save requests nobody
+# needed.
+SLOW_CACHE_TTL = int(os.environ.get("TREND_SLOW_CACHE_TTL", str(4 * 3600)))
+SLOW_CACHE_WINDOW = int(os.environ.get("TREND_SLOW_CACHE_WINDOW", str(24 * 3600)))
+SLOW_CACHE_HITS = {"hits": 0}
+RATE_HOSTS = {}
+_ORIG_CACHE_GET = getattr(trends, "_cache_get", None)
+_ORIG_CACHE_PATH = getattr(trends, "_cache_path", None)
+
+
+def _rate_hosts_path():
+    return os.path.join(DATA, "rate-limited-hosts.json")
+
+
+def _load_rate_hosts():
+    try:
+        with open(_rate_hosts_path()) as f:
+            got = json.load(f)
+        return {k: float(v) for k, v in (got or {}).items() if isinstance(v, (int, float))}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _save_rate_hosts():
+    try:
+        os.makedirs(DATA, exist_ok=True)
+        tmp = _rate_hosts_path() + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(RATE_HOSTS, f)
+        os.replace(tmp, _rate_hosts_path())
+    except Exception as exc:  # noqa: BLE001
+        print("rate hosts: could not save the list (%s)" % exc)
+
+
+def _cache_get_slow(url):
+    """The engine's cache read, with a four-hour tolerance for a host that has refused a rate."""
+    if _ORIG_CACHE_GET is not None:
+        got = _ORIG_CACHE_GET(url)
+        if got is not None:
+            return got
+    host = _host_of(url)
+    stamp = RATE_HOSTS.get(host)
+    if not stamp or (time.time() - stamp) > SLOW_CACHE_WINDOW or _ORIG_CACHE_PATH is None:
+        return None
+    try:
+        import gzip
+        p = _ORIG_CACHE_PATH(url)
+        if (time.time() - os.path.getmtime(p)) > SLOW_CACHE_TTL:
+            return None
+        with gzip.open(p, "rb") as f:
+            box = json.loads(f.read().decode("utf-8"))
+        SLOW_CACHE_HITS["hits"] += 1
+        return box
+    except Exception:  # noqa: BLE001
+        return None
+
+
+RATE_HOSTS.update(_load_rate_hosts())
+if _ORIG_CACHE_GET is not None:
+    trends._cache_get = _cache_get_slow
 
 
 def _bounded_fetch(url, timeout=25, retries=2, headers=None):
@@ -283,6 +353,10 @@ def slowest_sources(limit=5):
             "news_calls": GNEWS_GUARD["calls"],
             "news_skipped_after_429": GNEWS_GUARD["skipped"],
             "gnews_429s": _gnews_429s(),
+            # Sources that refused a rate in the last day are read from cache for four hours; this is
+            # how many reads that saved, so the rule can be judged by a number and not by its story.
+            "slow_cache_hits": SLOW_CACHE_HITS["hits"],
+            "slow_cache_hosts": len(RATE_HOSTS),
             "source_calls_total": sum(int(r["calls"] or 0) for r in rows),
             "slowest_sources": rows[:limit],
             "source_wait_ms_total": round(sum(float(r["total_ms"] or 0) for r in rows), 1),
