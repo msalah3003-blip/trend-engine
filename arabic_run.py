@@ -393,6 +393,11 @@ def slowest_sources(limit=5):
             "gnews_429s": _gnews_429s(),
             "news_skipped_interval": GNEWS_SKIPPED["items"],
             "news_interval_hours": round(GNEWS_INTERVAL / 3600.0, 1),
+            # Checked and deferred, together and by name: a count of what was looked at, next to the
+            # list of what was not, so neither can be read as the other.
+            "news_checked": NEWS_CHECKED["items"],
+            "news_deferred_cap": list(GNEWS_DEFERRED["names"]),
+            "news_cap": NEWS_MAX_PER_PASS,
             # Sources that refused a rate in the last day are read from cache for four hours; this is
             # how many reads that saved, so the rule can be judged by a number and not by its story.
             "slow_cache_hits": SLOW_CACHE_HITS["hits"],
@@ -494,6 +499,13 @@ NEWS_CACHE_TTL = int(os.environ.get("TREND_NEWS_CACHE_TTL", str(6 * 3600)))
 # so this needs no new mechanism.
 GNEWS_INTERVAL = int(os.environ.get("TREND_GNEWS_INTERVAL", str(6 * 3600)))
 GNEWS_SKIPPED = {"items": 0}
+# 2026-12-29 19:33 (main): a cap is a count, not a clock. A time ceiling breaks itself at a size the
+# owner never named, and a pass that ran out of seconds looks the same as a pass that ran out of work.
+# Sixty records per pass is the cap; what did not fit is deferred BY NAME in the payload, so a deferral
+# can never be read as coverage. Checked and deferred are printed together, always.
+NEWS_MAX_PER_PASS = int(os.environ.get("TREND_NEWS_MAX_PER_PASS", "60"))
+GNEWS_DEFERRED = {"names": []}
+NEWS_CHECKED = {"items": 0}
 NEWS_CACHE = {"hits": 0, "misses": 0}
 NEWS_CACHE_STATE = {"read_from": None, "wrote": [], "errors": []}
 _ORIG_NEWS_ENRICH = getattr(trends, "news_enrich", None)
@@ -658,8 +670,14 @@ def _bounded_news_enrich(log, items, workers=4):
         print("news: %d items wait for the next six-hour window (last lookup %d minutes ago)"
               % (len(todo), int((now - last_at) / 60)))
         todo = []
+    if len(todo) > NEWS_MAX_PER_PASS:
+        GNEWS_DEFERRED["names"] = [it.get("title") for it in todo[NEWS_MAX_PER_PASS:]]
+        print("news: %d records checked, %d deferred to the next pass (cap %d)"
+              % (NEWS_MAX_PER_PASS, len(todo) - NEWS_MAX_PER_PASS, NEWS_MAX_PER_PASS))
+        todo = todo[:NEWS_MAX_PER_PASS]
     if todo:
         fresh = _ORIG_NEWS_ENRICH(log, todo, workers) or {}
+        NEWS_CHECKED["items"] += len(todo)
         cache["__last_pass__"] = {"at": now}
         for it in todo:
             r = fresh.get(it.get("key")) or {}
@@ -668,8 +686,9 @@ def _bounded_news_enrich(log, items, workers=4):
                 if r.get(lang) is not None:
                     cache[_news_key(title, lang)] = {"at": now, "v": r.get(lang)}
     _save_news_cache(cache, now)
-    print("news cache: hits %d, misses %d, calls this pass %d"
-          % (NEWS_CACHE["hits"], NEWS_CACHE["misses"], 2 * len(todo)))
+    print("news cache: hits %d, misses %d, calls this pass %d, checked %d, deferred %d"
+          % (NEWS_CACHE["hits"], NEWS_CACHE["misses"], 2 * len(todo), len(todo),
+             GNEWS_SKIPPED["items"] + len(GNEWS_DEFERRED["names"])))
     return out
 
 
