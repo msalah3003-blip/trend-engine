@@ -391,6 +391,8 @@ def slowest_sources(limit=5):
             "news_calls": GNEWS_GUARD["calls"],
             "news_skipped_after_429": GNEWS_GUARD["skipped"],
             "gnews_429s": _gnews_429s(),
+            "news_skipped_interval": GNEWS_SKIPPED["items"],
+            "news_interval_hours": round(GNEWS_INTERVAL / 3600.0, 1),
             # Sources that refused a rate in the last day are read from cache for four hours; this is
             # how many reads that saved, so the rule can be judged by a number and not by its story.
             "slow_cache_hits": SLOW_CACHE_HITS["hits"],
@@ -484,6 +486,14 @@ def _stale_in_html(html, payload):
 # The cache lives under the hub's data/trends/state/ because the runner throws the engine checkout
 # away; DATA is the fallback for a run outside the hub.
 NEWS_CACHE_TTL = int(os.environ.get("TREND_NEWS_CACHE_TTL", str(6 * 3600)))
+# 2026-12-29 18:35 (main): Google News does not need reading every pass. It answered 10 of the 20
+# refusals in the 15:58 pass on its own, and a headline does not change between two passes 45 minutes
+# apart. The lookups run at most once every six hours now; a pass inside that window costs zero calls
+# and every item still gets the links that were already fetched. The stamp rides in the news cache
+# file, which is the one state file measured to persist across passes (news_cache_read_from proves it),
+# so this needs no new mechanism.
+GNEWS_INTERVAL = int(os.environ.get("TREND_GNEWS_INTERVAL", str(6 * 3600)))
+GNEWS_SKIPPED = {"items": 0}
 NEWS_CACHE = {"hits": 0, "misses": 0}
 NEWS_CACHE_STATE = {"read_from": None, "wrote": [], "errors": []}
 _ORIG_NEWS_ENRICH = getattr(trends, "news_enrich", None)
@@ -559,7 +569,7 @@ def _load_news_cache():
 
 def _save_news_cache(cache, now):
     keep = {k: v for k, v in cache.items()
-            if isinstance(v, dict) and (now - float(v.get("at") or 0)) < NEWS_CACHE_TTL}
+            if isinstance(v, dict) and (k.startswith("__") or (now - float(v.get("at") or 0)) < NEWS_CACHE_TTL)}
     wrote = []
     for p in _news_cache_write_paths():
         try:
@@ -640,8 +650,17 @@ def _bounded_news_enrich(log, items, workers=4):
             out[it.get("key")] = {"en": en.get("v"), "ar": ar.get("v")}
         else:
             todo.append(it)
+    last = cache.get("__last_pass__") or {}
+    last_at = float(last.get("at") or 0) if isinstance(last, dict) else 0.0
+    inside = (now - last_at) < GNEWS_INTERVAL if last_at else False
+    if todo and inside:
+        GNEWS_SKIPPED["items"] += len(todo)
+        print("news: %d items wait for the next six-hour window (last lookup %d minutes ago)"
+              % (len(todo), int((now - last_at) / 60)))
+        todo = []
     if todo:
         fresh = _ORIG_NEWS_ENRICH(log, todo, workers) or {}
+        cache["__last_pass__"] = {"at": now}
         for it in todo:
             r = fresh.get(it.get("key")) or {}
             out[it.get("key")] = r
