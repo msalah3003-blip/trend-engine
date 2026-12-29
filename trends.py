@@ -3847,6 +3847,14 @@ def build(item, wiki, news, hist):
         "signal_layer": signal_layer(item, fit, field),
         "history": {"runs": len(hist.get("points") or []), "first_seen": hist.get("first_seen")},
         "wiki_subject": bool(wiki),
+        # 2026-12-29 03:07 (main): the subject itself, not a flag. The engine resolved Wikipedia pages
+        # per language and published bool(wiki), so the one canonical name a story has was thrown away in
+        # the line that reported it. Additive: wiki_subject is unchanged, and this only carries the
+        # resolved titles so a later pass can say two stories are the same subject instead of guessing
+        # from shared words.
+        "wiki_titles": {l: (w.get("resolved_title") or w.get("article"))
+                        for l, w in (wiki or {}).items()
+                        if (w.get("resolved_title") or w.get("article"))},
         "standing": standing_subject(item, wiki, hist, news,
                                      comps["angle"]["raw"].get("frames_present")),
         "pattern": comps["sustained"]["raw"].get("pattern", "unknown"),
