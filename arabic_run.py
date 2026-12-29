@@ -192,6 +192,7 @@ SLOW_CACHE_TTL = int(os.environ.get("TREND_SLOW_CACHE_TTL", str(4 * 3600)))
 SLOW_CACHE_WINDOW = int(os.environ.get("TREND_SLOW_CACHE_WINDOW", str(24 * 3600)))
 SLOW_CACHE_HITS = {"hits": 0}
 RATE_HOSTS = {}
+RATE_HOSTS_STATE = {"read_from": None, "wrote": [], "errors": []}
 _ORIG_CACHE_GET = getattr(trends, "_cache_get", None)
 _ORIG_CACHE_PATH = getattr(trends, "_cache_path", None)
 
@@ -232,6 +233,7 @@ def _load_rate_hosts():
             rows = {k: float(v) for k, v in (got or {}).items() if isinstance(v, (int, float))}
             if rows:
                 print("rate hosts: %d known refusals read from %s" % (len(rows), p))
+                RATE_HOSTS_STATE["read_from"] = p
                 return rows
         except Exception:  # noqa: BLE001
             continue
@@ -248,8 +250,10 @@ def _save_rate_hosts():
             with open(tmp, "w") as f:
                 json.dump(RATE_HOSTS, f)
             os.replace(tmp, p)
+            RATE_HOSTS_STATE["wrote"].append(p)
         except Exception as exc:  # noqa: BLE001
             print("rate hosts: could not write %s (%s)" % (p, exc))
+            RATE_HOSTS_STATE["errors"].append("%s: %s" % (p, exc))
 
 
 def _cache_get_slow(url):
@@ -391,6 +395,12 @@ def slowest_sources(limit=5):
             # how many reads that saved, so the rule can be judged by a number and not by its story.
             "slow_cache_hits": SLOW_CACHE_HITS["hits"],
             "slow_cache_hosts": len(RATE_HOSTS),
+            # The same lesson as the news cache, one layer up: a list that is written where nothing
+            # commits it is no list. These three say where it was read, where it was written, and what
+            # refused the write - in the published file, not in a log nobody keeps.
+            "rate_hosts_read_from": RATE_HOSTS_STATE["read_from"],
+            "rate_hosts_wrote": list(RATE_HOSTS_STATE["wrote"]),
+            "rate_hosts_errors": list(RATE_HOSTS_STATE["errors"]),
             "source_calls_total": sum(int(r["calls"] or 0) for r in rows),
             "slowest_sources": rows[:limit],
             "source_wait_ms_total": round(sum(float(r["total_ms"] or 0) for r in rows), 1),
