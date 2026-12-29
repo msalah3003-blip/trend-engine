@@ -2296,6 +2296,24 @@ def wiki_search(lang, query):
     return pages[0].get("title"), url, None
 
 
+def wiki_search_alts(lang, query, limit=5):
+    """The encyclopedia's own ranking for a wording, not only its first answer.
+
+    2026-12-29 06:07 (main): one article per story ties nothing to anything - eight rows carried eight
+    different subjects and no two of them could ever meet. The same single request returns five
+    candidates, so the stories a headline names can travel with it at no extra cost. Only titles that
+    carry a word of the story's own subject are kept; a neighbouring article that merely shares a
+    descriptive word is not a subject and would link two unrelated stories.
+    """
+    url = ("https://%s.wikipedia.org/w/rest.php/v1/search/page?q=%s&limit=%d"
+           % (lang, urllib.parse.quote(query), max(1, limit)))
+    status, data, err = fetch_json(url)
+    if err:
+        return [], url, err
+    pages = (data or {}).get("pages") or []
+    return [p.get("title") for p in pages if p.get("title")], url, None
+
+
 def wiki_series(lang, article, days=10):
     end = datetime.now(timezone.utc).date() - timedelta(days=1)
     start = end - timedelta(days=days)
@@ -2329,17 +2347,24 @@ def wiki_series(lang, article, days=10):
 def measure_wiki(log, item, langs):
     out = {}
     for lang in langs:
-        title, search_url, err = wiki_search(lang, item["title"])
+        titles, search_url, err = wiki_search_alts(lang, item["title"], 5)
         if err:
             log.fail("wiki_search_%s" % lang, "Wikipedia search %s" % lang, search_url, err)
             continue
-        if not title:
+        if not titles:
             continue
+        title = titles[0]
+        # A second subject only when the article's own title carries a word of the story's subject:
+        # the strong test wiki_resolve already uses. A weak neighbour would link two unrelated stories.
+        _subject = set(subject_words(item["title"])) or set(entity_words(item["title"]))
+        _alts = [t for t in titles[1:] if _subject & set(_norm_words(t))][:3]
         series, url, err2 = wiki_series(lang, title)
         if err2:
             log.fail("wiki_pv_%s" % lang, "Wikipedia pageviews %s" % lang, url, err2)
             continue
         series["resolved_title"] = title
+        if _alts:
+            series["alt_titles"] = _alts
         series["endpoint"] = url
         series["search_endpoint"] = search_url
         series["fetched_at"] = now_iso()
@@ -3855,6 +3880,12 @@ def build(item, wiki, news, hist):
         "wiki_titles": {l: (w.get("resolved_title") or w.get("article"))
                         for l, w in (wiki or {}).items()
                         if (w.get("resolved_title") or w.get("article"))},
+        # The other subjects the same search returned, strong matches only, so a story can carry two or
+        # three names instead of one. Additive: wiki_titles keeps its shape and nothing reads this yet
+        # except the publisher's subject matching.
+        "wiki_entities": sorted({t for w in (wiki or {}).values()
+                                 for t in (w.get("alt_titles") or [])
+                                 if t not in {(w.get("resolved_title") or w.get("article"))}})[:3],
         "standing": standing_subject(item, wiki, hist, news,
                                      comps["angle"]["raw"].get("frames_present")),
         "pattern": comps["sustained"]["raw"].get("pattern", "unknown"),
