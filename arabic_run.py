@@ -125,6 +125,7 @@ trends.Log.fail = _timed_fail
 HOST_FAIL_LIMIT = int(os.environ.get("TREND_HOST_FAIL_LIMIT", "3"))
 _ORIG_FETCH = trends._fetch
 HOST_FAILS = {}
+HOST_CALLS = {}
 RATE_LIMITED = {}
 HOST_NOT_BEFORE = {}
 _HOST_FAIL_LOCK = threading.Lock()
@@ -288,6 +289,13 @@ if _ORIG_CACHE_GET is not None:
 
 def _bounded_fetch(url, timeout=25, retries=2, headers=None):
     host = _host_of(url)
+    # 2026-12-29 20:35 (main): the counter sat inside the enrichment wrapper, and it read zero while
+    # news.google.com was refusing five calls - because three other functions in trends.py read Google
+    # News too (google_news for the editions, field_news per field, property_news per property) and none
+    # of them goes through that wrapper. A counter that returns zero on a live path is a bug, not a
+    # result. The count is now taken at the fetch, where every path meets.
+    with _HOST_FAIL_LOCK:
+        HOST_CALLS[host] = HOST_CALLS.get(host, 0) + 1
     if HOST_FAILS.get(host, 0) >= HOST_FAIL_LIMIT:
         return None, b"", "circuit open: %s failed %d times this pass" % (host, HOST_FAILS.get(host, 0))
     _nb = HOST_NOT_BEFORE.get(host, 0)
@@ -388,7 +396,10 @@ def slowest_sources(limit=5):
             "news_cache_errors": list(NEWS_CACHE_STATE["errors"]),
             # The ban guard: how many news lookups this pass made, how many it dropped after the
             # host started answering 429, and how many 429s the host had returned when it stopped.
-            "news_calls": GNEWS_GUARD["calls"],
+            # Two different numbers, named so neither can be read as the other: every Google News call
+            # this pass made (all four paths), and the subset made by the enrichment wrapper.
+            "news_google_calls": HOST_CALLS.get("news.google.com", 0),
+            "news_enrich_calls": GNEWS_GUARD["calls"],
             "news_skipped_after_429": GNEWS_GUARD["skipped"],
             "gnews_429s": _gnews_429s(),
             "news_skipped_interval": GNEWS_SKIPPED["items"],
