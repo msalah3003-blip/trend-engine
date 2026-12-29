@@ -407,6 +407,8 @@ def slowest_sources(limit=5):
             # Checked and deferred, together and by name: a count of what was looked at, next to the
             # list of what was not, so neither can be read as the other.
             "news_checked": NEWS_CHECKED["items"],
+            "news_opened_by_backlog": GNEWS_OPENED["by_backlog"],
+            "news_backlog_limit": NEWS_BACKLOG_OPEN,
             "news_deferred_cap": list(GNEWS_DEFERRED["names"]),
             "news_cap": NEWS_MAX_PER_PASS,
             # Sources that refused a rate in the last day are read from cache for four hours; this is
@@ -515,6 +517,13 @@ GNEWS_SKIPPED = {"items": 0}
 # Sixty records per pass is the cap; what did not fit is deferred BY NAME in the payload, so a deferral
 # can never be read as coverage. Checked and deferred are printed together, always.
 NEWS_MAX_PER_PASS = int(os.environ.get("TREND_NEWS_MAX_PER_PASS", "60"))
+# 2026-12-29 21:33 (main): the window opened on the clock, and the problem was the demand. 34 items
+# were waiting while the enrichment sat closed - not because of the time, because of the condition.
+# A backlog above twenty opens the enrichment whatever the clock says: below that the wait is normal,
+# above it the pass is losing topics to save calls. Measured on the 19:22:46Z pass: 145 inputs read,
+# 26 verified (18%), 34 deferred, news_enrich_calls 0.
+NEWS_BACKLOG_OPEN = int(os.environ.get("TREND_NEWS_BACKLOG_OPEN", "20"))
+GNEWS_OPENED = {"by_backlog": 0}
 GNEWS_DEFERRED = {"names": []}
 NEWS_CHECKED = {"items": 0}
 NEWS_CACHE = {"hits": 0, "misses": 0}
@@ -676,6 +685,12 @@ def _bounded_news_enrich(log, items, workers=4):
     last = cache.get("__last_pass__") or {}
     last_at = float(last.get("at") or 0) if isinstance(last, dict) else 0.0
     inside = (now - last_at) < GNEWS_INTERVAL if last_at else False
+    backlog = len(todo) > NEWS_BACKLOG_OPEN
+    if inside and backlog:
+        GNEWS_OPENED["by_backlog"] = len(todo)
+        print("news: %d items waiting, above the backlog limit of %d -> the enrichment opens whatever "
+              "the clock says" % (len(todo), NEWS_BACKLOG_OPEN))
+        inside = False
     if todo and inside:
         GNEWS_SKIPPED["items"] += len(todo)
         print("news: %d items wait for the next six-hour window (last lookup %d minutes ago)"
