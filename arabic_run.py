@@ -163,12 +163,17 @@ def _note_host(url, status, err):
             RATE_LIMITED[host] = n
             wait = min(2 ** n, 16)
             HOST_NOT_BEFORE[host] = time.time() + wait
-            if n >= 4:
-                HOST_FAILS[host] = HOST_FAIL_LIMIT
+            # 2026-12-30 09:44 (main): close on the FIRST refusal, not the fourth. Measured on the
+            # 05:23Z pass: mostaqbal-alalam.blogspot.com refused three of five calls, and the backoff
+            # was working the whole time (2s, 4s, 8s) - the calls after the wait went out anyway and
+            # were refused too. The 8-hour cache already covers the host from the first 429, so those
+            # later calls bought a zero chance and paid a delay. The counter and the wait stay for the
+            # log; the close moves to n == 1.
+            HOST_FAILS[host] = HOST_FAIL_LIMIT
             RATE_HOSTS[host] = time.time()
             _save_rate_hosts()
-        print("rate limited: %s (HTTP %s) attempt %d; next call to it waits %ds%s"
-              % (host, status, n, wait, "; host closed for this pass" if n >= 4 else ""))
+        print("rate limited: %s (HTTP %s) attempt %d; host closed for this pass and served from "
+              "cache for its window" % (host, status, n))
         return
     with _HOST_FAIL_LOCK:
         if _hard_failure(status, err):
