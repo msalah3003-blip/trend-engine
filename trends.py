@@ -5274,17 +5274,28 @@ GENERIC_ENTITIES = frozenset(norm(w) for w in (
     "iran", "israel", "palestine", "gaza", "lebanon", "syria", "iraq", "jordan", "morocco", "tunisia",
     "algeria", "libya", "sudan", "yemen", "canada", "australia", "brazil", "government", "ministry",
     "company", "city", "parliament", "president", "minister", "officials"))
-DUP_TITLE_FLOOR = 0.12
+# 2026-12-30 (main): العتبة كانت 0.12 وكانت بتحجب قصص حقيقية. المقيس: صف «أداة ذكاء اصطناعي جديدة
+# تكشف مبكراً التهاب عضلة القلب» اتقفل TAKEN بـ title_overlap 0.143 على عنوان «ليه أشعتك سليمة
+# والقلب في خطر؟ الحكاية في التهاب مش باين» — المشترك كلمتين (التهاب، القلب) وخلاص، يعني موضوع
+# واحد مش خبر واحد. 0.143 على عنوانين مختلفين مش تكرار بأي مقياس.
+# العتبة الجديدة 0.35 ومش لوحدها: لازم كمان كلمتين مشتركتين على الأقل من غير العام، والقرار
+# بيتكتب بالأرقام في strong_reason عشان يتقرا في اللوج وفي البايلود.
+DUP_TITLE_FLOOR = 0.35
+DUP_MIN_SHARED = 2
 
 
 def _strong_duplicate(m):
     """Whether a DUP verdict has a subject behind it, not just two names every headline carries."""
-    if (m.get("title_overlap") or 0.0) < DUP_TITLE_FLOOR:
-        return False, "title overlap %.3f is below %.2f" % (m.get("title_overlap") or 0.0, DUP_TITLE_FLOOR)
+    overlap = m.get("title_overlap") or 0.0
+    if overlap < DUP_TITLE_FLOOR:
+        return False, ("title overlap %.3f is below %.2f (floor %.2f, need %d shared subject terms)"
+                       % (overlap, DUP_TITLE_FLOOR, DUP_TITLE_FLOOR, DUP_MIN_SHARED))
     shared = [t for t in (m.get("shared") or []) if t not in GENERIC_ENTITIES]
-    if not shared:
-        return False, "every shared term is a generic place or actor (%s)" % ", ".join(m.get("shared") or [])
-    return True, "shared %s" % ", ".join(shared[:4])
+    if len(shared) < DUP_MIN_SHARED:
+        return False, ("overlap %.3f but only %d shared subject term(s) (%s), need %d"
+                       % (overlap, len(shared), ", ".join(shared) or "-", DUP_MIN_SHARED))
+    return True, ("overlap %.3f with %d shared subject terms: %s"
+                  % (overlap, len(shared), ", ".join(shared[:4])))
 
 
 # Topics the estate fit found no home for, filled over the whole pool before the ranking and read
@@ -5472,6 +5483,19 @@ def dupcheck_pass(log, built, cap=LEAD_CAP):
                     # dupcheck TAKEN does not leave the line: it stays, marked, with the post it
                     # resembles and the angle that has not been used. Only the operator's own block
                     # list takes a topic out for good.
+                    # 2026-12-30 (main): كل صف بيتقفل بالتشابه بيتسجل بعدد ونص العنوانين، ويتقرا من
+                    # البايلود لمدة يومين - عشان لو العتبة الجديدة فتحت الباب واسع يبان من الأرقام.
+                    result.setdefault("taken_log", []).append({
+                        "at": result["checked_at"], "title": b.get("title_ar") or b.get("title"),
+                        "matched_title": m["match"].get("title"), "where": m["match"].get("where"),
+                        "overlap": m.get("title_overlap"), "shared": (m.get("shared") or [])[:6],
+                        "floor": DUP_TITLE_FLOOR, "min_shared": DUP_MIN_SHARED,
+                        "strong_reason": why})
+                    print("dupcheck TAKEN: overlap=%.3f shared=%d | %s || matched: %s"
+                          % (m.get("title_overlap") or 0.0,
+                             len([t for t in (m.get("shared") or []) if t not in GENERIC_ENTITIES]),
+                             (b.get("title_ar") or b.get("title") or "")[:50],
+                             (m["match"].get("title") or "")[:50]))
                     b["duplicate_of"] = {"verdict": "TAKEN", "raw_verdict": raw,
                                          "blog": m["match"].get("where"), "url": m["match"].get("url"),
                                          "post_title": m["match"].get("title"),
