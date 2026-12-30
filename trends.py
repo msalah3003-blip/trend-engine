@@ -52,7 +52,7 @@ MAX_THROTTLE_WAIT = 6.0
 # per host: at most this many requests in flight, the rest wait for a slot (owner, 2026-12-11).
 HOST_CONCURRENCY = {"wikimedia.org": 3, "wikipedia.org": 3, "news.google.com": 6,
                     "trends.google.com": 6, "api.gdeltproject.org": 2,
-                    "suggestqueries.google.com": 4}
+                    "suggestqueries.google.com": 4, "blogspot.com": 2}
 _host_sems = {}
 _host_sems_lock = threading.Lock()
 HTTP_429 = {"count": 0, "by_host": {}}
@@ -80,7 +80,12 @@ def _host_semaphore(host):
 MIN_GAP = {"wikimedia.org": 0.35, "wikipedia.org": 0.9, "news.google.com": 0.5,
            "trends.google.com": 0.15, "api.gdeltproject.org": 2.0,
            "suggestqueries.google.com": 0.2, "wikidata.org": 0.4,
-           "ncbi.nlm.nih.gov": 1.0}
+           "ncbi.nlm.nih.gov": 1.0,
+           # 2026-12-30 00:34: the refusals moved to the estate's own blogs - sharh-bebasata 3,
+           # simple-science 2, ghumood 2, ulum-basita 1, arabic-animal 1, little-hearts 1 - twenty-seven
+           # blogspot sources asked in a burst from one address. Blogger throttles the address, not the
+           # blog, so the gap belongs on the family and the concurrency belongs at two.
+           "blogspot.com": 0.4}
 
 
 def _throttle(url):
