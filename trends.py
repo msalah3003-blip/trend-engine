@@ -5279,18 +5279,12 @@ DUP_TITLE_FLOOR = 0.12
 
 def _strong_duplicate(m):
     """Whether a DUP verdict has a subject behind it, not just two names every headline carries."""
-    # 2026-12-30 15:17 (main): 0.12 was low enough that eleven of fourteen TAKEN rows rested on a
-    # shared word, not a shared story - "UAE bitcoin mining" blocked by "UAE AI data centre". The floor
-    # is 0.30 now, and a lower overlap only counts when the shared term is a real subject rather than a
-    # generic place or actor.
-    ov = m.get("title_overlap") or 0.0
+    if (m.get("title_overlap") or 0.0) < DUP_TITLE_FLOOR:
+        return False, "title overlap %.3f is below %.2f" % (m.get("title_overlap") or 0.0, DUP_TITLE_FLOOR)
     shared = [t for t in (m.get("shared") or []) if t not in GENERIC_ENTITIES]
-    if ov >= 0.30:
-        return True, "title overlap %.3f with shared %s" % (ov, ", ".join(shared[:4]) or "no subject term")
-    if shared:
-        return True, "title overlap %.3f but shared subject %s" % (ov, ", ".join(shared[:4]))
-    return False, ("title overlap %.3f is below 0.30 and every shared term is generic (%s)"
-                   % (ov, ", ".join(m.get("shared") or [])))
+    if not shared:
+        return False, "every shared term is a generic place or actor (%s)" % ", ".join(m.get("shared") or [])
+    return True, "shared %s" % ", ".join(shared[:4])
 
 
 # Topics the estate fit found no home for, filled over the whole pool before the ranking and read
