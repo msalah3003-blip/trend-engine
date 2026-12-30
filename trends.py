@@ -81,6 +81,9 @@ MIN_GAP = {"wikimedia.org": 0.35, "wikipedia.org": 0.9, "news.google.com": 0.5,
            "trends.google.com": 0.15, "api.gdeltproject.org": 2.0,
            "suggestqueries.google.com": 0.2, "wikidata.org": 0.4,
            "ncbi.nlm.nih.gov": 1.0,
+           # 2026-12-30 04:35: www.nasa.gov answered 429 four times on the 01:43Z pass with no gap,
+           # the same shape as wikidata and eutils the night before. One second, the rate it serves.
+           "nasa.gov": 1.0,
            # 2026-12-30 00:34: the refusals moved to the estate's own blogs - sharh-bebasata 3,
            # simple-science 2, ghumood 2, ulum-basita 1, arabic-animal 1, little-hearts 1 - twenty-seven
            # blogspot sources asked in a burst from one address. Blogger throttles the address, not the
@@ -119,8 +122,14 @@ def _throttle(url):
 # declaration said 20 and the file that lied was this one, not the cron (main, 2026-12-27 06:36: fix
 # the number that lies, not the one that works). A single missed cycle is a quiet minute; two in a row
 # is a stopped clock, so late_after stays 45.
-FEED_CADENCE_MINUTES = 25
-FEED_LATE_AFTER_MINUTES = 50
+# 2026-12-30 09:38: the declared cadence was 25 minutes and the publishing gate is
+# trends-loop.yml MIN_AGE_MINUTES 45, so a normal pass is 50 to 55 minutes and late_after 50 was
+# crossed by almost every healthy cycle. Measured on the runs: 01:36, 02:32, 03:27, 04:22 - 55, 55,
+# 55 minutes. A number that says "late" when nothing is late teaches its reader to ignore it, and
+# the first true one goes unanswered. 50 is the gate plus a pass; 75 is one full cycle of slack, so
+# late now means a cycle was actually missed and not that we are inside the normal one.
+FEED_CADENCE_MINUTES = 50
+FEED_LATE_AFTER_MINUTES = 75
 
 
 def feed_health(generated_at, sources_ok, sources_failed, topics):
@@ -167,10 +176,11 @@ def feed_health(generated_at, sources_ok, sources_failed, topics):
             "inputs": inputs,
             "warning": warning,
             "topics": topics,
-            "note": ("generated_at is when this payload was produced. next_expected_by is the moment "
-                     "the feed has missed more than one cycle: past it, a consumer should treat the "
-                     "feed as late and say so. complete is false when any source failed this pass, "
-                     "whatever the stamp says.")}
+            "note": ("generated_at is when this payload was produced. cadence_minutes is the "
+                     "publishing gate's own interval, not a hoped-for one; next_expected_by adds one "
+                     "full cycle of slack to it, so past that moment a cycle was missed and a "
+                     "consumer should treat the feed as late and say so. complete is false when any "
+                     "source failed this pass, whatever the stamp says.")}
 
 
 def now_iso():
