@@ -263,6 +263,10 @@ def google_trends(geo, lang):
     return rows
 
 
+# 2026-12-30 18:20 (main): news.google.com محجوب (429 على كل محاولة) — مش في الدورة.
+NEWS_ENABLED = os.environ.get('RADAR_NEWS', '0').strip().lower() not in ('0', '', 'off', 'false', 'no')
+
+
 def google_news(lang, geo, ceid):
     url = "https://news.google.com/rss?hl=%s&gl=%s&ceid=%s" % (lang, geo, ceid)
     rows = []
@@ -1061,9 +1065,13 @@ def main():
     jobs = []
     for g in geos:
         jobs.append(("trends:" + g, lambda g=g: google_trends(g, lang_of.get(g, "en"))))
-    for lang, geo, ceid in NEWS_EDITIONS:
-        if geo in geos:
-            jobs.append(("news:%s" % ceid, lambda l=lang, g=geo, c=ceid: google_news(l, g, c)))
+    # 2026-12-30 18:20 (main): news.google.com مصدر محجوب — ٤٢٩ على كل دفعة، وإعادة المحاولة هي
+    # نفس الدفعة تاني. القرار: يتشال من الدورة، والبديل هو المصادر التانية (trends · youtube · site).
+    # المفتاح مش حذف: RADAR_NEWS=1 بيرجّعه من غير كود جديد لو الحجب اترفع.
+    if NEWS_ENABLED:
+        for lang, geo, ceid in NEWS_EDITIONS:
+            if geo in geos:
+                jobs.append(("news:%s" % ceid, lambda l=lang, g=geo, c=ceid: google_news(l, g, c)))
     for cid, label, lang in YT_CHANNELS:
         jobs.append(("yt:" + label, lambda c=cid, l=label, g=lang: youtube_channel(c, l, g)))
     for name, url, lang in SITE_FEEDS:
