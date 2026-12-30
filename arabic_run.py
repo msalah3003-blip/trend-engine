@@ -423,6 +423,15 @@ def slowest_sources(limit=5):
             # Two different numbers, named so neither can be read as the other: every Google News call
             # this pass made (all four paths), and the subset made by the enrichment wrapper.
             "news_google_calls": HOST_CALLS.get("news.google.com", 0),
+            # main, 30 Dec 02:35: "٢٧ مدونة بتتسأل من عنوان واحد كل دورة. لو ده بيضرب الحد على مدوناتنا،
+            # يبقى إحنا بنبطّئ فهرسة مدوناتنا بأنفسنا." The question needs a count of requests per host,
+            # not a count of sources: one blog asked ten times and ten blogs asked once are the same
+            # number of sources and ten times the rate. Counted at the fetch, so a cache hit is not a
+            # request and a circuit-open refusal is not one either.
+            "host_calls": dict(sorted(HOST_CALLS.items(), key=lambda kv: (-kv[1], kv[0]))[:15]),
+            "host_calls_blogspot": sum(v for k, v in HOST_CALLS.items()
+                                       if str(k).endswith("blogspot.com")),
+            "hosts_blogspot": len([k for k in HOST_CALLS if str(k).endswith("blogspot.com")]),
             "news_enrich_calls": GNEWS_GUARD["calls"],
             "news_skipped_after_429": GNEWS_GUARD["skipped"],
             "gnews_429s": _gnews_429s(),
