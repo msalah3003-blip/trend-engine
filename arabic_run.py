@@ -190,6 +190,20 @@ def _note_host(url, status, err):
 # slowing the feed to 90 minutes would break the owner's 60-minute target to save requests nobody
 # needed.
 SLOW_CACHE_TTL = int(os.environ.get("TREND_SLOW_CACHE_TTL", str(4 * 3600)))
+# main, 30 Dec 02:35: eight hours for the estate's own blogs and four for everything else. The blogs
+# publish two or three times a day, so re-reading them every four hours is a request spent on a source
+# we control; Google and Wikidata move faster and keep the four hours. Matched by suffix, because
+# Blogger counts the address and the twenty-seven blogs are one source by rate, not twenty-seven.
+SLOW_CACHE_TTL_BY_HOST = {
+    "blogspot.com": int(os.environ.get("TREND_SLOW_CACHE_TTL_BLOGSPOT", str(8 * 3600)))}
+
+
+def _slow_ttl(host):
+    """The tolerance for this host: the blog family gets its own, everything else the default."""
+    for k, v in SLOW_CACHE_TTL_BY_HOST.items():
+        if (host or "").endswith(k):
+            return v
+    return SLOW_CACHE_TTL
 SLOW_CACHE_WINDOW = int(os.environ.get("TREND_SLOW_CACHE_WINDOW", str(24 * 3600)))
 SLOW_CACHE_HITS = {"hits": 0}
 # main, 29 Dec 22:38: before the tolerance goes from four hours to eight, count what an eight-hour
@@ -276,8 +290,9 @@ def _cache_get_slow(url):
         import gzip
         p = _ORIG_CACHE_PATH(url)
         age = time.time() - os.path.getmtime(p)
-        if age > SLOW_CACHE_TTL:
-            if age <= 2 * SLOW_CACHE_TTL:
+        ttl = _slow_ttl(host)
+        if age > ttl:
+            if age <= 2 * ttl:
                 SLOW_CACHE_NEAR["n"] += 1
                 SLOW_CACHE_NEAR["by_host"][host] = SLOW_CACHE_NEAR["by_host"].get(host, 0) + 1
             return None
@@ -428,6 +443,11 @@ def slowest_sources(limit=5):
             # means the longer cache buys nothing on this pass and cannot cost freshness either.
             "slow_cache_near_8h": {"count": SLOW_CACHE_NEAR["n"],
                                    "by_host": dict(SLOW_CACHE_NEAR["by_host"])},
+            # What tolerance each host family is actually getting, in hours, so nobody has to read the
+            # code to know whether the eight hours went in or not.
+            "slow_cache_ttl_hours": dict(
+                [(k, round(v / 3600.0, 1)) for k, v in SLOW_CACHE_TTL_BY_HOST.items()]
+                + [["default", round(SLOW_CACHE_TTL / 3600.0, 1)]]),
             # The same lesson as the news cache, one layer up: a list that is written where nothing
             # commits it is no list. These three say where it was read, where it was written, and what
             # refused the write - in the published file, not in a log nobody keeps.
