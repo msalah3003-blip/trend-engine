@@ -263,12 +263,48 @@ def google_trends(geo, lang):
     return rows
 
 
-# 2026-12-30 18:20 (main): news.google.com محجوب (429 على كل محاولة) — مش في الدورة.
-NEWS_ENABLED = os.environ.get('RADAR_NEWS', '0').strip().lower() not in ('0', '', 'off', 'false', 'no')
+# 2026-12-30 18:47 (main): news.google رجع الدورة، بس بكاش ٤ ساعات. الشيل خلّى sources_ok
+# ينزل ٦٨ → ٥١ والصفوف ١٤٨٨ → ٩٦٠ والمرشحين في الستة ٤ → ٠. التغطية العربية أهم من صفر ٤٢٩،
+# والكاش بيقلل الطلبات ٦ مرات (الافتراضي في arabic_run.py ٦ ساعات أصلاً).
+NEWS_ENABLED = os.environ.get('RADAR_NEWS', '1').strip().lower() not in ('0', '', 'off', 'false', 'no')
+NEWS_CACHE_TTL = int(os.environ.get('RADAR_NEWS_TTL', str(4 * 3600)))
+_NEWS_CACHE_LOCK = threading.Lock()
+
+
+def _news_cache_path():
+    root = os.environ.get('RADAR_REPO_ROOT') or os.getcwd()
+    return os.path.join(root, 'data', 'news-cache.json')
+
+
+def _news_cache_load():
+    try:
+        return json.load(open(_news_cache_path(), encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+def _news_cache_store(ceid, rows):
+    with _NEWS_CACHE_LOCK:
+        cache = _news_cache_load()
+        cache[ceid] = {'at': time.time(), 'rows': rows}
+        try:
+            p = _news_cache_path()
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            json.dump(cache, open(p, 'w', encoding='utf-8'), ensure_ascii=False)
+        except Exception:
+            pass
 
 
 def google_news(lang, geo, ceid):
     url = "https://news.google.com/rss?hl=%s&gl=%s&ceid=%s" % (lang, geo, ceid)
+    # 2026-12-30 18:47 (main): الكاش قبل الطلب. الإصدار اللي عمره أقل من TTL بيتقرا من الملف
+    # بدل ما يتطلب تاني، فالـ429 بينزل ٦ مرات على ٦ ساعات.
+    _c = _news_cache_load().get(ceid)
+    if isinstance(_c, dict) and _c.get('rows'):
+        _age = time.time() - float(_c.get('at') or 0)
+        if _age < NEWS_CACHE_TTL:
+            print('news cache: %s age %.1f h (ttl %d h)' % (ceid, _age / 3600, NEWS_CACHE_TTL // 3600))
+            return _c['rows']
     rows = []
     for pos, it in enumerate(parse_rss(fetch(url)), 1):
         rows.append({
@@ -276,6 +312,8 @@ def google_news(lang, geo, ceid):
             "title": it["title"], "rank": pos, "traffic": None, "traffic_text": None,
             "url": it.get("link"), "published": it.get("published"), "endpoint": url,
         })
+    if rows:
+        _news_cache_store(ceid, rows)
     return rows
 
 
