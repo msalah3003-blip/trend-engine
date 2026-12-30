@@ -5154,7 +5154,7 @@ def _script_lang(text):
     return (topic_lang(re.sub(r"[\u0600-\u06FF]+", " ", text or "")) or "en")[:2]
 
 
-def _best_match(ct, cl, cand_dist, prep, df, cut, n, target_lang=None):
+def _best_match(ct, cl, cand_dist, prep, df, cut, n, target_lang=None, self_url=None, self_title=None):
     """The published item that most looks like this candidate, with the numbers behind the verdict.
 
     Same arithmetic as dupcheck.compare(): title and lead Jaccard, the rare terms in common, and their
@@ -5166,6 +5166,13 @@ def _best_match(ct, cl, cand_dist, prep, df, cut, n, target_lang=None):
         # The owner's rule is "same question, same language". A post in another language is not
         # the same piece for the reader this one is written for, so it is not compared at all.
         if target_lang and plang != target_lang:
+            continue
+        # 2026-12-30 15:17 (main): the estate snapshot carries the candidate itself once the story is
+        # already published, and the row then matched its own title at 1.00 and its own first_published
+        # - nine of nine TAKEN rows. A story is never its own duplicate.
+        if self_url and (it.get("url") or "") == self_url:
+            continue
+        if self_title and (it.get("title") or "").strip() == str(self_title).strip():
             continue
         shared = sorted(cand_dist & dist)
         weight = sum(dupcheck_tool.idf(df, n, t) for t in shared) if shared else 0.0
@@ -5272,12 +5279,18 @@ DUP_TITLE_FLOOR = 0.12
 
 def _strong_duplicate(m):
     """Whether a DUP verdict has a subject behind it, not just two names every headline carries."""
-    if (m.get("title_overlap") or 0.0) < DUP_TITLE_FLOOR:
-        return False, "title overlap %.3f is below %.2f" % (m.get("title_overlap") or 0.0, DUP_TITLE_FLOOR)
+    # 2026-12-30 15:17 (main): 0.12 was low enough that eleven of fourteen TAKEN rows rested on a
+    # shared word, not a shared story - "UAE bitcoin mining" blocked by "UAE AI data centre". The floor
+    # is 0.30 now, and a lower overlap only counts when the shared term is a real subject rather than a
+    # generic place or actor.
+    ov = m.get("title_overlap") or 0.0
     shared = [t for t in (m.get("shared") or []) if t not in GENERIC_ENTITIES]
-    if not shared:
-        return False, "every shared term is a generic place or actor (%s)" % ", ".join(m.get("shared") or [])
-    return True, "shared %s" % ", ".join(shared[:4])
+    if ov >= 0.30:
+        return True, "title overlap %.3f with shared %s" % (ov, ", ".join(shared[:4]) or "no subject term")
+    if shared:
+        return True, "title overlap %.3f but shared subject %s" % (ov, ", ".join(shared[:4]))
+    return False, ("title overlap %.3f is below 0.30 and every shared term is generic (%s)"
+                   % (ov, ", ".join(m.get("shared") or [])))
 
 
 # Topics the estate fit found no home for, filled over the whole pool before the ranking and read
@@ -5437,7 +5450,9 @@ def dupcheck_pass(log, built, cap=LEAD_CAP):
         ct = _script_tokens(b["title"], tl)
         cl = _script_tokens(_lead_body(b.get("lead") or ""), tl)
         cand_dist = {t for t in (ct | cl) if df.get(t, 0) <= cut}
-        m = _best_match(ct, cl, cand_dist, prep, df, cut, len(items), tl)
+        m = _best_match(ct, cl, cand_dist, prep, df, cut, len(items), tl,
+                        self_url=(b.get("source_url") or b.get("url")),
+                        self_title=b.get("title"))
         row["compared"] = len(items)
         if m:
             row.update(m)
