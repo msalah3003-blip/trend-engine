@@ -97,6 +97,16 @@ SITE_FEEDS = [
     # 10, 60 and 50 dated items on 2026-12-24. religionnews.com answers this runner with 403 (it
     # answered curl with 200), so religion still has no working scoped source and that is written
     # down rather than left as a feed that fails every pass.
+    # 2026-12-30 18:54 (main): مصدرين عرب مباشرين (RSS مش أجريجيتور) اتأكدوا بالجلب قبل الإضافة،
+    # عشان لو news.google وقع تاني الدورة ما تموتش. كل واحد مسجّل بناشره وتمويله وتاريخ التحقق:
+    #   aawsat — «الشرق الأوسط»، ناشر سعودي تابع لمجموعة SRMG (معلوم عامًا، مش متحقق منه من مصدر
+    #            النهاردة). اتجرب 2026-12-30: 300 عنصر بتاريخ. أرابيك عريض يغطي الثقافة والتاريخ.
+    #   noonpost — «نون بوست»، موقع عربي مستقل (رأي وتحليلات). التمويل **مش متحقق**، فبيتسجل كده
+    #            مش كحقيقة. اتجرب 2026-12-30: 10 عناصر بتاريخ.
+    # اللي رجّع 403 بعد محاولة UA واحدة (قاعدة main: محاولة واحدة وبعدها يترمي): العربي الجديد ·
+    # إضاءات · المدن · عرب 48 · العربية · مصراوي · عربيك بوست · الألوكة · أهرام. وyoum7/al-ain 404.
+    ("aawsat", "https://aawsat.com/feed", "ar"),
+    ("noonpost", "https://www.noonpost.com/feed", "ar"),
     ("archaeology", "https://www.archaeology.org/rss", "en"),
     ("sciencedaily-animals", "https://www.sciencedaily.com/rss/plants_animals.xml", "en"),
     ("dezeen", "https://www.dezeen.com/feed/", "en"),
