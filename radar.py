@@ -97,12 +97,9 @@ SITE_FEEDS = [
     # 10, 60 and 50 dated items on 2026-12-24. religionnews.com answers this runner with 403 (it
     # answered curl with 200), so religion still has no working scoped source and that is written
     # down rather than left as a feed that fails every pass.
-    # 2026-12-30 18:54 (main): مصدرين عرب مباشرين (RSS مش أجريجيتور) اتأكدوا بالجلب قبل الإضافة،
-    # عشان لو news.google وقع تاني الدورة ما تموتش. كل واحد مسجّل بناشره وتمويله وتاريخ التحقق:
-    #   aawsat — «الشرق الأوسط»، ناشر سعودي تابع لمجموعة SRMG (معلوم عامًا، مش متحقق منه من مصدر
-    #            النهاردة). اتجرب 2026-12-30: 300 عنصر بتاريخ. أرابيك عريض يغطي الثقافة والتاريخ.
-    #   noonpost — «نون بوست»، موقع عربي مستقل (رأي وتحليلات). التمويل **مش متحقق**، فبيتسجل كده
-    #            مش كحقيقة. اتجرب 2026-12-30: 10 عناصر بتاريخ.
+    # 2026-12-30 18:54 (main): مصدرين عرب مباشرين (RSS مش أجريجيتور) عشان لو news.google وقع
+    # تاني الدورة ما تموتش. السجل الكامل (الناشر · التمويل ومصدره · تاريخ التحقق) في
+    # SOURCE_PROVENANCE تحت — الحقل الناقص بيطبع تحذير في الباس، مش بيعدّي صامت.
     # اللي رجّع 403 بعد محاولة UA واحدة (قاعدة main: محاولة واحدة وبعدها يترمي): العربي الجديد ·
     # إضاءات · المدن · عرب 48 · العربية · مصراوي · عربيك بوست · الألوكة · أهرام. وyoum7/al-ain 404.
     ("aawsat", "https://aawsat.com/feed", "ar"),
@@ -303,6 +300,42 @@ def _news_cache_store(ceid, rows):
             json.dump(cache, open(p, 'w', encoding='utf-8'), ensure_ascii=False)
         except Exception:
             pass
+
+
+# 2026-12-30 18:59 (main): كل مصدر ليه ٣ حقول — الناشر · التمويل ومصدره · تاريخ التحقق.
+# المصدر اللي تمويله مكتوب بلا دليل هو نفس المشكلة اللي بنحلها في الفيديوهات: رقم بلا مصدر.
+# الحقل الناقص بيطبع تحذير في كل باس. المصادر القديمة اللي لسه مالهاش صف بتتحذّر كلها مرة واحدة
+# بس في الباس، مش سطر لكل واحد، عشان اللوج يفضل يتقري.
+SOURCE_PROVENANCE = {
+    "aawsat": {
+        "publisher": "الشرق الأوسط (Asharq Al-Awsat)",
+        "funding": "سعودي — مجموعة SRMG للأبحاث والإعلام (شركة مساهمة مدرجة، تداول 4210)",
+        "funding_source": "https://en.wikipedia.org/wiki/Saudi_Research_and_Media_Group"
+                          " + https://www.saudiexchange.sa/Resources/fsPdf/456_0_2026-05-13_09-44-34_En.pdf",
+        "verified": "2026-12-30T18:58Z — 300 عنصر بتاريخ",
+    },
+    "noonpost": {
+        "publisher": "نون بوست (Noon Post)",
+        "funding": "مستقل — التمويل مش متحقق",
+        "funding_source": "",
+        "verified": "2026-12-30T18:54Z — 10 عناصر بتاريخ",
+    },
+}
+_PROVENANCE_FIELDS = ("publisher", "funding", "funding_source", "verified")
+
+
+def check_source_provenance():
+    """بيتطبع تحذير لكل مصدر ناقص حقل — السجل بلا دليل مش سجل."""
+    missing = []
+    for name, _url, _lang in SITE_FEEDS:
+        row = SOURCE_PROVENANCE.get(name) or {}
+        gaps = [f for f in _PROVENANCE_FIELDS if not (row.get(f) or "").strip()]
+        if gaps:
+            missing.append("%s (%s)" % (name, ",".join(gaps)))
+    if missing:
+        print("::warning title=source-provenance::%d مصدر بلا سجل كامل: %s"
+              % (len(missing), " · ".join(missing[:12])))
+    return missing
 
 
 def google_news(lang, geo, ceid):
@@ -1110,6 +1143,7 @@ def main():
     geos = [g.strip() for g in a.geos.split(",") if g.strip()] or [g for g, _ in GEOS]
     lang_of = dict(GEOS)
 
+    check_source_provenance()
     jobs = []
     for g in geos:
         jobs.append(("trends:" + g, lambda g=g: google_trends(g, lang_of.get(g, "en"))))
