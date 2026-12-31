@@ -127,6 +127,54 @@ SITE_FEEDS = [
     # Without it every Arabic brief in the queue is a news brief, because every other Arabic
     # direct feed in this list is a newsroom.
     ("dw-ar-sci", "https://rss.dw.com/rdf/rss-ar-sci", "ar"),
+    # 2026-12-31 (main): the harvest needed more Arabic sources - 46 topics from 148 sources
+    # is 0.317 topics per source, and 35 rows a cycle needs about 50. Each feed below was
+    # fetched by this runner before it was added: dated item count, then one article from it
+    # read end to end for a real body. The numbers are (items, dated, body chars). A feed
+    # whose article would not load is not in the list, whatever its feed said.
+    ("ahdath", "https://ahdath.info/rss", "ar"),  # 10 items · 10 dated · body 3874
+    ("aitnews", "https://aitnews.com/feed/", "ar"),  # 10 items · 10 dated · body 2861
+    ("ajel", "https://www.ajel.sa/rss", "ar"),  # 50 items · 50 dated · body 2763
+    ("alakhbar-mr", "https://alakhbar.info/rss", "ar"),  # 15 items · 15 dated · body 2470
+    ("albiladdaily", "https://www.albiladdaily.com/rss", "ar"),  # 10 items · 10 dated · body 3743
+    ("alborsanews", "https://www.alborsanews.com/rss", "ar"),  # 20 items · 20 dated · body 4200
+    ("alhurra", "https://www.alhurra.com/rss", "ar"),  # 10 items · 10 dated · body 10238
+    ("alkhabarkw", "https://www.alkhabarkw.com/feed", "ar"),  # 30 items · 30 dated · body 2892
+    ("almanar", "https://almanar.com.lb/rss/", "ar"),  # 10 items · 10 dated · body 6018
+    ("almasalah", "https://almasalah.com/rss", "ar"),  # 10 items · 10 dated · body 3128
+    ("almasdaronline", "https://www.almasdaronline.com/rss", "ar"),  # 10 items · 10 dated · body 1573
+    ("almashhad", "https://www.almashhad.news/feed", "ar"),  # 25 items · 25 dated · body 1435
+    ("almodon", "https://almodon.com/rss", "ar"),  # 109 items · 109 dated · body 1506
+    ("almontasaf", "https://almontasaf.net/rss.xml", "ar"),  # 50 items · 50 dated · body 2934
+    ("alquds-com", "https://alquds.com/rss", "ar"),  # 30 items · 30 dated · body 4970
+    ("alsahil", "https://alsahil.net/rss.xml", "ar"),  # 50 items · 50 dated · body 4403
+    ("altaghyeer", "https://altaghyeer.info/ar/feed", "ar"),  # 24 items · 24 dated · body 5173
+    ("alwatan-sa", "https://alwatan.com.sa/rss", "ar"),  # 30 items · 30 dated · body 6282
+    ("alweeam", "https://www.alweeam.com.sa/feed", "ar"),  # 11 items · 11 dated · body 4197
+    ("amwalalghad", "https://amwalalghad.com/feed/", "ar"),  # 10 items · 10 dated · body 4302
+    ("annahar", "https://www.annahar.com/rss", "ar"),  # 31 items · 31 dated · body 2557
+    ("arabhardware", "https://arabhardware.net/feed/", "ar"),  # 15 items · 15 dated · body 5304
+    ("arabi21", "https://arabi21.com/feed", "ar"),  # 15 items · 15 dated · body 4804
+    ("arabiccnn", "https://arabic.cnn.com/api/v1/rss/rss.xml", "ar"),  # 20 items · 20 dated · body 75339
+    ("arageek", "https://arageek.com/feed", "ar"),  # 50 items · 50 dated · body 4527
+    ("asharq", "https://www.asharq.com/rss.xml", "ar"),  # 30 items · 30 dated · body 7198
+    ("assabahnews", "https://assabahnews.tn/rss", "ar"),  # 10 items · 10 dated · body 2311
+    ("cairo24", "https://www.cairo24.com/rss.aspx", "ar"),  # 30 items · 30 dated · body 2757
+    ("ennaharonline", "https://www.ennaharonline.com/rss", "ar"),  # 10 items · 10 dated · body 2948
+    ("essirage", "https://essirage.net/rss.xml", "ar"),  # 6 items · 6 dated · body 3318
+    ("hathalyoum", "https://hathalyoum.net/feed", "ar"),  # 30 items · 30 dated · body 879
+    ("hespress", "https://hespress.com/rss", "ar"),  # 12 items · 12 dated · body 6016
+    ("hiamag", "https://www.hiamag.com/rss.xml", "ar"),  # 10 items · 10 dated · body 5372
+    ("ina-iq", "https://ina.iq/rss.xml", "ar"),  # 13 items · 13 dated · body 1270
+    ("independentarabia", "https://www.independentarabia.com/rss.xml", "ar"),  # 100 items · 100 dated · body 6778
+    ("khlaasa", "https://khlaasa.net/rss.xml", "ar"),  # 50 items · 50 dated · body 3687
+    ("madamasr", "https://madamasr.com/rss", "ar"),  # 10 items · 10 dated · body 10285
+    ("mwlana", "https://mwlana.com/rss", "ar"),  # 10 items · 10 dated · body 3738
+    ("rtarabic", "https://www.rtarabic.com/rss", "ar"),  # 100 items · 100 dated · body 5891
+    ("sadaelarab", "https://www.sada-elarab.com/rss.aspx", "ar"),  # 30 items · 30 dated · body 5863
+    ("sayidaty", "https://sayidaty.net/rss.xml", "ar"),  # 50 items · 50 dated · body 7193
+    ("tunisien", "https://tunisien.tn/rss", "ar"),  # 16 items · 16 dated · body 3881
+    ("vetogate", "https://www.vetogate.com/rss", "ar"),  # 30 items · 30 dated · body 2508
 ]
 
 # Field for each site feed, so a row's topic does not have to be guessed from its title alone.
@@ -136,6 +184,49 @@ SITE_FIELD = {"bbc": "politics", "bbc-ar": "politics", "dw-ar": "politics", "fra
               "verge": "tech", "variety": "entertainment",
               "archaeology": "history", "sciencedaily-animals": "nature",
               "dezeen": "home", "aboutislam": "religion", "islamonline": "religion",
+              "ahdath": "politics",
+              "aitnews": "tech",
+              "ajel": "politics",
+              "alakhbar-mr": "politics",
+              "albiladdaily": "politics",
+              "alborsanews": "money",
+              "alhurra": "politics",
+              "alkhabarkw": "politics",
+              "almanar": "politics",
+              "almasalah": "politics",
+              "almasdaronline": "politics",
+              "almashhad": "politics",
+              "almodon": "politics",
+              "almontasaf": "politics",
+              "alquds-com": "politics",
+              "alsahil": "politics",
+              "altaghyeer": "politics",
+              "alwatan-sa": "politics",
+              "alweeam": "politics",
+              "amwalalghad": "money",
+              "annahar": "politics",
+              "arabhardware": "tech",
+              "arabi21": "politics",
+              "arabiccnn": "politics",
+              "arageek": "science",
+              "asharq": "politics",
+              "assabahnews": "politics",
+              "cairo24": "politics",
+              "ennaharonline": "politics",
+              "essirage": "politics",
+              "hathalyoum": "politics",
+              "hespress": "politics",
+              "hiamag": "entertainment",
+              "ina-iq": "politics",
+              "independentarabia": "politics",
+              "khlaasa": "politics",
+              "madamasr": "politics",
+              "mwlana": "politics",
+              "rtarabic": "politics",
+              "sadaelarab": "entertainment",
+              "sayidaty": "entertainment",
+              "tunisien": "politics",
+              "vetogate": "politics",
               "hn": "tech"}
 
 STOP = set("""a an the and or of in on at to for from with by is are was were be been this that these those
