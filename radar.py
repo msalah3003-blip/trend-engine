@@ -119,8 +119,6 @@ SITE_FEEDS = [
     # this runner's User-Agent first: aboutislam.net/category/shariah/feed answers 200 with 10 dated
     # items of fiqh and aqeedah; islamonline.net/feed answers 200 with 1 Arabic item. islamonline is
     # thin but it is Arabic, and arabic Islamic coverage is the gap.
-    ("aboutislam", "https://aboutislam.net/category/shariah/feed/", "en"),
-    ("islamonline", "https://www.islamonline.net/feed", "ar"),
     ("nature", "https://www.nature.com/nature.rss", "en"),
     # 2026-12-31 (A-132): arabnews.com answers 403 on every path (rss.xml, ar/rss.xml, rss/ar.xml,
     # arabic.arabnews.com) with both the engine UA and a Chrome UA, so the entry cost a failed fetch
@@ -185,7 +183,7 @@ SITE_FIELD = {"bbc": "politics", "bbc-ar": "politics", "dw-ar": "politics", "fra
               "sciencedaily": "science", "nature": "science", "dw-ar-sci": "science",
               "verge": "tech", "variety": "entertainment",
               "archaeology": "history", "sciencedaily-animals": "nature",
-              "dezeen": "home", "aboutislam": "religion", "islamonline": "religion",
+              "dezeen": "home",
               "ahdath": "politics",
               "aitnews": "tech",
               "ajel": "politics",
@@ -1943,3 +1941,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
