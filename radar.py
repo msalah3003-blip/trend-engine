@@ -145,7 +145,6 @@ SITE_FEEDS = [
     ("almasalah", "https://almasalah.com/rss", "ar"),  # 10 items · 10 dated · body 3128
     ("almasdaronline", "https://www.almasdaronline.com/rss", "ar"),  # 10 items · 10 dated · body 1573
     ("almashhad", "https://www.almashhad.news/feed", "ar"),  # 25 items · 25 dated · body 1435
-    ("almodon", "https://almodon.com/rss", "ar"),  # 109 items · 109 dated · body 1506
     ("almontasaf", "https://almontasaf.net/rss.xml", "ar"),  # 50 items · 50 dated · body 2934
     ("alquds-com", "https://alquds.com/rss", "ar"),  # 30 items · 30 dated · body 4970
     ("alsahil", "https://alsahil.net/rss.xml", "ar"),  # 50 items · 50 dated · body 4403
@@ -546,7 +545,7 @@ def youtube_channel(channel_id, label, lang):
 PROVENANCE_GRANDFATHERED = {
     'bbc', 'aljazeera-ar', 'skynews-ar', 'hn', 'verge', 'variety', 'bbc-ar', 'dw-ar',
     'france24-ar', 'sciencedaily', 'aawsat', 'noonpost', 'archaeology', 'sciencedaily-animals',
-    'dezeen', 'aljazeera-en', 'aboutislam', 'islamonline', 'nature', 'arabnews', 'dw-ar-sci',
+    'dezeen', 'aljazeera-en', 'nature', 'dw-ar-sci',
 }
 
 
@@ -1941,4 +1940,3 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
-
