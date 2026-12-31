@@ -537,7 +537,25 @@ def youtube_channel(channel_id, label, lang):
     return rows
 
 
+# 2026-12-31 10:59 (main): المصادر اللي كانت بتغذي القناة قبل النهاردة وماشية من أيام — سجلها ناقص
+# لكنها مش هي اللي اتضافت في الليل. القاعدة بتمنع الجديد (الـ41 اللي اتضافوا 31/12) لحد ما يبقى
+# لكل واحد سجل، والقديم بيفضل شغال لحد ما سجله يتكمّل. المقيس: منع الكل نزّل sources_ok من 104 لـ47
+# (تحت حد الصحة 55)، ومنع الجديد بس بيسيب القناة شغالة.
+PROVENANCE_GRANDFATHERED = {
+    'bbc', 'aljazeera-ar', 'skynews-ar', 'hn', 'verge', 'variety', 'bbc-ar', 'dw-ar',
+    'france24-ar', 'sciencedaily', 'aawsat', 'noonpost', 'archaeology', 'sciencedaily-animals',
+    'dezeen', 'aljazeera-en', 'aboutislam', 'islamonline', 'nature', 'arabnews', 'dw-ar-sci',
+}
+
+
 def site_feed(name, url, lang):
+    # 2026-12-31 10:58 (main): مصدر بلا سجل كامل (الناشر · التمويل · مصدر التمويل · تاريخ التحقق)
+    # مش بيدخل النشر. القياس ده بيوري أثر القاعدة قبل ما تتثبت.
+    _rec = SOURCE_PROVENANCE.get(name) or {}
+    if name not in PROVENANCE_GRANDFATHERED and any(
+            not (_rec.get(f) or '').strip() for f in _PROVENANCE_FIELDS):
+        print('provenance-block: %s has no complete record, not fetched' % name)
+        return []
     rows = []
     for pos, it in enumerate(parse_rss(fetch(url)), 1):
         rows.append({
