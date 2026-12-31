@@ -9380,6 +9380,34 @@ def main():
     # the line first, then everything that did not reach it, so the two lists are built from one pass
     pub_line = _publishing_line(built, published_ledger)
     dropped_rows = _not_in_line(built, pub_line)
+    # 2026-12-31 (A-132): 67 rows reached the build and the feed carried 26, and nothing said which
+    # rows or why. Measured on 08:31:07Z: seats 90, reached 63, items 26 - and the two politics rows
+    # that reached the build were not in the feed and not in the watchlist either. Every row that is
+    # in built and not in the payload's items is listed here with a reason from a closed list, so the
+    # causes can be counted instead of argued about. A free-text reason here would become forty
+    # different reasons and count nothing.
+    _capped_titles = {c.get("title") for c in (capped_topics or [])}
+    _pol_titles = {r.get("title") for r in pol_rows}
+    _dropped_titles = {r.get("title") for r in (dropped_rows or [])}
+    _item_titles = {b["title"] for b in built[:60]}
+    dropped_after_build = []
+    for b in built:
+        if b["title"] in _item_titles:
+            continue
+        if b["title"] in _capped_titles:
+            why = "capped_per_blog"
+        elif b["title"] in _pol_titles:
+            why = "political_split"
+        elif b["title"] in _dropped_titles:
+            why = "not_on_the_line"
+        elif b.get("taken"):
+            why = "duplicate"
+        elif (b.get("outlet_count") or 0) <= 1:
+            why = "outlet_count_0"
+        else:
+            why = "other"
+        dropped_after_build.append({"title": b["title"], "field": b.get("field"),
+                                    "score": b.get("score"), "reason": why})
 
     gen_at = now_iso()
     payload = {
@@ -9429,6 +9457,16 @@ def main():
         "gdelt": gdelt_reads,
         "items": built[:60],
         "properties": property_rows(built),
+        "dropped_after_build": {
+            "built_total": len(built),
+            "items_written": len(built[:60]),
+            "count": len(dropped_after_build),
+            "by_reason": {r: sum(1 for d in dropped_after_build if d["reason"] == r)
+                          for r in sorted({d["reason"] for d in dropped_after_build})},
+            "rows": dropped_after_build[:40],
+            "note": "reason is a closed list: capped_per_blog, political_split, not_on_the_line, "
+                    "duplicate, outlet_count_0, other. A row in built that is not in items is here.",
+        },
         "field_quota": {
             "seats": [{"title": t, "field_at_quota": f,
                        "field_at_build": _built_field.get(t),
