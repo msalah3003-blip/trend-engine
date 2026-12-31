@@ -140,7 +140,6 @@ SITE_FEEDS = [
     ("alborsanews", "https://www.alborsanews.com/rss", "ar"),  # 20 items · 20 dated · body 4200
     ("alhurra", "https://www.alhurra.com/rss", "ar"),  # 10 items · 10 dated · body 10238
     ("alkhabarkw", "https://www.alkhabarkw.com/feed", "ar"),  # 30 items · 30 dated · body 2892
-    ("almanar", "https://almanar.com.lb/rss/", "ar"),  # 10 items · 10 dated · body 6018
     ("almasalah", "https://almasalah.com/rss", "ar"),  # 10 items · 10 dated · body 3128
     ("almasdaronline", "https://www.almasdaronline.com/rss", "ar"),  # 10 items · 10 dated · body 1573
     ("almashhad", "https://www.almashhad.news/feed", "ar"),  # 25 items · 25 dated · body 1435
@@ -170,7 +169,6 @@ SITE_FEEDS = [
     ("khlaasa", "https://khlaasa.net/rss.xml", "ar"),  # 50 items · 50 dated · body 3687
     ("madamasr", "https://madamasr.com/rss", "ar"),  # 10 items · 10 dated · body 10285
     ("mwlana", "https://mwlana.com/rss", "ar"),  # 10 items · 10 dated · body 3738
-    ("rtarabic", "https://www.rtarabic.com/rss", "ar"),  # 100 items · 100 dated · body 5891
     ("sadaelarab", "https://www.sada-elarab.com/rss.aspx", "ar"),  # 30 items · 30 dated · body 5863
     ("sayidaty", "https://sayidaty.net/rss.xml", "ar"),  # 50 items · 50 dated · body 7193
     ("tunisien", "https://tunisien.tn/rss", "ar"),  # 16 items · 16 dated · body 3881
@@ -192,7 +190,6 @@ SITE_FIELD = {"bbc": "politics", "bbc-ar": "politics", "dw-ar": "politics", "fra
               "alborsanews": "money",
               "alhurra": "politics",
               "alkhabarkw": "politics",
-              "almanar": "politics",
               "almasalah": "politics",
               "almasdaronline": "politics",
               "almashhad": "politics",
@@ -222,7 +219,6 @@ SITE_FIELD = {"bbc": "politics", "bbc-ar": "politics", "dw-ar": "politics", "fra
               "khlaasa": "politics",
               "madamasr": "politics",
               "mwlana": "politics",
-              "rtarabic": "politics",
               "sadaelarab": "entertainment",
               "sayidaty": "entertainment",
               "tunisien": "politics",
