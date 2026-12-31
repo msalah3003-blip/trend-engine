@@ -375,6 +375,40 @@ def google_news(lang, geo, ceid):
     return rows
 
 
+# 2026-12-31 06:58 (main): سقف طلبات في الباس. الحمل الكلي هو اللي بيجيب الحجب، مش المحاولة
+# الواحدة: ٨ قنوات + ١٦ محاولة = ٢٤. لو السقف خلص، المحاولات بتقف والباس بيكمّل بالقنوات اللي
+# نجحت. ومعدل الفشل بيتسجل لكل قناة كل باس — القرار بعد أسبوع من الرقم مش من الانطباع.
+YT_REQUEST_BUDGET = int(os.environ.get('RADAR_YT_BUDGET', '24'))
+_YT_REQ = {'n': 0}
+_YT_STATS_LOCK = threading.Lock()
+
+
+def _yt_stats_path():
+    root = os.environ.get('RADAR_REPO_ROOT') or os.getcwd()
+    return os.path.join(root, 'data', 'yt-channel-stats.json')
+
+
+def _yt_record(label, ok):
+    with _YT_STATS_LOCK:
+        try:
+            p = _yt_stats_path()
+            d = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+        except Exception:
+            d = {}
+        row = d.get(label) or {'passes': 0, 'failures': 0}
+        row['passes'] = int(row.get('passes') or 0) + 1
+        if not ok:
+            row['failures'] = int(row.get('failures') or 0) + 1
+        row['last'] = 'ok' if ok else 'fail'
+        d[label] = row
+        try:
+            p = _yt_stats_path()
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        except Exception:
+            pass
+
+
 def youtube_channel(channel_id, label, lang):
     """2026-12-31 06:56 (main): الـ503 على مسار الفيدات **متقطّع**، مش لكل قناة.
 
@@ -387,15 +421,24 @@ def youtube_channel(channel_id, label, lang):
     rows = []
     body = None
     for attempt in (1, 2, 3):
+        if _YT_REQ['n'] >= YT_REQUEST_BUDGET:
+            print('yt budget: %d requests used, skipping the rest of %s' % (_YT_REQ['n'], label))
+            _yt_record(label, False)
+            return []
+        _YT_REQ['n'] += 1
         try:
             body = fetch(url)
+            _yt_record(label, True)
             break
         except Exception as exc:
             if '503' not in str(exc):
+                _yt_record(label, False)
                 raise
             if attempt == 3:
+                _yt_record(label, False)
                 raise
-            print('yt retry: %s attempt %d got 503, waiting 2s' % (label, attempt))
+            print('yt retry: %s attempt %d got 503, waiting 2s (budget %d/%d)'
+                  % (label, attempt, _YT_REQ['n'], YT_REQUEST_BUDGET))
             time.sleep(2)
     for pos, it in enumerate(parse_rss(body), 1):
         rows.append({
