@@ -122,7 +122,11 @@ SITE_FEEDS = [
     ("aboutislam", "https://aboutislam.net/category/shariah/feed/", "en"),
     ("islamonline", "https://www.islamonline.net/feed", "ar"),
     ("nature", "https://www.nature.com/nature.rss", "en"),
-    ("arabnews", "https://www.arabnews.com/rss.xml", "en"),
+    # 2026-12-31 (A-132): arabnews.com answers 403 on every path (rss.xml, ar/rss.xml, rss/ar.xml,
+    # arabic.arabnews.com) with both the engine UA and a Chrome UA, so the entry cost a failed fetch
+    # every cycle. Replaced by Al-Modon, which answers 200 with 106 items (measured 11:08 Cairo), and
+    # whose own subject is Lebanese politics - the field the arabnews entry was carrying.
+    ("almodon", "https://www.almodon.com/rss", "ar"),
     # The only Arabic science feed that answered with real items on 2026-12-18 (15 items).
     # Without it every Arabic brief in the queue is a news brief, because every other Arabic
     # direct feed in this list is a newsroom.
@@ -177,7 +181,7 @@ SITE_FEEDS = [
 
 # Field for each site feed, so a row's topic does not have to be guessed from its title alone.
 SITE_FIELD = {"bbc": "politics", "bbc-ar": "politics", "dw-ar": "politics", "france24-ar": "politics",
-              "aljazeera-ar": "politics", "skynews-ar": "politics", "arabnews": "politics",
+              "aljazeera-ar": "politics", "skynews-ar": "politics", "almodon": "politics",
               "sciencedaily": "science", "nature": "science", "dw-ar-sci": "science",
               "verge": "tech", "variety": "entertainment",
               "archaeology": "history", "sciencedaily-animals": "nature",
