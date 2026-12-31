@@ -225,6 +225,19 @@ def failure_kind(http_status=None, error=""):
     return "other"
 
 
+def _xml_root(text):
+    """Parse an RSS/Atom document, tolerating a bare entity.
+
+    2026-12-31 (A-132): almasryalyoum's feed carries a bare &nbsp; and ElementTree rejects the whole
+    document with "undefined entity: line 137", so a working feed of 50 items was recorded as a parse
+    failure every cycle and counted in the failures total. Only the five XML entities and numeric
+    references are legal in XML; anything else is escaped rather than dropped, so the text survives
+    and the document parses. Measured on the live feed: 0 items before, 50 after.
+    """
+    return ET.fromstring(re.sub(r"&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)", "&amp;",
+                                text or "").encode("utf-8"))
+
+
 class Log:
     """Every fetch is recorded here so the JSON can show what answered and what did not."""
 
@@ -1470,7 +1483,7 @@ def google_trends(log, geo):
         log.fail(sid, "Google Trends daily RSS %s" % geo, url, err, status)
         return []
     try:
-        root = ET.fromstring(text.encode("utf-8"))
+        root = _xml_root(text)
     except Exception as e:  # noqa: BLE001
         log.fail(sid, "Google Trends daily RSS %s" % geo, url, "xml parse: %s" % e, status)
         return []
@@ -1503,7 +1516,7 @@ def google_news(log, hl, gl, ceid, label):
         log.fail(sid, "Google News edition %s" % label, url, err, status)
         return []
     try:
-        root = ET.fromstring(text.encode("utf-8"))
+        root = _xml_root(text)
     except Exception as e:  # noqa: BLE001
         log.fail(sid, "Google News edition %s" % label, url, "xml parse: %s" % e, status)
         return []
@@ -1554,7 +1567,7 @@ def field_news(log, field):
         log.fail(sid, "Field news: %s" % field, url, err, status)
         return []
     try:
-        root = ET.fromstring(text.encode("utf-8"))
+        root = _xml_root(text)
     except Exception as e:  # noqa: BLE001
         log.fail(sid, "Field news: %s" % field, url, "xml parse: %s" % e, status)
         return []
@@ -1618,7 +1631,7 @@ def property_news(log, prop):
         log.fail(sid, "Property news: %s" % slug, url, err, status)
         return []
     try:
-        root = ET.fromstring(text.encode("utf-8"))
+        root = _xml_root(text)
     except Exception as e:  # noqa: BLE001
         log.fail(sid, "Property news: %s" % slug, url, "xml parse: %s" % e, status)
         return []
@@ -1779,7 +1792,7 @@ def niche_feed(log, slug, label, url, lang, cache):
             return []
         items = []
         try:
-            root = ET.fromstring(text.encode("utf-8"))
+            root = _xml_root(text)
             for it in root.iter("item"):
                 items.append({"title": strip_tags(it.findtext("title") or ""),
                               "link": (it.findtext("link") or "").strip(),
@@ -1951,7 +1964,7 @@ def arxiv(log):
             log.fail("%s_%s" % (sid, cat), "arXiv recent %s" % cat, url, err, status)
             continue
         try:
-            root = ET.fromstring(text.encode("utf-8"))
+            root = _xml_root(text)
         except Exception as e:  # noqa: BLE001
             log.fail("%s_%s" % (sid, cat), "arXiv recent %s" % cat, url, "xml parse: %s" % e, status)
             continue
@@ -2196,7 +2209,7 @@ def world_feed(log, feed, limit=10, label=None):
         return []
     heads = []
     try:
-        root = ET.fromstring(text.encode("utf-8"))
+        root = _xml_root(text)
         for it in root.iter("item"):
             t = strip_tags(it.findtext("title") or "")
             if t:
@@ -2481,7 +2494,7 @@ def gnews_search(log, query, hl, gl, ceid, label):
         return None
     import xml.etree.ElementTree as ET
     try:
-        root = ET.fromstring(text.encode("utf-8"))
+        root = _xml_root(text)
     except Exception as e:  # noqa: BLE001
         log.fail(sid, "Google News search %s/%s" % (label, query[:30]), url, "xml parse: %s" % e, status)
         return None
