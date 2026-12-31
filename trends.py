@@ -2049,6 +2049,9 @@ NEWS_EXTRA_BUDGET = 30
 # three and the rest is filled by score instead of by taking seats from another field.
 NEWS_BUDGET = int(os.environ.get("TREND_NEWS_BUDGET") or 100)
 NEWS_PER_FIELD = int(os.environ.get("TREND_NEWS_PER_FIELD") or 3)
+# The seat cap is its own number and was a literal in two places. Named here so the payload reports
+# what actually runs, instead of a buried 3 that a later edit can leave behind.
+SEAT_PER_FIELD = int(os.environ.get("TREND_SEAT_PER_FIELD") or 3)
 
 
 def specialist_reach(ranked, measure_set, built, items, cut=90, watch=None, capped=None):
@@ -9007,7 +9010,7 @@ def main():
     # A quota per served field before the global order fills the list: see quota_pick.
     _served = served_fields()
     _field_of = lambda r: r.get("field") or candidate_field(r.get("title"), r.get("title_ar"))
-    measure_set, quota_counts = quota_pick(ranked, 90, per_field=3, served=_served,
+    measure_set, quota_counts = quota_pick(ranked, 90, per_field=SEAT_PER_FIELD, served=_served,
                                            field_of=_field_of)
     # A property's own candidates get measured even when general trending is quiet on its subject,
     # so every site's dynamic strip can show a topic list instead of only run numbers.
@@ -9348,7 +9351,7 @@ def main():
             "news_per_field": NEWS_PER_FIELD,
             "note": "seats reserved per served field before the global order fills the list. A field "
                     "no property covers gets no seat: it has no destination on the estate.",
-            "per_field": 3, "measure_budget": 90, "news_budget": 55,
+            "per_field": SEAT_PER_FIELD, "measure_budget": 90,
             "served_fields": sorted(_served),
             "seats_used": {f: c for f, c in sorted(quota_counts.items()) if c},
             "fields_in_measure_set": len({f for f in (_field_of(it) for it in measure_set) if f}),
