@@ -110,7 +110,9 @@ jobs:
           git add docs
           [ -f data/last-good.json ] && git add data/last-good.json || true
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "dashboard: $(date -u +%Y-%m-%dT%H:%MZ)"
+          # ٣١/١٢ (main): الكوميت بيطلع باسم حساب الدفع، فلازم يقول مين شغّله.
+          git commit -m "dashboard: $(date -u +%Y-%m-%dT%H:%MZ)" \
+            -m "Agent: workflow/dashboard.yml (trend-engine)"
           for i in 1 2 3; do
             if git push; then echo pushed; exit 0; fi
             echo "push rejected: rebasing on the remote and retrying"
