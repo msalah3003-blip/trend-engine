@@ -338,6 +338,21 @@ def check_source_provenance():
     return missing
 
 
+# 2026-12-31 06:52 (main): يوتيوب بيرفض مسار القنوات. المقيس من نفس الـrunner: robots.txt ٢٠٠،
+# الصفحة العادية ٢٠٠، و`/feeds/videos.xml` ٥٠٣ لكل قناة حتى بطلب واحد متباعد وبأي UA. يعني مش
+# المنصة واقعة ومش الـrunner محجوب — المسار ده بيرفض. الحل توزيع مش زيادة محاولات: ٣ قنوات كل باس
+# (الـ8 على ٣ شرائح بالترتيب)، فكل قناة بتتزار مرة كل ٣ باسات بدل ٨ طلبات في نفس اللحظة.
+YT_SLICE = os.environ.get('RADAR_YT_SLICE', '').strip()
+
+
+def yt_channels_for_this_pass():
+    """الشريحة بتتحدد من بره (الساعة % ٣) عشان مفيش حالة محفوظة تتعارض بين التشغيلات."""
+    if not YT_SLICE.isdigit():
+        return list(YT_CHANNELS)
+    k = int(YT_SLICE) % 3
+    return [c for i, c in enumerate(YT_CHANNELS) if i % 3 == k]
+
+
 def google_news(lang, geo, ceid):
     url = "https://news.google.com/rss?hl=%s&gl=%s&ceid=%s" % (lang, geo, ceid)
     # 2026-12-30 18:47 (main): الكاش قبل الطلب. الإصدار اللي عمره أقل من TTL بيتقرا من الملف
@@ -1154,7 +1169,7 @@ def main():
         for lang, geo, ceid in NEWS_EDITIONS:
             if geo in geos:
                 jobs.append(("news:%s" % ceid, lambda l=lang, g=geo, c=ceid: google_news(l, g, c)))
-    for cid, label, lang in YT_CHANNELS:
+    for cid, label, lang in yt_channels_for_this_pass():
         jobs.append(("yt:" + label, lambda c=cid, l=label, g=lang: youtube_channel(c, l, g)))
     for name, url, lang in SITE_FEEDS:
         jobs.append(("site:" + name, lambda n=name, u=url, l=lang: site_feed(n, u, l)))
