@@ -1712,6 +1712,17 @@ ARABIC_DESKS = [
     ("AJnet", "https://www.ajnet.me/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9", "ar"),
     ("Mada Masr", "https://www.madamasr.com/feed/", "ar"),
     ("Al-Quds Al-Arabi", "https://www.alquds.co.uk/feed/", "ar"),
+    # 2026-12-31 (A-132): six desks that answer 200 with items and were in no list at all. Measured
+    # 09:26 Cairo on their own endpoints: aawsat 300 items / newest 0.3h, almodon 108 / 0.5h,
+    # almasryalyoum 50 / 16h, anadolu 30 / 0.1h, aljazeera_en 25 / 0.6h, arabi21 15 / 0.7h - 202 items
+    # under twelve hours between them. Run through fit_for, 55 of those 202 route to akhbar (27%).
+    # The ten desks that do not answer were left alone: a browser User-Agent changed none of them.
+    ("Asharq Al-Awsat", "https://aawsat.com/feed", "ar"),
+    ("Al-Modon", "https://www.almodon.com/rss", "ar"),
+    ("Al-Masry Al-Youm", "https://www.almasryalyoum.com/rss/rssfeed", "ar"),
+    ("Anadolu Arabic", "https://www.aa.com.tr/ar/rss/default?cat=guncel", "ar"),
+    ("Al Jazeera English", "https://www.aljazeera.com/xml/rss/all.xml", "en"),
+    ("Arabi21", "https://arabi21.com/feed", "ar"),
 ]
 
 FEED_CACHE = os.path.join("data", "cache", "feeds.json")
