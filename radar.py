@@ -376,9 +376,28 @@ def google_news(lang, geo, ceid):
 
 
 def youtube_channel(channel_id, label, lang):
+    """2026-12-31 06:56 (main): الـ503 على مسار الفيدات **متقطّع**، مش لكل قناة.
+
+    المقيس: نفس القناة رجّعت 200 · 503 · 200 · 200 على ٤ طلبات متباعدة ثانيتين، وBBC News
+    (اللي كانت نجحت مرتين) طلبت محاولة تانية في مرة تالتة. وفي نفس الوقت ٥ قنوات فشلت ٣/٣.
+    يعني في قنوات بتفشل فعلًا وفي قنوات بتفشل عشوائي — والعلاج الوحيد اللي بيغطي الاتنين:
+    إعادة محاولة على 503 **بفاصل**، مش طلب متكرر فورًا.
+    """
     url = "https://www.youtube.com/feeds/videos.xml?channel_id=%s" % channel_id
     rows = []
-    for pos, it in enumerate(parse_rss(fetch(url)), 1):
+    body = None
+    for attempt in (1, 2, 3):
+        try:
+            body = fetch(url)
+            break
+        except Exception as exc:
+            if '503' not in str(exc):
+                raise
+            if attempt == 3:
+                raise
+            print('yt retry: %s attempt %d got 503, waiting 2s' % (label, attempt))
+            time.sleep(2)
+    for pos, it in enumerate(parse_rss(body), 1):
         rows.append({
             "source": "youtube_channel", "geo": None, "lang": lang,
             "title": it["title"], "rank": pos, "traffic": None, "traffic_text": None,
