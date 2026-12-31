@@ -4283,6 +4283,15 @@ def served_fields(index_path="data/properties.json"):
         for f in (n.get("fields") or []):
             if f:
                 out.add(f)
+    # 2026-12-31 (A-132): akhbar is in UTILITY, so it is absent from blog_niches and its fields
+    # never reached this set. politics was therefore an unserved field, and the quota reserved no
+    # seat for the only property that carries it: measured on the 05:50:48Z snapshot, 0 of 60 seats,
+    # 26 feed rows, 0 politics. The desk is read by name here, the same way _politics_desk reads it.
+    desk = _politics_desk()
+    if desk:
+        for f in (desk.get("fields") or []):
+            if f:
+                out.add(f)
     return out
 
 
