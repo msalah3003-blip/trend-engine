@@ -9012,6 +9012,12 @@ def main():
     _field_of = lambda r: r.get("field") or candidate_field(r.get("title"), r.get("title_ar"))
     measure_set, quota_counts = quota_pick(ranked, 90, per_field=SEAT_PER_FIELD, served=_served,
                                            field_of=_field_of)
+    # 2026-12-31 (A-132): a seat is counted per field, and until now nothing named the row that took
+    # it. Measured on 06:59:32Z: politics took 3 seats and left 0 rows in the feed, 0 in the watchlist,
+    # 0 in either block list and 0 in the failures - the seats were spent and the rows were gone with
+    # no record. The field is stamped here, before build() classifies again, so the snapshot can say
+    # which rows changed field and which never came out the other side.
+    _quota_field = {it["title"]: _field_of(it) for it in measure_set}
     # A property's own candidates get measured even when general trending is quiet on its subject,
     # so every site's dynamic strip can show a topic list instead of only run numbers.
     seen_titles = {it["title"] for it in measure_set}
@@ -9180,6 +9186,8 @@ def main():
     gated, ceiling_moved = apply_notice_ceiling(gated, 5)
     built = gated
     built, capped_topics = cap_by_blog(built, 8)
+    # What each seat row became, by title: None when the row never reached the output.
+    _built_field = {b["title"]: b.get("field") for b in built}
 
     # What the blogs have already published. A topic that is already covered is marked taken and
     # kept out of the publishing handoff, so the line cannot publish the same story twice.
@@ -9347,6 +9355,13 @@ def main():
         "items": built[:60],
         "properties": property_rows(built),
         "field_quota": {
+            "seats": [{"title": t, "field_at_quota": f,
+                       "field_at_build": _built_field.get(t),
+                       "reached": t in _built_field}
+                      for t, f in _quota_field.items()],
+            "seats_changed_field": sum(1 for t, f in _quota_field.items()
+                                       if _built_field.get(t) and _built_field.get(t) != f),
+            "seats_lost": sum(1 for t in _quota_field if t not in _built_field),
             "news_budget": NEWS_BUDGET,
             "news_per_field": NEWS_PER_FIELD,
             "note": "seats reserved per served field before the global order fills the list. A field "
