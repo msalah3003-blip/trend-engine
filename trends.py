@@ -191,6 +191,40 @@ def today_utc():
     return datetime.now(timezone.utc)
 
 
+def failure_kind(http_status=None, error=""):
+    """What kind of failure this was, in a word.
+
+    2026-12-31 (A-132): a failed source carried a free-text error and nothing else, so the reader of
+    the payload could not tell a 403 from a dead host without reading every string. The site builder
+    reads this file and classifies the gate's refusals; with no kind here it invented one. Five kinds,
+    in the order they are checked: the status the server sent, then the shape of the error.
+    """
+    try:
+        st = int(http_status) if http_status is not None else None
+    except Exception:  # noqa: BLE001
+        st = None
+    if st in (401, 403):
+        return "403"
+    if st == 429:
+        return "429"
+    if st is not None and 500 <= st < 600:
+        return "5xx"
+    if st == 404:
+        return "404"
+    e = (error or "").lower()
+    if "deadline" in e or "timeout" in e or "timed out" in e:
+        return "timeout"
+    if "name or service" in e or "nodename" in e or "getaddrinfo" in e or "dns" in e:
+        return "dns"
+    if "empty" in e or "no items" in e or "nothing" in e:
+        return "empty"
+    if "ssl" in e or "certificate" in e:
+        return "tls"
+    if st is not None:
+        return str(st)
+    return "other"
+
+
 class Log:
     """Every fetch is recorded here so the JSON can show what answered and what did not."""
 
@@ -225,9 +259,15 @@ class Log:
             rec["http_status"] = http_status
         if rec["items"] == 0:
             rec["status"] = "failed"
+        kind = failure_kind(http_status, error)
+        rec["failure_kind"] = kind
+        # One line per failure, in the log, with the kind and the address: the run's own record of
+        # what refused it, instead of a count that has to be reconstructed from the payload later.
+        print("FAIL %s http=%s %s (%s)" % (kind, http_status if http_status is not None else "-",
+                                           endpoint, str(error)[:120]))
         self.failures.append({"source": sid, "name": name, "endpoint": endpoint,
                               "error": str(error)[:300], "http_status": http_status,
-                              "attempted_at": now_iso()})
+                              "failure_kind": kind, "attempted_at": now_iso()})
         return rec
 
 
@@ -9350,6 +9390,17 @@ def main():
                      "sources_ok": len(ok_sources), "sources_failed": len(failed_sources)},
         "sources": sorted(log.sources.values(), key=lambda s: s["id"]),
         "failures": log.failures,
+        "failures_summary": {
+            "total": len(log.failures),
+            "by_kind": {k: sum(1 for f in log.failures if f.get("failure_kind") == k)
+                        for k in sorted({f.get("failure_kind") or "other" for f in log.failures})},
+            "rows": [{"url": f.get("endpoint"), "kind": f.get("failure_kind"),
+                      "http_status": f.get("http_status"), "error": (f.get("error") or "")[:120]}
+                     for f in log.failures],
+            "note": "kind is one of 403/429/404/5xx/timeout/dns/tls/empty/other, read from the HTTP "
+                    "status first and the error text second. A site builder reading this file must "
+                    "carry the kind through rather than classify the refusal again.",
+        },
         "field_signals": field_signals,
         "gdelt": gdelt_reads,
         "items": built[:60],
