@@ -2041,6 +2041,14 @@ def specialist_feed(log, spec, limit=10):
 
 
 NEWS_EXTRA_BUDGET = 30
+# 2026-12-31 (A-132): the news-read budget was the literal 55 in the call, and the same per_field=3
+# that reserves seats also capped the read: the fourth row of a field was never searched, and a row
+# that was never searched was reported as "no news coverage fetched" - a message that blames the
+# provider for a cap. Measured on 05:50:48Z: 18 of 22 watchlist rows were field ai, and Google News
+# answered 901 of 902 calls with 200. The budget is a setting now, raised so every field keeps its
+# three and the rest is filled by score instead of by taking seats from another field.
+NEWS_BUDGET = int(os.environ.get("TREND_NEWS_BUDGET") or 100)
+NEWS_PER_FIELD = int(os.environ.get("TREND_NEWS_PER_FIELD") or 3)
 
 
 def specialist_reach(ranked, measure_set, built, items, cut=90, watch=None, capped=None):
@@ -9054,10 +9062,11 @@ def main():
     # its coverage instead of being dropped for lacking it.
     # The same quota governs the news budget. Without it a quota seat that reached the scoring
     # pass still died at the news gate, because only the global top 55 ever got a news read.
-    _news_rows, _ = quota_pick(first, 55, per_field=3, served=_served, field_of=_field_of)
+    _news_rows, _ = quota_pick(first, NEWS_BUDGET, per_field=NEWS_PER_FIELD, served=_served,
+                               field_of=_field_of)
     news_titles = {f["title"] for f in _news_rows}
     rescued_titles = {it["title"] for it in measure_set[90:]}
-    news_extra = [f["title"] for f in first[55:] if f["title"] in rescued_titles][:NEWS_EXTRA_BUDGET]
+    news_extra = [f["title"] for f in first[NEWS_BUDGET:] if f["title"] in rescued_titles][:NEWS_EXTRA_BUDGET]
     news_titles.update(news_extra)
     news_set = [it for it in measure_set if it["title"] in news_titles]
     news_map = news_enrich(log, news_set)
@@ -9142,7 +9151,16 @@ def main():
             watch.append(b)
             continue
         if not story:
-            reason = "no news coverage fetched: a search spike with no story yet"
+            # 2026-12-31 (A-132): two different things were reported as one. A row that was searched
+            # and found nothing is a story with no coverage yet. A row that never got a search is a
+            # budget cut, and calling that "no news coverage fetched" sent the operator after a
+            # provider that was answering 901 of 902 calls with 200.
+            if b.get("title") not in news_titles:
+                reason = ("cut by the news budget (%d rows, %d per field) before news read: "
+                          "%d rows scored, %d got a news read"
+                          % (NEWS_BUDGET, NEWS_PER_FIELD, len(first), len(news_titles)))
+            else:
+                reason = "no news coverage fetched: a search spike with no story yet"
         elif len(fams) < 2:
             reason = "only one source family (%s)" % (fams[0] if fams else "none")
         elif b["field"] == "general":
@@ -9326,6 +9344,8 @@ def main():
         "items": built[:60],
         "properties": property_rows(built),
         "field_quota": {
+            "news_budget": NEWS_BUDGET,
+            "news_per_field": NEWS_PER_FIELD,
             "note": "seats reserved per served field before the global order fills the list. A field "
                     "no property covers gets no seat: it has no destination on the estate.",
             "per_field": 3, "measure_budget": 90, "news_budget": 55,
