@@ -25,7 +25,10 @@ name: dashboard
 
 on:
   schedule:
-    - cron: "25 * * * *"
+    # 2027-01-01 (main): hourly at :25 left the page up to an hour behind a feed that publishes every
+    # ~50 minutes, so a reader could see a number the feed had already replaced. Twice an hour halves
+    # that without a token, a new trigger or a cross-repo dispatch.
+    - cron: "25,55 * * * *"
   workflow_dispatch: {}
 
 permissions:
