@@ -3601,6 +3601,85 @@ def official_document_route(item, outlets, route):
     return "ala-ras-kol-daqiqa", {"rule": "official_document", "documents": admin, "was": route}
 
 
+# 2027-01-01 (main): الفضاء مش تاريخ. «سبيس إكس — استعادة ستارشيب» راح `tarikh-hadarat` من مصدر
+# فضاء، ونفس عيلة `mof.gov.eg`: الخبر صح والوجهة غلط. اللي مصدره فضاء/علوم ومكانه مش مدونة
+# فضاء/علوم بيتوجّه لمدونة الفضاء. المقيس على فيد 06:19:01Z: ٤ صفوف فضاء، واحد منهم في التاريخ.
+_SPACE_DOC = re.compile(
+    r"(?:^|\.)(?:space\.com|nasa\.gov|phys\.org|universetoday\.com|skyandtelescope\.org|"
+    r"esa\.int|astronomy\.com|skynewsarabia\.com|spacex\.com)$", re.I)
+SPACE_HOMES = ("hekayat-alnojoom", "simple-science-explained", "ulum-basita-science")
+
+
+def space_domain_route(item, outlets, route):
+    """(route, why) when a space/science source lands on a property that is not a science home."""
+    doms = {str(d).strip().lower() for d in (item.get("source_domains") or []) if d}
+    doms |= {str(o).strip().lower() for o in (outlets or []) if o}
+    space = sorted(d for d in doms if _SPACE_DOC.search(d))
+    if not space or route in SPACE_HOMES or route in NEWS_ROUTES:
+        return None, None
+    return "hekayat-alnojoom", {"rule": "space_domain", "documents": space, "was": route}
+
+
+# 2027-01-01 08:49 (main): ٤٥ من ٥٧ صف جاهز كان رايح مدونة مش بتنشر (٧٩٪). دي مش مشكلة مصادر ولا
+# بوابات — دي وجهة ميتة. القاعدة: وجهة ميتة أو بلا باني بتتحوّل لهدف حيّ بنفس الموضوع.
+# **التعريف الواحد لـ«شغّالة»** (مقيس 2027-01-01 08:50 على props.json + شجرة ريبو الموقع +
+# empire-app/data/blogspot-records/، ومفيش في الكود أي `property_status`):
+#   موقع = له مجلد صفحة في ريبو الموقع · مدونة = لها مجلد في blogspot-records ومش في BLOGSPOT_HOLD
+#   ومش جوه تجميد بلوجر. التاريخ بيتقاس لوحده فالقاعدة بتنعكس لوحدها يوم ٦ يناير.
+# المقيس 2027-01-01 08:51 على الصفحة نفسها: `ala-ras-kol-daqiqa` ٤٩ رابط مقال · `ashum` ١٩ ·
+# `akhbar` عنده gate بيدّي eligible=1. و`simple-explainers` (٤٫٤KB، رابط واحد) و`thikaa` (١٢٫٦KB،
+# صفر روابط) قشرتين بلا مقال — دول «بلا باني» ومش أهداف نشر، صفوفهم بتتحوّل لهدف حيّ.
+LIVE_SITES = ("ala-ras-kol-daqiqa", "akhbar", "ashum")
+BUILDER_BLOGS = ("alamaq-albihar", "arabeytak", "hekayat-alnojoom", "little-hearts-world-tv",
+                 "matbakh-elbait", "mostaqbal-alalam", "sekainosetsumei", "simple-science-explained",
+                 "thiqa-oneworld")
+BLOGSPOT_HOLD = ("mostaqbal-alalam",)
+BLOGGER_FREEZE_UNTIL = "2027-01-06"          # قرار محمد: مفيش نشر بلوجر قبل ٦ يناير
+# 2027-01-01 08:51 (main): «الافتراضي الموقع» غلط — `ala-ras-kol-daqiqa` موقع أخبار وبتراجع أدسنس،
+# و٤٨٥ صف أطفال/علوم/تاريخ عليه بيحل مشكلة توجيه بمشكلة محتوى. فالقاعدة بتحوّل بس لما فيه **هدف حيّ
+# مطابق للموضوع**. مفيش مطابق → الصف `held` لحد ٦ يناير (المدونات بترجع وهي واخدة بتاعها).
+# والاستثناء: صف خبر فعلي (سياسة · اقتصاد) مالوش وجهة حيّة → الموقع، لأن ده مكانه أصلًا.
+TOPIC_LIVE = {"flosk-bebasata": "ashum"}     # فلوس/أسواق → أسهم (موقع حيّ بنفس الموضوع)
+NEWS_FIELDS = ("politics", "business")
+DEFAULT_LIVE = "ala-ras-kol-daqiqa"
+_LEAVE_ROUTE = ("needs a new property",)
+
+
+def live_fallback(route, target, field=None, today=None):
+    """(route, why) — هدف حيّ مطابق للموضوع، أو خبر على الموقع، أو `held` لحد ما المدونات ترجع.
+
+    target_blog بيغلب route_to في النشر، فالاختبار على الاتنين والتحويل على الاتنين — وإلا النشر
+    بيرجّع الصف للمدونة الميتة من `route_conflict`. و`None` مع `held_until` معناها: سيب الوجهة
+    زي ما هي وعلّم الصف `held` — مفيش هدف حيّ مطابق للموضوع النهاردة.
+    """
+    r = str(route or "").strip()
+    t = str(target or "").strip()
+    day = today or time.strftime("%Y-%m-%d", time.gmtime())
+    for s in (t, r):
+        if s.startswith("excluded") or s.startswith("capped:") or s in _LEAVE_ROUTE:
+            return None, None
+
+    def ok(s):
+        if s in LIVE_SITES:
+            return True
+        if s in BUILDER_BLOGS and s not in BLOGSPOT_HOLD and day >= BLOGGER_FREEZE_UNTIL:
+            return True
+        return False
+
+    if ok(t) or ok(r):
+        return None, None
+    home = t or r
+    to = TOPIC_LIVE.get(home)
+    if to and ok(to):
+        return to, {"rule": "live_fallback", "was": home or None, "to": to}
+    if str(field or "").strip().lower() in NEWS_FIELDS:
+        return DEFAULT_LIVE, {"rule": "news_to_site", "was": home or None, "to": DEFAULT_LIVE}
+    why = {"rule": "held_for_blog", "was": home or None, "held_until": BLOGGER_FREEZE_UNTIL}
+    if not home:
+        why["why"] = "route_to فاضي"
+    return None, why
+
+
 def fit_for(title, title_ar=None, field=None, market=None):
     """Fit is the niche verdict: which blog the estate already publishes could carry this topic.
 
@@ -4027,6 +4106,16 @@ def build(item, wiki, news, hist):
     _doc_route, _doc_why = official_document_route(item, outlets, _route)
     if _doc_route:
         _route = _doc_route
+    _sp_route, _sp_why = space_domain_route(item, outlets, _route)
+    if _sp_route:
+        _route, _doc_why = _sp_route, _sp_why
+    _target = item.get("forced_property") or fit.get("property")
+    _held = None
+    _live_route, _live_why = live_fallback(_route, _target, field)
+    if _live_route:
+        _route, _target, _doc_why = _live_route, _live_route, _live_why
+    elif _live_why and _live_why.get("held_until"):
+        _held = _live_why
     return {
         "slug": slug(item["title"]),
         "title": item["title"],
@@ -4039,9 +4128,9 @@ def build(item, wiki, news, hist):
         "fit": fit, "needs_new_site": fit.get("needs_new_site", False),
         "suggested_property": fit.get("property"),
         "route_to": _route, "route_confidence": fit.get("confidence"),
-        "route_rule": _doc_why,
+        "route_rule": _doc_why, "held": _held,
         "niche": fit.get("niche"), "niche_reason": fit.get("niche_reason"),
-        "target_blog": item.get("forced_property") or fit.get("property"),
+        "target_blog": _target,
         "niche_basis": fit.get("confidence"),
         "sentiment": sent, "frames": comps["angle"]["raw"].get("frames_present", {}),
         "unused_angle": comps["angle"].get("unused_angle"),
@@ -4509,6 +4598,11 @@ def cap_by_blog(built, cap=8):
     another property there, and that signal should be visible, not lost."""
     counts, kept, capped = {}, [], []
     for b in built:
+        # 2027-01-01 08:51 (main): الصف الـheld مش بينافس على مكان — هو مش نازل النهاردة أصلًا،
+        # فلو خد مكان من الثمانية كان هيقفل الباب على صف نازل.
+        if b.get("held"):
+            kept.append(b)
+            continue
         slug = b.get("target_blog")
         if slug and counts.get(slug, 0) >= cap:
             c = dict(b)
