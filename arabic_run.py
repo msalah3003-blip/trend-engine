@@ -1869,20 +1869,11 @@ def main():
         _payload = json.load(open(path))
         _payload.setdefault("run", {})["http_429"] = (trends.HTTP_429 or {}).get("count", 0)
         _payload["run"]["http_429_by_host"] = (trends.HTTP_429 or {}).get("by_host", {})
-        # ١/١ (main): الرقم اللي بيحكم على أي تعديل في الـthrottle — كام ثانية انتظار، وكام استدعاء
-        # مشي من غير انتظار بعد ما الميزانية خلصت، وكام صف مرحلة الويكي سابته.
-        _th = trends.throttle_report()
-        _th["wiki_skipped"] = int((trends.WIKI_SKIPS or {}).get("deadline") or 0)
-        _payload["run"]["throttle"] = _th
         json.dump(_payload, open(path, "w"), ensure_ascii=False)
     except Exception:  # noqa: BLE001
         pass
     print("arabic: %d rows, sources %s" % (len(rows), json.dumps(src, ensure_ascii=False)))
     print("http 429: %d" % ((trends.HTTP_429 or {}).get("count", 0)))
-    _th = trends.throttle_report()
-    print("throttle: calls=%d waited=%.1fs skipped=%d budget=%.0fs wiki_skipped=%d"
-          % (_th["calls"], _th["waited_s"], _th["skipped"], _th["budget_s"],
-             int((trends.WIKI_SKIPS or {}).get("deadline") or 0)))
     if not rows:
         # 2026-12-17: run 49881744698 spent 2121.7 wall seconds in the engine stage, wrote a payload with
         # no items, and exited 0. The hub refused to publish it - correctly - but the red run pointed at

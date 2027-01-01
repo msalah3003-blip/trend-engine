@@ -47,26 +47,6 @@ _host_next = {}
 # The longest a caller may be told to wait in the per-host queue. Six slots at the widest gap.
 MAX_THROTTLE_WAIT = 6.0
 
-# ١/١ ٢٢:٤٠ (main): سقف لكل مفتاح موجود (٦ ثواني)، ومفيش سقف لمجموع الانتظار في التمريرة. الدورة
-# 53193442692 قعدت 1200 ثانية حيطة مقابل 54 ثانية CPU، وكل الثريدات التمانية كانت نايمة في _throttle.
-# سقف لكل استدعاء ما بيمنعش تمريرة كاملة تضيع في الاستنى: الميزانية الكلية بتمنعها، والعدّاد بيقول
-# بكام بالظبط — والرقم ده هو اللي يقرر تخفيض التوازي ولا لأ.
-MAX_THROTTLE_TOTAL = float(os.environ.get("TREND_THROTTLE_TOTAL_S") or 240)
-THROTTLE = {"calls": 0, "waited_s": 0.0, "skipped": 0, "by_host": {}}
-
-
-def throttle_report():
-    """What the throttle cost this pass, for the payload and the log."""
-    waited = round(THROTTLE["waited_s"], 1)
-    return {"calls": THROTTLE["calls"], "waited_s": waited,
-            "skipped": THROTTLE["skipped"],
-            "budget_s": MAX_THROTTLE_TOTAL,
-            "by_host_skipped": dict(THROTTLE["by_host"]),
-            "note": ("waited_s is the wall time this pass spent sleeping inside _throttle; skipped is "
-                     "how many calls went ahead without waiting because the pass budget was spent. A "
-                     "high skipped count means the per-host rate is the binding constraint and the "
-                     "answer is less concurrency, not a bigger budget.")}
-
 # A wait ceiling alone would let sixteen workers fire at wikipedia.org together once the queue is
 # long, which trades a slow pass for a 429 and a block. The ceiling is paired with a concurrency limit
 # per host: at most this many requests in flight, the rest wait for a slot (owner, 2026-12-11).
@@ -127,24 +107,14 @@ def _throttle(url):
     # stays roughly polite, and a pass can no longer be stalled by its own politeness.
     with _throttle_lock:
         now = time.time()
-        THROTTLE["calls"] += 1
         nxt = _host_next.get(host, 0.0)
         if nxt - now > MAX_THROTTLE_WAIT:
             slot = now
         else:
             slot = max(now, nxt)
             _host_next[host] = slot + gap
-        wait = max(0.0, slot - now)
-        # ١/١ (main): «مفيش انتظار بلا سقف في أي مسار» — السقف هنا على مجموع التمريرة، مش على
-        # الاستدعاء الواحد. لما الميزانية تخلص، الاستدعاء بيمشي من غير انتظار وبيتعدّ.
-        if wait and THROTTLE["waited_s"] + wait > MAX_THROTTLE_TOTAL:
-            THROTTLE["skipped"] += 1
-            THROTTLE["by_host"][host] = THROTTLE["by_host"].get(host, 0) + 1
-            wait = 0.0
-        else:
-            THROTTLE["waited_s"] += wait
-    if wait > 0:
-        time.sleep(wait)
+    if slot > now:
+        time.sleep(slot - now)
 
 
 # One publishing cycle is twenty-five minutes: measured against the hub's trends.yml, which ran at
@@ -2674,15 +2644,7 @@ def gdelt(log, query, sourcelang=None):
 
 def enrich(log, items, workers=8):
     """Phase two: Wikipedia series in up to three languages, plus Google News counts in en and ar."""
-    # ١/١ (main): مرحلة الويكي هي اللي أكلت التمريرة (٨ ثريدات نايمة في _throttle). سقف زمني
-    # للمرحلة نفسها: بعد ما يخلص، الصفوف اللي لسه ما اتقاستش بتتخطى وبتتعدّ، والتمريرة بتكمّل.
-    _wiki_deadline = time.time() + float(os.environ.get("TREND_WIKI_BUDGET_S") or 300)
-    WIKI_SKIPS["deadline"] = 0
-
     def wiki_job(it):
-        if time.time() > _wiki_deadline:
-            WIKI_SKIPS["deadline"] += 1
-            return it["key"], {}
         langs = [it["lang"]] if it.get("lang") in ("ar", "en") else []
         for l in ("en", "ar"):
             if l not in langs:
@@ -2701,9 +2663,6 @@ def enrich(log, items, workers=8):
 
 
 wiki_by_key = {}
-# How many rows the wiki stage gave up on because its own budget was spent. A number here means the
-# pass finished with fewer measured rows, which is visible in the feed instead of being a mystery.
-WIKI_SKIPS = {"deadline": 0}
 
 
 def news_enrich(log, items, workers=4):
