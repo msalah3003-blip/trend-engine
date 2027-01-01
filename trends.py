@@ -3574,6 +3574,33 @@ def _politics_desk():
     return None
 
 
+# 2027-01-01 (main): التوجيه بالمجال، مش بوجود المستند.
+# مستند إداري أو اقتصادي (وزارة مالية، بنك مركزي، برلمان، رئاسة، وكالة أنباء رسمية) خبره مكانه
+# موقع الأخبار — مش مدونة تاريخ ولا مدونة أطفال. ومستند وكالة علمية (NASA/ESA) مكانه المدونة
+# العلمية زي ما هو. المقيس 2027-01-01 على ٨ لقطات: ١١ صف بمستند رسمي، ١٠ منهم مكانهم صح، وواحد
+# (mof.gov.eg) رايح tarikh-hadarat — والقاعدة دي بتصلحه وبتقفل الباب على مثيلاته.
+_ADMIN_DOC = re.compile(
+    r"(?:^|\.)(?:mof\.gov\.[a-z]{2}|mof\.gov|cbe\.org\.eg|parliament\.[a-z.]+|presidency\.[a-z.]+|"
+    r"spa\.gov\.sa|wam\.ae|qna\.org\.qa|kuna\.net\.kw|petra\.gov\.jo|mena\.org\.eg|sana\.sy|"
+    r"gov\.eg|gov\.sa|gov\.ae|gov\.jo|gov\.ma|gov\.tn|gov\.dz)$", re.I)
+_SCI_DOC = re.compile(r"(?:^|\.)(?:nasa\.gov|esa\.int|noaa\.gov|usgs\.gov|nsf\.gov)$", re.I)
+NEWS_ROUTES = ("ala-ras-kol-daqiqa", "akhbar")
+
+
+def official_document_route(item, outlets, route):
+    """(route, why) when an administrative document sends this row to the news site, else (None, None)."""
+    doms = {str(d).strip().lower() for d in (item.get("source_domains") or []) if d}
+    doms |= {str(o).strip().lower() for o in (outlets or []) if o}
+    if not doms:
+        return None, None
+    if any(_SCI_DOC.search(d) for d in doms):
+        return None, None
+    admin = sorted(d for d in doms if _ADMIN_DOC.search(d))
+    if not admin or route in NEWS_ROUTES:
+        return None, None
+    return "ala-ras-kol-daqiqa", {"rule": "official_document", "documents": admin, "was": route}
+
+
 def fit_for(title, title_ar=None, field=None, market=None):
     """Fit is the niche verdict: which blog the estate already publishes could carry this topic.
 
@@ -3996,6 +4023,10 @@ def build(item, wiki, news, hist):
     sent = sentiment(sent_heads)
     outlets = sorted({o for lang in ("en", "ar") for o in ((news or {}).get(lang) or {}).get("outlets", [])})
     platforms = sorted({d["source"] for d in item["discovery"]})
+    _route = fit.get("route_to")
+    _doc_route, _doc_why = official_document_route(item, outlets, _route)
+    if _doc_route:
+        _route = _doc_route
     return {
         "slug": slug(item["title"]),
         "title": item["title"],
@@ -4007,12 +4038,21 @@ def build(item, wiki, news, hist):
         "explain": explain,
         "fit": fit, "needs_new_site": fit.get("needs_new_site", False),
         "suggested_property": fit.get("property"),
-        "route_to": fit.get("route_to"), "route_confidence": fit.get("confidence"),
+        "route_to": _route, "route_confidence": fit.get("confidence"),
+        "route_rule": _doc_why,
         "niche": fit.get("niche"), "niche_reason": fit.get("niche_reason"),
         "target_blog": item.get("forced_property") or fit.get("property"),
         "niche_basis": fit.get("confidence"),
         "sentiment": sent, "frames": comps["angle"]["raw"].get("frames_present", {}),
         "unused_angle": comps["angle"].get("unused_angle"),
+        # 2027-01-01 (main): قاعدة المصدرين تحمي من النقل الأعمى، مش تمنع الخبر الرسمي.
+        # مستند رسمي = مصدر تاني.
+        # سجل عنده منفذ صحفي واحد + مستند رسمي (بيان رئاسة، مفوضية أوروبية، وكالة رسمية، بيان
+        # مؤسسة دولية) عنده مصدرين مستقلين، والعدّ هنا لازم يعرف يفرّق بين الاتنين.
+        # والمستند مش منفذ: موقع وزارة هو مصدر الخبر نفسه، مش ناشر تالت بيأكده — فمتحسبهوش تالت.
+        # المقيس 2027-01-01: ٨ قصص بمستند رسمي في ٨ لقطات، صفر منهم راح لموقع الأخبار؛ سبعة
+        # NASA/فضاء مكانهم المدونات العلمية، وواحد (mof.gov.eg) مكانه غلط. التوجيه يتصلح بالمجال،
+        # مش بقاعدة واحدة على كل مستند.
         "outlets": outlets[:15], "outlet_count": len(outlets), "platforms": platforms,
         "reach": comps["reach"]["raw"],
         "discovery": item["discovery"][:12],
