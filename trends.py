@@ -1731,11 +1731,50 @@ ARABIC_DESKS = [
     # under twelve hours between them. Run through fit_for, 55 of those 202 route to akhbar (27%).
     # The ten desks that do not answer were left alone: a browser User-Agent changed none of them.
     ("Asharq Al-Awsat", "https://aawsat.com/feed", "ar"),
-    ("Al-Modon", "https://www.almodon.com/rss", "ar"),
     ("Al-Masry Al-Youm", "https://www.almasryalyoum.com/rss/rssfeed", "ar"),
     ("Anadolu Arabic", "https://www.aa.com.tr/ar/rss/default?cat=guncel", "ar"),
     ("Al Jazeera English", "https://www.aljazeera.com/xml/rss/all.xml", "en"),
     ("Arabi21", "https://arabi21.com/feed", "ar"),
+
+    # 2027-01-01 04:24-04:27Z (A-132): 201 endpoints tested one by one with the engine's own
+    # User-Agent, 12 s timeout, from a plain box. 60 opened with items, 44 were under 24 h old, and
+    # only these carry a publisher that was in no list at all. The numbers are that probe, not a
+    # declaration: items / newest item age at the moment of the test.
+    #   euronews-ar     50 / 0.4 h      annahar-lb      49 / 0.4 h     elbalad (rss.aspx) 20 / 0.1 h
+    #   vetogate        30 / 2.0 h      cairo24 (aspx)  30 / 1.7 h     sabq              50 / 6.7 h
+    #   alweeam         11 / 0.8 h      alwatan-sa      30 / 4.4 h     assabeel          10 / 4.4 h
+    #   sana-sy        150 / 0.2 h      noonpost        10 / 17.5 h    aitnews           10 / 6.7 h
+    #   tech-wd         15 / 7.9 h      arabhardware    15 / 2.2 h     dw-ar-sci         13 / 21.2 h
+    # Al-Modon is NOT here: 403 under this file's own UA (measured 2027-01-01 04:34Z, the exact
+    # User-Agent and headers trends.py sends). It sat in the list as an ok desk and never answered.
+    # The four general desks below answer only as sections: the same publisher's domain, a different
+    # topic, so they add material for science, history, economy, health and sport without adding a
+    # second independent outlet for the two-source gate (the domain is what the gate counts).
+    ("Euronews Arabic", "https://arabic.euronews.com/rss", "ar"),
+    ("An-Nahar", "https://www.annahar.com/rss", "ar"),
+    ("Sada El-Balad", "https://www.elbalad.news/rss.aspx", "ar"),
+    ("Vetogate", "https://www.vetogate.com/rss", "ar"),
+    ("Cairo 24", "https://www.cairo24.com/rss.aspx", "ar"),
+    ("Sabq", "https://sabq.org/rss", "ar"),
+    ("Al-Weeam", "https://www.alweeam.com.sa/feed", "ar"),
+    ("Al-Watan Saudi", "https://www.alwatan.com.sa/rss", "ar"),
+    ("Assabeel", "https://assabeel.net/feed", "ar"),
+    ("SANA", "https://sana.sy/feed", "ar"),
+    ("Noon Post", "https://www.noonpost.com/feed", "ar"),
+    ("Aitnews", "https://aitnews.com/feed", "ar"),
+    ("Tech-WD", "https://www.tech-wd.com/wd/feed/", "ar"),
+    ("Arabhardware", "https://www.arabhardware.net/feed/", "ar"),
+    ("DW Arabic science", "https://rss.dw.com/rdf/rss-ar-sci", "ar"),
+    # section feeds of publishers already listed - topical only, never a second independent outlet
+    ("BBC Arabic science", "https://feeds.bbci.co.uk/arabic/science/rss.xml", "ar"),
+    ("BBC Arabic technology", "https://feeds.bbci.co.uk/arabic/technology/rss.xml", "ar"),
+    ("CNN Arabic world", "https://arabic.cnn.com/api/v1/rss/world/rss.xml", "ar"),
+    ("CNN Arabic middle east", "https://arabic.cnn.com/api/v1/rss/middle-east/rss.xml", "ar"),
+    ("CNN Arabic travel", "https://arabic.cnn.com/api/v1/rss/travel/rss.xml", "ar"),
+    ("RT Arabic sport", "https://arabic.rt.com/rss/sport/", "ar"),
+    ("DW Arabic culture", "https://rss.dw.com/rdf/rss-ar-cul", "ar"),
+    ("Asharq Al-Awsat culture", "https://aawsat.com/feed/culture", "ar"),
+    ("Asharq Al-Awsat economy", "https://aawsat.com/feed/economy", "ar"),
 ]
 
 FEED_CACHE = os.path.join("data", "cache", "feeds.json")
