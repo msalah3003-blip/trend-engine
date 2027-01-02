@@ -452,3 +452,11 @@ which is right is cheaper than arguing about the gap.
 القياس (2027-01-02T10:57:48Z و10:58:05Z، ريبو `msalah3003-blip.github.io` على main): 126 مجلد في أعلى الشجرة، منهم 3 ليهم ريبو بنفس الاسم - `english-bel-arabiyy` و`green-encyclopedia` و`little-hearts-world` - يعني المسارات دي بيخدمها ريبو مستقل مش المجلد. ومن 96 ملف `.py` في `.github/` فيه 6 بيستخدموا `BASE` بتاع اللايف، وواحد بس بيستنسخ صفحات فعلًا: `rebuild_eb.py`. الباقي (`gen_main_sitemap.py`، `gen_sitemap.py`، `gen_sitemap_index.py`، `molakhas_canonical_fix.py`، `normalize_canonicals.py`) بيستخدموا BASE لبناء روابط مش لنسخ محتوى.
 
 حدود المسح: اتعمل على `.github/*.py` بس. ما اتفحصش `empire-app/tools/` ولا `tools/` ولا ملفات js، فممكن يكون فيه باني تاني بره النطاق ده.
+
+## الـsha في contents API: كامل، مش مختصر
+
+2027-01-02: `PUT /repos/msalah3003-blip/english-bel-arabiyy/contents/index.html` بـ`"sha": "16e283a1"` (٨ حروف) رجّع `409` برسالة `index.html does not match 16e283a1`. نفس الملف بالـsha الكامل `16e283a17141597e09c5304d3ff1f5cf4435ed46` نجح (`200`, commit `c67ae7ce`). الـPUT بيقارن السلسلة حرفيًا، مش بادئة.
+
+القاعدة: خُد `jq -r .sha` زي ما هو، ومتقصّوش. والقصّ مقبول في العين بس (`git log --oneline`، تقارير)، مش في أي payload بيروح للـAPI.
+
+وعلامة تانية على نفس الحاجة: `409 does not match` معناها إن الـsha اللي بعتّه مش اللي على الفرع - يا إما مختصر، يا إما حد دفع قبلك. اقرا الملف الحالي قبل ما تحكم، ومتعيدش المحاولة بنفس القيمة.
