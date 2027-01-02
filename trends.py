@@ -5491,6 +5491,31 @@ def blocked_hit(b, entries):
     return None
 
 
+# 2027-01-02 08:35 (main): عنوان الهاشتاجات مش عنوان. صف rank ١ في niche_first كان
+# «خمسينة اقتصاد… #ايران #إيران #السعودية #اليمن» ومصنّف mystery وماشي على akhbar: التصنيف
+# بيقول «مش عارف ده إيه» وبيبعته برضه. والقاعدة: اللي مش عارف إيه مايتصنّفش، ومايتصنّفش مايتبعتش.
+HASHTAG_MIN_TAGS = 3
+HASHTAG_SHARE = 0.4
+
+
+def hashtag_title(title):
+    """A headline whose words are mostly hashtags, or that is only hashtags.
+
+    A hashtag is a label somebody attached to a post, not the sentence the post is about: it carries
+    no subject, no verb and no claim. Counting it as a field is how a YouTube description line became
+    the first row of the feed.
+    """
+    t = (title or "").strip()
+    if not t:
+        return False
+    toks = t.split()
+    tags = [w for w in toks if w.startswith("#") or w.startswith("＃")]
+    if len(tags) < HASHTAG_MIN_TAGS:
+        return False
+    body = [w for w in toks if not (w.startswith("#") or w.startswith("＃"))]
+    return (len(tags) / float(len(toks)) >= HASHTAG_SHARE) or len(body) <= 6
+
+
 def blocked_field_entries(path=BLOCKED_PATH):
     """Fields the operator took off the source. Same data file as the named topics.
 
@@ -8515,6 +8540,8 @@ def demand_list(built, items, log):
     """
     field_blocks = blocked_field_entries()
     field_blocked = []
+    hashtag_blocked = []
+    mystery_blocked = []
     named_blocks, _nb = blocked_entries()
     named_blocked = []
     note = ("one row per topic with the last seven days measured on YouTube in Arabic: videos made this "
@@ -8694,6 +8721,14 @@ def demand_list(built, items, log):
             named_blocked.append({"topic": r.get("topic"), "blocked_id": named.get("id"),
                                   "reason": named.get("reason")})
             continue
+        if hashtag_title(r.get("topic") or r.get("title") or r.get("title_ar")):
+            hashtag_blocked.append({"topic": (r.get("topic") or "")[:120],
+                                    "reason": "hashtag title: a label, not a headline"})
+            continue
+        if str(r.get("field") or "").strip().lower() == "mystery":
+            mystery_blocked.append({"topic": (r.get("topic") or "")[:120],
+                                    "reason": "field mystery: 'not known' is not a field"})
+            continue
         blk = blocked_field_hit(r, field_blocks)
         if blk:
             field_blocked.append({"topic": r.get("topic"), "field": blk.get("field"),
@@ -8824,6 +8859,12 @@ def demand_list(built, items, log):
                             "blocked": [{"field": e.get("field"), "added": e.get("added"),
                                          "reason": e.get("reason")} for e in field_blocks],
                             "dropped": field_blocked},
+            "hashtag_block": {"note": ("a headline made of hashtags is a label, not a claim: it leaves "
+                                       "before ranking, with its title kept here"),
+                              "count": len(hashtag_blocked), "rows": hashtag_blocked[:40],
+                              "mystery": {"note": "'mystery' means the engine does not know what the row "
+                                                  "is; a field it cannot name is not a route",
+                                          "count": len(mystery_blocked), "rows": mystery_blocked[:40]}},
             "named_block": {"note": ("rows that hit a topic the operator named. The gate used to mark "
                                      "them TAKEN and leave them in the list; they are removed here, at "
                                      "the source, with the id and the operator's reason."),
