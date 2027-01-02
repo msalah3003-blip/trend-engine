@@ -356,3 +356,31 @@ The rule is not "do not touch `gen.py`" - that only prevents this file. The rule
 actually mine?" - and then take the route the answer names. If the path is yours, the route is the
 grant, and the grant is the owner's to change. If it is not yours, the work belongs to whoever holds
 it. In neither case is the next step another push.
+
+## A path on `msalah3003-blip.github.io/X/` may be a separate repo called `X` (2027-01-02)
+
+On 2 Jan a guide section was pushed to `history-civilizations/guide/` in the hub repo. It landed, and
+it was in the wrong repository. `msalah3003-blip/history-civilizations` exists as its own repo with
+its own Pages site, and `GET /repos/msalah3003-blip/msalah3003-blip.github.io/contents/history-civilizations`
+returns nothing but the folder that had just been created.
+
+From outside, the two are indistinguishable:
+
+    https://msalah3003-blip.github.io/history-civilizations/     served by the repo `history-civilizations`
+    https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/        served by the hub repo
+
+Both answer 200 with a page, both sit under the same host, and nothing in the URL says which repo is
+behind it. A folder pushed into the hub under a name that is also a repo creates two publishers for
+one prefix, and then "which one serves `guide/`" has no answer worth trusting.
+
+The check, before any push to a path whose first segment you did not create yourself:
+
+    GET /repos/msalah3003-blip/<first-segment>
+
+A 200 means that path is a repository, and the hub is not where the file goes.
+
+Reading the hub's contents API is not enough to rule this out: the folder simply is not there, and a
+missing folder reads the same as a path nobody has used yet.
+
+The cost of missing it is not a 404. A 404 is found in a minute. The cost is a split tree that serves
+until someone notices, and a page whose canonical points at a path two repositories both claim.
