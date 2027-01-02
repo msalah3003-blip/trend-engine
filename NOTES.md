@@ -285,6 +285,37 @@ first; a commit the owner authored but that carries a trailer is judged as that 
 `owner_push = not agent and ...` never fires. So the owner's edit passes the gate only when the
 commit has no `Agent:` trailer.
 
-What is still unanswered, and now asks a different question than the first version did: what produces
-30 deploys an hour. It is not the gate's reverts. Count it from the deploys' own head commits before
-proposing batching or concurrency.
+### What each revert actually touched
+
+Six of the eleven touch `.github/`, not five. Opened one by one, the files are:
+
+Build scripts and the lists a build reads - real work sitting in a path no agent owns:
+
+    61fd6395 05:41:43  instinct-site-agent  .github/internal_links.py + .github/mirrored-dirs.txt
+    209c78c8 05:41:45  instinct-site-agent  .github/mirrored-dirs.txt
+    b3e68971 05:48:55  Instinct Agent       .github/thin_noindex.py
+    e25cde43 09:49:56  agent-01MAJH4D       .github/adsense_head_inject.py + .github/counter_backfill.py
+                                             + android/app/src/main/assets/index.html
+
+The guard and CI - not work an agent should be doing:
+
+    a45ec37d 08:42:17  trend-engine-agent   .github/workflows/ownership_gate.yml   (no-order-trailer)
+    76b37a06 09:43:37  agent-01MAJH4D       .github/workflows/search-engines.yml
+
+`ala-ras-build/gen.py`, three of them, and a standing rule says not to touch it:
+
+    74855d94 00:27:14  Instinct Agent       ala-ras-build/gen.py
+    e0e5ec14 01:16:53  the owner's account  ala-ras-build/gen.py + ala-ras-build/tools/grant-exceptions.txt
+    69863112 08:04:17  agent-01MAQN0BF...   ala-ras-build/gen.py + editorial/*.json + tools/render_new.py
+
+Content, and the known one:
+
+    bb161d2a 05:04:30  instinct-site-agent  qasas-al-anbiya/index.html removed, qisas-al-anbiya/* + sitemap
+    8eae6130 08:44:59  agent-01MAQN0BF...   handasa 284 + green-building 16
+
+One file worth naming: `ala-ras-build/tools/grant-exceptions.txt` (blob `da6bdf6d`, 330 bytes) reads
+like a sanctioned exception list and is not one. `ownership_gate.py` never opens it - a code search
+for the name returns only `ala-ras-build/tools/grant_guard.py` and `push-state.json`, a different
+guard. A line written there opens nothing on the ownership gate.
+
+No conclusion about deploy volume is drawn here. The numbers above do not support one.
