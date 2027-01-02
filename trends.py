@@ -211,7 +211,7 @@ def failure_kind(http_status=None, error=""):
         return "5xx"
     if st == 404:
         return "404"
-    e = (error or "").lower()
+    e = str(error or "").lower()
     if "deadline" in e or "timeout" in e or "timed out" in e:
         return "timeout"
     if "name or service" in e or "nodename" in e or "getaddrinfo" in e or "dns" in e:
@@ -4001,8 +4001,8 @@ def component_angle(g, field, news):
             "unused_angle": ("cover it as %s: no fetched headline does" % ", ".join(missing)) if missing
                             else "every expected frame is already covered; the opening is depth, not angle",
             "evidence": [{"metric": "headlines scanned", "value": len(heads),
-                          "endpoint": (news or {}).get("en", {}).get("endpoint") if news else None,
-                          "fetched_at": (news or {}).get("en", {}).get("fetched_at") if news else None,
+                          "endpoint": ((news or {}).get("en") or {}).get("endpoint"),
+                          "fetched_at": ((news or {}).get("en") or {}).get("fetched_at"),
                           "detail": {"sample": heads[:8]}}]}
 
 
