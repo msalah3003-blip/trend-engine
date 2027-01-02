@@ -3680,6 +3680,27 @@ def live_fallback(route, target, field=None, today=None):
     return None, why
 
 
+# 2027-01-02 08:50 (main): بذور الحرب والصراع اللي اتوافق عليها بالاسم. بتُقرا في المسار
+# السياسي عشان تدّي سكور حقيقي بدل الـ٧٠ الثابت — «اللي عارف يسبق اللي مش عارف».
+# `CONFLICT_TERMS` القديمة ملمستش: دي بتُستخدم لحاجة تانية (منع `kids`).
+CONFLICT_SEEDS = ("حرب", "قصف", "غارة", "غارات", "صاروخ", "صواريخ", "مسيّرة", "اشتباك", "معارك",
+                  "هجوم", "ضربة", "ضربات", "قتلى", "جرحى", "نزوح", "هدنة", "تصعيد", "جيش", "قوات",
+                  "إيران", "ايران", "إسرائيل", "اسرائيل", "غزة", "حزب الله", "الحوثي", "طهران",
+                  "تل أبيب", "war", "airstrike", "missile", "drone", "ceasefire")
+
+
+def conflict_evidence(title):
+    """The conflict seeds a headline actually carries.
+
+    One seed is enough here, and that is the operator's decision (2027-01-02 09:00): this call is not
+    classifying, it is deciding whether the row is about armed conflict at all. «في خيام غزة» is a war
+    story with one seed in it. Whether the story is real is the two-source link gate's question, not
+    this one - fit says what it is about, the gate says whether it happened.
+    """
+    n = norm_title(title or "")
+    return [w for w in CONFLICT_SEEDS if w and _term_hit(w, n)]
+
+
 def fit_for(title, title_ar=None, field=None, market=None):
     """Fit is the niche verdict: which blog the estate already publishes could carry this topic.
 
@@ -3700,6 +3721,21 @@ def fit_for(title, title_ar=None, field=None, market=None):
         # send it to a science channel; with the exclusion gone the same story needs a named desk,
         # or it is excluded exactly as before. One desk, by name, so the rule is readable: akhbar.
         desk = _politics_desk()
+        _war = conflict_evidence(title or title_ar)
+        if desk and _war:
+            # 2027-01-02 09:00 (main): one conflict seed is 80, the shortlist floor; two or more is the
+            # ceiling. A fixed 70 is the engine saying it does not know what the row is, and a row whose
+            # headline carries a war word is not unknown. The strictness belongs to the two-source link
+            # gate, which decides whether the story is corroborated - not here.
+            return {"score": (80.0 if len(_war) == 1 else 100.0),
+                    "property": desk["slug"], "properties": [desk["slug"]],
+                    "route_to": desk["slug"], "confidence": "conflict_evidence",
+                    "needs_new_site": False,
+                    "basis": "armed conflict: %d of the conflict seeds in the headline (%s)"
+                             % (len(_war), ", ".join(_war[:6])),
+                    "matched_terms": _war, "vetoed": [], "widened_subject": None, "market": None,
+                    "niche": None, "niche_reason": "conflict story with evidence, routed to the news desk",
+                    "gate": None}
         if desk:
             # A named desk whose own subject carries the field is at least as good a fit as a niche
             # match on subject words, and it is scored like one. Leaving it None cost the political
@@ -3710,8 +3746,9 @@ def fit_for(title, title_ar=None, field=None, market=None):
                     "route_to": desk["slug"], "confidence": "political_desk",
                     "needs_new_site": False,
                     "basis": "political story: %s is the only desk that carries it (%s)"
-                             % (desk["slug"], why_pol),
-                    "matched_terms": [], "vetoed": [], "widened_subject": None, "market": None,
+                             % (desk["slug"], why_pol)
+                             + ("" if _war else "; no conflict evidence: 0 of the conflict seeds"),
+                    "matched_terms": _war, "vetoed": [], "widened_subject": None, "market": None,
                     "niche": None, "niche_reason": "political story routed to the news desk",
                     "gate": None}
         return {"score": None, "property": None, "properties": [], "route_to": "excluded_political",
