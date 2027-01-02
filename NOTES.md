@@ -240,3 +240,35 @@ The rule that follows, until the gate itself is fixed:
 The trap worth naming: the gate is not a gate on agents. It is a gate on agents that do not want to
 get through. Anything that reads a `return` value without its call sites will read
 `self_defense_path() is True` as permission, and it means `locked`.
+
+## Open question: 280 full site deploys in ten hours (2027-01-02)
+
+`GET /actions/workflows/447483697/runs?created=>=2027-01-02T00:00:00Z` returned `total_count: 280`
+for the hub's `Deploy to GitHub Pages` workflow between 00:00Z and 10:15Z. Each one is a full build
+and publish of a 4,651-page site. 80 of the newest 100 succeeded, 19 were cancelled.
+
+`pages.yml` runs on `push: branches: [main]` with a `paths-ignore` list (`data/radar/**`,
+`data/posts/**`, `empire-app/data/**`, `empire-app/tools/**`, `ala-ras-build/**`, `_src/**`,
+`coordination/**`, `.github/workflows/**`, `gate-exits.jsonl`). So a deploy starts for any push that
+touches a file a visitor can read - which is most of what the estate's agents produce.
+
+Where the commits come from, first 100 commits on main after 00:00Z:
+
+    59  ownership-gate@users.noreply.github.com      <- reverts
+    13  349231611+msalah3003-blip@users.noreply.github.com
+     9  agent-01MAQN0BFQZGTQ4FY8KG1AEMK3@users.noreply.github.com
+     9  actions@users.noreply.github.com
+     4  publisher@users.noreply.github.com
+     3  standards-bot@users.noreply.github.com
+
+**The largest single source of deploys is the ownership gate reverting commits, not agents pushing
+edits.** 59 of 100 commits today are the gate undoing someone's work, and each revert republishes
+the whole site.
+
+Among the 100 newest deploy runs there were 77 distinct head commits, so commits are not being
+deployed two or three times each on a large scale; the volume is the commit volume.
+
+What is not yet answered: whether batching is worth it at all. If most of those 59 reverts go away
+once the grants name the paths agents actually work in, the deploy count falls with them, and a
+batching mechanism would be optimising a symptom that is about to shrink. Measure the split again
+after the grants change, before building anything.
