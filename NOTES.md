@@ -173,3 +173,26 @@ treats any CHECK match as a block until it has checked the published page itself
 **When to land it:** if that agent stops working the file, or the feed's note starts costing us again.
 The patch is `patches/dupcheck-note-trends-publish.patch`, applies clean to `main` of the hub
 (`git apply --check` passed on 26 Dec), 33 lines.
+
+## A push verdict needs a push (2027-01-02)
+
+A line that says a commit was pushed is a claim about the remote, and three things that look like
+proof are not: `git push` exiting 0, a build going green, and a log line reading `push ok`. Each of
+them can be true while the remote still holds the old blob.
+
+Measured on 2 Jan, same session, three separate cases:
+
+1. A commit was cited by SHA in a report and had never been pushed. The SHA was real - it existed in
+   a local object store - and the remote had no such commit.
+2. A push at `/handasa/tools.html` was reported as "made no change". It made no change because the
+   commit was never created: the write failed before the push, and the verdict described an intent.
+3. The served page lagged an accepted push by 60-150 s. The push was real and the page still showed
+   the old bytes, so the page alone is not proof either until it is re-fetched.
+
+What a push verdict needs, in order: the remote accepted the ref (`git push` wrote
+`<old>..<new>`), the remote's own record agrees (`GET /repos/{owner}/{repo}/contents/{path}?ref=main`
+returns the expected `sha` and `size`), and - only where a page is served - the served bytes carry the
+change. A SHA written from local state, without the second step, is a guess with a hex string on it.
+
+The cost of getting this wrong is not a wrong number. It is a report that says work is done, so
+nobody looks again, and the defect stays live while the record says it was fixed.
