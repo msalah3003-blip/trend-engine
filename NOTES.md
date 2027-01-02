@@ -196,3 +196,19 @@ change. A SHA written from local state, without the second step, is a guess with
 
 The cost of getting this wrong is not a wrong number. It is a report that says work is done, so
 nobody looks again, and the defect stays live while the record says it was fixed.
+
+## `why_not` carries the string `"None"` as every key (2027-01-02)
+
+The run log of the hub's job `53275526791` (09:16:51Z) prints one line for site routing:
+
+    site routing inputs: why_not {'None': 29} · standing_ok 11/29
+
+29 rows, one key, and the key is the string `"None"`. The reason each row was passed over is `None`
+on all 29 of them. Nothing crashes: the router keeps working and takes its 5 of 29, and
+`standing_ok 11/29` is a real number beside it. But the one line that should say why 29 candidates
+were dropped says nothing, and a reader will take `'None'` for a group name rather than a missing
+value.
+
+Recorded, not fixed. This is a reporting defect, not a publishing one, and the line is produced in
+`empire-app/tools/trends-publish.py` in the hub, not here. What matters for the next reader: the key
+is the defect.
