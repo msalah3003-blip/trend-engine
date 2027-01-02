@@ -2500,6 +2500,13 @@ def measure_wiki(log, item, langs):
         if err:
             log.fail("wiki_search_%s" % lang, "Wikipedia search %s" % lang, search_url, err)
             continue
+        # 2027-01-02: the search half of this pass was invisible in the payload. log.ok was only ever
+        # reached after a pageview fetch succeeded, so a cycle showed one failed search per language and
+        # no successful one, and the requests that dominate the pass could not be counted at all - a
+        # search that found nothing still cost a request and left no record. Counted here, on both
+        # branches, so "the calls went down" is a measurement and not a claim.
+        log.ok("wiki_search_%s" % lang, "Wikipedia search %s" % lang, search_url, len(titles), 0,
+               note=None if titles else "no article")
         if not titles:
             continue
         title = titles[0]
@@ -9674,6 +9681,16 @@ def main():
         "window_hours": 24,
         "run": {"duration_seconds": round(time.time() - t_start, 1), "topics_measured": len(built),
                 "candidates_seen": len(items), "raw_items": len(cands),
+                # 2027-01-02: how many rows actually paid the wiki pass, and where the ones added after
+                # the cut ended up. The pass measures the top 90 by pre_rank plus a per-property rescue
+                # and a beat budget; without these two numbers the size of the measured set can only be
+                # guessed from the code, and the feed's own count says nothing about it.
+                "measured_rows": len(measure_set),
+                "measured_extra_rows": max(0, len(measure_set) - 90),
+                "measured_extra_in_feed": len({it["title"] for it in measure_set[90:]}
+                                              & {b.get("title") for b in built}),
+                "wiki_calls": {k: v.get("calls", 0) for k, v in sorted(log.sources.items())
+                               if k.startswith("wiki_")},
                 "previous_run": prev.get("generated_at"),
                 "notice_ceiling_moved": len(ceiling_moved),
                 "notice_ceiling": [{"title": b["title"], "score": b["score"],
