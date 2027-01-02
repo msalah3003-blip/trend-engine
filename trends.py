@@ -2501,6 +2501,44 @@ def wiki_series(lang, article, days=10):
             "series": series, "peak": max(views), "sum_window": sum(views)}, url, None
 
 
+def _wiki_lang_attribution(measure_set, wiki_map, built):
+    """Which language's search supplied the entity behind each published row. Read-only, never raises.
+
+    A row can publish on an entity only one language found (that search is the one that paid off) or on
+    an entity both found (either search would have). used_* names the series the score took. Rows that
+    published with no article at all are counted as none, not hidden.
+    """
+    out = {"rows": 0, "ar_only": 0, "en_only": 0, "both": 0, "none": 0, "used_ar": 0, "used_en": 0,
+           "note": "counted over the published rows: which language's search found the article the row "
+                   "scored on (ar_only/en_only = one search alone would have found it, both = either "
+                   "would), and used_* = the language whose pageview series the score took"}
+    try:
+        published = {b.get("title") for b in (built or [])}
+        for it in (measure_set or []):
+            if it.get("title") not in published:
+                continue
+            out["rows"] += 1
+            w = (wiki_map or {}).get(it.get("key")) or {}
+            langs = sorted(w.keys())
+            if not langs:
+                out["none"] += 1
+                continue
+            if langs == ["ar"]:
+                out["ar_only"] += 1
+            elif langs == ["en"]:
+                out["en_only"] += 1
+            else:
+                out["both"] += 1
+            best = max(w.values(), key=lambda x: x.get("views_24h") or 0)
+            if best.get("lang") == "ar":
+                out["used_ar"] += 1
+            elif best.get("lang") == "en":
+                out["used_en"] += 1
+    except Exception as e:  # noqa: BLE001
+        out["error"] = "%s: %s" % (type(e).__name__, e)
+    return out
+
+
 def measure_wiki(log, item, langs):
     out = {}
     for lang in langs:
@@ -9699,6 +9737,14 @@ def main():
                                               & {b.get("title") for b in built}),
                 "wiki_calls": {k: v.get("calls", 0) for k, v in sorted(log.sources.items())
                                if k.startswith("wiki_")},
+                # 2027-01-02 (main's order): which language's search brought the entity that published.
+                # Two searches run per row and nothing said which one mattered, so any cut would have been
+                # a guess. This is read off the map already in hand - no extra request: ar_only/en_only is
+                # the row that one search alone could have found, both means either search would have, and
+                # used_* is the language whose pageview series the score actually took (the same max over
+                # views_24h that component_velocity and component_reach use). Counted over the published
+                # rows only, because a row that did not publish cost its searches for nothing either way.
+                "wiki_lang_attribution": _wiki_lang_attribution(measure_set, wiki_map, built),
                 "previous_run": prev.get("generated_at"),
                 "notice_ceiling_moved": len(ceiling_moved),
                 "notice_ceiling": [{"title": b["title"], "score": b["score"],
