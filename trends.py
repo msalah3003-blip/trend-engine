@@ -617,7 +617,10 @@ FIELDS = {
                "باريس سان جيرمان", "تشيلسي", "توتنهام", "أرسنال", "دورتموند", "ميлан", "روما", "نابولي",
                "الدوري الإنجليزي", "الدوري الإسباني", "الدوري المصري", "هاتريك", "ركلات الترجيح",
                "الملاعب", "الانتقالات"],
-        "owned": None, "new_site": "sport-ar", "angle_gap": "the tactical or number-based read, not the recap",
+        # ٢/١ ٠٩:٣٧ (main): الرياضة تروح `akhbar`. القرار مش «نفتح موقع رياضي»، القرار إن موقع
+        # الأخبار عنده ٢.٥٪ غير-أخبار والمنافس عنده ٢٣٪ — والرياضة على `akhbar` بتصلّح الرقم ده
+        # مباشرة. `new_site` بيفضل مكتوب: هو بيقول إيه اللي ممكن يحصل بعدين لو الرياضة أثبتت طلب.
+        "owned": "akhbar", "new_site": "sport-ar", "angle_gap": "the tactical or number-based read, not the recap",
     },
     "entertainment": {
         "en": ["movie", "film", "series", "netflix", "trailer", "actor", "actress", "album", "song",
@@ -934,8 +937,13 @@ def veto(topic, title_ar=None, field=None):
     q = " " + norm(" ".join([topic or "", title_ar or ""])) + " "
     if not q.strip():
         return None
+    # ٢/١ ٠٩:٣٨ (main): صف متصنّف رياضة **بيعدّي**. الفلتر ده مكانه في تصنيف المجال، مش في بوابة
+    # الرياضة: صف اتقال إنه رياضة وبعدين اتقفل لأنه رياضي — ده تناقض، وبيمنع بالظبط المحتوى اللي
+    # الديسك اتعمل عشانه («الأهلي يهزم الزمالك في مباراة الدوري» كان بيتقفل). الفروع التلاتة
+    # اللي تحت بتفضل شغالة للصفوف اللي **مش** متصنّفة رياضة: كلمة رياضية في خبر غير رياضي ماتشيلوش
+    # على موقع مالوش علاقة.
     if norm(field or "") == "sport":
-        return "excluded: sport, no property on the estate covers it"
+        return None
     if re.search(r"\b(vs|v|versus)\b", q) or _has(q, SPORT_EN):
         return "excluded: sport fixture or club news, no property covers it"
     if _has(q, SPORT_CLUB) and (_has(q, SPORT_WORD) or _has(q, ("المدرب", "مدرب"))):
@@ -1218,7 +1226,7 @@ def fit(topic, title_ar=None, field=None, niches=None, index_path="data/properti
         return {"niche": None, "reason": v, "language": lang, "excluded": True}
     # No blog on the estate covers sport, and a fixture's team names collide with ordinary words
     # ("heat", "lightning", "rangers"), so a fixture is never given a niche.
-    if re.search(r"\b(vs|v|versus)\b", norm(topic or "")) or norm(field or "") == "sport":
+    if re.search(r"\b(vs|v|versus)\b", norm(topic or "")):
         return {"niche": None, "reason": "sports fixture: no blog on the estate covers sport",
                 "language": lang}
     _exc = _route_exception(topic, title_ar)
