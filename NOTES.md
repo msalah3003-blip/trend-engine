@@ -241,34 +241,50 @@ The trap worth naming: the gate is not a gate on agents. It is a gate on agents 
 get through. Anything that reads a `return` value without its call sites will read
 `self_defense_path() is True` as permission, and it means `locked`.
 
-## Open question: 280 full site deploys in ten hours (2027-01-02)
+## Two numbers I got wrong about deploy volume (2027-01-02, corrected 10:17Z)
 
-`GET /actions/workflows/447483697/runs?created=>=2027-01-02T00:00:00Z` returned `total_count: 280`
-for the hub's `Deploy to GitHub Pages` workflow between 00:00Z and 10:15Z. Each one is a full build
-and publish of a 4,651-page site. 80 of the newest 100 succeeded, 19 were cancelled.
+Earlier the same hour this file said "280 full site deploys today" and "59 reverts". Both were wrong,
+and the correction matters more than the original entry did.
 
-`pages.yml` runs on `push: branches: [main]` with a `paths-ignore` list (`data/radar/**`,
-`data/posts/**`, `empire-app/data/**`, `empire-app/tools/**`, `ala-ras-build/**`, `_src/**`,
-`coordination/**`, `.github/workflows/**`, `gate-exits.jsonl`). So a deploy starts for any push that
-touches a file a visitor can read - which is most of what the estate's agents produce.
+**280 is the workflow's all-time run count, not today's.** `GET /actions/workflows/447483697/runs`
+without a working date filter returns `total_count: 280` while the returned array holds the newest
+100 runs, spanning 2027-01-02T06:51:04Z to 10:10:16Z. A `created=>=...` query string on that endpoint
+was ignored. What is actually measured: **100 deploys in 3h19m, about 30 an hour**, across 77 distinct
+head commits.
 
-Where the commits come from, first 100 commits on main after 00:00Z:
+**There were 11 reverts today, not 59.** `gate-exits.jsonl` (blob `828ae56f`, 2,555,533 bytes, 7,341
+lines) holds 11 rows with a `revert_sha` for 2027-01-02. The 59 commits authored by
+`ownership-gate@users.noreply.github.com` in the first 100 commits of the day are mostly appends to
+`gate-exits.jsonl`, and that path is in `pages.yml`'s `paths-ignore`, so those commits deploy nothing.
+Reading the author of a commit as a proxy for "this was a revert" is what produced the wrong number.
 
-    59  ownership-gate@users.noreply.github.com      <- reverts
-    13  349231611+msalah3003-blip@users.noreply.github.com
-     9  agent-01MAQN0BFQZGTQ4FY8KG1AEMK3@users.noreply.github.com
-     9  actions@users.noreply.github.com
-     4  publisher@users.noreply.github.com
-     3  standards-bot@users.noreply.github.com
+The 11, with what the gate reverted and why:
 
-**The largest single source of deploys is the ownership gate reverting commits, not agents pushing
-edits.** 59 of 100 commits today are the gate undoing someone's work, and each revert republishes
-the whole site.
+    00:27:14  Instinct Agent <agent@instinct.com>      ala-ras-build x1                 outside-grant
+    01:16:53  عالم واحد (the owner's own account)      ala-ras-build x2                 outside-grant
+    05:04:30  instinct-site-agent                      qasas/qisas-al-anbiya x3         outside-grant
+    05:41:43  instinct-site-agent                      .github x2                       outside-grant
+    05:41:45  instinct-site-agent                      .github x1                       outside-grant
+    05:48:55  Instinct Agent                           .github x1                       outside-grant
+    08:04:17  agent-01MAQN0BFQZGTQ4FY8KG1AEMK3         ala-ras-build x3                 outside-grant
+    08:42:17  trend-engine-agent                       .github x1                       no-order-trailer
+    08:44:59  agent-01MAQN0BFQZGTQ4FY8KG1AEMK3         handasa 284 + green-building 16  outside-grant
+    09:43:37  agent-01MAJH4D3NRZ3RKBCZ0NCK33H4         .github x1                       outside-grant
+    09:49:56  agent-01MAJH4D3NRZ3RKBCZ0NCK33H4         .github x2 + android x1          outside-grant
 
-Among the 100 newest deploy runs there were 77 distinct head commits, so commits are not being
-deployed two or three times each on a large scale; the volume is the commit volume.
+By path: `.github/` 5, `ala-ras-build/` 3, `handasa`+`green-building` 1, `qisas` 1, `android` 1.
+By agent: instinct-site-agent 3, agent-01MAQN0BFQZGTQ4FY8KG1AEMK3 2, agent-01MAJH4D 2,
+Instinct Agent 2, the owner 1, trend-engine-agent 1. No agent reverted more than three times, and no
+agent hit the same path three times: these are different agents meeting the same rule, not one agent
+retrying.
 
-What is not yet answered: whether batching is worth it at all. If most of those 59 reverts go away
-once the grants name the paths agents actually work in, the deploy count falls with them, and a
-batching mechanism would be optimising a symptom that is about to shrink. Measure the split again
-after the grants change, before building anything.
+**The one that changes a conclusion:** the 01:16:53 revert undid a commit authored by
+`349231611+msalah3003-blip@users.noreply.github.com`, which is the single entry in `OWNER_EMAILS`.
+The owner's own address is not enough to exempt a commit. `agent_of()` reads the `Agent:` trailer
+first; a commit the owner authored but that carries a trailer is judged as that agent, and
+`owner_push = not agent and ...` never fires. So the owner's edit passes the gate only when the
+commit has no `Agent:` trailer.
+
+What is still unanswered, and now asks a different question than the first version did: what produces
+30 deploys an hour. It is not the gate's reverts. Count it from the deploys' own head commits before
+proposing batching or concurrency.
