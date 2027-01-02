@@ -384,3 +384,33 @@ missing folder reads the same as a path nobody has used yet.
 
 The cost of missing it is not a 404. A 404 is found in a minute. The cost is a split tree that serves
 until someone notices, and a page whose canonical points at a path two repositories both claim.
+
+## More than one file is a `git` job, not a `contents` job (2027-01-02)
+
+The contents API takes one file per call, and each call is a commit. Deleting ten files through it
+produced ten commits (`0afcd65f`, `d524c931`, `aab45a37`, `79f93b21`, `f4e6ca81`, `8b1e0bc3`,
+`6e5b15c8`, `0138866b`, `42c90335`, `0277dcfa`) where one would have been right. Nothing broke, and
+the tree ended up correct - the history just carries nine commits nobody needs.
+
+The question to ask before any operation that touches more than one path: is this a `git` job or a
+`contents` job? Delete, move, rename, and any edit across several files are `git` jobs. A single
+file read or a single small write is a `contents` job.
+
+A no-op commit written by accident (`577402f4`, same blob as its parent) is left alone. An empty
+commit is not a problem; a "cleanup" commit to hide it is a second one.
+
+## "Word count" means the article text (2027-01-02)
+
+Two counts of the same eight pages, same day:
+
+    978-1049 words   every visible character, nav and footer included
+    807-856  words   the article body alone
+
+Neither is wrong and they are not a disagreement. The useful one is the article body: it answers "does
+this page carry content, or is it a shell". Counting the template with it inflates every page by the
+same header and footer, so a thin page and a full one move closer together, which is the opposite of
+what the number is for.
+
+So: word count is the article text. If the whole page is ever needed, call it "page size", not "word
+count". Two numbers from two methods are two numbers, not a conflict - and saying so before deciding
+which is right is cheaper than arguing about the gap.
