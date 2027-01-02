@@ -414,3 +414,17 @@ what the number is for.
 So: word count is the article text. If the whole page is ever needed, call it "page size", not "word
 count". Two numbers from two methods are two numbers, not a conflict - and saying so before deciding
 which is right is cheaper than arguing about the gap.
+
+## التوكن في مسار ساندبوكس مش توكن - هو نسخة مؤقتة
+
+اتقاس في 2027-01-02: الساندبوكس اتعاد تشغيله، و`/home/sandbox/.vault/github-instinct-publishing-msalah3003-2027-af9675/password` اختفى، وكل دفع واقف في نص الرن. الملف ماكانش موجود، و`ls` رجّع "No such file or directory" - والتوكن نفسه ماكانش ضايع، كان لسه في الخزنة.
+
+القاعدة: التوكن مكانه الخزنة. المسار نسخة، والنسخة بتموت مع الساندبوكس. فأول أي رن فيه دفع محتمل:
+
+    tools vault write-file --name "GitHub instinct-publishing-msalah3003-2027" --key password --return-channel app_chat
+
+بيرجّع المسار، ما بيرجّعش القيمة. القيمة تتقرا جوه الأمر اللي محتاجها بس، وممنوع تتطبع أو تتحفظ في لوج أو تتكتب في شات أو ملف في الريبو. والملف يتمسح بعد الاستخدام.
+
+مقيس في 2027-01-02T10:32:50Z: `vault write-file` رجّع نفس المسار. و`GET /user` بالتوكن ده في 10:33:22Z رجّع `login=msalah3003-blip` (200)، و`GET /repos/msalah3003-blip/msalah3003-blip.github.io` رجّع `permissions.push=true` و`admin=true`. يعني الدفع شغال من غير ما حد يشوف القيمة.
+
+وممنوع تدوّر على التوكن في أي مساحة تانية لو المسار مش موجود: الخزنة هي المصدر، والمسار مجرد نسخة منها.
