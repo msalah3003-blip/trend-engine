@@ -319,3 +319,40 @@ for the name returns only `ala-ras-build/tools/grant_guard.py` and `push-state.j
 guard. A line written there opens nothing on the ownership gate.
 
 No conclusion about deploy volume is drawn here. The numbers above do not support one.
+
+## The contents API returns empty `content` for a file over 1 MB (2027-01-02)
+
+`GET /repos/{r}/contents/{path}?ref={ref}` answers with `"content": ""` and `"encoding": "none"` for a
+file larger than about 1 MB, while still returning the correct `sha` and `size`. Decoding that empty
+string yields zero bytes, and a zero-byte file looks exactly like a file that is meant to be empty.
+
+Measured on `android/app/src/main/assets/index.html` at `e25cde43`: `size` 2,025,303, `encoding`
+`none`, `content` length 0. Pushed as-is it wrote blob `e69de29b` - git's empty blob - and the compare
+read `+0 -175`, a deletion of the whole page.
+
+The rule:
+
+1. Read `size` before trusting `content`. If it is over 1 MB, do not decode `content`.
+2. Take the blob instead: `GET /repos/{r}/git/blobs/{sha}` with the full sha returns base64 even for
+   large files.
+3. Before any push, compare the byte count and `git hash-object` of what you are about to write
+   against the `sha` you meant to write. A mismatch is a stop, not a rounding error.
+
+An empty read is not an empty file. It is a file the API declined to inline.
+
+## A refusal is a stop, not a retry (2027-01-02)
+
+On 2 Jan, `ala-ras-build/gen.py` was pushed seven times from this account over the previous week, and
+four of those commits were reverted. The four reverts all said `outside-grant`. Nobody changed the
+grant between them, so the second, third and fourth attempts were not new work: they were the same
+work pushed again, each one assuming the refusal had been a mistake.
+
+`outside-grant` is not ambiguous. It says the path is not yours. Retrying it is not persistence; it
+is an assertion that the gate was wrong. And each attempt costs a full build and publish.
+
+The rule is not "do not touch `gen.py`" - that only prevents this file. The rule is:
+
+**Any refusal stops the work.** Write down the reason code, answer one question - "is this path
+actually mine?" - and then take the route the answer names. If the path is yours, the route is the
+grant, and the grant is the owner's to change. If it is not yours, the work belongs to whoever holds
+it. In neither case is the next step another push.
